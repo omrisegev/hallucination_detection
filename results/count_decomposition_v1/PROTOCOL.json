@@ -1,0 +1,28 @@
+{
+ "name": "count_decomposition_v1 (where is the gap to the true-count ceiling: total flag budget or allocation across answers? PRMBench + Socratic, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed",
+ "origin": "Omri, 2026-11-03: PRMScore pools counts over all steps; F1 of the error class = 2 hits / (errors + flags), so only the total number of flags (budget) and the hits matter. Split the remaining gap into budget and allocation.",
+ "type": "DIAGNOSTIC that uses labels (true budget, true allocation). Not a method; no arm here is a candidate.",
+ "fixed": "ranking = L-SML on the 8 GAP votes (as raw_prm_count_socratic_v1/confirm.py); flags in an answer are always its top-k by that ranking, so only k changes. Data, raw PRM votes and the spectral posterior of the primary arm (4 raw PRM + 4 TELE GAP) exactly as confirm.py.",
+ "terms": {
+  "budget": "total number of flagged steps over the scored (non-control) answers",
+  "allocation": "the relative k across answers. Source allocations: OURS = the primary arm's expected counts sum(p); GAP = GAP's k; TRUE = the true error count.",
+  "rescaling": "to give allocation A the budget B: k_a = round(s * A_a) (at least 1 for OURS/GAP; TRUE keeps 0 where A_a = 0), capped at the answer length, s found by bisection so the total flags is as close to B as possible"
+ },
+ "cells": {
+  "OURS": "primary arm as is (budget ours, allocation ours)",
+  "GAP": "GAP as is",
+  "TRUE": "true k (ceiling of count choice for this ranking)",
+  "OURS_ALLOC@TRUE_BUDGET": "our allocation, true budget (= number of error steps)",
+  "TRUE_ALLOC@OURS_BUDGET": "true allocation, our budget",
+  "GAP_ALLOC@TRUE_BUDGET": "GAP's allocation, true budget",
+  "OURS_ALLOC@BEST_BUDGET": "our allocation at the budget maximizing PRMScore on a grid of budget/errors ratios 0.5..2.0 step 0.05 (label-using)"
+ },
+ "also_reported": "the budget curve (PRMScore vs budget/errors) for the OURS and TRUE allocations; hits, flags, F1 of each class; the spectral prevalence estimate vs truth",
+ "readings": {
+  "B1": "share of the gap (TRUE - OURS) closed by fixing only the budget = (OURS_ALLOC@TRUE_BUDGET - OURS) / (TRUE - OURS)",
+  "B2": "share closed by fixing only the allocation = (TRUE_ALLOC@OURS_BUDGET - OURS) / (TRUE - OURS)",
+  "note": "Diagnostic readings; the two shares need not sum to 1."
+ },
+ "caveats": ["Labels are used for the oracle cells and the best budget.", "Development data (PRMBench inspected; Socratic used for the confirmation run)."]
+}
