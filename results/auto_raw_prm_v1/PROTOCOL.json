@@ -1,0 +1,25 @@
+{
+ "name": "auto_raw_prm_v1 (AUTO with a PRM that is not z-scored per answer; GAP vs a global budgeted selection; PRMBench + Socratic x 4 PRMs, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed",
+ "origin": "Omri, 2026-11-03: fuse the 16 channels with a non-z-scored PRM as in AUTO; is it better than the old AUTO, and can it choose which steps to flag instead of the final GAP? The continuous no-binarization ensemble arm is deferred by Omri.",
+ "access": "CPU only, stored scores, label-free; labels only score.",
+ "prior_evidence": "Step 472: inside CHAIN, a globally z-scored PRM lowered within-answer AUC in 8/10 cells (ranking only, GAP readout). Not tested for AUTO or for step selection across answers.",
+ "inputs": "per cell: the 16 N16 channels as stored (already answer-normalized) and the PRM risk c.arms[prm_arm] (PRM_Q80 on PRMBench, PRM on Socratic).",
+ "fusions": {
+  "AUTO": "reference, stage 8: S8.auto(channels, answer-z PRM)",
+  "AUTO_RAW": "S8.auto(channels, global-z PRM) where global-z = (x - mean) / sd over all steps of the cell; the answer level of the PRM is kept"
+ },
+ "selections": {
+  "GAP": "stage-8 GAP (answer-z of the fused score, largest gap)",
+  "GLOBAL": "budget B = round(pi_hat x total steps), pi_hat = spectral prevalence of the raw_prm_count_v1 primary arm on that benchmark (4 raw PRM votes + 4 TELE GAP votes, label-free; one value per benchmark). Each answer's top step is flagged; the remaining B - n_answers flags go to the highest fused scores across the whole benchmark."
+ },
+ "arms": "AUTO+GAP (old), AUTO_RAW+GAP, AUTO_RAW+GLOBAL (primary), AUTO+GLOBAL (control: a score without answer level, same budget), and the raw_prm_count primary (REPLACE8, its own L-SML-8 ranking) as a context row",
+ "metrics": "official PRMScore, within-answer AUC, total flags / errors, Spearman(per-answer flags, true count); paired bootstrap 2,000 (E.boot_weights; Socratic resamples source problems as raw_prm_count_socratic_v1)",
+ "predeclared_readings": {
+  "R1": "AUTO_RAW+GAP vs AUTO+GAP: reported per cell (does a non-z PRM help the old readout?)",
+  "R2": "AUTO_RAW+GLOBAL beats AUTO+GAP with CI above 0 in >= 3/4 PRMs, per benchmark",
+  "R3": "AUTO_RAW+GLOBAL beats REPLACE8 with CI above 0 in >= 3/4 PRMs, per benchmark",
+  "note": "Readings, not method gates."
+ },
+ "caveats": ["Development data (PRMBench inspected; Socratic used for the earlier confirmation).", "pi_hat comes from the binary-voter spectral fit, which under-estimates Socratic's prevalence (.256 vs .343)."]
+}
