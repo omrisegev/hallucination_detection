@@ -1,0 +1,19 @@
+{
+ "name": "raw_prm_count_v1 controls: is the +1.40 of 4 raw + 8 GAP votes from raw (answer-level) information or from counting each PRM twice? (2026-11-03)",
+ "frozen_at": "2026-11-03, after RESULTS.json of the stage-A run, before any score of these controls",
+ "origin": "Omri, 2026-11-03: the combined arm counts each PRM twice with different thresholds.",
+ "unchanged": "data, ranking (L-SML on the 8 GAP votes), count = max(1, round(sum of the spectral naive-Bayes posterior)), anchor qwen_prm_72b, metrics and bootstrap of raw_count.py",
+ "arms": {
+  "SPEC12": "reference from the stage-A run (4 raw + 8 GAP votes), 72.37",
+  "REPLACE8": "control 1, raw information without double counting: 8 voters = 4 raw PRM votes + 4 TELE GAP votes",
+  "DOUBLE_WITHIN12": "control 2, double counting without raw information: 8 GAP votes + 4 within-answer PRM votes, top-k_a of the PRM's answer-z risk with k_a = round(f_p * n_a), f_p = the PRM's raw flag rate over all steps (so the same total number of votes as the raw vote, but proportional to answer length, no level)",
+  "DOUBLE_GAP12": "control 3, pure weight: the 8 GAP votes with the 4 PRM GAP votes duplicated"
+ },
+ "readings": {
+  "D1": "REPLACE8 beats GAP with CI above 0 -> the raw votes carry count information without double counting",
+  "D2": "SPEC12 beats DOUBLE_WITHIN12 with CI above 0 -> the gain needs the raw threshold, not only a second PRM vote",
+  "D3": "DOUBLE_GAP12 beats spectral 8 GAP votes with CI above 0 -> weight alone helps",
+  "note": "Readings, not method gates."
+ },
+ "caveats": ["Development data already inspected.", "Duplicated votes are an extreme conditional-independence violation; the spectral fit may behave oddly (reported, not fixed)."]
+}

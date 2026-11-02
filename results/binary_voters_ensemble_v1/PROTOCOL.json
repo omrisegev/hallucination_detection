@@ -1,0 +1,38 @@
+{
+ "name": "binary_voters_ensemble_v1 (8 GAP-binarized voters: 4 PRMs + 4 TELE16, PRMBench, 2026-11-02)",
+ "frozen_at": "2026-11-02, before any score of this experiment was computed",
+ "origin": "Omri, 2026-11-02. The 2026-10-18 PRM-voters run (results/prm_voters_prmbench_v1) fused 5 continuous PRMs under Q80 and lost to the best PRM. This design binarizes each voter with GAP first, adds 4 telemetry voters, and checks label-free accuracy estimation.",
+ "access": "CPU only, stored per-step scores, no new inference. Label-free fitting; labels only score. Transductive on the whole benchmark, as stage 8.",
+ "benchmark": "PRMBench (6,969 answers, 94,203 steps; identical ids/offsets/labels across the 4 PRM cells, checked)",
+ "voters": {
+  "PRM_<p>": "GAP flags on the answer-z PRM risk of PRM p (c.arms[prm_arm], as stage 1/8)",
+  "TELE_<p>": "GAP flags on the stored label-free TELE_N16 score of PRM p's backbone",
+  "prms": ["qwen_prm_7b", "qwen_prm_72b", "pure_prm", "rlhflow_prm"],
+  "vote coding": "+1 = flagged as error, -1 = not flagged"
+ },
+ "gap": "stage7_hygiene.gap_flags: answer-z, gap_counts (largest gap among the top ceil(n/2)), topk_flags (ties broken by position, stable). Every answer gets >= 1 flag. An answer whose score is constant gets z = 0 and its first step flagged.",
+ "arms": {
+  "LSML8": "PRIMARY ensemble. lsml_continuous_guarded on the 8 +-1 vote columns (free grouping), sign oriented to the mean vote, then GAP. Ties inside an answer broken by position (the GAP code's default); no continuous information enters.",
+  "LSML8_TB": "sensitivity row: LSML8 with ties broken by the mean answer-z of the 8 continuous source scores, added at 1e-6 scale",
+  "MAJ8": "reference: sum of the 8 votes, then GAP",
+  "DS8": "reference: two-coin Dawid-Skene EM posterior log-odds on the 8 votes (binary_view_estimation.dawid_skene_binary), then GAP",
+  "AUTO_<p>": "reference: continuous AUTO_N16 of each PRM (stage 8) with GAP; reported per PRM, the best one also as a line"
+ },
+ "estimation": {
+  "estimators": ["spectral_binary (Parisi 2014 / Jaffe 2015 moments, assumes conditional independence)", "dawid_skene_binary (two-coin EM from soft majority)"],
+  "anchor": "PRM_qwen_prm_72b for sign (psi + eta > 1)",
+  "fit population": "all 94,203 steps (control answers included: which answers are controls is label information)",
+  "truth": "sensitivity = P(flag | error step), specificity = P(no flag | correct step), prevalence, over the same 94,203 steps; also reported on the official non-control pool (c.keep)",
+  "reported": "estimated vs true per voter; absolute error; Spearman between estimated and true balanced accuracy; within-class correlation matrix of the votes (the CI assumption check)"
+ },
+ "metrics": "official PRMScore (GAP flags), sensitivity, specificity, per-answer flag count; paired bootstrap (E.boot_weights, 2,000) of LSML8 minus each voter, MAJ8, DS8 and the best AUTO",
+ "charts": "bar charts with 9 bars (8 voters + LSML8): (1) PRMScore with MAJ8 / DS8 / best AUTO as horizontal reference lines; (2) sensitivity true vs spectral vs DS estimate; (3) specificity true vs spectral vs DS estimate (ensemble bar shows truth only)",
+ "predeclared_readings": {
+  "R1": "LSML8 PRMScore exceeds the best single voter with bootstrap CI above 0",
+  "R2": "LSML8 PRMScore exceeds MAJ8 with CI above 0 (the weighting adds over equal votes)",
+  "R3": "for at least one estimator, |estimated - true| <= 0.05 for both sensitivity and specificity in >= 6 of 8 voters",
+  "note": "Readings, not method gates."
+ },
+ "expected_risks": ["The 4 TELE scores correlate .78-.90 across backbones and the PRMs share families: conditional independence is unlikely, which biases the spectral/DS estimates (as in the ProcessBench pilot).", "Binarized votes lose within-answer ordering; heavy ties."],
+ "caveats": ["Development data already inspected.", "TELE16 and AUTO are themselves label-free L-SML fits on the same data."]
+}

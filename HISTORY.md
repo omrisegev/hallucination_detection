@@ -25007,3 +25007,37 @@ reproduces stage 2 in all 1,440 checks.
 - **Sources:** each directory's `SUMMARY.md`, `PROTOCOL.json`, `SUMMARY.json`, `run.log`.
 
 ---
+
+### Step 488 [Error count, binary voters / spectral / raw PRM votes] — 8 GAP voters fused; calibrated probabilities do not fix the count; a spectral count with raw (global-threshold) PRM votes beats GAP on PRMBench and on Socratic (2026-11-02/03)
+
+**What**: Five frozen-protocol CPU experiments on stored scores, no new inference.
+1. `results/binary_voters_ensemble_v1`: 4 PRMs + 4 TELE16, each binarized with GAP (8 voters). Fused with L-SML, then GAP.
+   PRMScore 70.95, majority 71.38, DS-EM 70.93, best AUTO 70.18, best single voter 69.68. DS-EM estimates the PRM
+   voters' sensitivity/specificity within .05, but inflates the TELE voters' sensitivity (+.17 to +.21; within-class
+   vote correlation .42-.65). Post-hoc extension: continuous fusion of the 8 (71.37 L-SML, 71.58 mean) beats binary;
+   L-SML over all 52 signals is worse (70.45). Post-hoc `prm_count.py`: k = rounded sum of the spectral (Jaffe 2015)
+   posterior gives 71.72, +0.74 over GAP [+0.40, +1.11].
+2. `results/count_calibration_v1`: are the step scores probabilities? No label-free source passes the calibration gate
+   (DS-EM ECE .147, prevalence .21 vs .16; EMQ is its fixed point; PACC shift barely moves it; 2-component mixtures fail).
+   Platt with 50-200 labels is calibrated (ECE .016-.023), yet every conversion (rounded sum, Poisson-binomial
+   median/mode, GFM expected-F1, global expected-PRMScore threshold, local fdr) loses to GAP in 20/20 repetitions
+   (-1.5 to -3.8). Post-hoc diagnostic: the sum of p follows answer length (Spearman .99), not the error count (.08),
+   because the fused score is answer-z normalized.
+3. `results/spectral_count_v1`: label-free PACC with spectral rates returns exactly the spectral prevalence (tautology).
+   Labelled PACC and labelled rates add <= +0.2; all conversions on the spectral posterior tie the rounded sum; merging
+   the TELE voters into one block hurts (-1.17).
+4. `results/raw_prm_count_v1`: raw PRM votes (the PRM's own reward < 0.5, one global threshold). Alone they under-count
+   (70.73, -0.24 vs GAP). Controls: 4 raw PRM + 4 TELE GAP votes, 72.15, +1.18 [+0.84, +1.54] over GAP, +0.44 over the
+   spectral 8; double counting without raw information gives +0.58; duplicating PRM votes hurts (-0.82). The gain is
+   the raw (answer-level) information.
+5. `results/raw_prm_count_socratic_v1`: confirmation of that primary arm on Socratic, nothing tuned: +1.29 [+0.77, +1.81]
+   over GAP (S1 met), +0.25 [-0.06, +0.55] over the spectral 8 (S2 not met). On Socratic the raw PRM votes alone are much
+   stronger (+3.84; Spearman .46 with the true count), on PRMBench they are the weakest; the best mix is benchmark-dependent.
+**Why**: Omri's 8-voter design and his follow-ups: can label-free estimates choose how many steps to flag; are the scores
+probabilities; does the spectral estimate improve with PACC/conversions; does dropping the per-answer z-score help.
+**Result**: Probability conversions of answer-normalized scores cannot count. A spectral count that includes
+global-threshold raw PRM votes beats GAP on two benchmarks (+1.2/+1.3); the true-count ceiling is still 4-7 points
+higher. Development evidence: PRMBench inspected; Socratic used earlier in the project but not for this method. Stage B
+(raw telemetry from AIRCC) not run.
+
+---

@@ -1,0 +1,24 @@
+{
+ "name": "raw_prm_count_socratic_v1 (confirmation on Socratic-PRMBench of the raw-PRM-vote count, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any Socratic score of this experiment was computed",
+ "origin": "Omri, 2026-11-03: confirm raw_prm_count_v1 control 1 on Socratic.",
+ "method_under_test": "REPLACE8 (PRIMARY), exactly as raw_prm_count_v1/controls.py: 8 voters = 4 raw PRM votes (error iff the PRM's error probability > 0.5, one global threshold) + the 4 TELE_N16 GAP votes; spectral_binary (anchor qwen_prm_72b), naive-Bayes posterior, k = max(1, round(sum p)); flags = top-k of the L-SML ranking on the 8 GAP votes (4 PRM answer-z + 4 TELE_N16, + 1e-6 tie-break by their mean answer-z). Nothing tuned on Socratic.",
+ "raw_vote_on_socratic": "c.arms['PRMPROB'] > 0.5 (the stored error probability; on PRMBench the same rule is native_error_flag). Flag rates are whatever the PRMs give (they were looked at for availability only: .21/.26/.50/.15).",
+ "data": "Socratic-PRMBench, 2,995 answers, 26,052 steps, identical ids/offsets/labels across the 4 PRM cells (checked); official Socratic scoring (empty steps counted as predicted incorrect, E.counts_by_answer).",
+ "arms": {
+  "GAP": "GAP on the same ranking (bar)",
+  "SPEC8": "spectral on the 8 GAP votes + rounded sum (earlier post-hoc starting point)",
+  "REPLACE8": "primary",
+  "SPEC12": "4 raw + 8 GAP votes (PRM counted twice), secondary",
+  "SPEC4_RAW": "4 raw PRM votes only, secondary",
+  "TRUE_K": "true count (ceiling, uses labels)"
+ },
+ "uncertainty": "paired bootstrap, 2,000 draws, resampling SOURCE PROBLEMS (the id after the last ':'), not answers, because several answers share a problem; E.boot_weights with c.groups replaced by the problem id",
+ "parity": "the same script re-runs PRMBench and must reproduce raw_prm_count_v1 (GAP 70.97, REPLACE8 72.15)",
+ "predeclared_readings": {
+  "S1": "REPLACE8 beats GAP on Socratic with CI above 0",
+  "S2": "REPLACE8 beats SPEC8 on Socratic with CI above 0",
+  "note": "S1 is the confirmation. Readings, not method gates."
+ },
+ "caveats": ["Socratic was used in earlier development stages of this project (AUTO, supervised), but this count method was never scored on it.", "Socratic is error-dense (34% of steps wrong), unlike PRMBench (14%)."]
+}

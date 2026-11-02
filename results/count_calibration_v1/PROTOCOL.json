@@ -1,0 +1,41 @@
+{
+ "name": "count_calibration_v1 (are our step scores probabilities? then: probability -> how many steps to flag; PRMBench, 2026-11-02)",
+ "frozen_at": "2026-11-02, before any score of this experiment was computed",
+ "origin": "Omri, 2026-11-02: try the count-conversion methods only after making sure the step scores are real probabilities. The bar to pass is GAP; constant k=2 is not a reference.",
+ "access": "CPU only, stored per-step scores from results/binary_voters_ensemble_v1 inputs (4 PRMs + 4 TELE_N16 on PRMBench), no new inference. Label-free sources: labels only score. PLATT: labelled calibration, reported as a separate access level.",
+ "population": "PRMBench, 6,969 answers / 94,203 steps. Fitting on all steps (as binary_voters_ensemble_v1). Calibration and PRMScore are measured on the official non-control pool (c.keep steps).",
+ "stage1_sources": {
+  "DS8": "two-coin Dawid-Skene posterior on the 8 GAP votes (binary_voters_ensemble_v1 DS8). Known to violate conditional independence; the reference that is expected to fail.",
+  "DS8_EMQ": "EMQ (Saerens et al. 2002) prior re-estimation applied to DS8 posteriors. Expected to be a fixed point of DS8 (EM already re-estimates the prior); included to verify, not as a hope.",
+  "DS8_PACC": "DS8 posteriors with the prior shifted (odds ratio) to a PACC-style prevalence: mean over the 8 voters of (flag rate - (1 - spec_j)) / (sens_j + spec_j - 1), with the label-free spectral estimates of sens/spec.",
+  "GMM1_LSML8": "2-component Gaussian mixture on the continuous L-SML score of the 8 answer-z sources (binary_voters_ensemble_v1 extension LSML8_cont); error component = higher mean.",
+  "GMM8_FULL": "2-component full-covariance Gaussian mixture on the 8 answer-z source scores themselves: allows within-class correlation, i.e. drops the conditional-independence assumption that DS8 needs. Error component = the one whose mean is higher on the mean of the 8 columns.",
+  "PLATT_k": "LABELLED: logistic regression (unweighted, C=1e6) of the step label on LSML8_cont, fitted on the non-control steps of k labelled answers, k in {50, 200}; 20 repetitions, source groups split 50/50 into labelled pool / test half (seed 20261101 + rep, as supervised_budget_v1); evaluated on the test half."
+ },
+ "stage1_checks": {
+  "ECE": "step-level expected calibration error, 15 equal-mass bins of p, over keep steps",
+  "prevalence": "mean p over keep steps vs true error rate over keep steps",
+  "count_bias": "mean over non-control answers of (sum of p over keep steps - true number of error steps)",
+  "count_mae_pcc": "mean |round(sum p) - true count| over non-control answers (descriptive)",
+  "reliability": "per-bin mean p vs observed error rate, saved for a plot"
+ },
+ "stage1_gate": "A source PASSES (is treated as a probability) iff ECE <= 0.03 AND |prevalence error| <= 0.02 AND |count_bias| <= 0.30. For PLATT_k the gate uses the mean over repetitions. Only passing sources enter stage 2.",
+ "stage2_conversions": {
+  "PCC": "k = round(sum of p over the answer's steps), at least 1",
+  "PB_MEDIAN": "k = median of the Poisson-binomial count distribution (steps independent given p), at least 1",
+  "PB_MODE": "k = mode of the Poisson-binomial, at least 1",
+  "EF1_ANSWER": "k maximizing the expected per-answer PRMScore (mean of the F1 of the error class and of the valid class, top-k by p), expectation over independent Bernoulli(p) by exact enumeration up to 12 steps and 4,000 Monte Carlo draws above (seed 0); GFM-style",
+  "EPRM_GLOBAL": "PRIMARY. The official PRMScore pools tp/fp/tn/fn over all steps, so the expected-score maximizer is a global rule: flag steps with p > t, t chosen to maximize the plug-in PRMScore computed from expected counts (E[tp] = sum of (1-p) over unflagged steps etc.); t from a grid of the p quantiles (1,000 points). No labels. Variant EPRM_GLOBAL_MIN1 also flags each answer's top step.",
+  "LFDR_10, LFDR_20": "secondary: per answer, the largest top-k set whose mean (1-p) <= alpha (0.10, 0.20), at least 1"
+ },
+ "within_answer_order": "top-k by p, ties by position (topk_flags). For GMM/PLATT sources p is a function of the continuous score.",
+ "stage2_bar": "GAP applied to the same source's ranking score (its p, as GAP uses answer-z, i.e. the same ordering). Also shown for context: the best GAP arm of binary_voters_ensemble_v1 (MEAN8_cont, 71.58) and LSML8 binary (70.95).",
+ "metrics": "official PRMScore; per-answer flag count MAE vs true count; label-free sources: paired bootstrap (E.boot_weights, 2,000) of conversion minus GAP-on-same-score; PLATT: mean over repetitions and win count, as supervised_budget_v1.",
+ "predeclared_readings": {
+  "C1": "at least one label-free source passes the stage-1 gate",
+  "C2": "for a passing source, EPRM_GLOBAL beats GAP on the same score with CI above 0",
+  "C3": "for PLATT_200 (if it passes), EPRM_GLOBAL beats GAP on the test half in >= 16/20 repetitions",
+  "note": "Readings, not method gates. If no source passes, stage 2 is not run for it and that is the result."
+ },
+ "caveats": ["Development data already inspected (PRMBench).", "Calibration is checked with labels; label-free sources never see them.", "All sources share the 8 inputs of binary_voters_ensemble_v1; transductive fitting."]
+}

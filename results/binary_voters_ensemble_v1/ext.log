@@ -1,0 +1,116 @@
+LSML8_bin      PRMScore 70.95 within-AUC 0.833
+MAJ8_bin       PRMScore 71.38 within-AUC 0.830
+LSML8_cont     PRMScore 71.37 within-AUC 0.846
+MEAN8_cont     PRMScore 71.58 within-AUC 0.847
+LSML52         PRMScore 70.45 within-AUC 0.823
+MEAN52         PRMScore 69.54 within-AUC 0.812
+{
+ "contrasts": {
+  "LSML8_cont - LSML8_bin": {
+   "delta": 0.42430131680173133,
+   "ci": [
+    0.07827594434001525,
+    0.7795223895332408
+   ]
+  },
+  "LSML8_cont - MAJ8_bin": {
+   "delta": -0.0018292886456094948,
+   "ci": [
+    -0.3252188585737105,
+    0.33611944603544236
+   ]
+  },
+  "LSML8_cont - MEAN8_cont": {
+   "delta": -0.20206569907543326,
+   "ci": [
+    -0.3609493380144915,
+    -0.04532583366533239
+   ]
+  },
+  "LSML52 - LSML8_cont": {
+   "delta": -0.9238023879926658,
+   "ci": [
+    -1.3088495308954808,
+    -0.5349439123347026
+   ]
+  },
+  "LSML52 - MAJ8_bin": {
+   "delta": -0.9256316766382753,
+   "ci": [
+    -1.309039750940269,
+    -0.5334158240861069
+   ]
+  },
+  "LSML52 - MEAN52": {
+   "delta": 0.9078904100172878,
+   "ci": [
+    0.5646382268259458,
+    1.2436241698237882
+   ]
+  }
+ },
+ "lsml8_cont": {
+  "K": 3,
+  "groups": [
+   0,
+   2,
+   0,
+   2,
+   0,
+   2,
+   1,
+   1
+  ]
+ },
+ "lsml52_K": 8,
+ "lsml52_group_sizes": {
+  "0": 10,
+  "1": 13,
+  "2": 4,
+  "3": 4,
+  "4": 3,
+  "5": 9,
+  "6": 16,
+  "7": 9
+ },
+ "counts": {
+  "DS8": {
+   "prevalence_est": 0.2121256462631219,
+   "prevalence_true": 0.13958154198910863,
+   "max_abs_err_sens": 0.2144189285806336,
+   "max_abs_err_spec": 0.09436448537369668,
+   "mean_count_est": 2.848114312742355,
+   "mean_count_true": 2.1170503944614394,
+   "count_mae_noncontrol": 1.3712767670262438,
+   "count_spearman": 0.14496609759914417
+  },
+  "DS4_PRM": {
+   "prevalence_est": 0.19051735235141332,
+   "prevalence_true": 0.13958154198910863,
+   "max_abs_err_sens": 0.30257777043705847,
+   "max_abs_err_spec": 0.09340060023994357,
+   "mean_count_est": 2.600452018454997,
+   "mean_count_true": 2.1170503944614394,
+   "count_mae_noncontrol": 1.363387538238609,
+   "count_spearman": 0.070509660820802
+  },
+  "DS4_TELE": {
+   "prevalence_est": 0.1870804873922486,
+   "prevalence_true": 0.13958154198910863,
+   "max_abs_err_sens": 0.2741008254754539,
+   "max_abs_err_spec": 0.0863279027290752,
+   "mean_count_est": 2.503272825534091,
+   "mean_count_true": 2.1170503944614394,
+   "count_mae_noncontrol": 1.3022057639671551,
+   "count_spearman": 0.14137944319624018
+  },
+  "GAP_on_MAJ8": {
+   "count_mae_noncontrol": 1.2118821445821928,
+   "mean_count_est": 1.9227177588150057
+  },
+  "K2_constant": {
+   "count_mae_noncontrol": 0.8631460312349059
+  }
+ }
+}
+6s

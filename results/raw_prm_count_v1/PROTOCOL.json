@@ -1,0 +1,26 @@
+{
+ "name": "raw_prm_count_v1 (stage A: per-answer error count from the PRMs' raw scores, without per-answer z-score; PRMBench, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed (only flag rates were looked at, no label-based count statistic)",
+ "origin": "Omri, 2026-11-03: stop z-scoring per answer for the count estimate; stage A uses the raw PRM scores only, locally. Stage B (raw telemetry from AIRCC) is a separate protocol.",
+ "idea": "GAP votes and answer-z scores flag a similar number of steps in every answer, so the spectral posterior's sum tracks answer length. A vote with one global threshold keeps the answer level: an answer with many low rewards gets many votes.",
+ "access": "CPU only, stored scores (ABL5_SCORES_<prm>.npz, ids/offsets identical to the loaded cells, checked). Label-free; labels only score.",
+ "voters": "NATIVE_<p> = the PRM's own error decision, native_error_flag (reward < 0.5 to within 0.1% of steps), for the 4 PRMs qwen_prm_7b, qwen_prm_72b, pure_prm, rlhflow_prm. Flag rates .079-.119. No threshold is tuned.",
+ "ranking": "unchanged: L-SML on the 8 GAP votes + 1e-6 tie-break (binary_voters_ensemble_v1/prm_count.py). Only the count changes.",
+ "arms": {
+  "SPEC4_NATIVE": "PRIMARY. spectral_binary on the 4 native votes (anchor qwen_prm_72b), naive-Bayes posterior, k = max(1, round(sum p))",
+  "DS4_NATIVE": "two-coin Dawid-Skene on the 4 native votes, same posterior/count",
+  "SPEC12": "spectral on the 4 native votes + the 8 GAP votes of binary_voters_ensemble_v1 (the native and GAP vote of the same PRM are dependent; secondary)",
+  "MAJ_NATIVE": "simple reference: k = max(1, number of steps flagged natively by >= 2 of the 4 PRMs)",
+  "conversions": "PCC primary; PB_MODE and EPRM_GLOBAL_MIN1 (spectral_count_v1.counts) reported for SPEC4_NATIVE"
+ },
+ "references": "GAP on the same ranking (70.97), SPEC8 + PCC (71.72, post hoc starting point), true count (76.15, ceiling with labels)",
+ "metrics": "official PRMScore; paired bootstrap (E.boot_weights, 2,000) vs GAP and vs SPEC8 + PCC; count MAE, mean flags, Spearman(sum p, true count) on non-control answers; estimated vs true sensitivity/specificity/prevalence of the native votes; calibration of p (count_calibration_v1.calibration)",
+ "predeclared_readings": {
+  "A1": "SPEC4_NATIVE + PCC beats SPEC8 + PCC with CI above 0",
+  "A2": "SPEC4_NATIVE + PCC beats GAP with CI above 0",
+  "A3": "Spearman(sum p, true count) of SPEC4_NATIVE exceeds SPEC8's (0.156)",
+  "note": "Readings, not method gates."
+ },
+ "expected_risks": ["Native votes have low sensitivity (the PRMs flag few steps); the spectral prevalence may come out low.", "The 4 PRMs share families (two Qwen); conditional independence is unlikely.", "Four votes give only 16 vote patterns."],
+ "caveats": ["Development data already inspected.", "SPEC8 + PCC was selected post hoc."]
+}

@@ -1,3 +1,16 @@
+## 2026-11-03: error count from label-free estimates, Step 488 (Claude, branch claude/raw-null-gate-2026-10-30)
+
+- **Result:** the count (how many steps to flag) from a spectral posterior on 8 voters = 4 raw PRM votes (reward < 0.5,
+  global threshold) + 4 TELE16 GAP votes, ranking unchanged (L-SML on 8 GAP votes), beats GAP: PRMBench 72.15
+  (+1.18 [+0.84, +1.54]), Socratic +1.29 [+0.77, +1.81]. Source: `results/raw_prm_count_v1/SUMMARY.md`,
+  `results/raw_prm_count_socratic_v1/SUMMARY.md`.
+- **Negative:** calibrated probabilities (Platt) of answer-z scores do not count (sum of p follows answer length);
+  PACC/EMQ and other conversions do not improve the spectral count. Sources: `results/count_calibration_v1/`,
+  `results/spectral_count_v1/`.
+- **8 GAP voters fused** (L-SML 70.95 ≈ majority 71.38): `results/binary_voters_ensemble_v1/SUMMARY.md`.
+- **Open:** stage B (raw telemetry from AIRCC FEATURES, global normalization); benchmark-dependent PRM/TELE mix;
+  ceiling gap 4-7 points.
+
 ## 2026-11-01: supervised fusion with in-domain labels (Bracha's suggestion), Step 487 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **PRMBench result:** about 50 labelled answers from the same benchmark let a full LR on [PRM, 16 channels] beat

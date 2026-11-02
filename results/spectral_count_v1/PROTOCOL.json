@@ -1,0 +1,32 @@
+{
+ "name": "spectral_count_v1 (improving the spectral per-answer error count: PACC, dependence, conversions; PRMBench, 2026-11-02)",
+ "frozen_at": "2026-11-02, before any score of this experiment was computed",
+ "origin": "Omri, 2026-11-02: work with the spectral estimate (Jaffe 2015) for the count; check whether PACC and the other conversion methods improve it; raw (non-normalized) scores come after, in a separate protocol.",
+ "starting_point": "binary_voters_ensemble_v1/prm_count.py: 8 GAP voters, ranking = L-SML on the 8 votes (+1e-6 tie-break), k = max(1, round(sum of the spectral naive-Bayes posterior)). PRMScore 71.72 vs GAP 70.97 (+0.74, CI +0.40..+1.11). That result is POST HOC (one of four variants, development data); this experiment does not confirm it.",
+ "pre_check_done_before_freezing": "Label-free PACC with the spectral sensitivity/specificity returns exactly the spectral prevalence (0.1846 for all 8 voters), because the spectral estimates are solved from the same first moments (E[v] = psi - eta + delta b). Label-free PACC is therefore a tautology here and is not an arm. PACC needs rates from another source; here, labelled answers.",
+ "access": "CPU only, stored scores, no inference. Label-free arms: labels only score. Labelled arms: k in {50, 200} labelled answers, 20 repetitions, source groups split 50/50 into labelled pool / test half (seed 20261101 + rep, as supervised_budget_v1 / count_calibration_v1); scored on the test half.",
+ "sources": {
+  "SPEC8": "reference: spectral psi/eta/prevalence on the 8 votes, naive-Bayes posterior over the 8 votes (prm_count.py)",
+  "SPEC5_TELEBLOCK": "label-free, dependence-aware: the 4 TELE voters (within-class correlation .42-.65) are replaced by ONE voter, GAP flags on the mean of the 4 TELE answer-z scores; spectral fit and posterior on 4 PRM votes + this block vote (5 voters)",
+  "PACC_Lk": "labelled: prevalence = mean over the 8 voters of the PACC estimate (r_j - (1 - eta_j)) / (psi_j + eta_j - 1) with psi_j/eta_j measured on the non-control steps of the k labelled answers, r_j the flag rate on the test half; spectral psi/eta kept; posterior with that prevalence",
+  "NB_Lk": "labelled reference: psi/eta and prevalence all measured on the k labelled answers, same naive-Bayes posterior (shows how much better rates alone help)"
+ },
+ "conversions": {
+  "PCC": "k = max(1, round(sum p)) (the starting point)",
+  "PB_MEDIAN": "median of the Poisson-binomial, at least 1",
+  "PB_MODE": "mode of the Poisson-binomial, at least 1",
+  "EF1_ANSWER": "k maximizing the expected per-answer PRMScore, top-k by p (count_calibration_v1.ef1_k)",
+  "EPRM_GLOBAL_MIN1": "global threshold t on p maximizing the plug-in PRMScore from expected counts over all steps (label-free given p); k_a = max(1, number of steps of answer a with p > t)",
+  "LFDR_20": "largest top-k by p with mean (1 - p) <= 0.20, at least 1",
+  "rule": "every conversion yields k per answer; flags are always the top-k of the SAME L-SML 8-vote ranking, so only the count differs from GAP"
+ },
+ "bar": "GAP on the same L-SML 8-vote ranking (70.97 on all answers). Also shown: the true count (ceiling, uses labels, 76.15).",
+ "metrics": "official PRMScore; per-answer count MAE, mean flags, Spearman(sum p, true count) on non-control answers; calibration of p (ECE 15 equal-mass bins, prevalence error, count bias; count_calibration_v1.calibration). Label-free: paired bootstrap (E.boot_weights, 2,000) vs GAP and vs SPEC8+PCC. Labelled: mean over repetitions, wins vs GAP and vs SPEC8+PCC on the same test half.",
+ "predeclared_readings": {
+  "R1": "SPEC5_TELEBLOCK + PCC beats SPEC8 + PCC with CI above 0",
+  "R2": "PACC_200 + PCC beats SPEC8 + PCC on the test half in >= 16/20 repetitions",
+  "R3": "some conversion other than PCC on SPEC8 beats SPEC8 + PCC with CI above 0",
+  "note": "Readings, not method gates."
+ },
+ "caveats": ["Development data already inspected; the SPEC8 + PCC starting point was selected post hoc.", "Labelled arms are a separate access level."]
+}

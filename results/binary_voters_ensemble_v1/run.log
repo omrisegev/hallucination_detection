@@ -1,0 +1,144 @@
+PASS qwen_prm_7b AUTO gap_prmscore 69.865345 69.865345
+PASS qwen_prm_72b AUTO gap_prmscore 70.176099 70.176099
+PASS pure_prm AUTO gap_prmscore 69.063133 69.063133
+PASS rlhflow_prm AUTO gap_prmscore 65.924828 65.924828
+PRM_qwen_prm_7b    PRMScore 66.37 sens 0.499 (spec-est 0.649, ds 0.539) spec 0.854 (spec-est 0.907, ds 0.897) group 0
+TELE_qwen_prm_7b   PRMScore 69.26 sens 0.519 (spec-est 0.782, ds 0.733) spec 0.879 (spec-est 0.961, ds 0.973) group 1
+PRM_qwen_prm_72b   PRMScore 64.47 sens 0.610 (spec-est 0.694, ds 0.595) spec 0.787 (spec-est 0.828, ds 0.820) group 0
+TELE_qwen_prm_72b  PRMScore 69.68 sens 0.533 (spec-est 0.768, ds 0.720) spec 0.875 (spec-est 0.951, ds 0.963) group 1
+PRM_pure_prm       PRMScore 64.67 sens 0.490 (spec-est 0.635, ds 0.535) spec 0.841 (spec-est 0.892, ds 0.883) group 0
+TELE_pure_prm      PRMScore 68.71 sens 0.480 (spec-est 0.729, ds 0.678) spec 0.890 (spec-est 0.966, ds 0.977) group 1
+PRM_rlhflow_prm    PRMScore 59.39 sens 0.319 (spec-est 0.396, ds 0.339) spec 0.866 (spec-est 0.894, ds 0.889) group 0
+TELE_rlhflow_prm   PRMScore 66.17 sens 0.446 (spec-est 0.670, ds 0.615) spec 0.878 (spec-est 0.946, ds 0.953) group 1
+LSML8              PRMScore 70.95 sens 0.519 spec 0.895 flags/ans 2.19
+LSML8_TB           PRMScore 70.97 sens 0.518 spec 0.896 flags/ans 2.19
+MAJ8               PRMScore 71.38 sens 0.490 spec 0.914 flags/ans 1.92
+DS8                PRMScore 70.93 sens 0.495 spec 0.907 flags/ans 2.01
+AUTO_qwen_prm_72b  PRMScore 70.18 sens 0.542 spec 0.877 flags/ans 2.45
+{
+ "lsml": {
+  "K": 2,
+  "groups": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ]
+ },
+ "estimation": {
+  "spec": {
+   "voters_within_05": 0,
+   "spearman_balacc": 0.6666666666666669,
+   "prevalence": 0.18461251509282223
+  },
+  "ds": {
+   "voters_within_05": 4,
+   "spearman_balacc": 0.6666666666666669,
+   "prevalence": 0.21212564626376565
+  }
+ },
+ "readings": {
+  "R1": true,
+  "R2": false,
+  "R3": false
+ },
+ "true_prev": 0.13958154198910863,
+ "contrasts": {
+  "LSML8 - PRM_qwen_prm_7b": {
+   "delta": 4.575143423192557,
+   "ci": [
+    4.000098683395234,
+    5.151351910961344
+   ]
+  },
+  "LSML8 - TELE_qwen_prm_7b": {
+   "delta": 1.6915256877156963,
+   "ci": [
+    1.2080216740861558,
+    2.1985597858316726
+   ]
+  },
+  "LSML8 - PRM_qwen_prm_72b": {
+   "delta": 6.474059996630146,
+   "ci": [
+    5.809373696750076,
+    7.1197617209014235
+   ]
+  },
+  "LSML8 - TELE_qwen_prm_72b": {
+   "delta": 1.264197069427766,
+   "ci": [
+    0.7815775477708836,
+    1.7266771559012497
+   ]
+  },
+  "LSML8 - PRM_pure_prm": {
+   "delta": 6.278920890768006,
+   "ci": [
+    5.729391929367151,
+    6.7978052686345904
+   ]
+  },
+  "LSML8 - TELE_pure_prm": {
+   "delta": 2.239349221468089,
+   "ci": [
+    1.7934691725222265,
+    2.678058775485094
+   ]
+  },
+  "LSML8 - PRM_rlhflow_prm": {
+   "delta": 11.559013991528417,
+   "ci": [
+    10.883052480675275,
+    12.314824765239548
+   ]
+  },
+  "LSML8 - TELE_rlhflow_prm": {
+   "delta": 4.776693655075604,
+   "ci": [
+    4.260498211663826,
+    5.299444351482486
+   ]
+  },
+  "LSML8 - MAJ8": {
+   "delta": -0.4261306054473408,
+   "ci": [
+    -0.7145356566460063,
+    -0.13688765407095402
+   ]
+  },
+  "LSML8 - DS8": {
+   "delta": 0.015690830198323624,
+   "ci": [
+    -0.3386006001711987,
+    0.36596993365966773
+   ]
+  },
+  "LSML8 - AUTO_qwen_prm_72b": {
+   "delta": 0.7728683443562261,
+   "ci": [
+    0.29650170782385776,
+    1.2286394133935639
+   ]
+  },
+  "DS8 - TELE_qwen_prm_72b": {
+   "delta": 1.2485062392294424,
+   "ci": [
+    0.8794200166170029,
+    1.6290072443739358
+   ]
+  },
+  "MAJ8 - TELE_qwen_prm_72b": {
+   "delta": 1.6903276748751068,
+   "ci": [
+    1.250567217086751,
+    2.1336783500457512
+   ]
+  }
+ }
+}
+6s
