@@ -25098,3 +25098,18 @@ group votes fix it. The fill helps where runs are strong and the count is low (S
 Development evidence; best cells and PRM contrasts post hoc.
 
 ---
+
+### Step 492 [Recipe lock, CAT34 vs AUTO18] — CAT34 (17 z + 17 raw channels) beats AUTO under GAP in 3/4, but loses to AUTO18 + spectral group count in 3/4; recipe locked as AUTO18 + spectral group count (2026-11-03)
+
+**What**: `results/cat34_spectral_v1`, frozen protocol, CPU, PRMBench, 4 PRMs. CAT34 inputs from the Windows session's
+Drive bundle (`cluster_results/auto_raw_plus_z_v1/bundle`, branch claude/auto-raw-plus-z-2026-11-03; sha256 OK; ids,
+offsets, labels and z channels identical to ours). Arms: AUTO+GAP, AUTO18+GAP, AUTO18+SPEC18G, CAT34+GAP, CAT34+SPEC34G
+(raw telemetry votes = global top-B with B = the z twin's GAP flag count). vs AUTO+GAP: CAT34+GAP +0.68/+0.68/-0.18/+0.86
+(L1 met 3/4); CAT34+SPEC34G - AUTO18+SPEC18G -0.68/-0.59/-0.81/+0.21 (L2 not met, 0/4).
+**Why**: Omri: lock the recipe before the competitor protocols; the Windows session found CAT34 > Z17 under Q80.
+**Result**: Locked recipe = AUTO18 + spectral group count (`results/cat34_spectral_v1/RECIPE.md`): PRMBench 71.33 /
+71.97 / 69.57 / 66.69, +0.51 to +1.79 over AUTO+GAP. The answer-level information comes from the raw PRM; the raw
+telemetry channels dilute it. The transform of the raw PRM differs between AUTO18 and CAT34 (confounded). Socratic run
+of the recipe pending the Windows session's raw channels. Development evidence.
+
+---

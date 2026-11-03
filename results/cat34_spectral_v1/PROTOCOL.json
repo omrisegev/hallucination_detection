@@ -1,0 +1,22 @@
+{
+ "name": "cat34_spectral_v1 (lock the recipe on PRMBench: CAT34 ranking = 17 answer-z + 17 global raw channels, with GAP and with the spectral group count; against AUTO18 + spectral group count; 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed",
+ "origin": "Omri chose 'lock recipe first'. The Windows session (branch claude/auto-raw-plus-z-2026-11-03, f667f6679) found CAT34 > Z17 under Q80 in 3/4 PRMs. Bundle downloaded from Drive (cluster_results/auto_raw_plus_z_v1/bundle, sha256 all OK) to /Users/osegev/Desktop/hd_collection_data/auto_raw_plus_z_bundle. Alignment checked before any score: row_ids, offsets and step labels identical to E.load('prmbench', prm); X34[:,1:17] equals our N16 channels exactly; X34[:,0] correlates 1.0 with our z PRM.",
+ "scope": "PRMBench, 4 PRMs. Socratic raw channels are being produced on the other computer; a Socratic run of the locked recipe follows separately.",
+ "inputs": "X34 from INPUTS_<prm>.npz as is (cols 0-16 answer-z, cols 17-33 global rank->normal, raw:PRM = rank-normal of logit(1-r)). Raw PRM probability for votes: 1 - reward from ABL5_SCORES (as auto18_spectral_v1).",
+ "arms": {
+  "AUTO+GAP": "reference; parity with stage 8",
+  "AUTO18+GAP": "as auto18_spectral_v1",
+  "AUTO18+SPEC18G": "current recipe candidate (auto18_spectral_v1 SPEC18G); parity with that run",
+  "CAT34+GAP": "L-SML (S8.fit, lsml_continuous_guarded defaults) over the 34 columns, oriented to z:PRM; GAP",
+  "CAT34+SPEC34G": "votes: each z column -> GAP vote (oriented by the sign of its correlation with the CAT34 score); raw:PRM -> reward < 0.5; every other raw column -> global vote, flag the B_c steps with the largest value over the whole benchmark, B_c = the number of GAP flags of its z twin (label-free; a per-answer GAP vote on a raw column would duplicate its z twin); one vote per CAT34 L-SML group (+1 if the members' mean vote > 0); spectral_binary (anchor = group of z:PRM); k = max(1, round(sum of posterior per answer)); flags = top-k by the CAT34 score. Needs >= 3 groups, otherwise failed (no fallback)."
+ },
+ "metric": "official PRMScore (S8 GAP-panel scoring, counts pooled), within-AUC; paired bootstrap 2,000 draws (E.boot_weights, source groups)",
+ "readings": {
+  "L1": "CAT34+GAP beats AUTO+GAP (CI above 0) in >= 3/4 PRMs (replication of the Windows result under GAP)",
+  "L2 (locks the recipe)": "CAT34+SPEC34G beats AUTO18+SPEC18G (CI above 0) in >= 3/4 PRMs -> the recipe is CAT34 + spectral group count; otherwise the recipe stays AUTO18 + spectral group count",
+  "L3": "CAT34+SPEC34G beats AUTO+GAP in >= 3/4"
+ },
+ "also_reported": "pooled step AUC, answer-level AUC (answer max vs has-error), flags/errors, number of L-SML groups and whether each raw/z pair shares a group, spectral prevalence",
+ "caveats": ["Development data (PRMBench inspected many times).", "The neighbor fill is not part of the PRMBench recipe (it hurt there in auto18_spectral_v1)."]
+}

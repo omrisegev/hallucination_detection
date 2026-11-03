@@ -1,3 +1,10 @@
+## 2026-11-03: recipe locked, Step 492 (Claude, branch claude/raw-null-gate-2026-10-30)
+
+- **Locked recipe: AUTO18 + spectral group count** (`results/cat34_spectral_v1/RECIPE.md`). PRMBench +1.47 / +1.79 /
+  +0.51 / +0.76 over AUTO+GAP. CAT34 (all 17 raw) replicates over AUTO under GAP (3/4) but loses to the recipe (0/4).
+- **Next:** Socratic raw channels from the Windows session; then the recipe through PRISM / CROP / SLIDER protocols;
+  a probabilistic neighbor fill as a separate component.
+
 ## 2026-11-03: 18 signals in one cell (raw + z PRM + 16 channels), Step 491 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **Positive (PRMBench):** AUTO18+GAP beats AUTO+GAP in 4/4 (+0.49 to +1.65); SPEC18G (spectral count on L-SML group
