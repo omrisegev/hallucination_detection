@@ -1,0 +1,66 @@
+PASS prmbench qwen_prm_7b RECIPE 71.332736 71.332736
+PASS prmbench qwen_prm_7b NAIVEFILL 70.840752 70.840752
+prmbench qwen_prm_7b 6s EM pi 0.017 a 0.620 b 0.123 (true a 0.417 b 0.123) iters 20 monotone True  mean q 0.203 spectral prev 0.181 true 0.158
+   RECIPE            71.33 wAUC 0.837 fl/err 1.18  -RECIPE+NAIVEFILL +0.49[0.29 0.7 ]
+   RECIPE+NAIVEFILL  70.84 wAUC 0.837 fl/err 1.43  -RECIPE -0.49[-0.7  -0.29]
+   HMM_COUNT         71.35 wAUC 0.837 fl/err 1.28  -RECIPE +0.02[-0.19  0.22]  -RECIPE+NAIVEFILL +0.51[0.29 0.73]
+   HMM_RANK          70.49 wAUC 0.823 fl/err 1.28  -RECIPE -0.84[-1.17 -0.53]  -RECIPE+NAIVEFILL -0.35[-0.61 -0.1 ]
+   HMM_MAP           70.56 wAUC 0.823 fl/err 1.26  -RECIPE -0.77[-1.11 -0.45]  -RECIPE+NAIVEFILL -0.28[-0.54 -0.03]
+PASS prmbench qwen_prm_72b RECIPE 71.969154 71.969154
+PASS prmbench qwen_prm_72b NAIVEFILL 71.23613 71.23613
+prmbench qwen_prm_72b 6s EM pi 0.022 a 0.526 b 0.144 (true a 0.417 b 0.123) iters 17 monotone True  mean q 0.208 spectral prev 0.192 true 0.158
+   RECIPE            71.97 wAUC 0.849 fl/err 1.24  -RECIPE+NAIVEFILL +0.73[0.54 0.92]
+   RECIPE+NAIVEFILL  71.24 wAUC 0.849 fl/err 1.46  -RECIPE -0.73[-0.92 -0.54]
+   HMM_COUNT         71.81 wAUC 0.849 fl/err 1.31  -RECIPE -0.16[-0.3 -0. ]  -RECIPE+NAIVEFILL +0.58[0.39 0.76]
+   HMM_RANK          70.91 wAUC 0.845 fl/err 1.31  -RECIPE -1.06[-1.38 -0.74]  -RECIPE+NAIVEFILL -0.33[-0.62 -0.05]
+   HMM_MAP           71.18 wAUC 0.845 fl/err 1.28  -RECIPE -0.79[-1.1  -0.47]  -RECIPE+NAIVEFILL -0.05[-0.33  0.21]
+PASS prmbench pure_prm RECIPE 69.574461 69.574461
+PASS prmbench pure_prm NAIVEFILL 69.577247 69.577247
+prmbench pure_prm 7s EM pi 0.112 a 0.482 b 0.125 (true a 0.417 b 0.123) iters 24 monotone True  mean q 0.181 spectral prev 0.167 true 0.158
+   RECIPE            69.57 wAUC 0.813 fl/err 1.07  -RECIPE+NAIVEFILL -0.00[-0.16  0.16]
+   RECIPE+NAIVEFILL  69.58 wAUC 0.813 fl/err 1.20  -RECIPE +0.00[-0.16  0.16]
+   HMM_COUNT         69.70 wAUC 0.813 fl/err 1.14  -RECIPE +0.12[-0.05  0.3 ]  -RECIPE+NAIVEFILL +0.12[-0.06  0.31]
+   HMM_RANK          69.20 wAUC 0.808 fl/err 1.14  -RECIPE -0.37[-0.69 -0.06]  -RECIPE+NAIVEFILL -0.37[-0.65 -0.1 ]
+   HMM_MAP           69.62 wAUC 0.808 fl/err 1.04  -RECIPE +0.05[-0.28  0.38]  -RECIPE+NAIVEFILL +0.05[-0.23  0.32]
+PASS prmbench rlhflow_prm RECIPE 66.687407 66.687407
+PASS prmbench rlhflow_prm NAIVEFILL 66.92171 66.92171
+prmbench rlhflow_prm 8s EM pi 0.444 a 0.350 b 0.074 (true a 0.417 b 0.123) iters 30 monotone True  mean q 0.138 spectral prev 0.118 true 0.158
+   RECIPE            66.69 wAUC 0.776 fl/err 0.77  -RECIPE+NAIVEFILL -0.23[-0.37 -0.1 ]
+   RECIPE+NAIVEFILL  66.92 wAUC 0.776 fl/err 0.84  -RECIPE +0.23[0.1  0.37]
+   HMM_COUNT         66.89 wAUC 0.776 fl/err 0.88  -RECIPE +0.20[-0.01  0.4 ]  -RECIPE+NAIVEFILL -0.04[-0.23  0.16]
+   HMM_RANK          62.85 wAUC 0.712 fl/err 0.88  -RECIPE -3.84[-4.28 -3.43]  -RECIPE+NAIVEFILL -4.07[-4.47 -3.69]
+   HMM_MAP           63.03 wAUC 0.712 fl/err 0.83  -RECIPE -3.66[-4.1  -3.23]  -RECIPE+NAIVEFILL -3.90[-4.29 -3.5 ]
+PASS socratic qwen_prm_7b RECIPE 67.986111 67.986111
+PASS socratic qwen_prm_7b NAIVEFILL 70.694468 70.694468
+socratic qwen_prm_7b 21s EM pi 0.002 a 0.666 b 0.191 (true a 0.628 b 0.252) iters 25 monotone True  mean q 0.273 spectral prev 0.259 true 0.343
+   RECIPE            67.99 wAUC 0.756 fl/err 0.76  -RECIPE+NAIVEFILL -2.71[-3.06 -2.35]
+   RECIPE+NAIVEFILL  70.69 wAUC 0.756 fl/err 0.93  -RECIPE +2.71[2.35 3.06]
+   HMM_COUNT         67.92 wAUC 0.756 fl/err 0.81  -RECIPE -0.07[-0.36  0.21]  -RECIPE+NAIVEFILL -2.78[-3.19 -2.37]
+   HMM_RANK          71.18 wAUC 0.801 fl/err 0.81  -RECIPE +3.19[2.57 3.82]  -RECIPE+NAIVEFILL +0.48[-0.02  1.01]
+   HMM_MAP           71.19 wAUC 0.801 fl/err 0.79  -RECIPE +3.20[2.55 3.84]  -RECIPE+NAIVEFILL +0.49[-0.01  1.01]
+PASS socratic qwen_prm_72b RECIPE 60.14669 60.14669
+PASS socratic qwen_prm_72b NAIVEFILL 60.802928 60.802928
+socratic qwen_prm_72b 18s EM pi 0.003 a 0.329 b 0.256 (true a 0.628 b 0.252) iters 24 monotone True  mean q 0.244 spectral prev 0.229 true 0.343
+   RECIPE            60.15 wAUC 0.653 fl/err 0.67  -RECIPE+NAIVEFILL -0.66[-0.88 -0.43]
+   RECIPE+NAIVEFILL  60.80 wAUC 0.653 fl/err 0.74  -RECIPE +0.66[0.43 0.88]
+   HMM_COUNT         60.28 wAUC 0.653 fl/err 0.71  -RECIPE +0.14[-0.06  0.34]  -RECIPE+NAIVEFILL -0.52[-0.78 -0.25]
+   HMM_RANK          60.08 wAUC 0.698 fl/err 0.71  -RECIPE -0.07[-0.54  0.4 ]  -RECIPE+NAIVEFILL -0.72[-1.15 -0.29]
+   HMM_MAP           58.97 wAUC 0.698 fl/err 0.66  -RECIPE -1.18[-1.65 -0.72]  -RECIPE+NAIVEFILL -1.84[-2.24 -1.43]
+PASS socratic pure_prm RECIPE 65.564792 65.564792
+PASS socratic pure_prm NAIVEFILL 66.526641 66.526641
+socratic pure_prm 18s EM pi 0.009 a 0.355 b 0.242 (true a 0.628 b 0.252) iters 18 monotone True  mean q 0.240 spectral prev 0.234 true 0.343
+   RECIPE            65.56 wAUC 0.686 fl/err 0.67  -RECIPE+NAIVEFILL -0.96[-1.2  -0.72]
+   RECIPE+NAIVEFILL  66.53 wAUC 0.686 fl/err 0.75  -RECIPE +0.96[0.72 1.2 ]
+   HMM_COUNT         65.65 wAUC 0.686 fl/err 0.70  -RECIPE +0.08[-0.08  0.24]  -RECIPE+NAIVEFILL -0.88[-1.15 -0.62]
+   HMM_RANK          66.90 wAUC 0.774 fl/err 0.70  -RECIPE +1.34[0.88 1.78]  -RECIPE+NAIVEFILL +0.38[-0.02  0.75]
+   HMM_MAP           66.95 wAUC 0.774 fl/err 0.67  -RECIPE +1.39[0.94 1.83]  -RECIPE+NAIVEFILL +0.43[0.06 0.79]
+PASS socratic rlhflow_prm RECIPE 55.391579 55.391579
+PASS socratic rlhflow_prm NAIVEFILL 55.866708 55.866708
+socratic rlhflow_prm 18s EM pi 0.319 a 0.284 b 0.121 (true a 0.628 b 0.252) iters 31 monotone True  mean q 0.171 spectral prev 0.157 true 0.343
+   RECIPE            55.39 wAUC 0.596 fl/err 0.50  -RECIPE+NAIVEFILL -0.48[-0.75 -0.21]
+   RECIPE+NAIVEFILL  55.87 wAUC 0.596 fl/err 0.60  -RECIPE +0.48[0.21 0.75]
+   HMM_COUNT         55.30 wAUC 0.596 fl/err 0.54  -RECIPE -0.09[-0.28  0.12]  -RECIPE+NAIVEFILL -0.56[-0.85 -0.27]
+   HMM_RANK          51.54 wAUC 0.563 fl/err 0.54  -RECIPE -3.85[-4.45 -3.23]  -RECIPE+NAIVEFILL -4.32[-4.87 -3.74]
+   HMM_MAP           52.24 wAUC 0.563 fl/err 0.60  -RECIPE -3.15[-3.76 -2.53]  -RECIPE+NAIVEFILL -3.62[-4.17 -3.04]
+{"H1": {"socratic_wins": 0, "prmbench_not_worse": 3, "met": false}, "H2": {"socratic_wins": 2, "prmbench_not_worse": 0, "met": false}, "H3": {"socratic_wins": 2, "prmbench_not_worse": 1, "met": false}}
+102s

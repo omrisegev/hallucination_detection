@@ -1,0 +1,27 @@
+{
+ "name": "hmm_fill_v1 (probabilistic neighbor fill on the locked recipe: 2-state HMM with the recipe's spectral emissions, label-free EM on the transitions, forward-backward; PRMBench + Socratic, 4 PRMs, 2026-11-04)",
+ "frozen_at": "2026-11-04, before any score of this experiment was computed",
+ "origin": "Omri 2026-11-03/04: replace the naive neighbor fill with the probabilistic version (HMM, EM transitions, forward-backward, count = sum of smoothed probabilities so it can also go down), on top of the locked recipe (results/cat34_spectral_v1/RECIPE.md).",
+ "base": "RECIPE = AUTO18 + spectral group count, computed exactly as auto18_spectral_v1 arm SPEC18G (parity gate against its RESULTS.json on all 8 cells); RECIPE+NAIVEFILL = arm SPEC18G+FILL (parity gate).",
+ "hmm": {
+  "states": "per step: error (1) or correct (0); one chain per answer, steps in order",
+  "emissions (fixed, not re-fitted)": "the recipe's spectral fit on the group votes v_n: P(v_n | error) = prod_j psi_j^[v=+1] (1-psi_j)^[v=-1]; P(v_n | correct) = prod_j (1-eta_j)^[v=+1] eta_j^[v=-1] (psi, eta clipped to [1e-4, 1-1e-4] as in the recipe posterior)",
+  "parameters fitted by EM (Baum-Welch, label-free)": "pi = P(first step is an error), a = P(error | previous error), b = P(error | previous correct). Start: pi = a = b = the recipe's spectral prevalence (i.e. the independent model). Stop when the max change < 1e-6 or after 500 iterations.",
+  "output": "q_n = P(error at step n | all votes of the answer) by forward-backward with the fitted pi, a, b"
+ },
+ "arms": {
+  "RECIPE": "reference",
+  "RECIPE+NAIVEFILL": "reference (the hard fill of auto18_spectral_v1)",
+  "HMM_COUNT": "k = max(1, round(sum q_n over the answer)); flags = top-k by the recipe ranking (ranking unchanged)",
+  "HMM_RANK": "same k; flags = top-k by q_n (neighbors also move the ranking)",
+  "HMM_MAP": "flag every step with q_n > 0.5 (at least 1 per answer: the top q_n)"
+ },
+ "metric": "official PRMScore (S8 GAP-panel scoring), within-AUC of the flag-ranking score; paired bootstrap 2,000 draws; Socratic groups = source problem",
+ "readings": {
+  "H1": "HMM_COUNT: Socratic beats RECIPE (CI above 0) in >= 3/4 AND PRMBench not below RECIPE (CI upper > 0) in >= 3/4",
+  "H2": "the same for HMM_RANK",
+  "H3": "the same for HMM_MAP",
+  "H4 (diagnostic)": "EM a and b against the label-derived transition rates (PRMBench .417 / .123, Socratic .628 / .252)"
+ },
+ "caveats": ["Development data.", "The group votes are not conditionally independent; emissions may be over-confident, which an HMM can amplify (Step 485 overcount)."]
+}

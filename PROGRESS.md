@@ -1,3 +1,8 @@
+## 2026-11-04: HMM neighbor fill on the recipe, Step 494 (Claude, branch claude/raw-null-gate-2026-10-30)
+
+- **Mixed/negative:** HMM count = recipe count (tie); HMM smoothed ranking +3.2 / +1.3 on Socratic Qwen-7B / PURE but
+  hurts PRMBench and RLHFlow; EM transition estimates unreliable. `results/hmm_fill_v1/SUMMARY.md`.
+
 ## 2026-11-03: raw only (no z), Step 493 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **Negative:** with nothing answer-z-scored the ranking ties AUTO and the spectral count breaks; the locked recipe

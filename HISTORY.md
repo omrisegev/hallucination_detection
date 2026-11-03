@@ -25127,3 +25127,17 @@ Estimated error rate (true .158): recipe .118-.192, raw 17 votes .116-.147, raw 
 The locked recipe stands. Development evidence.
 
 ---
+
+### Step 494 [Neighbor fill, HMM] — Probabilistic fill (2-state HMM, recipe's spectral emissions, label-free EM on transitions) on the locked recipe: count unchanged; smoothed ranking +3.2 / +1.3 on Socratic Qwen-7B / PURE, but hurts PRMBench and RLHFlow; readings not met (2026-11-04)
+
+**What**: `results/hmm_fill_v1`, frozen protocol, CPU, PRMBench + Socratic, 4 PRMs. Emissions fixed from the recipe's
+spectral group-vote fit; EM (Baum-Welch) on pi, a, b; forward-backward q. Arms HMM_COUNT (k = round sum q, recipe
+ranking), HMM_RANK (flags by q), HMM_MAP (q > .5). Synthetic test PASS. vs recipe: HMM_COUNT within +-0.2 everywhere;
+HMM_RANK PRMBench -0.84/-1.06/-0.37/-3.84, Socratic +3.19/-0.07/+1.34/-3.85. EM a PRMBench .62/.53/.48/.35 (true .42),
+Socratic .67/.33/.36/.28 (true .63). H1-H3 not met.
+**Why**: Omri: replace the naive fill with the probabilistic version on top of the recipe.
+**Result**: The HMM does not change the count; its effect is through the ranking, good where EM estimates the
+transitions well (Socratic Qwen-7B within-AUC .756 -> .801) and harmful where it does not. Not a recipe component yet;
+the open lever is a more robust transition estimate. Development evidence.
+
+---
