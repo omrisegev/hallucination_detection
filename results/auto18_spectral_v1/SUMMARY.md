@@ -52,7 +52,7 @@ Within-AUC, AUTO → AUTO18:
 1. **Putting the raw PRM next to the z PRM helps, and here it helps consistently.**
    - On PRMBench this is the ranking: +0.5 to +1.7 in 4/4.
    - Replacing the z PRM with the raw one did not help (`auto_raw_prm_v1`). Having both does.
-   - In 3 of the 4 PRMBench cells, L-SML put the two PRM versions in the same group (all but Qwen-72B).
+   - In all 8 cells, L-SML put the two PRM versions in the same group.
    - The best PRMBench single cell is SPEC18G Qwen-72B at 71.97 (AUTO18+GAP 71.82). The 4-PRM ensemble REPLACE8 is
      72.15, at four times the cost.
 2. **The spectral count with 18 votes overcounts on PRMBench:** 1.4–1.6 times the number of errors, because 16
