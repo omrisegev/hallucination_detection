@@ -1,0 +1,32 @@
+  spearman_k_true=float(spearmanr(ks[nm][sa], tk[sa]).statistic))
+PASS prmbench OURS 72.151408 72.151408
+PASS prmbench GAP 70.971627 70.971627
+PASS prmbench SUM_MEAN 70.669663 70.669663
+prmbench {'n_errors': 13149, 'budget_ours': 14626, 'budget_prev': 13658, 'lsml_K': 2, 'lsml_c': [0, 0, 1, 0], 'spearman_lsml_rate': 0.988589160549062, 'spearman_len_true': 0.09176188695666278, 'spearman_R_true': [0.09718560411767735, 0.11710508652798851, 0.03518772208650765, 0.12512148270227605]}
+prmbench  GAP             70.97 fl/err 1.02 F1e 0.512 rho_k 0.101  -OURS -1.18[-1.54 -0.84]  -SUM_MEAN +0.30[-0.1   0.72]  -RATE_MEAN +0.28[-0.2   0.76]
+prmbench  OURS            72.15 fl/err 1.11 F1e 0.536 rho_k 0.170 rho_sig 0.185 rho_rate 0.063  -SUM_MEAN +1.48[1.13 1.84]  -RATE_MEAN +1.46[1.05 1.86]
+prmbench  SUM_MEAN        70.67 fl/err 1.11 F1e 0.511 rho_k 0.204 rho_sig 0.206 rho_rate -0.069  -OURS -1.48[-1.84 -1.13]  -RATE_MEAN -0.03[-0.38  0.33]
+prmbench  RATE_MEAN       70.70 fl/err 1.11 F1e 0.512 rho_k 0.099 rho_sig 0.113 rho_rate 0.403  -OURS -1.46[-1.86 -1.05]  -SUM_MEAN +0.03[-0.33  0.38]
+prmbench  RATE_LSML       70.72 fl/err 1.11 F1e 0.512 rho_k 0.087 rho_sig 0.098 rho_rate 0.429  -OURS -1.43[-1.86 -1.02]  -SUM_MEAN +0.05[-0.32  0.4 ]  -RATE_MEAN +0.02[-0.09  0.13]
+prmbench  LEN             67.61 fl/err 1.11 F1e 0.460 rho_k 0.081 rho_sig 0.092 rho_rate -0.619  -OURS -4.55[-5.02 -4.06]  -SUM_MEAN -3.06[-3.46 -2.64]  -RATE_MEAN -3.09[-3.62 -2.53]
+prmbench  UNIFORM         71.65 fl/err 0.94 F1e 0.520 rho_k nan  -OURS -0.50[-0.84 -0.15]  -SUM_MEAN +0.98[0.66 1.32]  -RATE_MEAN +0.96[0.6  1.34]
+prmbench  TRUE_ALLOC      76.04 fl/err 1.15 F1e 0.602 rho_k 1.000 rho_sig 1.000 rho_rate 0.686  -OURS +3.88[3.49 4.26]  -SUM_MEAN +5.37[5.02 5.7 ]  -RATE_MEAN +5.34[4.87 5.8 ]
+prmbench  RATE_MEAN@PREV  71.00 fl/err 1.04 F1e 0.513 rho_k 0.098  -OURS -1.15[-1.55 -0.78]  -SUM_MEAN +0.33[-0.01  0.66]  -RATE_MEAN +0.30[0.18 0.43]
+prmbench  RATE_LSML@PREV  70.88 fl/err 1.04 F1e 0.511 rho_k 0.081  -OURS -1.27[-1.67 -0.9 ]  -SUM_MEAN +0.21[-0.14  0.53]  -RATE_MEAN +0.18[0.03 0.32]
+  spearman_k_true=float(spearmanr(ks[nm][sa], tk[sa]).statistic))
+PASS socratic OURS 68.694257 68.694257
+PASS socratic GAP 67.407632 67.407632
+PASS socratic SUM_MEAN 70.7755 70.7755
+socratic {'n_errors': 8927, 'budget_ours': 6612, 'budget_prev': 6679, 'lsml_K': 2, 'lsml_c': [0, 0, 0, 1], 'spearman_lsml_rate': 0.921120044869204, 'spearman_len_true': 0.13637474958529447, 'spearman_R_true': [0.39716991181368105, 0.4899996397777876, 0.17538344342058054, 0.22336930746705808]}
+socratic  GAP             67.41 fl/err 0.65 F1e 0.532 rho_k 0.093  -OURS -1.29[-1.81 -0.77]  -SUM_MEAN -3.37[-3.95 -2.81]  -RATE_MEAN -3.29[-3.89 -2.7 ]
+socratic  OURS            68.69 fl/err 0.74 F1e 0.561 rho_k 0.220 rho_sig 0.237 rho_rate 0.207  -SUM_MEAN -2.08[-2.57 -1.64]  -RATE_MEAN -2.01[-2.49 -1.54]
+socratic  SUM_MEAN        70.78 fl/err 0.74 F1e 0.590 rho_k 0.510 rho_sig 0.531 rho_rate 0.465  -OURS +2.08[1.64 2.57]  -RATE_MEAN +0.07[-0.18  0.34]
+socratic  RATE_MEAN       70.70 fl/err 0.74 F1e 0.589 rho_k 0.447 rho_sig 0.475 rho_rate 0.510  -OURS +2.01[1.54 2.49]  -SUM_MEAN -0.07[-0.34  0.18]
+socratic  RATE_LSML       70.59 fl/err 0.74 F1e 0.587 rho_k 0.411 rho_sig 0.434 rho_rate 0.453  -OURS +1.90[1.43 2.39]  -SUM_MEAN -0.18[-0.47  0.13]  -RATE_MEAN -0.11[-0.36  0.14]
+socratic  LEN             68.78 fl/err 0.74 F1e 0.562 rho_k 0.138 rho_sig 0.136 rho_rate -0.139  -OURS +0.09[-0.4   0.56]  -SUM_MEAN -2.00[-2.36 -1.61]  -RATE_MEAN -1.92[-2.35 -1.5 ]
+socratic  UNIFORM         68.35 fl/err 0.67 F1e 0.548 rho_k nan  -OURS -0.34[-0.81  0.13]  -SUM_MEAN -2.42[-2.8  -2.05]  -RATE_MEAN -2.35[-2.75 -1.96]
+socratic  TRUE_ALLOC      72.32 fl/err 0.69 F1e 0.606 rho_k 0.969 rho_sig 1.000 rho_rate 0.956  -OURS +3.63[3.06 4.19]  -SUM_MEAN +1.54[1.06 2.02]  -RATE_MEAN +1.62[1.09 2.1 ]
+socratic  RATE_MEAN@PREV  70.74 fl/err 0.75 F1e 0.590 rho_k 0.437  -OURS +2.05[1.59 2.53]  -SUM_MEAN -0.03[-0.3   0.23]  -RATE_MEAN +0.04[-0.03  0.11]
+socratic  RATE_LSML@PREV  70.68 fl/err 0.75 F1e 0.589 rho_k 0.409  -OURS +1.98[1.51 2.48]  -SUM_MEAN -0.10[-0.39  0.21]  -RATE_MEAN -0.02[-0.28  0.24]
+{"R1": false, "R2": false, "R3": false, "R4": false}
+8s

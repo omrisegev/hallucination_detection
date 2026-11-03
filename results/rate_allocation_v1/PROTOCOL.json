@@ -1,0 +1,27 @@
+{
+ "name": "rate_allocation_v1 (split the flag budget across answers by a per-step RATE of raw PRM error probability, which does not grow with answer length; PRMBench + Socratic, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed",
+ "origin": "answer_allocation_v1: the summed raw PRM probability wins on Socratic (+2.08 vs REPLACE8) but loses on PRMBench (-1.48); post-hoc, the sum follows length (rho .33) while on PRMBench length barely predicts the count (.09). Omri 2026-11-03: continue with a per-step rate signal.",
+ "fixed": "everything as answer_allocation_v1 (data, within-answer ranking, REPLACE8 budget B_OURS, rescale with min 1 flag per answer, scored answers, paired bootstrap 2,000 draws, Socratic groups = source problem)",
+ "answer_signal": {
+  "R_j": "for each of the 4 PRMs, the MEAN over the answer's kept steps of its raw error probability (PRMBench 1 - reward; Socratic PRMPROB), divided by its mean over scored answers",
+  "RATE_MEAN": "plain average of the 4 R_j",
+  "RATE_LSML": "L-SML over the 4 R_j (answers as observations), oriented to RATE_MEAN, quantile-mapped onto the RATE_MEAN distribution (as answer_allocation_v1)",
+  "LEN": "number of kept steps (control: length alone)",
+  "UNIFORM": "constant (control: the same k for every answer up to rounding and the length cap)",
+  "SUM_MEAN": "answer_allocation_v1 MEAN (= RATE_MEAN-type sum; parity reference)",
+  "OURS": "REPLACE8 expected count (current method)",
+  "TRUE_ALLOC": "true count (label-using ceiling)"
+ },
+ "arms": "every signal at B = B_OURS; also RATE_MEAN and RATE_LSML at B = spectral prevalence x kept steps",
+ "parity": "OURS, GAP and SUM_MEAN reproduce answer_allocation_v1/RESULTS.json",
+ "primary": "RATE_MEAN at B_OURS minus OURS, PRMScore",
+ "readings": {
+  "R1": "RATE_MEAN beats OURS on PRMBench (CI above 0)",
+  "R2": "RATE_MEAN beats OURS on both benchmarks (CI above 0 on both)",
+  "R3": "rate beats sum on PRMBench: RATE_MEAN - SUM_MEAN CI above 0",
+  "R4": "L-SML adds over averaging: RATE_LSML - RATE_MEAN CI above 0 on at least one benchmark and point > 0 on both"
+ },
+ "also_reported": "Spearman of each signal with the true count and with the true per-step error rate; flags, hits, F1 of both classes",
+ "caveats": ["Development data; the rate idea came from a post-hoc look at PRMBench in answer_allocation_v1, so a PRMBench gain is weaker evidence than a Socratic one.", "TRUE_ALLOC uses labels."]
+}

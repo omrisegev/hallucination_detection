@@ -1,3 +1,10 @@
+## 2026-11-03: rate allocation, Step 490 (Claude, branch claude/raw-null-gate-2026-10-30)
+
+- **Negative on PRMBench:** a per-step rate of raw PRM error probability gives the same PRMScore as the sum (-1.46 vs
+  REPLACE8); uniform allocation is better than both. Socratic +2.01, same as the sum. `results/rate_allocation_v1/SUMMARY.md`.
+- **Open:** a label-free answer-level signal that predicts the error count on PRMBench (none found); push still blocked
+  by the DLP agent (old 1.1 GB pack in .git, needs IT).
+
 ## 2026-11-03: budget vs allocation and an answer-level allocation, Step 489 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **Diagnostic:** the gap to the true count is allocation across answers (PRMBench 97%, Socratic 50%), not budget.

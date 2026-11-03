@@ -25066,3 +25066,16 @@ the best Socratic arm so far, but no allocation wins on both benchmarks; L-SML o
 over the mean. Development evidence (PRMBench inspected; Socratic used for earlier confirmation runs).
 
 ---
+
+### Step 490 [Error count, rate allocation] — A per-step rate of raw PRM error probability does not fix the PRMBench allocation; on PRMBench no raw-PRM allocation beats the same k for every answer (2026-11-03)
+
+**What**: `results/rate_allocation_v1`, frozen protocol, CPU, stored scores. As Step 489's answer-level allocation, but
+the signal is the mean (not the sum) of each PRM's raw error probability over the answer's steps; controls: same k per
+answer, answer length. Same budget as REPLACE8. vs REPLACE8: PRMBench rate -1.46 [-1.86, -1.05] (= sum -1.48), same-k
+-0.50, length -4.55; Socratic rate +2.01 [+1.54, +2.49] (= sum +2.08), same-k -0.34, length +0.09. Readings R1-R4 not met.
+**Why**: Omri: continue with a rate signal that does not grow with length (Step 489 post-hoc lead).
+**Result**: Length is not the cause of the PRMBench failure. On PRMBench the raw PRM answer-level signals do not predict
+the error count (Spearman .11-.21), and even uniform allocation beats them; REPLACE8 is only +0.5 over uniform. On
+Socratic the raw PRM allocation (+2.0) is robust to sum vs rate. Development evidence.
+
+---
