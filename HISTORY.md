@@ -25041,3 +25041,28 @@ higher. Development evidence: PRMBench inspected; Socratic used earlier in the p
 (raw telemetry from AIRCC) not run.
 
 ---
+
+### Step 489 [Error count, budget vs allocation] — The gap to the true count is mostly allocation across answers; a raw PRM answer-level allocation wins on Socratic (+2.1) but loses on PRMBench (-1.5); non-z-scored AUTO does not help (2026-11-03)
+
+**What**: Three frozen-protocol CPU experiments on stored scores, no new inference.
+1. `results/count_decomposition_v1` (label-using diagnostic): with the within-answer ranking fixed, the share of the gap
+   between the spectral count (REPLACE8) and the true count closed by fixing only the total budget is 0% (PRMBench) / 13%
+   (Socratic); by fixing only the allocation across answers 97% / 50%. Best budget about 1.05 x the number of errors on
+   both. Socratic prevalence estimate .256 vs true .343.
+2. `results/auto_raw_prm_v1`: AUTO with the PRM not z-scored per answer. Under GAP: PRMBench about -0.1 (RLHFlow +0.33),
+   Socratic +0.74/-1.55/+0.26/-0.02. Global budgeted selection by its score loses to AUTO+GAP on PRMBench in 4/4 (-1.3 to
+   -2.0); on Socratic it gains in 3/4, but the old AUTO gains about as much there, so that gain is the budget.
+3. `results/answer_allocation_v1`: split REPLACE8's budget across answers in proportion to an answer-level signal = sum
+   of each PRM's raw error probability (no within-answer normalization), mean or L-SML over the 4 PRMs. vs REPLACE8:
+   Socratic mean +2.08 [+1.64, +2.57] (70.78; +3.37 over GAP), L-SML +1.77, votes +1.71; PRMBench mean -1.48, L-SML -1.35,
+   votes -2.04. Readings: A1 (L-SML beats REPLACE8 on both) not met; A2 (L-SML beats mean) not met (+0.13 / -0.31);
+   A3 (continuous beats votes) met. Post-hoc: on PRMBench the summed probability follows length (rho .33) while length
+   barely predicts the count (.09).
+**Why**: Omri: what PRMScore is made of and which parameters to estimate; then propose an allocation method ("Yes,
+freeze and run"); and whether AUTO with a non-z PRM improves or can replace GAP. The continuous no-binarization arm is
+deferred by Omri, to plan later.
+**Result**: The parameter to estimate is the relative number of errors per answer. A raw PRM answer-level allocation is
+the best Socratic arm so far, but no allocation wins on both benchmarks; L-SML over 4 answer-level views does not add
+over the mean. Development evidence (PRMBench inspected; Socratic used for earlier confirmation runs).
+
+---

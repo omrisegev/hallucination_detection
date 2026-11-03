@@ -1,3 +1,13 @@
+## 2026-11-03: budget vs allocation and an answer-level allocation, Step 489 (Claude, branch claude/raw-null-gate-2026-10-30)
+
+- **Diagnostic:** the gap to the true count is allocation across answers (PRMBench 97%, Socratic 50%), not budget.
+  `results/count_decomposition_v1/SUMMARY.md`.
+- **Answer-level allocation (raw PRM probability sums):** Socratic +2.08 [+1.64, +2.57] over REPLACE8 (70.78); PRMBench
+  -1.48. L-SML does not beat the mean. `results/answer_allocation_v1/SUMMARY.md`.
+- **Negative:** AUTO with non-z-scored PRM, under GAP or global budgeted selection. `results/auto_raw_prm_v1/SUMMARY.md`.
+- **Open:** why the answer-level signal fails on PRMBench (post-hoc: length); continuous no-binarization arm (deferred by
+  Omri); stage B; push of local commits is blocked by the DLP agent (run from Omri's terminal).
+
 ## 2026-11-03: error count from label-free estimates, Step 488 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **Result:** the count (how many steps to flag) from a spectral posterior on 8 voters = 4 raw PRM votes (reward < 0.5,

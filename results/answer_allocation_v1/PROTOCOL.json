@@ -1,0 +1,29 @@
+{
+ "name": "answer_allocation_v1 (split the flag budget across answers by a label-free answer-level signal; PRMBench + Socratic, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed",
+ "origin": "count_decomposition_v1: the gap to the true-count ceiling is mostly allocation across answers (PRMBench 97%, Socratic 50%). Omri approved the proposal 2026-11-03 ('Yes, freeze and run').",
+ "fixed": "within-answer ranking = L-SML on the 8 GAP votes, data, raw PRM votes, and the REPLACE8 spectral posterior/prevalence exactly as count_decomposition_v1.setup. Flags in an answer are always its top-k by that ranking; only k changes. Socratic bootstrap groups = source problem.",
+ "answer_signal": {
+  "S_j": "for each of the 4 PRMs, the sum over the answer's kept steps of its raw error probability (PRMBench 1 - reward from ABL5_SCORES; Socratic PRMPROB), divided by the mean of that sum over scored answers (unit = that PRM's mean count). No within-answer normalization.",
+  "MEAN": "plain average of the 4 S_j (control)",
+  "LSML": "L-SML (lsml_continuous_guarded) over the 4 S_j with answers as observations, oriented to correlate positively with MEAN. Its output is not on a count scale, so it is mapped to the MEAN distribution by quantile matching (rank r of LSML gets the r-th smallest MEAN value): LSML and MEAN then differ only in the ordering of answers.",
+  "VOTES": "number of raw PRM error votes over the answer's kept steps, summed over the 4 PRMs (control: binary instead of continuous)",
+  "OURS": "REPLACE8 expected count sum(p) (current method)",
+  "GAP": "GAP's k",
+  "TRUE": "true error count (label-using ceiling)"
+ },
+ "allocation": "k_a = max(1, round(s * A_a)) capped at the answer length (TRUE keeps 0), with s found by bisection so the total flags over scored answers is as close as possible to the budget B (count_decomposition_v1.rescale)",
+ "arms": {
+  "isolated (B = B_OURS, REPLACE8's own total flags)": ["OURS", "MEAN", "LSML", "VOTES", "GAP_ALLOC", "TRUE_ALLOC"],
+  "method (B from the spectral prevalence)": {"LSML@PREV": "B = round(REPLACE8 prevalence * kept steps of scored answers)", "MEAN@PREV": "same budget, MEAN allocation", "LSML@PREV105": "B = 1.05 * that; LABEL-SELECTED (1.05 comes from the decomposition diagnostic)"},
+  "references": ["GAP", "REPLACE8 (= OURS)"]
+ },
+ "primary": "LSML at B_OURS minus OURS, PRMScore, paired bootstrap 2,000 draws (E.boot_weights), on both benchmarks",
+ "readings": {
+  "A1": "allocation helps: LSML@B_OURS - OURS CI above 0 on both benchmarks",
+  "A2": "L-SML adds over averaging: LSML - MEAN at B_OURS CI above 0 on at least one benchmark and point > 0 on both",
+  "A3": "continuous helps over binary: MEAN - VOTES point > 0 on both"
+ },
+ "also_reported": "Spearman of each allocation signal with the true count over scored answers; PRMScore, flags, hits, F1 of both classes; L-SML group structure and orientation",
+ "caveats": ["Development data (PRMBench inspected; Socratic used for confirmation runs).", "TRUE_ALLOC uses labels.", "The 1.05 factor is label-selected."]
+}
