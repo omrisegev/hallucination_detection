@@ -1,0 +1,74 @@
+PASS prmbench qwen_prm_7b AUTO 69.865345 69.865345
+prmbench qwen_prm_7b 5s {'fill_SPEC18': {'a': 0.5240699350453667, 'b': 0.1854936364488244, 'log_rho': 1.575915882411522, 'added': 2397}, 'prev_SPEC18': 0.22039042525021818, 'n_groups': 7, 'fill_SPEC18G': {'a': 0.3846487539654434, 'b': 0.16174554137656386, 'log_rho': 1.1754346901676918, 'added': 3193}, 'prev_SPEC18G': 0.18060043447544438, 'true_prevalence': 0.15771671204615514, 'true_a': 0.4168054630246502, 'true_b': 0.12255955304518663, 'n_errors': 13149, 'lsml_K': 7} groups [0, 0, 1, 1, 4, 1, 1, 1, 5, 5, 5, 6, 3, 4, 4, 2, 2, 2]
+   PRM+GAP       66.37 wAUC 0.801 fl/err 1.24 rho_k 0.013  -AUTO+GAP -3.49[-4.09 -2.87]
+   AUTO+GAP      69.87 wAUC 0.824 fl/err 1.13 rho_k 0.126
+   AUTO18+GAP    70.80 wAUC 0.837 fl/err 1.10 rho_k 0.126  -AUTO+GAP +0.93[0.66 1.22]  -PRM+GAP +4.42[3.86 4.99]
+   SPEC18        70.37 wAUC 0.837 fl/err 1.55 rho_k 0.262  -AUTO+GAP +0.50[0.13 0.93]  -PRM+GAP +3.99[3.47 4.57]  -AUTO18+GAP -0.43[-0.81 -0.07]
+   SPEC18+FILL   69.41 wAUC 0.837 fl/err 1.73 rho_k 0.265  -AUTO+GAP -0.45[-0.85 -0.  ]  -SPEC18 -0.95[-1.1  -0.81]  -AUTO18+GAP -1.38[-1.78 -0.98]
+   SPEC18G       71.33 wAUC 0.837 fl/err 1.18 rho_k 0.191  -AUTO+GAP +1.47[1.08 1.88]  -PRM+GAP +4.96[4.4  5.52]  -AUTO18+GAP +0.54[0.17 0.9 ]
+   SPEC18G+FILL  70.84 wAUC 0.837 fl/err 1.43 rho_k 0.214  -AUTO+GAP +0.98[0.58 1.42]  -SPEC18G -0.49[-0.7  -0.29]  -AUTO18+GAP +0.05[-0.34  0.44]  -PRM+GAP +4.47[3.93 5.05]
+PASS prmbench qwen_prm_72b AUTO 70.176099 70.176099
+prmbench qwen_prm_72b 6s {'fill_SPEC18': {'a': 0.48963548561636583, 'b': 0.20180156374070418, 'log_rho': 1.3336083795366445, 'added': 2365}, 'prev_SPEC18': 0.23411900682125092, 'n_groups': 6, 'fill_SPEC18G': {'a': 0.36842134244917585, 'b': 0.17409557288368036, 'log_rho': 1.0178793880812584, 'added': 2809}, 'prev_SPEC18G': 0.19151687567957143, 'true_prevalence': 0.15771671204615514, 'true_a': 0.4168054630246502, 'true_b': 0.12255955304518663, 'n_errors': 13149, 'lsml_K': 6} groups [3, 3, 5, 5, 1, 5, 5, 5, 4, 4, 4, 2, 2, 1, 1, 0, 0, 0]
+   PRM+GAP       64.47 wAUC 0.795 fl/err 1.75 rho_k 0.085  -AUTO+GAP -5.70[-6.43 -5.01]
+   AUTO+GAP      70.18 wAUC 0.828 fl/err 1.15 rho_k 0.113
+   AUTO18+GAP    71.82 wAUC 0.849 fl/err 1.13 rho_k 0.149  -AUTO+GAP +1.65[1.28 2.01]  -PRM+GAP +7.35[6.7  8.04]
+   SPEC18        70.38 wAUC 0.849 fl/err 1.60 rho_k 0.233  -AUTO+GAP +0.20[-0.21  0.6 ]  -PRM+GAP +5.90[5.33 6.49]  -AUTO18+GAP -1.45[-1.82 -1.07]
+   SPEC18+FILL   69.44 wAUC 0.849 fl/err 1.78 rho_k 0.230  -AUTO+GAP -0.74[-1.15 -0.3 ]  -SPEC18 -0.94[-1.09 -0.78]  -AUTO18+GAP -2.38[-2.79 -1.99]
+   SPEC18G       71.97 wAUC 0.849 fl/err 1.24 rho_k 0.193  -AUTO+GAP +1.79[1.4  2.17]  -PRM+GAP +7.49[6.9  8.09]  -AUTO18+GAP +0.15[-0.23  0.52]
+   SPEC18G+FILL  71.24 wAUC 0.849 fl/err 1.46 rho_k 0.194  -AUTO+GAP +1.06[0.67 1.46]  -SPEC18G -0.73[-0.92 -0.54]  -AUTO18+GAP -0.59[-0.97 -0.2 ]  -PRM+GAP +6.76[6.19 7.35]
+PASS prmbench pure_prm AUTO 69.063133 69.063133
+prmbench pure_prm 5s {'fill_SPEC18': {'a': 0.3731386300690054, 'b': 0.18718888241785597, 'log_rho': 0.9496051787517034, 'added': 1547}, 'prev_SPEC18': 0.20828340741138263, 'n_groups': 5, 'fill_SPEC18G': {'a': 0.2795905351621322, 'b': 0.1546971781965388, 'log_rho': 0.7517318221422942, 'added': 1651}, 'prev_SPEC18G': 0.1665937601877252, 'true_prevalence': 0.15771671204615514, 'true_a': 0.4168054630246502, 'true_b': 0.12255955304518663, 'n_errors': 13149, 'lsml_K': 5} groups [2, 2, 0, 0, 4, 0, 0, 0, 1, 1, 1, 1, 1, 4, 4, 3, 3, 3]
+   PRM+GAP       64.67 wAUC 0.763 fl/err 1.32 rho_k 0.077  -AUTO+GAP -4.39[-4.99 -3.79]
+   AUTO+GAP      69.06 wAUC 0.799 fl/err 1.03 rho_k 0.133
+   AUTO18+GAP    69.65 wAUC 0.813 fl/err 1.03 rho_k 0.122  -AUTO+GAP +0.58[0.33 0.84]  -PRM+GAP +4.98[4.39 5.53]
+   SPEC18        68.91 wAUC 0.813 fl/err 1.40 rho_k 0.198  -AUTO+GAP -0.15[-0.51  0.2 ]  -PRM+GAP +4.24[3.65 4.8 ]  -AUTO18+GAP -0.74[-1.11 -0.36]
+   SPEC18+FILL   68.50 wAUC 0.813 fl/err 1.52 rho_k 0.204  -AUTO+GAP -0.56[-0.94 -0.17]  -SPEC18 -0.41[-0.54 -0.28]  -AUTO18+GAP -1.14[-1.54 -0.73]
+   SPEC18G       69.57 wAUC 0.813 fl/err 1.07 rho_k 0.144  -AUTO+GAP +0.51[0.13 0.87]  -PRM+GAP +4.90[4.31 5.49]  -AUTO18+GAP -0.07[-0.46  0.3 ]
+   SPEC18G+FILL  69.58 wAUC 0.813 fl/err 1.20 rho_k 0.141  -AUTO+GAP +0.51[0.14 0.89]  -SPEC18G +0.00[-0.16  0.16]  -AUTO18+GAP -0.07[-0.47  0.32]  -PRM+GAP +4.91[4.3  5.49]
+PASS prmbench rlhflow_prm AUTO 65.924828 65.924828
+prmbench rlhflow_prm 6s {'fill_SPEC18': {'a': 0.34934670634687165, 'b': 0.1794444271556977, 'log_rho': 0.8982040084251942, 'added': 2203}, 'prev_SPEC18': 0.22913553120779212, 'n_groups': 5, 'fill_SPEC18G': {'a': 0.17449168436660428, 'b': 0.10521521709573728, 'log_rho': 0.5864530339750222, 'added': 847}, 'prev_SPEC18G': 0.1181808266872948, 'true_prevalence': 0.15771671204615514, 'true_a': 0.4168054630246502, 'true_b': 0.12255955304518663, 'n_errors': 13149, 'lsml_K': 5} groups [4, 4, 0, 0, 2, 0, 0, 0, 1, 1, 1, 1, 0, 2, 2, 3, 3, 3]
+   PRM+GAP       59.39 wAUC 0.662 fl/err 1.02 rho_k -0.007  -AUTO+GAP -6.53[-7.25 -5.84]
+   AUTO+GAP      65.92 wAUC 0.765 fl/err 1.13 rho_k 0.068
+   AUTO18+GAP    66.41 wAUC 0.776 fl/err 1.08 rho_k 0.053  -AUTO+GAP +0.49[0.15 0.84]  -PRM+GAP +7.02[6.4  7.66]
+   SPEC18        65.39 wAUC 0.776 fl/err 1.55 rho_k 0.146  -AUTO+GAP -0.53[-0.93 -0.15]  -PRM+GAP +6.00[5.4  6.64]  -AUTO18+GAP -1.02[-1.46 -0.6 ]
+   SPEC18+FILL   64.27 wAUC 0.776 fl/err 1.72 rho_k 0.142  -AUTO+GAP -1.65[-2.07 -1.25]  -SPEC18 -1.12[-1.27 -0.97]  -AUTO18+GAP -2.14[-2.6  -1.69]
+   SPEC18G       66.69 wAUC 0.776 fl/err 0.77 rho_k 0.069  -AUTO+GAP +0.76[0.36 1.2 ]  -PRM+GAP +7.30[6.67 7.99]  -AUTO18+GAP +0.27[-0.12  0.68]
+   SPEC18G+FILL  66.92 wAUC 0.776 fl/err 0.84 rho_k 0.074  -AUTO+GAP +1.00[0.6  1.41]  -SPEC18G +0.23[0.1  0.37]  -AUTO18+GAP +0.51[0.12 0.9 ]  -PRM+GAP +7.53[6.9  8.21]
+PASS socratic qwen_prm_7b AUTO 65.475817 65.475817
+socratic qwen_prm_7b 20s {'fill_SPEC18': {'a': 0.5344079766753316, 'b': 0.3366900356875591, 'log_rho': 0.81592945134717, 'added': 1541}, 'prev_SPEC18': 0.3387769248079451, 'n_groups': 5, 'fill_SPEC18G': {'a': 0.4206396978579838, 'b': 0.24450205451796234, 'log_rho': 0.80800542564105, 'added': 1517}, 'prev_SPEC18G': 0.2586866125553302, 'true_prevalence': 0.3426608321817903, 'true_a': 0.6280415625411022, 'true_b': 0.25171476640352014, 'n_errors': 8927, 'lsml_K': 5} groups [4, 4, 2, 0, 2, 2, 3, 0, 3, 0, 0, 0, 3, 2, 2, 1, 1, 1]
+   PRM+GAP       69.49 wAUC 0.824 fl/err 0.85 rho_k 0.043  -AUTO+GAP +4.01[3.27 4.8 ]
+   AUTO+GAP      65.48 wAUC 0.722 fl/err 0.79 rho_k 0.104
+   AUTO18+GAP    67.42 wAUC 0.756 fl/err 0.76 rho_k 0.128  -AUTO+GAP +1.94[1.53 2.36]  -PRM+GAP -2.07[-2.78 -1.38]
+   SPEC18        68.90 wAUC 0.756 fl/err 1.05 rho_k 0.332  -AUTO+GAP +3.43[2.88 3.97]  -PRM+GAP -0.58[-1.32  0.15]  -AUTO18+GAP +1.49[0.95 2.05]
+   SPEC18+FILL   69.92 wAUC 0.756 fl/err 1.23 rho_k 0.323  -AUTO+GAP +4.45[3.84 5.06]  -SPEC18 +1.02[0.72 1.36]  -AUTO18+GAP +2.51[1.91 3.15]
+   SPEC18G       67.99 wAUC 0.756 fl/err 0.76 rho_k 0.316  -AUTO+GAP +2.51[1.99 3.06]  -PRM+GAP -1.50[-2.18 -0.8 ]  -AUTO18+GAP +0.57[0.06 1.13]
+   SPEC18G+FILL  70.69 wAUC 0.756 fl/err 0.93 rho_k 0.272  -AUTO+GAP +5.22[4.62 5.81]  -SPEC18G +2.71[2.35 3.06]  -AUTO18+GAP +3.28[2.73 3.85]  -PRM+GAP +1.21[0.6  1.86]
+PASS socratic qwen_prm_72b AUTO 60.411058 60.411058
+socratic qwen_prm_72b 20s {'fill_SPEC18': {'a': 0.4439619045331736, 'b': 0.366814529234223, 'log_rho': 0.32080898085874876, 'added': 1658}, 'prev_SPEC18': 0.3370366535649834, 'n_groups': 6, 'fill_SPEC18G': {'a': 0.26598305068059724, 'b': 0.24867296812982145, 'log_rho': 0.0906028340785976, 'added': 579}, 'prev_SPEC18G': 0.22887416500734242, 'true_prevalence': 0.3426608321817903, 'true_a': 0.6280415625411022, 'true_b': 0.25171476640352014, 'n_errors': 8927, 'lsml_K': 6} groups [4, 4, 1, 1, 1, 1, 1, 3, 3, 2, 2, 2, 3, 5, 1, 0, 0, 0]
+   PRM+GAP       68.16 wAUC 0.814 fl/err 0.77 rho_k 0.001  -AUTO+GAP +7.75[6.93 8.61]
+   AUTO+GAP      60.41 wAUC 0.661 fl/err 0.75 rho_k 0.026
+   AUTO18+GAP    59.88 wAUC 0.653 fl/err 0.73 rho_k 0.021  -AUTO+GAP -0.53[-0.81 -0.24]  -PRM+GAP -8.28[-9.17 -7.45]
+   SPEC18        61.99 wAUC 0.653 fl/err 1.03 rho_k 0.172  -AUTO+GAP +1.58[1.03 2.14]  -PRM+GAP -6.18[-7.07 -5.25]  -AUTO18+GAP +2.11[1.54 2.67]
+   SPEC18+FILL   63.72 wAUC 0.653 fl/err 1.22 rho_k 0.172  -AUTO+GAP +3.31[2.74 3.91]  -SPEC18 +1.73[1.4  2.06]  -AUTO18+GAP +3.84[3.24 4.42]
+   SPEC18G       60.15 wAUC 0.653 fl/err 0.67 rho_k 0.138  -AUTO+GAP -0.26[-0.77  0.28]  -PRM+GAP -8.02[-8.92 -7.15]  -AUTO18+GAP +0.27[-0.26  0.79]
+   SPEC18G+FILL  60.80 wAUC 0.653 fl/err 0.74 rho_k 0.131  -AUTO+GAP +0.39[-0.16  0.94]  -SPEC18G +0.66[0.43 0.88]  -AUTO18+GAP +0.92[0.39 1.45]  -PRM+GAP -7.36[-8.29 -6.44]
+PASS socratic pure_prm AUTO 63.453556 63.453556
+socratic pure_prm 20s {'fill_SPEC18': {'a': 0.3418334454038908, 'b': 0.2790517784314523, 'log_rho': 0.2940355644964683, 'added': 592}, 'prev_SPEC18': 0.2682682742623181, 'n_groups': 6, 'fill_SPEC18G': {'a': 0.29287633421986736, 'b': 0.244012649698307, 'log_rho': 0.24934946223332777, 'added': 703}, 'prev_SPEC18G': 0.23374640405673114, 'true_prevalence': 0.3426608321817903, 'true_a': 0.6280415625411022, 'true_b': 0.25171476640352014, 'n_errors': 8927, 'lsml_K': 6} groups [4, 4, 5, 5, 2, 5, 5, 5, 1, 1, 1, 1, 0, 2, 2, 3, 3, 3]
+   PRM+GAP       69.99 wAUC 0.796 fl/err 0.93 rho_k 0.132  -AUTO+GAP +6.54[5.61 7.44]
+   AUTO+GAP      63.45 wAUC 0.660 fl/err 0.70 rho_k 0.111
+   AUTO18+GAP    65.04 wAUC 0.686 fl/err 0.69 rho_k 0.135  -AUTO+GAP +1.58[1.26 1.92]  -PRM+GAP -4.96[-5.87 -4.03]
+   SPEC18        65.95 wAUC 0.686 fl/err 0.81 rho_k 0.219  -AUTO+GAP +2.50[2.03 2.94]  -PRM+GAP -4.04[-4.93 -3.15]  -AUTO18+GAP +0.91[0.42 1.39]
+   SPEC18+FILL   66.00 wAUC 0.686 fl/err 0.87 rho_k 0.208  -AUTO+GAP +2.55[2.03 3.03]  -SPEC18 +0.05[-0.15  0.25]  -AUTO18+GAP +0.96[0.42 1.47]
+   SPEC18G       65.56 wAUC 0.686 fl/err 0.67 rho_k 0.233  -AUTO+GAP +2.11[1.62 2.63]  -PRM+GAP -4.43[-5.33 -3.52]  -AUTO18+GAP +0.53[0.02 1.02]
+   SPEC18G+FILL  66.53 wAUC 0.686 fl/err 0.75 rho_k 0.224  -AUTO+GAP +3.07[2.56 3.61]  -SPEC18G +0.96[0.72 1.2 ]  -AUTO18+GAP +1.49[0.98 2.  ]  -PRM+GAP -3.47[-4.33 -2.6 ]
+PASS socratic rlhflow_prm AUTO 57.658413 57.658413
+socratic rlhflow_prm 20s {'fill_SPEC18': {'a': 0.4092557321112397, 'b': 0.2837847952311448, 'log_rho': 0.5587215090987696, 'added': 1680}, 'prev_SPEC18': 0.36160698110988876, 'n_groups': 5, 'fill_SPEC18G': {'a': 0.18432460177628096, 'b': 0.14874840935133293, 'log_rho': 0.2571332390355847, 'added': 869}, 'prev_SPEC18G': 0.1574118882461038, 'true_prevalence': 0.3426608321817903, 'true_a': 0.6280415625411022, 'true_b': 0.25171476640352014, 'n_errors': 8927, 'lsml_K': 5} groups [4, 4, 0, 0, 1, 0, 0, 0, 2, 2, 2, 2, 2, 1, 1, 3, 3, 3]
+   PRM+GAP       50.38 wAUC 0.549 fl/err 0.61 rho_k 0.014  -AUTO+GAP -7.28[-8.2  -6.31]
+   AUTO+GAP      57.66 wAUC 0.595 fl/err 0.72 rho_k 0.020
+   AUTO18+GAP    57.61 wAUC 0.596 fl/err 0.73 rho_k 0.025  -AUTO+GAP -0.05[-0.24  0.13]  -PRM+GAP +7.22[6.26 8.17]
+   SPEC18        56.61 wAUC 0.596 fl/err 1.08 rho_k 0.015  -AUTO+GAP -1.05[-1.6  -0.47]  -PRM+GAP +6.23[5.23 7.26]  -AUTO18+GAP -1.00[-1.53 -0.43]
+   SPEC18+FILL   55.40 wAUC 0.596 fl/err 1.26 rho_k 0.008  -AUTO+GAP -2.26[-2.86 -1.6 ]  -SPEC18 -1.21[-1.5 -0.9]  -AUTO18+GAP -2.21[-2.8  -1.57]
+   SPEC18G       55.39 wAUC 0.596 fl/err 0.50 rho_k -0.046  -AUTO+GAP -2.27[-2.76 -1.72]  -PRM+GAP +5.01[4.07 5.94]  -AUTO18+GAP -2.22[-2.71 -1.68]
+   SPEC18G+FILL  55.87 wAUC 0.596 fl/err 0.60 rho_k -0.045  -AUTO+GAP -1.79[-2.32 -1.23]  -SPEC18G +0.48[0.21 0.75]  -AUTO18+GAP -1.74[-2.28 -1.15]  -PRM+GAP +5.48[4.5  6.45]
+{"Q1": {"prmbench": 1, "socratic": 3}, "Q2": {"prmbench": 4, "socratic": 2}, "Q3_SPEC18": {"prmbench": 0, "socratic": 2}, "Q3_SPEC18G": {"prmbench": 1, "socratic": 4}, "met": {"Q1": false, "Q2": false, "Q3_SPEC18": false, "Q3_SPEC18G": false}}
+102s

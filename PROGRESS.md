@@ -1,3 +1,11 @@
+## 2026-11-03: 18 signals in one cell (raw + z PRM + 16 channels), Step 491 (Claude, branch claude/raw-null-gate-2026-10-30)
+
+- **Positive (PRMBench):** AUTO18+GAP beats AUTO+GAP in 4/4 (+0.49 to +1.65); SPEC18G (spectral count on L-SML group
+  votes) 4/4 (+0.51 to +1.79), mostly the ranking. Single-cell cost. `results/auto18_spectral_v1/SUMMARY.md`.
+- **Socratic:** neighbor fill helps SPEC18G in 4/4; SPEC18G+fill Qwen-7B beats the PRM alone (+1.21, post hoc).
+  RLHFlow fails everywhere.
+- **Next (Omri):** run the new arms through the PRISM / CROP / SLIDER protocols (`results/telemetry_only_vs_competitors_v1`).
+
 ## 2026-11-03: rate allocation, Step 490 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **Negative on PRMBench:** a per-step rate of raw PRM error probability gives the same PRMScore as the sum (-1.46 vs

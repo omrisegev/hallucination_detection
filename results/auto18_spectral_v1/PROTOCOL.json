@@ -1,0 +1,33 @@
+{
+ "name": "auto18_spectral_v1 (single PRM x backbone cell: 16 channels + answer-z PRM + raw PRM; spectral count, then a neighbor-fill pass; PRMBench + Socratic, 4 PRMs, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed",
+ "origin": "Omri 2026-11-03: test the 16 features + z-scored PRM + raw PRM together in L-SML AUTO (18 signals) in each single cell, use the spectral estimator (preferred over DS-EM), arms (a) and (b') both, avoid prior knowledge (no protected voter); then a second run that recovers missed error runs (an unflagged step next to flagged errors whose probability is high but below threshold).",
+ "cell": "one (benchmark, PRM) cell = E.load(bench, prm): 16 channels E.channels(c,'N16') as stored (as AUTO), zp = answer_z(PRM arm), raw = the PRM's own error probability, global, not answer-normalized (PRMBench 1 - reward from ABL5_SCORES_<prm>.npz; Socratic PRMPROB). Cost = AUTO's (one backbone pass + one PRM).",
+ "ranking": {
+  "AUTO": "S8.auto(Z, zp) (17 views; reference, parity with stage 8)",
+  "AUTO18": "L-SML (S8.fit) over [zp, (raw - mean)/sd, 16 channels], oriented to zp. Used as the within-answer ranking of every new arm."
+ },
+ "votes": "+1 = flagged as error. zp and each channel: GAP vote (S8.gap_flags) after orienting the channel by the sign of its Pearson correlation with the AUTO18 score (label-free); raw PRM: raw > 0.5 (one global threshold).",
+ "count_arms": {
+  "AUTO+GAP": "reference",
+  "AUTO18+GAP": "ranking change only",
+  "SPEC18 (a)": "spectral_binary on the 18 votes (anchor = zp vote), naive-Bayes posterior p per step; k = max(1, round(sum p over the answer's steps)); flags = top-k by AUTO18",
+  "SPEC18G (b')": "groups = the L-SML group assignment of the AUTO18 fit over all 18 views (no protected voter); one vote per group = +1 if the mean of its members' votes > 0, else -1; spectral_binary on the group votes (anchor = group of zp); posterior and k as SPEC18. Needs >= 3 groups; otherwise the arm is reported as failed for that cell, with no fallback."
+ },
+ "fill_pass (run 2)": {
+  "applies_to": "SPEC18 and SPEC18G, using that arm's own posterior p and flags F",
+  "transitions": "label-free, from p over consecutive steps of the same answer: a = sum p_{n-1} p_n / sum p_{n-1}; b = sum (1-p_{n-1}) p_n / sum (1-p_{n-1}); log rho = logit(a) - logit(b)",
+  "update": "for each unflagged step n: logit p'_n = logit p_n + log rho * (F_{n-1} + F_{n+1}) (neighbors inside the answer only, from run-1 flags); flag n if p'_n > 0.5. Flags only added, only next to existing flags; ranking unchanged.",
+  "names": "SPEC18+FILL, SPEC18G+FILL"
+ },
+ "metric": "official PRMScore (GAP-panel scoring of S8: counts pooled, PRMBench 0-100, Socratic x100), within-AUC; paired bootstrap 2,000 draws (E.boot_weights); Socratic groups = source problem",
+ "primary": "SPEC18 - AUTO+GAP per cell",
+ "readings": {
+  "Q1": "SPEC18 beats AUTO+GAP (CI above 0) in >= 3/4 PRMs on PRMBench AND >= 3/4 on Socratic",
+  "Q2": "SPEC18G beats AUTO+GAP in >= 3/4 on each benchmark",
+  "Q3": "the fill pass helps: SPEC18+FILL - SPEC18 CI above 0 in >= 3/4 on each benchmark (same for SPEC18G)",
+  "Q4": "descriptive: AUTO18+GAP - AUTO+GAP (ranking effect of adding the raw PRM)"
+ },
+ "also_reported": "PRM alone + GAP; REPLACE8 (4-PRM ensemble, context only, not cost-matched); flags/errors; spectral prevalence vs true; estimated a, b vs label-derived values (diagnostic); L-SML groups; number of steps added by the fill",
+ "caveats": ["Development data (PRMBench inspected; Socratic used for confirmation runs).", "The 16 channels of one backbone violate conditional independence; SPEC18 posteriors are expected to be over-confident."]
+}

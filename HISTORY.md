@@ -25079,3 +25079,22 @@ the error count (Spearman .11-.21), and even uniform allocation beats them; REPL
 Socratic the raw PRM allocation (+2.0) is robust to sum vs rate. Development evidence.
 
 ---
+
+### Step 491 [Error count, 18 signals in one cell] — Raw PRM next to the z PRM in AUTO (18 signals) improves the PRMBench ranking in 4/4; spectral count with L-SML group votes beats AUTO+GAP in 4/4 on PRMBench; neighbor fill helps only on Socratic (2026-11-03)
+
+**What**: `results/auto18_spectral_v1`, frozen protocol, CPU, stored scores, one PRM x backbone cell, cost of AUTO.
+AUTO18 = L-SML over 16 channels + answer-z PRM + raw PRM. Count arms: (a) spectral on 18 votes, (b') spectral on one
+vote per L-SML group (no protected voter), each with a neighbor-fill pass (logit p + log rho per flagged neighbor,
+rho from label-free transition estimates, flag if p' > .5). vs AUTO+GAP (Qwen-7B/72B/PURE/RLHFlow): AUTO18+GAP PRMBench
++0.93/+1.65/+0.58/+0.49 (all CI > 0), Socratic +1.94/-0.53/+1.58/-0.05; SPEC18G PRMBench +1.47/+1.79/+0.51/+0.76,
+Socratic +2.51/-0.26/+2.11/-2.27; SPEC18G+fill Socratic +5.22/+0.39/+3.07/-1.79. Readings Q1-Q3 not met on both
+benchmarks (Q2 4/4 PRMBench; Q3 SPEC18G 4/4 Socratic). Post hoc: SPEC18G - AUTO18+GAP on PRMBench +0.54/+0.15/-0.07/+0.27;
+SPEC18G+fill Qwen-7B Socratic 70.69, +1.21 [+0.60, +1.86] over the PRM alone.
+**Why**: Omri: 18 signals in L-SML AUTO; spectral estimator preferred over DS-EM; arms (a) and (b') without prior
+knowledge; a second pass that recovers missed error runs.
+**Result**: Both PRM versions together improve AUTO's ranking (within-AUC +.011 to +.021 on PRMBench), giving 71.82 on
+Qwen-72B at single-cell cost, close to the 4-PRM REPLACE8 (72.15). The 18-vote spectral count overcounts on PRMBench;
+group votes fix it. The fill helps where runs are strong and the count is low (Socratic), and hurts on PRMBench.
+Development evidence; best cells and PRM contrasts post hoc.
+
+---
