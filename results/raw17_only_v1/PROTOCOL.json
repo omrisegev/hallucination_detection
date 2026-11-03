@@ -1,0 +1,19 @@
+{
+ "name": "raw17_only_v1 (the algorithm with nothing answer-z-scored: L-SML over the 16 raw channels + raw PRM; spectral count; PRMBench, 4 PRMs, 2026-11-03)",
+ "frozen_at": "2026-11-03, before any score of this experiment was computed",
+ "origin": "Omri 2026-11-03: what does the algorithm look like with only the raw features and the raw PRM, nothing z-scored? How is the estimate, how is PRMScore?",
+ "inputs": "X34[:, 17:34] of the CAT34 bundle (INPUTS_<prm>.npz): raw:PRM = global rank-normal of logit(1-r), and the 16 N16 channels as global rank-normal of the untransformed FEATURES.npz values. Note: realized_z is answer-standardized by its own definition (corr .98 with its z twin); it is kept, as it is one of the stored raw channels.",
+ "ranking": "RAW17 = L-SML (S8.fit) over the 17 raw columns, oriented to raw:PRM",
+ "votes (no z anywhere)": "raw PRM: reward < 0.5. Each raw channel (oriented by the sign of its correlation with the RAW17 score): global vote, the B steps with the largest value over the whole benchmark, B = the number of raw PRM votes.",
+ "arms": {
+  "AUTO+GAP": "reference (parity with stage 8)",
+  "RECIPE": "AUTO18 + spectral group count (cat34_spectral_v1 RECIPE.md; parity)",
+  "RAW17+GAP": "RAW17 ranking with GAP (GAP answer-z-scores the fused score inside its own rule; reported for comparison)",
+  "RAW17+SPEC17": "spectral_binary on the 17 votes (anchor raw PRM), k = max(1, round(sum posterior)), top-k by RAW17 - fully z-free",
+  "RAW17+SPEC17G": "one vote per RAW17 L-SML group (+1 if mean > 0), spectral, as RECIPE - fully z-free; needs >= 3 groups, else failed"
+ },
+ "estimate_diagnostics": "for each spectral arm: estimated prevalence vs true; estimated sensitivity (psi) and specificity (eta) of each voter vs the label-derived values (label-using diagnostic only); flags / errors; Spearman of k with the true count; within-AUC, pooled AUC, answer AUC of the ranking",
+ "primary": "RAW17+SPEC17G minus RECIPE, PRMScore, paired bootstrap 2,000 draws",
+ "readings": {"Z1": "RAW17+SPEC17G beats RECIPE (CI above 0) in >= 3/4", "Z2": "RAW17+SPEC17G beats AUTO+GAP in >= 3/4"},
+ "caveats": ["PRMBench development data; Socratic raw channels pending."]
+}

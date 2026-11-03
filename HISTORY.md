@@ -25113,3 +25113,17 @@ telemetry channels dilute it. The transform of the raw PRM differs between AUTO1
 of the recipe pending the Windows session's raw channels. Development evidence.
 
 ---
+
+### Step 493 [Raw only, no z] — L-SML over the 16 raw channels + raw PRM with no answer-z anywhere: ranking ties AUTO under GAP, the spectral count breaks; the locked recipe wins 4/4 (2026-11-03)
+
+**What**: `results/raw17_only_v1`, frozen protocol, CPU, PRMBench, 4 PRMs. RAW17 = L-SML over the CAT34 bundle's raw
+columns (global rank-normal; raw PRM logit(1-r)); votes with no answer-z (raw PRM reward < .5; channels global top-B,
+B = number of raw PRM votes). vs AUTO+GAP: RAW17+GAP +0.16/-0.29/-0.30/-0.02; RAW17+spectral 17 votes -0.78/-0.37/-0.78/+0.01;
+RAW17+spectral group count -2.45/-6.75/-0.95/-0.62. Recipe minus every raw-only arm CI above 0 in all 4 (readings Z1, Z2 0/4).
+Estimated error rate (true .158): recipe .118-.192, raw 17 votes .116-.147, raw group votes .039-.391.
+**Why**: Omri: how does the algorithm look with only the raw features and the raw PRM, nothing z-scored?
+**Result**: The z inputs carry the within-answer ranking; the raw PRM carries the answer level. Without z, L-SML forms
+4 groups, the raw PRM loses its own vote (merged with 6 entropy channels) and the spectral prevalence becomes unstable.
+The locked recipe stands. Development evidence.
+
+---

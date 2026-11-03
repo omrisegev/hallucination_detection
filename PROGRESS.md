@@ -1,3 +1,8 @@
+## 2026-11-03: raw only (no z), Step 493 (Claude, branch claude/raw-null-gate-2026-10-30)
+
+- **Negative:** with nothing answer-z-scored the ranking ties AUTO and the spectral count breaks; the locked recipe
+  wins 4/4. `results/raw17_only_v1/SUMMARY.md`, chart with all variants `01_all_variants.png`.
+
 ## 2026-11-03: recipe locked, Step 492 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **Locked recipe: AUTO18 + spectral group count** (`results/cat34_spectral_v1/RECIPE.md`). PRMBench +1.47 / +1.79 /

@@ -1,0 +1,46 @@
+PASS qwen_prm_7b AUTO 69.865345 69.865345
+PASS qwen_prm_7b RECIPE 71.332736 71.332736
+qwen_prm_7b 4s groups [1, 1, 1, 2, 1, 1, 1, 0, 0, 0, 0, 0, 2, 2, 3, 3, 3] true prev 0.158
+   estimate RECIPE         prev 0.181  MAE sens 0.092  MAE spec 0.029
+   estimate RAW17+SPEC17   prev 0.116  MAE sens 0.170  MAE spec 0.022
+   estimate RAW17+SPEC17G  prev 0.062  MAE sens 0.193  MAE spec 0.008
+   AUTO+GAP       69.87 wAUC 0.824 pooled 0.789 ansAUC 0.486 fl/err 1.13 rho_k 0.126  -RECIPE -1.47[-1.88 -1.08]
+   RECIPE         71.33 wAUC 0.837 pooled 0.808 ansAUC 0.619 fl/err 1.18 rho_k 0.191  -AUTO+GAP +1.47[1.08 1.88]
+   RAW17+GAP      70.02 wAUC 0.830 pooled 0.799 ansAUC 0.703 fl/err 1.21 rho_k 0.151  -AUTO+GAP +0.16[-0.17  0.49]  -RECIPE -1.31[-1.73 -0.91]
+   RAW17+SPEC17   69.09 wAUC 0.830 pooled 0.799 ansAUC 0.703 fl/err 1.01 rho_k 0.234  -AUTO+GAP -0.78[-1.23 -0.28]  -RECIPE -2.24[-2.67 -1.78]
+   RAW17+SPEC17G  67.42 wAUC 0.830 pooled 0.799 ansAUC 0.703 fl/err 0.60 rho_k 0.150  -AUTO+GAP -2.45[-2.89 -1.99]  -RECIPE -3.91[-4.35 -3.47]
+PASS qwen_prm_72b AUTO 70.176099 70.176099
+PASS qwen_prm_72b RECIPE 71.969154 71.969154
+qwen_prm_72b 4s groups [1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 2, 2, 3, 3, 3] true prev 0.158
+   estimate RECIPE         prev 0.192  MAE sens 0.088  MAE spec 0.032
+   estimate RAW17+SPEC17   prev 0.136  MAE sens 0.143  MAE spec 0.024
+   estimate RAW17+SPEC17G  prev 0.391  MAE sens 0.060  MAE spec 0.017
+   AUTO+GAP       70.18 wAUC 0.828 pooled 0.789 ansAUC 0.510 fl/err 1.15 rho_k 0.113  -RECIPE -1.79[-2.17 -1.4 ]
+   RECIPE         71.97 wAUC 0.849 pooled 0.816 ansAUC 0.634 fl/err 1.24 rho_k 0.193  -AUTO+GAP +1.79[1.4  2.17]
+   RAW17+GAP      69.88 wAUC 0.829 pooled 0.801 ansAUC 0.639 fl/err 1.17 rho_k 0.135  -AUTO+GAP -0.29[-0.63  0.04]  -RECIPE -2.08[-2.48 -1.68]
+   RAW17+SPEC17   69.81 wAUC 0.829 pooled 0.801 ansAUC 0.639 fl/err 1.09 rho_k 0.251  -AUTO+GAP -0.37[-0.78  0.08]  -RECIPE -2.16[-2.59 -1.72]
+   RAW17+SPEC17G  63.43 wAUC 0.829 pooled 0.801 ansAUC 0.639 fl/err 2.15 rho_k 0.159  -AUTO+GAP -6.75[-7.3  -6.23]  -RECIPE -8.54[-9.03 -8.03]
+PASS pure_prm AUTO 69.063133 69.063133
+PASS pure_prm RECIPE 69.574461 69.574461
+pure_prm 4s groups [1, 1, 1, 3, 1, 1, 1, 0, 0, 0, 0, 0, 3, 3, 2, 2, 2] true prev 0.158
+   estimate RECIPE         prev 0.167  MAE sens 0.133  MAE spec 0.033
+   estimate RAW17+SPEC17   prev 0.147  MAE sens 0.178  MAE spec 0.035
+   estimate RAW17+SPEC17G  prev 0.113  MAE sens 0.175  MAE spec 0.020
+   AUTO+GAP       69.06 wAUC 0.799 pooled 0.760 ansAUC 0.456 fl/err 1.03 rho_k 0.133  -RECIPE -0.51[-0.87 -0.13]
+   RECIPE         69.57 wAUC 0.813 pooled 0.780 ansAUC 0.514 fl/err 1.07 rho_k 0.144  -AUTO+GAP +0.51[0.13 0.87]
+   RAW17+GAP      68.76 wAUC 0.802 pooled 0.776 ansAUC 0.499 fl/err 1.14 rho_k 0.133  -AUTO+GAP -0.30[-0.62 -0.  ]  -RECIPE -0.81[-1.22 -0.38]
+   RAW17+SPEC17   68.28 wAUC 0.802 pooled 0.776 ansAUC 0.499 fl/err 1.15 rho_k 0.218  -AUTO+GAP -0.78[-1.21 -0.33]  -RECIPE -1.29[-1.75 -0.82]
+   RAW17+SPEC17G  68.11 wAUC 0.802 pooled 0.776 ansAUC 0.499 fl/err 0.85 rho_k 0.200  -AUTO+GAP -0.95[-1.34 -0.56]  -RECIPE -1.46[-1.86 -1.06]
+PASS rlhflow_prm AUTO 65.924828 65.924828
+PASS rlhflow_prm RECIPE 66.687407 66.687407
+rlhflow_prm 4s groups [1, 1, 1, 2, 1, 1, 1, 0, 0, 0, 0, 0, 2, 2, 3, 3, 3] true prev 0.158
+   estimate RECIPE         prev 0.118  MAE sens 0.151  MAE spec 0.015
+   estimate RAW17+SPEC17   prev 0.138  MAE sens 0.170  MAE spec 0.029
+   estimate RAW17+SPEC17G  prev 0.039  MAE sens 0.274  MAE spec 0.010
+   AUTO+GAP       65.92 wAUC 0.765 pooled 0.721 ansAUC 0.560 fl/err 1.13 rho_k 0.068  -RECIPE -0.76[-1.2  -0.36]
+   RECIPE         66.69 wAUC 0.776 pooled 0.731 ansAUC 0.612 fl/err 0.77 rho_k 0.069  -AUTO+GAP +0.76[0.36 1.2 ]
+   RAW17+GAP      65.90 wAUC 0.773 pooled 0.736 ansAUC 0.584 fl/err 1.18 rho_k 0.078  -AUTO+GAP -0.02[-0.43  0.39]  -RECIPE -0.79[-1.24 -0.33]
+   RAW17+SPEC17   65.94 wAUC 0.773 pooled 0.736 ansAUC 0.584 fl/err 1.08 rho_k 0.194  -AUTO+GAP +0.01[-0.53  0.56]  -RECIPE -0.75[-1.28 -0.21]
+   RAW17+SPEC17G  65.30 wAUC 0.773 pooled 0.736 ansAUC 0.584 fl/err 0.55 rho_k 0.158  -AUTO+GAP -0.62[-1.12 -0.17]  -RECIPE -1.38[-1.81 -0.97]
+{"Z1": 0, "Z2": 0, "met": {"Z1": false, "Z2": false}}
+16s
