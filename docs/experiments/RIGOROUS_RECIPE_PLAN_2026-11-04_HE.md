@@ -3,8 +3,8 @@
 | stage | status |
 |---|---|
 | 0 setup + parity | done |
-| 1 representation | done, awaiting decision |
-| 2 one posterior | pending |
+| 1 representation | done: R1 chosen |
+| 2 one posterior | done, negative; awaiting decision |
 | 3 Markov | pending |
 | 4 decision rule | pending |
 

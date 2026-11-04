@@ -1,3 +1,8 @@
+## 2026-11-04: rigorous recipe, stage 2 done (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Stage 2 (Step 496): results/rigorous_recipe_v1/stage2_posterior/SUMMARY_HE.md. All one-posterior models (within-group SML votes, continuous EM with/without common factor and answer prior) lose to R1; the better-fitting latent class is not the error class. R1 remains the carry.
+- Tags: rigorous-stage1, rigorous-stage2. Next: Omri decides between stage 3 (Markov via lagged moments on the R1 binary path) and revisiting the count model.
+
 ## 2026-11-04: rigorous recipe, stage 1 done (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Plan: docs/experiments/RIGOROUS_RECIPE_PLAN_2026-11-04_HE.md (4 stages, judgement not gates, single PRM per cell).

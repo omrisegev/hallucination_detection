@@ -196,3 +196,17 @@ def label_truth(cell):
     pair = np.r_[False, aid[1:] == aid[:-1]] & keep & np.r_[False, keep[:-1]]
     ep, en = np.r_[False, err[:-1]][pair], err[pair]
     return dict(prevalence=float(err[keep].mean()), a=float(en[ep].mean()), b=float(en[~ep].mean()))
+
+
+def build_R1(cell):
+    """Stage-1 rung R1 (chosen by Omri 2026-11-04): [zp, raw p global std, answer-z of the global rank->normal
+    channels]; the raw PRM votes p > .5."""
+    Zr = np.column_stack([E.answer_z(cell.G16[:, j], cell.off) for j in range(16)])
+    X = np.column_stack([cell.zp, (cell.rawp - cell.rawp.mean()) / cell.rawp.std(), Zr])
+    return X, {1: cell.rawp > .5}
+
+
+def label_ece(p, err, keep, bins=10):
+    p, y = p[keep], err[keep].astype(float)
+    edges = np.quantile(p, np.linspace(0, 1, bins + 1)); idx = np.clip(np.searchsorted(edges, p, 'right') - 1, 0, bins - 1)
+    return float(sum(abs(p[idx == b].mean() - y[idx == b].mean()) * (idx == b).mean() for b in range(bins) if (idx == b).any()))
