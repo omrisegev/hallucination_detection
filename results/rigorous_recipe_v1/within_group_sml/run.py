@@ -1,4 +1,4 @@
-"""Within-group rule: equal weights (C4) vs SML (C5), with the SAME rule on the ranking side and the count side.
+"""Within-group rule (C6 added 2026-11-04 at Omri's request: first-eigenvector weights, min 0): equal weights (C4) vs SML (C5), with the SAME rule on the ranking side and the count side.
 
 Common to both (one cell, label-free): L-SML on the inputs -> partition g and orientation (sign of corr with s);
 binary votes (GAP, PRM p>.5); cross-group spectral fit (Jaffe 2015) on the group votes -> psi_k, eta_k, pi;
@@ -21,6 +21,7 @@ from scipy.stats import spearmanr
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import rr_common as C  # noqa: E402
+from spectral_utils.binary_view_estimation import rank_one_offdiag  # noqa: E402
 E, S8, M, SC, K, S1 = C.E, C.S8, C.M, C.SC, C.K, C.S1
 
 
@@ -59,6 +60,13 @@ def method(c, X, ab, rule):
             pk = float(np.clip(sp['prevalence'], .01, .99))
             vote = np.where(SC.posterior(Vk, sp['psi'], sp['eta'], pk) > .5, 1., -1.)
             xs = Xk @ w; info[int(k)] = dict(size=len(idx), w=np.round(w, 3).tolist(), prev=pk)
+        elif rule == 'EIG' and len(idx) >= 3:
+            # the ONLY change vs EQ: weight members by the first eigenvector u of the group's vote covariance
+            # (off-diagonal rank-one fit, Parisi 2014); same u on both sides; no bias term (threshold 0 as in majority)
+            u = rank_one_offdiag(np.cov(Vk.T), anchor=0); u = u / u.mean()
+            vote = np.where(Vk @ u > 0, 1., -1.); xs = Xk @ u
+            info[int(k)] = dict(size=len(idx), u_over_mean=np.round(u, 3).tolist(),
+                                cos_to_equal=float(u.sum() / np.sqrt(len(u) * (u @ u))))
         else:
             vote = np.where(Vk.mean(1) > 0, 1., -1.); xs = Xk.mean(1); info[int(k)] = dict(size=len(idx), rule='equal')
         VG.append(vote); XG.append((xs - xs.mean()) / xs.std())
@@ -83,7 +91,7 @@ def run(bench, prm, rep):
     s_auto, _ = S8.auto(E.channels(c, 'N16'), E.answer_z(c.arms[K.prm_arm(c)], off))
     S1.gate(f'{bench} {prm} AUTO', S8.point(c, S8.stats(c, s_auto, ans_eval))['gap_prmscore'], S1.S8_REF[(bench, prm)]['gap_prmscore'])
     F = {'AUTO+GAP': S8.gap_flags(c, s_auto)}; score = {'AUTO+GAP': s_auto}; diag = {}
-    for rule, name in (('EQ', 'C4'), ('SML', 'C5')):
+    for rule, name in (('EQ', 'C4'), ('SML', 'C5'), ('EIG', 'C6')):
         r = method(c, X, ab, rule)
         F[name], score[name] = r['F1'], r['rank']; F[name + '_0'], score[name + '_0'] = r['F0'], r['rank']
         diag[name] = {k: r[k] for k in ('prev', 'groups', 'K', 'cross_w')}
@@ -101,7 +109,7 @@ def run(bench, prm, rep):
         kf = np.add.reduceat((f & keep).astype(int), off[:-1])
         out[a] = dict(**S8.point(c, stt[a]), flags_over_errors=float(kf[ka].sum() / tk[ka].sum()),
                       label_rho_k=float(spearmanr(kf[ka], tk[ka]).statistic), zero_flag_answers=float((kf[ka] == 0).mean()))
-    for a, b in (('C4', 'lsml_rank'), ('C5', 'lsml_rank'), ('C5', 'C4'), ('C4_0', 'C4'), ('C5_0', 'C5'), ('C4', 'AUTO+GAP'), ('C5', 'AUTO+GAP')):
+    for a, b in (('C6_0', 'C4_0'), ('C6_0', 'lsml_rank'), ('C4_0', 'lsml_rank'), ('C6_0', 'AUTO+GAP'), ('C4', 'lsml_rank'), ('C5', 'lsml_rank'), ('C5', 'C4'), ('C4_0', 'C4'), ('C5_0', 'C5'), ('C4', 'AUTO+GAP'), ('C5', 'AUTO+GAP')):
         out[a][f'minus_{b}'] = S8.boot(c, stt[a], stt[b], Wa)['official']
     out['_diag'] = diag
     out['_label'] = dict(true_prev=float(err[keep].mean()), clean_answers=float((tk[ka] == 0).mean()))
@@ -125,8 +133,8 @@ def main():
                 continue
             print(f"   {a:9s} {o['gap_prmscore']:.2f} wAUC {o['within_auc']:.3f} fl/err {o['flags_over_errors']:.2f} rho_k {o['label_rho_k']:.3f} zero {o['zero_flag_answers']:.2f}"
                   + ''.join(f"  -{k[6:]} {o[k]['delta']:+.2f}{np.round(o[k]['ci'], 2)}" for k in o if k.startswith('minus_')), flush=True)
-        for nm in ('C5',):
-            print('   C5 groups', r['_diag'][nm]['groups'], flush=True)
+        for nm in ('C5', 'C6'):
+            print(f'   {nm} groups', r['_diag'][nm]['groups'], flush=True)
     if len(sys.argv) == 1:
         (HERE / 'RESULTS.json').write_text(json.dumps(res, indent=1, default=float))
 

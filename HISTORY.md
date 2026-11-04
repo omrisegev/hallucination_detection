@@ -25173,3 +25173,11 @@ the open lever is a more robust transition estimate. Development evidence.
 **Result**: C4 minus L-SML ranking: PRMBench R1 +0.19/+0.48/+0.47/+0.96 (Qwen-7B/72B/PURE/RLHFlow); Socratic +3.56/-0.01/+1.84/+0.88. C5 minus C4: PRMBench -1.60/-1.50/-0.11/-0.85; Socratic -1.79/+0.29/+0.27/+0.23. C5 overcounts (flags/errors 1.40-1.59 on PRMBench; 2.07 on RLHFlow R0) because within-group prevalences are .19-.46 and near-duplicate members violate conditional independence given alpha_k; it allocates counts across answers better (rho_k up in 7/8 cells). The k >= 1 floor barely matters: only 2.8% (PRMBench) and 0.2% (Socratic) of answers are clean on the scored steps. Socratic context: C4 beats PRM+GAP on Qwen-7B and RLHFlow, not on Qwen-72B/PURE. Tagged rigorous-within-sml; Omri to choose C4 vs C5.
 
 ---
+
+### Step 499 [rigorous recipe, eigenvector weights in the group] — First-eigenvector weights inside the group (C6, min k = 0): weights are ~equal in real groups; the vote changes only at even-group ties and in one uncorrelated leftover group (2026-11-04)
+
+**What**: Omri: the within-group combination should be weighted by the first eigenvector of the group's covariance, nothing else; and the minimum count should be 0. C6 in `results/rigorous_recipe_v1/within_group_sml/run.py`: u = rank-one off-diagonal fit of the members' vote covariance; group vote sign(sum u_i v_i), ranking sum u_i x_i, same u; k = round(sum posterior). Diagnostic `tie_diag.py`.
+
+**Result**: C6 minus C4 (both min 0): PRMBench R1 -0.76/-0.96/-0.03/-0.26; R0 -0.29/-0.36/-0.06/-3.29; Socratic -0.98/+0.39/-0.11/-4.32 (Socratic RLHFlow: 33% of answers get no flag). Cause: in genuine groups u is almost equal (cosine to uniform .95-1.00); votes change only (a) at majority ties in 4- and 6-member groups (100% of changed steps were ties), and (b) in one leftover group of weak change channels per cell (vote correlations -.26 to .48, no rank-one structure), where u takes mixed signs and the group's yes-rate jumps from .05-.08 to .24-.32. The earlier C5 differed from C4 in three ways (log-odds weights, MAP bias from within-group prevalence, full within-group fit), the bias being what overcounted. Min 0 vs 1 in C4 costs 0 to -0.18 on PRMBench and up to -0.82 on Socratic RLHFlow. Tagged rigorous-eig-within.
+
+---
