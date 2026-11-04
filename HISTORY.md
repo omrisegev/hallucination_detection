@@ -25157,3 +25157,11 @@ the open lever is a more robust transition estimate. Development evidence.
 **Result**: PRMScore minus R1 (Qwen-7B/72B/PURE/RLHFlow): V -1.21/-1.37/-0.29/-0.05; M0_s -1.07/-1.30/-8.24/-12.69; M1_s -1.85/-1.40/-1.08/-5.74; M2_s ~ M1_s; posterior ranking (_p) -3.5 to -5.0, RLHFlow -20.6. BIC prefers M2 > M1 > M0 in all 4 cells, yet the M1/M2 posterior correlates only .35-.50 with the L-SML score and has pooled label AUC .75 (RLHFlow .46): the better-fitting latent class is not the error class. Prevalence (truth .158): R1 .115-.168, V .18-.22, M0 .12-.48, M1/M2 .09-.30, TENSOR .38-.45. Conclusion: under these inputs no tested latent-class model identifies the error class; R1's binary count path stays best but rests on empirical, not model-based, justification. Socratic not run. Committed and tagged rigorous-stage2; awaiting Omri's decision.
 
 ---
+
+### Step 497 [rigorous recipe, C4 frozen] — One estimator for fusion and count (C4) beats R1 on the two cells it was not chosen on (+0.48, +0.47) (2026-11-04)
+
+**What**: After the three-agent review of stages 1-2 (`results/rigorous_recipe_v1/review_after_stage2/`: L-SML 2016 has no EM, its cross stage is spectral and Eq. 19 gives one posterior; most audit issues unresolved), Omri asked to run the review's consistent design C4 frozen. C4: same L-SML groups, same unweighted within-group rule, same spectral cross-stage fit on the group votes; ranking = sum_k w_k * continuous group mean with w_k = (logit psi_k + logit eta_k)/2 from that fit, count = that fit's posterior. Script copied unchanged (`results/rigorous_recipe_v1/c4_frozen/`, sha in PROTOCOL.md); C4 had been chosen on Qwen-7B and RLHFlow.
+
+**Result**: C4 minus R1 PRMScore: new cells Qwen-72B +0.48 [.28, .67], PURE +0.47 [.30, .64]; selection cells Qwen-7B +0.19 [-.03, .40], RLHFlow +0.96 [.73, 1.18]. Count unchanged; the gain is in ranking (within-AUC +.003/+.008). C4 vs the sent recipe R0: +0.46/+0.88/+0.36/+1.04; vs AUTO+GAP +1.9/+2.7/+0.9/+1.8. Caveats: same answers/labels across PRMs; L-SML now supplies only the partition and orientation; spectral vs equal cross weights not yet isolated; GAP votes, answer-z, AND tie and threshold dependence unchanged. PRMBench only. Tagged rigorous-c4.
+
+---

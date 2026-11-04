@@ -1,3 +1,8 @@
+## 2026-11-04: C4 frozen run (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 497: results/rigorous_recipe_v1/c4_frozen/SUMMARY_HE.md. C4 (one estimator for fusion and count) beats R1 on the two unseen cells (+0.48, +0.47; CI > 0). Tags: rigorous-stage1, rigorous-stage2, rigorous-review2, rigorous-c4.
+- Next candidates: equal vs spectral cross weights inside C4; Socratic; then the open rigor items (AND tie, GAP votes, Markov).
+
 ## 2026-11-04: rigorous recipe, stage 2 done (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Stage 2 (Step 496): results/rigorous_recipe_v1/stage2_posterior/SUMMARY_HE.md. All one-posterior models (within-group SML votes, continuous EM with/without common factor and answer prior) lose to R1; the better-fitting latent class is not the error class. R1 remains the carry.
