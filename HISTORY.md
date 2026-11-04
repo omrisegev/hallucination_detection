@@ -25197,3 +25197,11 @@ the open lever is a more robust transition estimate. Development evidence.
 **Result**: C9 minus C4: PRMBench R1 -0.49/-0.37/-0.03/-0.44; R0 -0.03/+0.01/-0.06/-0.82; Socratic +0.25/+0.39/-0.11/-9.36. C9 minus C6: R1 +0.26/+0.60/0/-0.17; R0 +0.25/+0.38/0/+2.48; Socratic +1.23/0/0/-5.04. Socratic RLHFlow drops two groups, one on an entry of -0.011 (a fragile test), and overcounts (flags/errors 1.97). C4 remains best overall. Tagged rigorous-drop-nonrank1.
 
 ---
+
+### Step 502 [rigorous recipe, orientation from the group fit] — C10: members take their sign from the group's own rank-one fit; 8 of 10 "non-rank-one" groups were sign errors; mixed on PRMBench, gains on Socratic (2026-11-04)
+
+**What**: After an independent review (rigor first, Omri's choice) argued the failing groups of C6-C9 were an orientation artifact of the circular rule sign(corr(x_j, s)), C10 changes ONE thing vs C4 with min k = 0 (C4_0): in groups of >= 3, each member's sign comes from the off-diagonal rank-one fit u of the group's continuous oriented members (global sign: PRM anchor if present, else fewest flips); flipped members get a recomputed GAP vote. Everything else is C4_0 code; parity with flipping off asserted bit for bit in 12/12 runs. `results/rigorous_recipe_v1/orientation_c10/`.
+
+**Result**: C10_0 minus C4_0: PRMBench R1 -0.30/+0.21/0/-0.35; R0 -0.03/+0.15/0/-0.23; Socratic +1.18/0/0/+0.42 (CIs in SUMMARY_HE.md). Label-free: failing groups (vote eigenvector entry <= 0) 10 -> 2; continuous rank-one residuals .000-.098 in all groups; in 6/8 cells with a flip C10 undoes exactly the channels C4's s-rule flipped. The 2 remaining failures have all-positive continuous u, so they come from the GAP vote layer. On PRMBench the corrected change group's cross weight collapses (e.g. 1.106 -> 0.265); cross-group rank-one residual rises in every changed cell (Socratic Qwen-7B .054 -> .263). Socratic Qwen-7B count becomes nearly exact (flags/errors .76 -> .99, prevalence .349 vs true .343). Reviewer correction: Socratic Qwen-7B's 0.167 cross weight is group 0, not the PRM pair (1.579 -> 3.532). Tagged rigorous-orient-c10.
+
+---

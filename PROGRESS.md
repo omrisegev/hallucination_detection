@@ -1,3 +1,9 @@
+## 2026-11-04: C10, member orientation from the group's own fit (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 502: results/rigorous_recipe_v1/orientation_c10/SUMMARY_HE.md. One change vs C4 (min k = 0): signs inside groups of >= 3 from the group's continuous rank-one fit instead of corr with s. Failing groups 10 -> 2 (the rest are GAP-vote-layer failures). PRMScore C10 - C4: PRMBench R1 -0.30/+0.21/0/-0.35, Socratic +1.18/0/0/+0.42. Tag rigorous-orient-c10.
+- Review that motivated it (rigor first): orientation by corr with s is circular; GAP per-answer quota violates the latent-class scale; bootstrap CIs omit fit variance; Socratic is now development data.
+- Decision pending (Omri): adopt C10 (more principled, mixed PRMBench) or keep C4; then the cross-group layer (residual rises after C10), equal vs spectral cross weights, and the GAP / answer-level prevalence model.
+
 ## 2026-11-04: within-group rule, eigenvector variants C6-C9 (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 499: C6 (first-eigenvector weights inside groups of >=3, same u for vote and ranking, threshold 0) loses to C4; min k = 0 now in all arms. Tag rigorous-eig-within.
