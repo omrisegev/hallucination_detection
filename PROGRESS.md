@@ -1,3 +1,8 @@
+## 2026-11-04: C12, global-threshold votes instead of GAP (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 503: results/rigorous_recipe_v1/global_votes_c12/SUMMARY_HE.md and NEGATIVE_RESULT.md. Pre-declared rule (commit 03d06736) finds no flat threshold region in 19/20 curves: the prevalence estimate follows the vote rate. Answer-level rate: not identifiable on per-answer z (rho < 0 everywhere), and it worsens the count on global values. C10 stays the carry. Tag rigorous-global-votes-c12.
+- Open (Omri): the next attempt at the vote layer needs a rule whose class size is not set by a threshold (per-channel 1-D two-component split, a continuous step-level factor in the vote model, or separating a non-error answer effect from the answer error rate); or accept GAP as a declared empirical component and model its quota.
+
 ## 2026-11-04: C10, member orientation from the group's own fit (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 502: results/rigorous_recipe_v1/orientation_c10/SUMMARY_HE.md. One change vs C4 (min k = 0): signs inside groups of >= 3 from the group's continuous rank-one fit instead of corr with s. Failing groups 10 -> 2 (the rest are GAP-vote-layer failures). PRMScore C10 - C4: PRMBench R1 -0.30/+0.21/0/-0.35, Socratic +1.18/0/0/+0.42. Tag rigorous-orient-c10.

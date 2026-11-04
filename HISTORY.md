@@ -25207,3 +25207,13 @@ the open lever is a more robust transition estimate. Development evidence.
 **Decision**: Omri adopted C10 as the carry, replacing C4 (2026-11-04). Tagged rigorous-c10-adopted.
 
 ---
+
+### Step 503 [rigorous recipe, global-threshold votes] — Replacing GAP with one global threshold per channel fails the pre-declared test: the prevalence estimate follows the threshold in 19 of 20 curves; an answer-level count is not identifiable on per-answer z and hurts on global values (2026-11-04)
+
+**What**: Omri chose the GAP quota as the next point to attack. On top of C10 (min k = 0): A1 votes by one per-cell quantile threshold on the same C10-oriented values; A2 adds an answer-level error rate (pi_a ~ Beta, kappa from cross-step vs within-step vote covariance at lag >= 3, exact Beta-Binomial expected count); A3 votes on global (not per-answer z) telemetry values, PRMBench only. Ranking stays continuous; only w_k change. The threshold rule (flat run of >= 3 grid points within .03, else stop) was committed before the run (03d06736). Correction recorded in PROTOCOL.md: answer heterogeneity does not bias the pooled spectral prevalence (simulation PASS), so pi_a cannot flatten the threshold curve. `results/rigorous_recipe_v1/global_votes_c12/`.
+
+**Result**: The estimated error rate tracks the vote rate 1-q in 19/20 curves (PRMBench Qwen-7B R1 .397 at q=.5 to .114 at q=.9, true .158); no threshold chosen except Socratic RLHFlow (q=.75, A1 - C10 +0.31 [-0.11, 0.73]). Between-answer share rho < 0 in all 12 per-answer-z curves (-0.29 to -0.05), so A2 = A1; on global values rho > 0 but the Beta-Binomial count worsens mean |k - true| by +0.03 to +0.33 in all 8 curves. Labelled diagnostic, best q in hindsight: A1 - C10 PRMBench R1 -3.33/-3.12/-2.98/-3.04, A3flat -2.83/-1.36/-1.10/-2.27, Socratic -1.46/+1.36/+0.11/+1.19. C10 stays. Tagged rigorous-global-votes-c12.
+
+Negative result recorded: results/rigorous_recipe_v1/global_votes_c12/NEGATIVE_RESULT.md
+
+---
