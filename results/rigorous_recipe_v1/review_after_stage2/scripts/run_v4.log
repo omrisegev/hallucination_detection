@@ -1,0 +1,26 @@
+qwen_prm_7b 10s true_prev(label) 0.158 {'A_dsem_prev': 0.18863614849869145, 'B_logit_ab': [2.0890879599758905, -2.630320666106971], 'A_full': {0: {'size': 5, 'prev': 0.21337882171525824}, 1: {'size': 2, 'rule': 'deterministic mean>0'}, 2: {'size': 5, 'prev': 0.2971885865805026}, 3: {'size': 3, 'prev': 0.18936093913731045}, 4: {'size': 3, 'prev': 0.200766887069391}, 'cross_prev': 0.21463722972547228}, 'C': {'prev': 0.20963253498230122, 'w': [1.8332399290665158, 1.5358311075201643, 0.1319810415103183, 1.1050262791092111, 0.9710550899478488], 'w_R1votes': [2.266179110959312, 1.5300978870946205, 1.1058213954130678, 0.9216245950179334, 1.1991755059870102], 'lsml_cross_w': [0.631832901841205, 0.4752884483851485, 0.10866733412977668, 0.4291126555428398, 0.4230151466894064]}, 'label_free': {'spectral_prev': 0.16802401476186668, 'mean_P': 0.16980793246200357, 'K': 5, 'n_patterns': 32}}
+  R1         PRMScore 71.61 wAUC 0.839 fl/err 1.10 estprev 0.175 rho_k 0.148 kMAE 1.10
+  s+GAP      PRMScore 70.86 wAUC 0.839 fl/err 1.15 estprev NA rho_k 0.139 kMAE 1.39 dR1 -0.75 [-1.14 -0.37]
+  A_pure     PRMScore 70.28 wAUC 0.793 fl/err 1.10 estprev 0.175 rho_k 0.148 kMAE 1.10 dR1 -1.33 [-1.64 -1.01]
+  A_tb       PRMScore 70.26 wAUC 0.820 fl/err 1.10 estprev 0.175 rho_k 0.148 kMAE 1.10 dR1 -1.34 [-1.64 -1.04]
+  A_dsem_tb  PRMScore 70.03 wAUC 0.820 fl/err 1.22 estprev 0.193 rho_k 0.163 kMAE 1.17 dR1 -1.57 [-1.88 -1.26]
+  B_iso      PRMScore 68.59 wAUC 0.839 fl/err 1.10 estprev 0.173 rho_k 0.108 kMAE 1.21 dR1 -3.02 [-3.39 -2.61]
+  B_logit    PRMScore 68.56 wAUC 0.839 fl/err 1.10 estprev 0.173 rho_k 0.108 kMAE 1.21 dR1 -3.05 [-3.44 -2.63]
+  A_full     PRMScore 68.90 wAUC 0.806 fl/err 1.49 estprev 0.236 rho_k 0.228 kMAE 1.46 dR1 -2.70 [-3.03 -2.38]
+  C1         PRMScore 70.63 wAUC 0.839 fl/err 1.34 estprev 0.213 rho_k 0.147 kMAE 1.33 dR1 -0.98 [-1.26 -0.69]
+  C2         PRMScore 70.82 wAUC 0.844 fl/err 1.34 estprev 0.213 rho_k 0.147 kMAE 1.33 dR1 -0.78 [-1.1  -0.48]
+  C3_R1votes PRMScore 71.46 wAUC 0.837 fl/err 1.10 estprev 0.175 rho_k 0.148 kMAE 1.10 dR1 -0.15 [-0.33  0.03]
+  C4_eqwithin PRMScore 71.79 wAUC 0.843 fl/err 1.10 estprev 0.175 rho_k 0.148 kMAE 1.10 dR1 +0.19 [-0.03  0.4 ]
+rlhflow_prm 10s true_prev(label) 0.158 {'A_dsem_prev': 0.1363974323921233, 'B_logit_ab': [1.5219366909801755, -2.791718549290833], 'A_full': {0: {'size': 6, 'prev': 0.20010150337500732}, 1: {'size': 3, 'prev': 0.18471145994568305}, 2: {'size': 4, 'prev': 0.6469499192393537}, 3: {'size': 2, 'rule': 'deterministic mean>0'}, 4: {'size': 3, 'prev': 0.19372142159167915}, 'cross_prev': 0.18183604162721012}, 'C': {'prev': 0.2252059328814846, 'w': [1.6195714827353553, 0.9199211180674434, 0.1792578496637185, 1.1130217010640546, 0.673678342893242], 'w_R1votes': [1.9024668175360206, 1.1576416839406876, 0.9798962001274938, 0.8523914580820655, 0.765773709217631], 'lsml_cross_w': [0.6408371977966533, 0.46852703710435073, 0.17542246406515288, 0.468426507623684, 0.34585208901948244]}, 'label_free': {'spectral_prev': 0.11492889548091262, 'mean_P': 0.1155157834868385, 'K': 5, 'n_patterns': 32}}
+  R1         PRMScore 66.77 wAUC 0.779 fl/err 0.76 estprev 0.119 rho_k 0.069 kMAE 1.04
+  s+GAP      PRMScore 66.49 wAUC 0.779 fl/err 1.14 estprev NA rho_k 0.064 kMAE 1.49 dR1 -0.28 [-0.7   0.13]
+  A_pure     PRMScore 64.66 wAUC 0.726 fl/err 0.76 estprev 0.119 rho_k 0.069 kMAE 1.04 dR1 -2.11 [-2.48 -1.74]
+  A_tb       PRMScore 65.16 wAUC 0.752 fl/err 0.76 estprev 0.119 rho_k 0.069 kMAE 1.04 dR1 -1.61 [-1.96 -1.26]
+  A_dsem_tb  PRMScore 64.67 wAUC 0.750 fl/err 0.88 estprev 0.139 rho_k 0.068 kMAE 1.03 dR1 -2.10 [-2.49 -1.7 ]
+  B_iso      PRMScore 64.01 wAUC 0.779 fl/err 0.77 estprev 0.116 rho_k 0.078 kMAE 1.17 dR1 -2.76 [-3.14 -2.37]
+  B_logit    PRMScore 64.01 wAUC 0.779 fl/err 0.77 estprev 0.116 rho_k 0.083 kMAE 1.17 dR1 -2.76 [-3.14 -2.37]
+  A_full     PRMScore 64.93 wAUC 0.744 fl/err 1.27 estprev 0.201 rho_k 0.155 kMAE 1.21 dR1 -1.84 [-2.25 -1.45]
+  C1         PRMScore 65.75 wAUC 0.779 fl/err 1.44 estprev 0.227 rho_k 0.140 kMAE 1.45 dR1 -1.02 [-1.4  -0.63]
+  C2         PRMScore 65.54 wAUC 0.778 fl/err 1.44 estprev 0.227 rho_k 0.140 kMAE 1.45 dR1 -1.23 [-1.64 -0.82]
+  C3_R1votes PRMScore 66.50 wAUC 0.773 fl/err 0.76 estprev 0.119 rho_k 0.069 kMAE 1.04 dR1 -0.27 [-0.47 -0.07]
+  C4_eqwithin PRMScore 67.73 wAUC 0.787 fl/err 0.76 estprev 0.119 rho_k 0.069 kMAE 1.04 dR1 +0.96 [0.73 1.18]
