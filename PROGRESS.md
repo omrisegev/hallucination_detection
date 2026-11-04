@@ -1,3 +1,10 @@
+## 2026-11-04: within-group rule, eigenvector variants C6-C9 (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 499: C6 (first-eigenvector weights inside groups of >=3, same u for vote and ranking, threshold 0) loses to C4; min k = 0 now in all arms. Tag rigorous-eig-within.
+- Step 500: C7 (split groups with a non-positive eigenvector entry into singletons) and C8 (clip negative weights) fail; the violation moves to the cross-group layer (PRMBench RLHFlow R1 C7 -15.47). Tag rigorous-split-singletons.
+- Step 501: C9 (drop such groups, never the PRM's group) repairs most of C6's loss but does not beat C4 (PRMBench R1 -0.49/-0.37/-0.03/-0.44; Socratic RLHFlow -9.36, overcounts). Tag rigorous-drop-nonrank1.
+- Decision pending (Omri): lock C4, or first run C4+drop, a robust rank-1 test, shrinking u toward equal, and a separate Socratic RLHFlow cross-group check. Handoff: docs/HANDOFF_RIGOROUS_RECIPE_2026-11-04.md. Results: results/rigorous_recipe_v1/within_group_sml/SUMMARY_HE.md.
+
 ## 2026-11-04: within-group rule and Socratic check (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 498: results/rigorous_recipe_v1/within_group_sml/SUMMARY_HE.md. C4 holds on Socratic (+3.56/-0.01/+1.84/+0.88 over the recipe). Within-group SML (C5) is more faithful to Jaffe 2016 but overcounts; -1.6 to -0.1 on PRMBench, mixed on Socratic. k >= 1 floor is immaterial here.

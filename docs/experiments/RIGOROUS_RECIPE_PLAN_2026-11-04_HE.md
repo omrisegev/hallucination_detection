@@ -5,6 +5,7 @@
 | 0 setup + parity | done |
 | 1 representation | done: R1 chosen |
 | 2 one posterior | done, negative; awaiting decision |
+| 2b consistent estimator C4 + within-group rule (C5-C9) | done: C4 leads; lock vs C9 line pending |
 | 3 Markov | pending |
 | 4 decision rule | pending |
 
