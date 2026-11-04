@@ -25165,3 +25165,11 @@ the open lever is a more robust transition estimate. Development evidence.
 **Result**: C4 minus R1 PRMScore: new cells Qwen-72B +0.48 [.28, .67], PURE +0.47 [.30, .64]; selection cells Qwen-7B +0.19 [-.03, .40], RLHFlow +0.96 [.73, 1.18]. Count unchanged; the gain is in ranking (within-AUC +.003/+.008). C4 vs the sent recipe R0: +0.46/+0.88/+0.36/+1.04; vs AUTO+GAP +1.9/+2.7/+0.9/+1.8. Caveats: same answers/labels across PRMs; L-SML now supplies only the partition and orientation; spectral vs equal cross weights not yet isolated; GAP votes, answer-z, AND tie and threshold dependence unchanged. PRMBench only. Tagged rigorous-c4.
 
 ---
+
+### Step 498 [rigorous recipe, within-group rule + Socratic] — Equal weights in the group (C4) vs within-group SML (C5), same rule on both sides; C4 holds on Socratic (2026-11-04)
+
+**What**: Omri asked why the group uses a mean/majority and not SML, why k >= 1, and for a Socratic check against overfitting. `results/rigorous_recipe_v1/within_group_sml/`: C4 (frozen: majority vote for the count, plain mean for the ranking) vs C5 (the group's own spectral fit -> member log-odds weights; MAP group vote and weighted ranking; groups <= 2 equal, unidentifiable), each also without the k >= 1 floor. PRMBench in R1 and R0; Socratic in R0 only (raw channels not available; R0's L-SML ranking arm = the locked recipe).
+
+**Result**: C4 minus L-SML ranking: PRMBench R1 +0.19/+0.48/+0.47/+0.96 (Qwen-7B/72B/PURE/RLHFlow); Socratic +3.56/-0.01/+1.84/+0.88. C5 minus C4: PRMBench -1.60/-1.50/-0.11/-0.85; Socratic -1.79/+0.29/+0.27/+0.23. C5 overcounts (flags/errors 1.40-1.59 on PRMBench; 2.07 on RLHFlow R0) because within-group prevalences are .19-.46 and near-duplicate members violate conditional independence given alpha_k; it allocates counts across answers better (rho_k up in 7/8 cells). The k >= 1 floor barely matters: only 2.8% (PRMBench) and 0.2% (Socratic) of answers are clean on the scored steps. Socratic context: C4 beats PRM+GAP on Qwen-7B and RLHFlow, not on Qwen-72B/PURE. Tagged rigorous-within-sml; Omri to choose C4 vs C5.
+
+---

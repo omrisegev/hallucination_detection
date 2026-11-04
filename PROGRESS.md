@@ -1,3 +1,8 @@
+## 2026-11-04: within-group rule and Socratic check (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 498: results/rigorous_recipe_v1/within_group_sml/SUMMARY_HE.md. C4 holds on Socratic (+3.56/-0.01/+1.84/+0.88 over the recipe). Within-group SML (C5) is more faithful to Jaffe 2016 but overcounts; -1.6 to -0.1 on PRMBench, mixed on Socratic. k >= 1 floor is immaterial here.
+- Decision pending: C4 (equal weights) vs C5 (within-group SML).
+
 ## 2026-11-04: C4 frozen run (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 497: results/rigorous_recipe_v1/c4_frozen/SUMMARY_HE.md. C4 (one estimator for fusion and count) beats R1 on the two unseen cells (+0.48, +0.47; CI > 0). Tags: rigorous-stage1, rigorous-stage2, rigorous-review2, rigorous-c4.
