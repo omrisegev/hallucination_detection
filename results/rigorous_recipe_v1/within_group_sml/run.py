@@ -55,11 +55,14 @@ def method(c, X, ab, rule):
     VG, XG, info = [], [], {}
     for k in groups:
         idx = np.flatnonzero(g == k); Vk, Xk = V[:, idx], Xo[:, idx]
-        if rule in ('SPLIT', 'CLIP') and len(idx) >= 3:
+        if rule in ('SPLIT', 'CLIP', 'DROP') and len(idx) >= 3:
             # Jaffe 2016 model: members cond. independent given alpha_k, all oriented better than random
             # => first eigenvector u has all entries > 0. SPLIT: a group violating this has no common alpha_k,
             # so each member becomes its own singleton group. CLIP (control): keep group, set u_i<0 to 0.
             u = rank_one_offdiag(np.cov(Vk.T), anchor=0)
+            if rule == 'DROP' and u.min() <= 0 and 0 not in idx:
+                # C9: a group with no rank-one structure is excluded from the cross-group fit and the ranking
+                info[int(k)] = dict(size=len(idx), dropped=True, u=np.round(u, 3).tolist()); continue
             if rule == 'SPLIT' and u.min() <= 0:
                 info[int(k)] = dict(size=len(idx), split=True, u=np.round(u, 3).tolist())
                 for j, col in enumerate(idx):
@@ -108,7 +111,7 @@ def run(bench, prm, rep):
     s_auto, _ = S8.auto(E.channels(c, 'N16'), E.answer_z(c.arms[K.prm_arm(c)], off))
     S1.gate(f'{bench} {prm} AUTO', S8.point(c, S8.stats(c, s_auto, ans_eval))['gap_prmscore'], S1.S8_REF[(bench, prm)]['gap_prmscore'])
     F = {'AUTO+GAP': S8.gap_flags(c, s_auto)}; score = {'AUTO+GAP': s_auto}; diag = {}
-    for rule, name in (('EQ', 'C4'), ('SML', 'C5'), ('EIG', 'C6'), ('SPLIT', 'C7'), ('CLIP', 'C8')):
+    for rule, name in (('EQ', 'C4'), ('SML', 'C5'), ('EIG', 'C6'), ('SPLIT', 'C7'), ('CLIP', 'C8'), ('DROP', 'C9')):
         r = method(c, X, ab, rule)
         F[name], score[name] = r['F1'], r['rank']; F[name + '_0'], score[name + '_0'] = r['F0'], r['rank']
         diag[name] = {k: r[k] for k in ('prev', 'groups', 'K', 'cross_w')}
@@ -126,7 +129,7 @@ def run(bench, prm, rep):
         kf = np.add.reduceat((f & keep).astype(int), off[:-1])
         out[a] = dict(**S8.point(c, stt[a]), flags_over_errors=float(kf[ka].sum() / tk[ka].sum()),
                       label_rho_k=float(spearmanr(kf[ka], tk[ka]).statistic), zero_flag_answers=float((kf[ka] == 0).mean()))
-    for a, b in (('C7_0', 'C4_0'), ('C8_0', 'C4_0'), ('C7_0', 'C6_0'), ('C7_0', 'lsml_rank'), ('C7_0', 'AUTO+GAP'), ('C6_0', 'C4_0'), ('C6_0', 'lsml_rank'), ('C4_0', 'lsml_rank'), ('C6_0', 'AUTO+GAP'), ('C4', 'lsml_rank'), ('C5', 'lsml_rank'), ('C5', 'C4'), ('C4_0', 'C4'), ('C5_0', 'C5'), ('C4', 'AUTO+GAP'), ('C5', 'AUTO+GAP')):
+    for a, b in (('C9_0', 'C4_0'), ('C9_0', 'C6_0'), ('C9_0', 'lsml_rank'), ('C9_0', 'AUTO+GAP'), ('C7_0', 'C4_0'), ('C8_0', 'C4_0'), ('C7_0', 'C6_0'), ('C7_0', 'lsml_rank'), ('C7_0', 'AUTO+GAP'), ('C6_0', 'C4_0'), ('C6_0', 'lsml_rank'), ('C4_0', 'lsml_rank'), ('C6_0', 'AUTO+GAP'), ('C4', 'lsml_rank'), ('C5', 'lsml_rank'), ('C5', 'C4'), ('C4_0', 'C4'), ('C5_0', 'C5'), ('C4', 'AUTO+GAP'), ('C5', 'AUTO+GAP')):
         out[a][f'minus_{b}'] = S8.boot(c, stt[a], stt[b], Wa)['official']
     out['_diag'] = diag
     out['_label'] = dict(true_prev=float(err[keep].mean()), clean_answers=float((tk[ka] == 0).mean()))
@@ -150,7 +153,7 @@ def main():
                 continue
             print(f"   {a:9s} {o['gap_prmscore']:.2f} wAUC {o['within_auc']:.3f} fl/err {o['flags_over_errors']:.2f} rho_k {o['label_rho_k']:.3f} zero {o['zero_flag_answers']:.2f}"
                   + ''.join(f"  -{k[6:]} {o[k]['delta']:+.2f}{np.round(o[k]['ci'], 2)}" for k in o if k.startswith('minus_')), flush=True)
-        for nm in ('C7',):
+        for nm in ('C9',):
             print(f'   {nm} groups', r['_diag'][nm]['groups'], flush=True)
     if len(sys.argv) == 1:
         (HERE / 'RESULTS.json').write_text(json.dumps(res, indent=1, default=float))

@@ -25189,3 +25189,11 @@ the open lever is a more robust transition estimate. Development evidence.
 **Result**: C7 minus C4: PRMBench R1 -1.09/-0.95/-0.03/-15.47; R0 -0.35/-0.41/-0.06/-22.98; Socratic -0.38/+0.39/-0.11/-8.57. C8 minus C4: R1 -0.72/-0.37/-0.03/+0.01; R0 -0.18/-0.55/-0.06/-0.41; Socratic -1.44/+0.39/-0.11/-22.15. In C7, weak singletons enter the cross-group spectral fit, get negative weights, prevalence rises to .31-.62 and the PRM group's weight collapses (1.87 -> 0.06 on PRMBench RLHFlow R0). The earlier prediction was wrong. C4 remains best. Tagged rigorous-split-singletons.
 
 ---
+
+### Step 501 [rigorous recipe, drop non-rank-one groups] — Excluding groups without rank-one structure (C9) repairs most of C6's loss but does not beat C4; Socratic RLHFlow still collapses (2026-11-04)
+
+**What**: C9 in `results/rigorous_recipe_v1/within_group_sml/run.py`: groups of >= 3 whose first eigenvector has an entry <= 0 are removed from the cross-group fit and the ranking (the PRM's group is never removed); other groups use eigenvector weights, threshold 0, min k = 0.
+
+**Result**: C9 minus C4: PRMBench R1 -0.49/-0.37/-0.03/-0.44; R0 -0.03/+0.01/-0.06/-0.82; Socratic +0.25/+0.39/-0.11/-9.36. C9 minus C6: R1 +0.26/+0.60/0/-0.17; R0 +0.25/+0.38/0/+2.48; Socratic +1.23/0/0/-5.04. Socratic RLHFlow drops two groups, one on an entry of -0.011 (a fragile test), and overcounts (flags/errors 1.97). C4 remains best overall. Tagged rigorous-drop-nonrank1.
+
+---

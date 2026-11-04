@@ -1,5 +1,5 @@
 PASS prmbench qwen_prm_7b AUTO 69.865345 69.865345
-prmbench qwen_prm_7b R1 16s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.16802401476186668, 5), 'C5': (0.21463722972547228, 5), 'C6': (0.1897308065169906, 5), 'C7': (0.21596130456585177, 9), 'C8': (0.1881833896057014, 5), 'lsml_rank': (0.16802401476186668, None)}
+prmbench qwen_prm_7b R1 21s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.16802401476186668, 5), 'C5': (0.21463722972547228, 5), 'C6': (0.1897308065169906, 5), 'C7': (0.21596130456585177, 9), 'C8': (0.1881833896057014, 5), 'C9': (0.18147056231182457, 4), 'lsml_rank': (0.16802401476186668, None)}
    AUTO+GAP  69.87 wAUC 0.824 fl/err 1.13 rho_k 0.126 zero 0.00
    C4        71.79 wAUC 0.843 fl/err 1.10 rho_k 0.148 zero 0.00  -lsml_rank +0.19[-0.03  0.4 ]  -AUTO+GAP +1.93[1.5  2.35]
    C4_0      71.77 wAUC 0.843 fl/err 1.10 rho_k 0.148 zero 0.00  -lsml_rank +0.17[-0.04  0.38]  -C4 -0.02[-0.04  0.  ]
@@ -11,10 +11,12 @@ prmbench qwen_prm_7b R1 16s {'true_prev': 0.15771671204615514, 'clean_answers': 
    C7_0      70.69 wAUC 0.837 fl/err 1.41 rho_k 0.167 zero 0.00  -C4_0 -1.09[-1.37 -0.81]  -C6_0 -0.33[-0.59 -0.09]  -lsml_rank -0.92[-1.24 -0.61]  -AUTO+GAP +0.82[0.38 1.29]
    C8        71.05 wAUC 0.838 fl/err 1.23 rho_k 0.174 zero 0.00
    C8_0      71.05 wAUC 0.838 fl/err 1.23 rho_k 0.173 zero 0.00  -C4_0 -0.72[-0.96 -0.48]
+   C9        71.28 wAUC 0.842 fl/err 1.19 rho_k 0.162 zero 0.00
+   C9_0      71.28 wAUC 0.842 fl/err 1.18 rho_k 0.162 zero 0.00  -C4_0 -0.49[-0.71 -0.26]  -C6_0 +0.26[0.08 0.43]  -lsml_rank -0.32[-0.53 -0.11]  -AUTO+GAP +1.42[1.01 1.84]
    lsml_rank 71.61 wAUC 0.839 fl/err 1.10 rho_k 0.148 zero 0.00
-   C7 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.223, 0.88, 0.919, 1.067, 0.911]}, 1: {'size': 2, 'rule': 'equal'}, 2: {'size': 5, 'split': True, 'u': [0.47, -0.201, 0.597, -0.133, -0.031]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.132, 0.775, 1.093]}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.039, 0.758, 1.203]}}
+   C9 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.223, 0.88, 0.919, 1.067, 0.911]}, 1: {'size': 2, 'rule': 'equal'}, 2: {'size': 5, 'dropped': True, 'u': [0.47, -0.201, 0.597, -0.133, -0.031]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.132, 0.775, 1.093]}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.039, 0.758, 1.203]}}
 PASS prmbench qwen_prm_72b AUTO 70.176099 70.176099
-prmbench qwen_prm_72b R1 15s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.1596281242484644, 6), 'C5': (0.2213410204663796, 6), 'C6': (0.20455212057963917, 6), 'C7': (0.17998852967141904, 8), 'C8': (0.18630695151822096, 6), 'lsml_rank': (0.1596281242484644, None)}
+prmbench qwen_prm_72b R1 22s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.1596281242484644, 6), 'C5': (0.2213410204663796, 6), 'C6': (0.20455212057963917, 6), 'C7': (0.17998852967141904, 8), 'C8': (0.18630695151822096, 6), 'C9': (0.18422620613354135, 5), 'lsml_rank': (0.1596281242484644, None)}
    AUTO+GAP  70.18 wAUC 0.828 fl/err 1.15 rho_k 0.113 zero 0.00
    C4        72.85 wAUC 0.851 fl/err 1.04 rho_k 0.176 zero 0.00  -lsml_rank +0.48[0.28 0.67]  -AUTO+GAP +2.67[2.26 3.08]
    C4_0      72.85 wAUC 0.851 fl/err 1.04 rho_k 0.176 zero 0.00  -lsml_rank +0.48[0.28 0.68]  -C4 +0.00[-0.01  0.02]
@@ -26,10 +28,12 @@ prmbench qwen_prm_72b R1 15s {'true_prev': 0.15771671204615514, 'clean_answers':
    C7_0      71.90 wAUC 0.848 fl/err 1.17 rho_k 0.172 zero 0.00  -C4_0 -0.95[-1.26 -0.65]  -C6_0 +0.01[-0.23  0.27]  -lsml_rank -0.47[-0.79 -0.15]  -AUTO+GAP +1.72[1.3  2.14]
    C8        72.48 wAUC 0.854 fl/err 1.21 rho_k 0.198 zero 0.00
    C8_0      72.48 wAUC 0.854 fl/err 1.21 rho_k 0.198 zero 0.00  -C4_0 -0.37[-0.62 -0.12]
+   C9        72.48 wAUC 0.854 fl/err 1.20 rho_k 0.198 zero 0.00
+   C9_0      72.48 wAUC 0.854 fl/err 1.20 rho_k 0.198 zero 0.00  -C4_0 -0.37[-0.61 -0.12]  -C6_0 +0.60[0.43 0.78]  -lsml_rank +0.11[-0.18  0.4 ]  -AUTO+GAP +2.30[1.89 2.71]
    lsml_rank 72.37 wAUC 0.848 fl/err 1.04 rho_k 0.176 zero 0.00
-   C7 groups {0: {'size': 3, 'split': False, 'u_over_mean': [1.156, 0.712, 1.132]}, 1: {'size': 2, 'rule': 'equal'}, 2: {'size': 2, 'rule': 'equal'}, 3: {'size': 6, 'split': False, 'u_over_mean': [1.274, 0.698, 1.198, 0.944, 1.209, 0.676]}, 4: {'size': 2, 'rule': 'equal'}, 5: {'size': 3, 'split': True, 'u': [0.435, 0.251, -0.323]}}
+   C9 groups {0: {'size': 3, 'split': False, 'u_over_mean': [1.156, 0.712, 1.132]}, 1: {'size': 2, 'rule': 'equal'}, 2: {'size': 2, 'rule': 'equal'}, 3: {'size': 6, 'split': False, 'u_over_mean': [1.274, 0.698, 1.198, 0.944, 1.209, 0.676]}, 4: {'size': 2, 'rule': 'equal'}, 5: {'size': 3, 'dropped': True, 'u': [0.435, 0.251, -0.323]}}
 PASS prmbench pure_prm AUTO 69.063133 69.063133
-prmbench pure_prm R1 15s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.16668614654350383, 5), 'C5': (0.18364486872073843, 5), 'C6': (0.16663391232799218, 5), 'C7': (0.16663391232799218, 5), 'C8': (0.16663391232799218, 5), 'lsml_rank': (0.16668614654350383, None)}
+prmbench pure_prm R1 21s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.16668614654350383, 5), 'C5': (0.18364486872073843, 5), 'C6': (0.16663391232799218, 5), 'C7': (0.16663391232799218, 5), 'C8': (0.16663391232799218, 5), 'C9': (0.16663391232799218, 5), 'lsml_rank': (0.16668614654350383, None)}
    AUTO+GAP  69.06 wAUC 0.799 fl/err 1.03 rho_k 0.133 zero 0.00
    C4        69.93 wAUC 0.818 fl/err 1.08 rho_k 0.105 zero 0.00  -lsml_rank +0.47[0.3  0.64]  -AUTO+GAP +0.87[0.49 1.24]
    C4_0      69.93 wAUC 0.818 fl/err 1.08 rho_k 0.105 zero 0.00  -lsml_rank +0.46[0.3  0.64]  -C4 -0.00[-0.01  0.  ]
@@ -41,10 +45,12 @@ prmbench pure_prm R1 15s {'true_prev': 0.15771671204615514, 'clean_answers': 0.0
    C7_0      69.90 wAUC 0.818 fl/err 1.08 rho_k 0.108 zero 0.00  -C4_0 -0.03[-0.14  0.07]  -C6_0 +0.00[0. 0.]  -lsml_rank +0.43[0.25 0.62]  -AUTO+GAP +0.83[0.47 1.2 ]
    C8        69.90 wAUC 0.818 fl/err 1.08 rho_k 0.108 zero 0.00
    C8_0      69.90 wAUC 0.818 fl/err 1.08 rho_k 0.108 zero 0.00  -C4_0 -0.03[-0.14  0.07]
+   C9        69.90 wAUC 0.818 fl/err 1.08 rho_k 0.108 zero 0.00
+   C9_0      69.90 wAUC 0.818 fl/err 1.08 rho_k 0.108 zero 0.00  -C4_0 -0.03[-0.14  0.07]  -C6_0 +0.00[0. 0.]  -lsml_rank +0.43[0.25 0.62]  -AUTO+GAP +0.83[0.47 1.2 ]
    lsml_rank 69.46 wAUC 0.810 fl/err 1.08 rho_k 0.105 zero 0.00
-   C7 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.312, 0.735, 0.966, 1.102, 0.886]}, 1: {'size': 2, 'rule': 'equal'}, 2: {'size': 5, 'split': False, 'u_over_mean': [0.985, 1.279, 1.421, 0.686, 0.629]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.137, 0.775, 1.089]}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.057, 0.897, 1.046]}}
+   C9 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.312, 0.735, 0.966, 1.102, 0.886]}, 1: {'size': 2, 'rule': 'equal'}, 2: {'size': 5, 'split': False, 'u_over_mean': [0.985, 1.279, 1.421, 0.686, 0.629]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.137, 0.775, 1.089]}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.057, 0.897, 1.046]}}
 PASS prmbench rlhflow_prm AUTO 65.924828 65.924828
-prmbench rlhflow_prm R1 16s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.11492889548091262, 5), 'C5': (0.18183604162721012, 5), 'C6': (0.15191009971284097, 5), 'C7': (0.3134515756642056, 8), 'C8': (0.17933793651491786, 5), 'lsml_rank': (0.11492889548091262, None)}
+prmbench rlhflow_prm R1 21s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.11492889548091262, 5), 'C5': (0.18183604162721012, 5), 'C6': (0.15191009971284097, 5), 'C7': (0.3134515756642056, 8), 'C8': (0.17933793651491786, 5), 'C9': (0.15302871163375104, 4), 'lsml_rank': (0.11492889548091262, None)}
    AUTO+GAP  65.92 wAUC 0.765 fl/err 1.13 rho_k 0.068 zero 0.00
    C4        67.73 wAUC 0.787 fl/err 0.76 rho_k 0.069 zero 0.00  -lsml_rank +0.96[0.73 1.18]  -AUTO+GAP +1.80[1.39 2.23]
    C4_0      67.55 wAUC 0.787 fl/err 0.74 rho_k 0.068 zero 0.03  -lsml_rank +0.78[0.55 1.01]  -C4 -0.18[-0.25 -0.11]
@@ -56,10 +62,12 @@ prmbench rlhflow_prm R1 16s {'true_prev': 0.15771671204615514, 'clean_answers': 
    C7_0      52.08 wAUC 0.579 fl/err 2.00 rho_k 0.085 zero 0.00  -C4_0 -15.47[-16.16 -14.78]  -C6_0 -15.20[-15.89 -14.52]  -lsml_rank -14.69[-15.38 -13.97]  -AUTO+GAP -13.84[-14.53 -13.17]
    C8        67.56 wAUC 0.785 fl/err 1.16 rho_k 0.115 zero 0.00
    C8_0      67.56 wAUC 0.785 fl/err 1.16 rho_k 0.115 zero 0.00  -C4_0 +0.01[-0.37  0.4 ]
+   C9        67.12 wAUC 0.781 fl/err 1.00 rho_k 0.109 zero 0.00
+   C9_0      67.11 wAUC 0.781 fl/err 1.00 rho_k 0.109 zero 0.00  -C4_0 -0.44[-0.76 -0.11]  -C6_0 -0.17[-0.33 -0.01]  -lsml_rank +0.34[0.06 0.65]  -AUTO+GAP +1.19[0.79 1.61]
    lsml_rank 66.77 wAUC 0.779 fl/err 0.76 rho_k 0.069 zero 0.00
-   C7 groups {0: {'size': 6, 'split': False, 'u_over_mean': [1.315, 0.865, 0.914, 1.262, 1.204, 0.441]}, 1: {'size': 3, 'split': False, 'u_over_mean': [1.161, 0.815, 1.024]}, 2: {'size': 4, 'split': True, 'u': [0.304, -0.353, -0.566, -0.206]}, 3: {'size': 2, 'rule': 'equal'}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.101, 0.846, 1.053]}}
+   C9 groups {0: {'size': 6, 'split': False, 'u_over_mean': [1.315, 0.865, 0.914, 1.262, 1.204, 0.441]}, 1: {'size': 3, 'split': False, 'u_over_mean': [1.161, 0.815, 1.024]}, 2: {'size': 4, 'dropped': True, 'u': [0.304, -0.353, -0.566, -0.206]}, 3: {'size': 2, 'rule': 'equal'}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.101, 0.846, 1.053]}}
 PASS prmbench qwen_prm_7b AUTO 69.865345 69.865345
-prmbench qwen_prm_7b R0 15s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.18060043447544438, 7), 'C5': (0.20471388483752223, 7), 'C6': (0.18582080534093737, 7), 'C7': (0.1992909893083487, 9), 'C8': (0.18399811476652528, 7), 'lsml_rank': (0.18060043447544438, None)}
+prmbench qwen_prm_7b R0 19s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.18060043447544438, 7), 'C5': (0.20471388483752223, 7), 'C6': (0.18582080534093737, 7), 'C7': (0.1992909893083487, 9), 'C8': (0.18399811476652528, 7), 'C9': (0.17771284758314165, 6), 'lsml_rank': (0.18060043447544438, None)}
    AUTO+GAP  69.87 wAUC 0.824 fl/err 1.13 rho_k 0.126 zero 0.00
    C4        71.54 wAUC 0.839 fl/err 1.18 rho_k 0.191 zero 0.00  -lsml_rank +0.21[-0.01  0.44]  -AUTO+GAP +1.68[1.27 2.12]
    C4_0      71.54 wAUC 0.839 fl/err 1.18 rho_k 0.191 zero 0.00  -lsml_rank +0.20[-0.01  0.43]  -C4 -0.01[-0.02  0.  ]
@@ -71,10 +79,12 @@ prmbench qwen_prm_7b R0 15s {'true_prev': 0.15771671204615514, 'clean_answers': 
    C7_0      71.18 wAUC 0.837 fl/err 1.31 rho_k 0.207 zero 0.00  -C4_0 -0.35[-0.52 -0.19]  -C6_0 -0.07[-0.24  0.1 ]  -lsml_rank -0.15[-0.39  0.1 ]  -AUTO+GAP +1.32[0.88 1.79]
    C8        71.36 wAUC 0.840 fl/err 1.21 rho_k 0.197 zero 0.00
    C8_0      71.36 wAUC 0.840 fl/err 1.21 rho_k 0.197 zero 0.00  -C4_0 -0.18[-0.33 -0.02]
+   C9        71.51 wAUC 0.842 fl/err 1.16 rho_k 0.191 zero 0.00
+   C9_0      71.50 wAUC 0.842 fl/err 1.16 rho_k 0.191 zero 0.00  -C4_0 -0.03[-0.22  0.17]  -C6_0 +0.25[0.09 0.42]  -lsml_rank +0.17[-0.02  0.38]  -AUTO+GAP +1.64[1.24 2.07]
    lsml_rank 71.33 wAUC 0.837 fl/err 1.18 rho_k 0.191 zero 0.00
-   C7 groups {0: {'size': 2, 'rule': 'equal'}, 1: {'size': 5, 'split': False, 'u_over_mean': [1.191, 0.892, 1.004, 1.016, 0.897]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.132, 0.744, 1.124]}, 3: {'size': 1, 'rule': 'equal'}, 4: {'size': 3, 'split': False, 'u_over_mean': [0.988, 0.756, 1.255]}, 5: {'size': 3, 'split': True, 'u': [0.43, -0.237, 0.469]}, 6: {'size': 1, 'rule': 'equal'}}
+   C9 groups {0: {'size': 2, 'rule': 'equal'}, 1: {'size': 5, 'split': False, 'u_over_mean': [1.191, 0.892, 1.004, 1.016, 0.897]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.132, 0.744, 1.124]}, 3: {'size': 1, 'rule': 'equal'}, 4: {'size': 3, 'split': False, 'u_over_mean': [0.988, 0.756, 1.255]}, 5: {'size': 3, 'dropped': True, 'u': [0.43, -0.237, 0.469]}, 6: {'size': 1, 'rule': 'equal'}}
 PASS prmbench qwen_prm_72b AUTO 70.176099 70.176099
-prmbench qwen_prm_72b R0 14s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.19151687567957143, 6), 'C5': (0.22897870559981204, 6), 'C6': (0.20208813082410365, 6), 'C7': (0.19957843327041191, 8), 'C8': (0.19224388952559673, 6), 'lsml_rank': (0.19151687567957143, None)}
+prmbench qwen_prm_72b R0 20s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.19151687567957143, 6), 'C5': (0.22897870559981204, 6), 'C6': (0.20208813082410365, 6), 'C7': (0.19957843327041191, 8), 'C8': (0.19224388952559673, 6), 'C9': (0.19369167056455444, 5), 'lsml_rank': (0.19151687567957143, None)}
    AUTO+GAP  70.18 wAUC 0.828 fl/err 1.15 rho_k 0.113 zero 0.00
    C4        72.06 wAUC 0.850 fl/err 1.24 rho_k 0.193 zero 0.00  -lsml_rank +0.09[-0.07  0.26]  -AUTO+GAP +1.88[1.49 2.27]
    C4_0      72.05 wAUC 0.850 fl/err 1.24 rho_k 0.193 zero 0.00  -lsml_rank +0.08[-0.08  0.26]  -C4 -0.01[-0.02  0.  ]
@@ -86,10 +96,12 @@ prmbench qwen_prm_72b R0 14s {'true_prev': 0.15771671204615514, 'clean_answers':
    C7_0      71.65 wAUC 0.847 fl/err 1.30 rho_k 0.190 zero 0.00  -C4_0 -0.41[-0.57 -0.25]  -C6_0 -0.04[-0.19  0.11]  -lsml_rank -0.32[-0.52 -0.12]  -AUTO+GAP +1.47[1.08 1.87]
    C8        71.52 wAUC 0.846 fl/err 1.25 rho_k 0.178 zero 0.00
    C8_0      71.50 wAUC 0.846 fl/err 1.25 rho_k 0.178 zero 0.00  -C4_0 -0.55[-0.71 -0.4 ]
+   C9        72.07 wAUC 0.852 fl/err 1.26 rho_k 0.198 zero 0.00
+   C9_0      72.07 wAUC 0.852 fl/err 1.26 rho_k 0.198 zero 0.00  -C4_0 +0.01[-0.14  0.17]  -C6_0 +0.38[0.22 0.54]  -lsml_rank +0.10[-0.09  0.3 ]  -AUTO+GAP +1.89[1.48 2.3 ]
    lsml_rank 71.97 wAUC 0.849 fl/err 1.24 rho_k 0.193 zero 0.00
-   C7 groups {0: {'size': 3, 'split': False, 'u_over_mean': [1.156, 0.695, 1.148]}, 1: {'size': 3, 'split': False, 'u_over_mean': [1.127, 0.774, 1.099]}, 2: {'size': 2, 'rule': 'equal'}, 3: {'size': 2, 'rule': 'equal'}, 4: {'size': 3, 'split': True, 'u': [0.329, 0.344, -0.238]}, 5: {'size': 5, 'split': False, 'u_over_mean': [1.278, 0.767, 1.086, 1.188, 0.681]}}
+   C9 groups {0: {'size': 3, 'split': False, 'u_over_mean': [1.156, 0.695, 1.148]}, 1: {'size': 3, 'split': False, 'u_over_mean': [1.127, 0.774, 1.099]}, 2: {'size': 2, 'rule': 'equal'}, 3: {'size': 2, 'rule': 'equal'}, 4: {'size': 3, 'dropped': True, 'u': [0.329, 0.344, -0.238]}, 5: {'size': 5, 'split': False, 'u_over_mean': [1.278, 0.767, 1.086, 1.188, 0.681]}}
 PASS prmbench pure_prm AUTO 69.063133 69.063133
-prmbench pure_prm R0 14s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.1665937601877252, 5), 'C5': (0.1806480470478964, 5), 'C6': (0.1677143099719749, 5), 'C7': (0.1677143099719749, 5), 'C8': (0.1677143099719749, 5), 'lsml_rank': (0.1665937601877252, None)}
+prmbench pure_prm R0 19s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.1665937601877252, 5), 'C5': (0.1806480470478964, 5), 'C6': (0.1677143099719749, 5), 'C7': (0.1677143099719749, 5), 'C8': (0.1677143099719749, 5), 'C9': (0.1677143099719749, 5), 'lsml_rank': (0.1665937601877252, None)}
    AUTO+GAP  69.06 wAUC 0.799 fl/err 1.03 rho_k 0.133 zero 0.00
    C4        70.04 wAUC 0.819 fl/err 1.07 rho_k 0.144 zero 0.00  -lsml_rank +0.46[0.29 0.62]  -AUTO+GAP +0.97[0.6  1.34]
    C4_0      70.03 wAUC 0.819 fl/err 1.07 rho_k 0.144 zero 0.00  -lsml_rank +0.46[0.29 0.62]  -C4 -0.00[-0.01  0.01]
@@ -101,10 +113,12 @@ prmbench pure_prm R0 14s {'true_prev': 0.15771671204615514, 'clean_answers': 0.0
    C7_0      69.98 wAUC 0.819 fl/err 1.08 rho_k 0.138 zero 0.00  -C4_0 -0.06[-0.22  0.13]  -C6_0 +0.00[0. 0.]  -lsml_rank +0.40[0.2  0.62]  -AUTO+GAP +0.91[0.56 1.27]
    C8        69.97 wAUC 0.819 fl/err 1.08 rho_k 0.138 zero 0.00
    C8_0      69.98 wAUC 0.819 fl/err 1.08 rho_k 0.138 zero 0.00  -C4_0 -0.06[-0.22  0.13]
+   C9        69.97 wAUC 0.819 fl/err 1.08 rho_k 0.138 zero 0.00
+   C9_0      69.98 wAUC 0.819 fl/err 1.08 rho_k 0.138 zero 0.00  -C4_0 -0.06[-0.22  0.13]  -C6_0 +0.00[0. 0.]  -lsml_rank +0.40[0.2  0.62]  -AUTO+GAP +0.91[0.56 1.27]
    lsml_rank 69.57 wAUC 0.813 fl/err 1.07 rho_k 0.144 zero 0.00
-   C7 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.375, 0.795, 1.142, 0.84, 0.848]}, 1: {'size': 5, 'split': False, 'u_over_mean': [0.955, 1.378, 1.631, 0.627, 0.409]}, 2: {'size': 2, 'rule': 'equal'}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.146, 0.713, 1.141]}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.039, 0.917, 1.043]}}
+   C9 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.375, 0.795, 1.142, 0.84, 0.848]}, 1: {'size': 5, 'split': False, 'u_over_mean': [0.955, 1.378, 1.631, 0.627, 0.409]}, 2: {'size': 2, 'rule': 'equal'}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.146, 0.713, 1.141]}, 4: {'size': 3, 'split': False, 'u_over_mean': [1.039, 0.917, 1.043]}}
 PASS prmbench rlhflow_prm AUTO 65.924828 65.924828
-prmbench rlhflow_prm R0 15s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.1181808266872948, 5), 'C5': (0.3232929478494572, 5), 'C6': (0.24676072982751324, 5), 'C7': (0.5112202600937062, 8), 'C8': (0.19406446117800497, 5), 'lsml_rank': (0.1181808266872948, None)}
+prmbench rlhflow_prm R0 20s {'true_prev': 0.15771671204615514, 'clean_answers': 0.028336821767831265} {'C4': (0.1181808266872948, 5), 'C5': (0.3232929478494572, 5), 'C6': (0.24676072982751324, 5), 'C7': (0.5112202600937062, 8), 'C8': (0.19406446117800497, 5), 'C9': (0.1642897125454164, 4), 'lsml_rank': (0.1181808266872948, None)}
    AUTO+GAP  65.92 wAUC 0.765 fl/err 1.13 rho_k 0.068 zero 0.00
    C4        67.48 wAUC 0.786 fl/err 0.77 rho_k 0.069 zero 0.00  -lsml_rank +0.79[0.59 1.01]  -AUTO+GAP +1.55[1.17 1.96]
    C4_0      67.33 wAUC 0.786 fl/err 0.76 rho_k 0.067 zero 0.02  -lsml_rank +0.64[0.43 0.88]  -C4 -0.15[-0.21 -0.08]
@@ -116,10 +130,12 @@ prmbench rlhflow_prm R0 15s {'true_prev': 0.15771671204615514, 'clean_answers': 
    C7_0      44.35 wAUC 0.530 fl/err 3.24 rho_k 0.093 zero 0.00  -C4_0 -22.98[-23.73 -22.29]  -C6_0 -19.69[-20.31 -19.13]  -lsml_rank -22.34[-23.09 -21.64]  -AUTO+GAP -21.58[-22.34 -20.86]
    C8        66.92 wAUC 0.782 fl/err 1.26 rho_k 0.129 zero 0.00
    C8_0      66.92 wAUC 0.782 fl/err 1.26 rho_k 0.129 zero 0.00  -C4_0 -0.41[-0.8  -0.03]
+   C9        66.52 wAUC 0.775 fl/err 1.06 rho_k 0.107 zero 0.00
+   C9_0      66.51 wAUC 0.775 fl/err 1.06 rho_k 0.107 zero 0.00  -C4_0 -0.82[-1.13 -0.51]  -C6_0 +2.48[2.18 2.77]  -lsml_rank -0.18[-0.48  0.12]  -AUTO+GAP +0.59[0.19 1.  ]
    lsml_rank 66.69 wAUC 0.776 fl/err 0.77 rho_k 0.069 zero 0.00
-   C7 groups {0: {'size': 6, 'split': False, 'u_over_mean': [1.422, 0.963, 1.136, 0.945, 1.171, 0.364]}, 1: {'size': 4, 'split': True, 'u': [0.361, -0.382, -0.818, -0.208]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.12, 0.841, 1.039]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.102, 0.796, 1.102]}, 4: {'size': 2, 'rule': 'equal'}}
+   C9 groups {0: {'size': 6, 'split': False, 'u_over_mean': [1.422, 0.963, 1.136, 0.945, 1.171, 0.364]}, 1: {'size': 4, 'dropped': True, 'u': [0.361, -0.382, -0.818, -0.208]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.12, 0.841, 1.039]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.102, 0.796, 1.102]}, 4: {'size': 2, 'rule': 'equal'}}
 PASS socratic qwen_prm_7b AUTO 65.475817 65.475817
-socratic qwen_prm_7b R0 45s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.2586866125553302, 5), 'C5': (0.4679692499684451, 5), 'C6': (0.46184333276597367, 5), 'C7': (0.4215038975763678, 11), 'C8': (0.30458054673386514, 5), 'lsml_rank': (0.2586866125553302, None)}
+socratic qwen_prm_7b R0 48s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.2586866125553302, 5), 'C5': (0.4679692499684451, 5), 'C6': (0.46184333276597367, 5), 'C7': (0.4215038975763678, 11), 'C8': (0.30458054673386514, 5), 'C9': (0.27995166342195005, 3), 'lsml_rank': (0.2586866125553302, None)}
    AUTO+GAP  65.48 wAUC 0.722 fl/err 0.79 rho_k 0.104 zero 0.00
    C4        71.55 wAUC 0.820 fl/err 0.76 rho_k 0.316 zero 0.00  -lsml_rank +3.56[3.06 4.06]  -AUTO+GAP +6.07[5.4  6.71]
    C4_0      71.50 wAUC 0.820 fl/err 0.76 rho_k 0.318 zero 0.01  -lsml_rank +3.52[2.99 4.01]  -C4 -0.05[-0.09 -0.  ]
@@ -131,10 +147,12 @@ socratic qwen_prm_7b R0 45s {'true_prev': 0.3426608321817903, 'clean_answers': 0
    C7_0      71.12 wAUC 0.786 fl/err 1.22 rho_k 0.360 zero 0.00  -C4_0 -0.38[-1.03  0.28]  -C6_0 +0.60[0.06 1.16]  -lsml_rank +3.13[2.45 3.87]  -AUTO+GAP +5.64[4.9 6.4]
    C8        70.06 wAUC 0.791 fl/err 0.89 rho_k 0.280 zero 0.00
    C8_0      70.06 wAUC 0.791 fl/err 0.89 rho_k 0.280 zero 0.00  -C4_0 -1.44[-2.01 -0.88]
+   C9        71.75 wAUC 0.823 fl/err 0.82 rho_k 0.319 zero 0.00
+   C9_0      71.75 wAUC 0.823 fl/err 0.82 rho_k 0.319 zero 0.00  -C4_0 +0.25[-0.22  0.72]  -C6_0 +1.23[0.66 1.81]  -lsml_rank +3.77[3.19 4.36]  -AUTO+GAP +6.28[5.62 6.93]
    lsml_rank 67.99 wAUC 0.756 fl/err 0.76 rho_k 0.316 zero 0.00
-   C7 groups {0: {'size': 5, 'split': True, 'u': [0.275, 0.209, -0.563, -0.426, -0.456]}, 1: {'size': 3, 'split': False, 'u_over_mean': [1.118, 0.769, 1.113]}, 2: {'size': 5, 'split': False, 'u_over_mean': [1.175, 1.393, 1.108, 0.543, 0.781]}, 3: {'size': 3, 'split': True, 'u': [0.256, 1.09, -0.132]}, 4: {'size': 2, 'rule': 'equal'}}
+   C9 groups {0: {'size': 5, 'dropped': True, 'u': [0.275, 0.209, -0.563, -0.426, -0.456]}, 1: {'size': 3, 'split': False, 'u_over_mean': [1.118, 0.769, 1.113]}, 2: {'size': 5, 'split': False, 'u_over_mean': [1.175, 1.393, 1.108, 0.543, 0.781]}, 3: {'size': 3, 'dropped': True, 'u': [0.256, 1.09, -0.132]}, 4: {'size': 2, 'rule': 'equal'}}
 PASS socratic qwen_prm_72b AUTO 60.411058 60.411058
-socratic qwen_prm_72b R0 39s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.22887416500734242, 6), 'C5': (0.24614350440492466, 6), 'C6': (0.240659187775643, 6), 'C7': (0.240659187775643, 6), 'C8': (0.240659187775643, 6), 'lsml_rank': (0.22887416500734242, None)}
+socratic qwen_prm_72b R0 45s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.22887416500734242, 6), 'C5': (0.24614350440492466, 6), 'C6': (0.240659187775643, 6), 'C7': (0.240659187775643, 6), 'C8': (0.240659187775643, 6), 'C9': (0.240659187775643, 6), 'lsml_rank': (0.22887416500734242, None)}
    AUTO+GAP  60.41 wAUC 0.661 fl/err 0.75 rho_k 0.026 zero 0.00
    C4        60.14 wAUC 0.658 fl/err 0.67 rho_k 0.138 zero 0.00  -lsml_rank -0.01[-0.4   0.36]  -AUTO+GAP -0.27[-0.82  0.29]
    C4_0      60.14 wAUC 0.658 fl/err 0.67 rho_k 0.138 zero 0.00  -lsml_rank -0.01[-0.4   0.36]  -C4 +0.00[-0.02  0.02]
@@ -146,10 +164,12 @@ socratic qwen_prm_72b R0 39s {'true_prev': 0.3426608321817903, 'clean_answers': 
    C7_0      60.53 wAUC 0.663 fl/err 0.70 rho_k 0.163 zero 0.00  -C4_0 +0.39[0.19 0.59]  -C6_0 +0.00[0. 0.]  -lsml_rank +0.39[-0.03  0.78]  -AUTO+GAP +0.12[-0.41  0.69]
    C8        60.53 wAUC 0.663 fl/err 0.70 rho_k 0.163 zero 0.00
    C8_0      60.53 wAUC 0.663 fl/err 0.70 rho_k 0.163 zero 0.00  -C4_0 +0.39[0.19 0.59]
+   C9        60.53 wAUC 0.663 fl/err 0.70 rho_k 0.163 zero 0.00
+   C9_0      60.53 wAUC 0.663 fl/err 0.70 rho_k 0.163 zero 0.00  -C4_0 +0.39[0.19 0.59]  -C6_0 +0.00[0. 0.]  -lsml_rank +0.39[-0.03  0.78]  -AUTO+GAP +0.12[-0.41  0.69]
    lsml_rank 60.15 wAUC 0.653 fl/err 0.67 rho_k 0.138 zero 0.00
-   C7 groups {0: {'size': 3, 'split': False, 'u_over_mean': [1.134, 0.733, 1.133]}, 1: {'size': 6, 'split': False, 'u_over_mean': [1.228, 0.846, 1.058, 0.974, 1.175, 0.718]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.287, 1.14, 0.573]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.056, 0.933, 1.011]}, 4: {'size': 2, 'rule': 'equal'}, 5: {'size': 1, 'rule': 'equal'}}
+   C9 groups {0: {'size': 3, 'split': False, 'u_over_mean': [1.134, 0.733, 1.133]}, 1: {'size': 6, 'split': False, 'u_over_mean': [1.228, 0.846, 1.058, 0.974, 1.175, 0.718]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.287, 1.14, 0.573]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.056, 0.933, 1.011]}, 4: {'size': 2, 'rule': 'equal'}, 5: {'size': 1, 'rule': 'equal'}}
 PASS socratic pure_prm AUTO 63.453556 63.453556
-socratic pure_prm R0 40s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.23374640405673114, 6), 'C5': (0.2480383359378085, 6), 'C6': (0.23410966995878446, 6), 'C7': (0.23410966995878446, 6), 'C8': (0.23410966995878446, 6), 'lsml_rank': (0.23374640405673114, None)}
+socratic pure_prm R0 45s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.23374640405673114, 6), 'C5': (0.2480383359378085, 6), 'C6': (0.23410966995878446, 6), 'C7': (0.23410966995878446, 6), 'C8': (0.23410966995878446, 6), 'C9': (0.23410966995878446, 6), 'lsml_rank': (0.23374640405673114, None)}
    AUTO+GAP  63.45 wAUC 0.660 fl/err 0.70 rho_k 0.111 zero 0.00
    C4        67.40 wAUC 0.749 fl/err 0.67 rho_k 0.233 zero 0.00  -lsml_rank +1.84[1.47 2.22]  -AUTO+GAP +3.95[3.4  4.52]
    C4_0      67.38 wAUC 0.749 fl/err 0.67 rho_k 0.232 zero 0.01  -lsml_rank +1.81[1.44 2.19]  -C4 -0.03[-0.07  0.01]
@@ -161,10 +181,12 @@ socratic pure_prm R0 40s {'true_prev': 0.3426608321817903, 'clean_answers': 0.00
    C7_0      67.26 wAUC 0.743 fl/err 0.67 rho_k 0.234 zero 0.01  -C4_0 -0.11[-0.27  0.04]  -C6_0 +0.00[0. 0.]  -lsml_rank +1.70[1.36 2.06]  -AUTO+GAP +3.81[3.27 4.37]
    C8        67.29 wAUC 0.743 fl/err 0.67 rho_k 0.235 zero 0.00
    C8_0      67.26 wAUC 0.743 fl/err 0.67 rho_k 0.234 zero 0.01  -C4_0 -0.11[-0.27  0.04]
+   C9        67.29 wAUC 0.743 fl/err 0.67 rho_k 0.235 zero 0.00
+   C9_0      67.26 wAUC 0.743 fl/err 0.67 rho_k 0.234 zero 0.01  -C4_0 -0.11[-0.27  0.04]  -C6_0 +0.00[0. 0.]  -lsml_rank +1.70[1.36 2.06]  -AUTO+GAP +3.81[3.27 4.37]
    lsml_rank 65.56 wAUC 0.686 fl/err 0.67 rho_k 0.233 zero 0.00
-   C7 groups {0: {'size': 1, 'rule': 'equal'}, 1: {'size': 4, 'split': False, 'u_over_mean': [1.103, 1.163, 0.784, 0.949]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.084, 0.864, 1.052]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.122, 0.77, 1.108]}, 4: {'size': 2, 'rule': 'equal'}, 5: {'size': 5, 'split': False, 'u_over_mean': [1.32, 0.946, 1.034, 0.841, 0.859]}}
+   C9 groups {0: {'size': 1, 'rule': 'equal'}, 1: {'size': 4, 'split': False, 'u_over_mean': [1.103, 1.163, 0.784, 0.949]}, 2: {'size': 3, 'split': False, 'u_over_mean': [1.084, 0.864, 1.052]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.122, 0.77, 1.108]}, 4: {'size': 2, 'rule': 'equal'}, 5: {'size': 5, 'split': False, 'u_over_mean': [1.32, 0.946, 1.034, 0.841, 0.859]}}
 PASS socratic rlhflow_prm AUTO 57.658413 57.658413
-socratic rlhflow_prm R0 40s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.1574118882461038, 5), 'C5': (0.1440574385712841, 5), 'C6': (0.056133923042713085, 5), 'C7': (0.6191473608128117, 11), 'C8': (0.8698174460294852, 5), 'lsml_rank': (0.1574118882461038, None)}
+socratic rlhflow_prm R0 44s {'true_prev': 0.3426608321817903, 'clean_answers': 0.002003338898163606} {'C4': (0.1574118882461038, 5), 'C5': (0.1440574385712841, 5), 'C6': (0.056133923042713085, 5), 'C7': (0.6191473608128117, 11), 'C8': (0.8698174460294852, 5), 'C9': (0.7146570463148677, 3), 'lsml_rank': (0.1574118882461038, None)}
    AUTO+GAP  57.66 wAUC 0.595 fl/err 0.72 rho_k 0.020 zero 0.00
    C4        56.28 wAUC 0.595 fl/err 0.50 rho_k -0.046 zero 0.00  -lsml_rank +0.88[0.32 1.46]  -AUTO+GAP -1.38[-2.02 -0.64]
    C4_0      55.45 wAUC 0.595 fl/err 0.47 rho_k -0.057 zero 0.08  -lsml_rank +0.06[-0.5   0.64]  -C4 -0.82[-1.02 -0.65]
@@ -176,6 +198,8 @@ socratic rlhflow_prm R0 40s {'true_prev': 0.3426608321817903, 'clean_answers': 0
    C7_0      46.88 wAUC 0.521 fl/err 1.80 rho_k 0.146 zero 0.00  -C4_0 -8.57[-9.43 -7.61]  -C6_0 -4.25[-5.11 -3.35]  -lsml_rank -8.51[-9.47 -7.52]  -AUTO+GAP -10.78[-11.71  -9.74]
    C8        33.31 wAUC 0.433 fl/err 2.53 rho_k 0.161 zero 0.00
    C8_0      33.31 wAUC 0.433 fl/err 2.53 rho_k 0.161 zero 0.00  -C4_0 -22.15[-23.09 -21.15]
+   C9        46.09 wAUC 0.588 fl/err 1.97 rho_k 0.093 zero 0.00
+   C9_0      46.09 wAUC 0.588 fl/err 1.97 rho_k 0.093 zero 0.00  -C4_0 -9.36[-10.13  -8.55]  -C6_0 -5.04[-5.86 -4.16]  -lsml_rank -9.30[-10.05  -8.58]  -AUTO+GAP -11.56[-12.26 -10.85]
    lsml_rank 55.39 wAUC 0.596 fl/err 0.50 rho_k -0.046 zero 0.00
-   C7 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.236, 0.823, 0.92, 0.907, 1.113]}, 1: {'size': 3, 'split': True, 'u': [0.619, -0.334, 0.657]}, 2: {'size': 5, 'split': True, 'u': [0.562, 0.12, 0.803, -0.011, 0.334]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.099, 0.803, 1.098]}, 4: {'size': 2, 'rule': 'equal'}}
-283s
+   C9 groups {0: {'size': 5, 'split': False, 'u_over_mean': [1.236, 0.823, 0.92, 0.907, 1.113]}, 1: {'size': 3, 'dropped': True, 'u': [0.619, -0.334, 0.657]}, 2: {'size': 5, 'dropped': True, 'u': [0.562, 0.12, 0.803, -0.011, 0.334]}, 3: {'size': 3, 'split': False, 'u_over_mean': [1.099, 0.803, 1.098]}, 4: {'size': 2, 'rule': 'equal'}}
+346s
