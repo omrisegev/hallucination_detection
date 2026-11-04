@@ -25204,4 +25204,6 @@ the open lever is a more robust transition estimate. Development evidence.
 
 **Result**: C10_0 minus C4_0: PRMBench R1 -0.30/+0.21/0/-0.35; R0 -0.03/+0.15/0/-0.23; Socratic +1.18/0/0/+0.42 (CIs in SUMMARY_HE.md). Label-free: failing groups (vote eigenvector entry <= 0) 10 -> 2; continuous rank-one residuals .000-.098 in all groups; in 6/8 cells with a flip C10 undoes exactly the channels C4's s-rule flipped. The 2 remaining failures have all-positive continuous u, so they come from the GAP vote layer. On PRMBench the corrected change group's cross weight collapses (e.g. 1.106 -> 0.265); cross-group rank-one residual rises in every changed cell (Socratic Qwen-7B .054 -> .263). Socratic Qwen-7B count becomes nearly exact (flags/errors .76 -> .99, prevalence .349 vs true .343). Reviewer correction: Socratic Qwen-7B's 0.167 cross weight is group 0, not the PRM pair (1.579 -> 3.532). Tagged rigorous-orient-c10.
 
+**Decision**: Omri adopted C10 as the carry, replacing C4 (2026-11-04). Tagged rigorous-c10-adopted.
+
 ---

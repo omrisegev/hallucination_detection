@@ -77,7 +77,17 @@ Stage 1 also tested R2 (centering) and R3 (one PRM view). Stage 2 tested one-pos
 - **Why splitting fails:** if the group is split into singletons, the violation moves to the cross-group layer. Weak singletons get negative weights, cross-group prevalence jumps to .31–.62, and the PRM group's weight collapses (1.87 → 0.06 on PRMBench RLHFlow, R0).
 - **Socratic RLHFlow:** this collapse is in the cross-group fit. It persists after C9 removes the leftover group: flags/errors 1.97, and one group was dropped on an entry of only −0.011.
 
-## Open decision (ask Omri, do not assume)
+## Update 2026-11-04 (Step 502): C10 adopted
+
+An independent rigor-first review found the C6-C9 "non-rank-one" groups were mostly sign errors from the circular
+orientation rule sign(corr(x_j, s)). C10 (one change vs C4 with min k = 0) takes each member's sign, in groups of
+>= 3, from the group's continuous rank-one fit: failing groups 10 -> 2. **Omri adopted C10 as the carry (replaces C4).**
+Code: `results/rigorous_recipe_v1/orientation_c10/run.py` (`method_c10`); summary `orientation_c10/SUMMARY_HE.md`.
+The decision below is closed and kept as a record. Next candidates, in the reviewer's order: the cross-group layer
+(its rank-one residual rises after C10; group signs from the cross fit anchored at the PRM, overidentification),
+equal vs spectral cross weights inside C10, then the GAP / answer-level prevalence model before stages 3-4.
+
+## Open decision (closed by Step 502; record)
 
 Either lock C4, or continue the C9 line. The recommendation given was to **lock C4** unless one of the items below, run in this order, changes the picture.
 

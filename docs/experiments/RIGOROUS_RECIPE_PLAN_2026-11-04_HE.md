@@ -6,7 +6,7 @@
 | 1 representation | done: R1 chosen |
 | 2 one posterior | done, negative; awaiting decision |
 | 2b consistent estimator C4 + within-group rule (C5-C9) | done: C4 leads |
-| 2c orientation from the group fit (C10, Step 502) | done: fixes 8/10 failing groups; adopt vs C4 pending |
+| 2c orientation from the group fit (C10, Step 502) | done: C10 adopted by Omri 2026-11-04 as the carry (replaces C4) |
 | 3 Markov | pending |
 | 4 decision rule | pending |
 
