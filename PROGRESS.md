@@ -1,3 +1,7 @@
+## 2026-11-05: dominant_freq16 diagnostic (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 505: results/rigorous_recipe_v1/diag_dominant_freq/. Near-binary spike, weak signal (PRMBench within-AUC about .58, Socratic at chance). Removing it is neutral on PRMBench but costs up to -4.89 on Socratic via the grouping: C10 depends on a no-signal column. Decision pending (Omri): keep, redefine continuously, or add a label-free channel admission rule.
+
 ## 2026-11-04: threshold study, three agents (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 504: results/rigorous_recipe_v1/threshold_study/. Fixed (even label-fitted), label-free and self-supervised per-feature thresholds all lose to GAP on every PRMBench cell; no channel has a separate error mode; the far-pair (PRISM-like) premise fails on PRMBench and is position on Socratic. C10 with GAP stays. C_selfsup_continuous/cache (431 MB, labels inside) is scratch, not committed.
