@@ -25181,3 +25181,11 @@ the open lever is a more robust transition estimate. Development evidence.
 **Result**: C6 minus C4 (both min 0): PRMBench R1 -0.76/-0.96/-0.03/-0.26; R0 -0.29/-0.36/-0.06/-3.29; Socratic -0.98/+0.39/-0.11/-4.32 (Socratic RLHFlow: 33% of answers get no flag). Cause: in genuine groups u is almost equal (cosine to uniform .95-1.00); votes change only (a) at majority ties in 4- and 6-member groups (100% of changed steps were ties), and (b) in one leftover group of weak change channels per cell (vote correlations -.26 to .48, no rank-one structure), where u takes mixed signs and the group's yes-rate jumps from .05-.08 to .24-.32. The earlier C5 differed from C4 in three ways (log-odds weights, MAP bias from within-group prevalence, full within-group fit), the bias being what overcounted. Min 0 vs 1 in C4 costs 0 to -0.18 on PRMBench and up to -0.82 on Socratic RLHFlow. Tagged rigorous-eig-within.
 
 ---
+
+### Step 500 [rigorous recipe, split non-rank-one groups] — Splitting groups whose eigenvector has non-positive entries into singletons (C7) and clipping negative weights (C8) both fail; the violation moves to the cross-group layer (2026-11-04)
+
+**What**: Testing the claim that Jaffe 2016 justifies splitting groups without rank-one structure into singletons, with clipping as a control. C7/C8 in `results/rigorous_recipe_v1/within_group_sml/run.py`, min k = 0, eigenvector weights, threshold 0.
+
+**Result**: C7 minus C4: PRMBench R1 -1.09/-0.95/-0.03/-15.47; R0 -0.35/-0.41/-0.06/-22.98; Socratic -0.38/+0.39/-0.11/-8.57. C8 minus C4: R1 -0.72/-0.37/-0.03/+0.01; R0 -0.18/-0.55/-0.06/-0.41; Socratic -1.44/+0.39/-0.11/-22.15. In C7, weak singletons enter the cross-group spectral fit, get negative weights, prevalence rises to .31-.62 and the PRM group's weight collapses (1.87 -> 0.06 on PRMBench RLHFlow R0). The earlier prediction was wrong. C4 remains best. Tagged rigorous-split-singletons.
+
+---
