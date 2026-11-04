@@ -1,3 +1,8 @@
+## 2026-11-04: threshold study, three agents (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 504: results/rigorous_recipe_v1/threshold_study/. Fixed (even label-fitted), label-free and self-supervised per-feature thresholds all lose to GAP on every PRMBench cell; no channel has a separate error mode; the far-pair (PRISM-like) premise fails on PRMBench and is position on Socratic. C10 with GAP stays. C_selfsup_continuous/cache (431 MB, labels inside) is scratch, not committed.
+- Open (Omri): position alone beats C10's ranking on Socratic Qwen-72B and RLHFlow (within-AUC .731); next direction to be decided.
+
 ## 2026-11-04: C12, global-threshold votes instead of GAP (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 503: results/rigorous_recipe_v1/global_votes_c12/SUMMARY_HE.md and NEGATIVE_RESULT.md. Pre-declared rule (commit 03d06736) finds no flat threshold region in 19/20 curves: the prevalence estimate follows the vote rate. Answer-level rate: not identifiable on per-answer z (rho < 0 everywhere), and it worsens the count on global values. C10 stays the carry. Tag rigorous-global-votes-c12.

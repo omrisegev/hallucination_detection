@@ -25217,3 +25217,11 @@ the open lever is a more robust transition estimate. Development evidence.
 Negative result recorded: results/rigorous_recipe_v1/global_votes_c12/NEGATIVE_RESULT.md
 
 ---
+
+### Step 504 [rigorous recipe, threshold study] — Three parallel agents: fixed, label-free and self-supervised per-feature thresholds all lose to GAP; error steps form no separate mode in any channel (2026-11-04)
+
+**What**: Omri asked how to set per-feature vote thresholds after C12 failed, and whether continuous features or PRISM-like self-supervision help. Three independent agents, each changing only C10's vote layer or count (C10 parity asserted in every cell): A, label-conditioned histogram atlas (18 channels x cells x 4 representations) and label-fitted fixed thresholds (in-cell ceiling and cross-benchmark donor); B, label-free per-channel rules (1-D mixtures, Otsu/valley, rate = prevalence fixed point, Youden-EM spectral consistency, GAP variants); C, far-pair premise check, early/late pseudo-label thresholds with a position control, and continuous counts anchored on C10's posterior. `results/rigorous_recipe_v1/threshold_study/{A_atlas,B_labelfree,C_selfsup_continuous}/`.
+
+**Result**: No arm beats C10 on any PRMBench cell. A: even label-fitted in-cell thresholds lose (Youden -8.39/-7.34/-6.93/-5.23; F1-optimal -3.19/-2.93/-2.74/-2.98, PLUGIN.json); density overlap median .74 (PRMBench R1), no separate error mode; the prevalence estimate follows the vote flag rate (Spearman .62 over 68 arm-cells). B: every rule with a rate parameter falls into estimate = imposed rate; the fixed point is trivial (identity band); Youden-EM is start-independent but settles on a class of .31-.41 (true .158), PRMBench -6.7 to -12.2; best rule FPQ_G -2.93/-1.43/-0.94/-2.34 (summary.log). C: far-apart steps are NOT usually opposite on PRMBench (opposite rate .19 at d=1, .11 at d>=17, matches the answer-shuffle null; premise.log); early/late pseudo-labels measure position drift (corr >= .978 with valid-only drift, 8/8 cells); anchored one-step EM gains on Socratic only by raising the prevalence (+0.72/+2.18/+0.43/+0.98) and loses on PRMBench (-2.1/-2.2/-1.9/-3.2). Side finding: on Socratic Qwen-72B and RLHFlow, step position alone ranks better than C10 (within-AUC .731 vs .658/.591). C10 with GAP stays.
+
+---
