@@ -1,3 +1,9 @@
+## 2026-11-04: rigorous recipe, stage 1 done (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Plan: docs/experiments/RIGOROUS_RECIPE_PLAN_2026-11-04_HE.md (4 stages, judgement not gates, single PRM per cell).
+- Stage 1 (Step 495): results/rigorous_recipe_v1/stage1_representation/SUMMARY_HE.md. R1 (global rank-normal map) small gain; R2 centering mixed; R3 one PRM view -0.4 to -1.2. The threshold dependence of the count is not fixed by any representation.
+- Next: Omri picks the rung to carry; then stage 2 (one posterior with an answer-level latent / common factor).
+
 ## 2026-11-04: HMM neighbor fill on the recipe, Step 494 (Claude, branch claude/raw-null-gate-2026-10-30)
 
 - **Mixed/negative:** HMM count = recipe count (tie); HMM smoothed ranking +3.2 / +1.3 on Socratic Qwen-7B / PURE but

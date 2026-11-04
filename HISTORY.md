@@ -25141,3 +25141,11 @@ transitions well (Socratic Qwen-7B within-AUC .756 -> .801) and harmful where it
 the open lever is a more robust transition estimate. Development evidence.
 
 ---
+
+### Step 495 [rigorous recipe, stage 1] — Representation ladder on PRMBench: a fixed global rank-normal map helps slightly; centering is not model-consistent either; one PRM view costs 0.4–1.2 (2026-11-04)
+
+**What**: Omri approved the four-stage rigor plan (`docs/experiments/RIGOROUS_RECIPE_PLAN_2026-11-04_HE.md`) after the three-agent theory audit (`results/theory_audit_2026-11-04/`). Worktree `.worktrees/rigorous-recipe`, branch `claude/rigorous-recipe-2026-11-04`. Stage 1 (`results/rigorous_recipe_v1/stage1_representation/`) ran a cumulative ladder on the L-SML inputs of the locked recipe, count stage unchanged: R0 recipe (parity exact 4/4); R1 global rank->normal map of the raw channels, still answer-z; R2 answer-centering + one global SD per view; R3 a single PRM view (centered logit, vote p>.5). No gate; reported for judgement.
+
+**Result**: PRMScore minus recipe (Qwen-7B/72B/PURE/RLHFlow): R1 +0.27/+0.40/-0.11/+0.08; R2 +0.32/-1.01/+0.06/+0.41 (72B: grouping unstable, worst ARI .45); R3 -0.75/-0.86/-1.20/-0.37. Label-free checks: no rung lowers the between-group rank-1 misfit (.12-.33); the prevalence estimate still falls ~.41 -> .11 as the vote quantile goes .5 -> .9 in every rung; lag profiles unchanged. Label diagnostic: the PRM view on error steps still falls with the answer's error fraction after centering (.83 -> .44), as it must (E = Delta(1-f_a)), so neither answer-z nor centering is consistent with an i.i.d. latent-class model; this corrects the audit's claim and points to an answer-level latent in stage 2. Socratic not run (raw channels pending). Awaiting Omri's decision on which rung to carry forward.
+
+---
