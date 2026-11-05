@@ -1,3 +1,7 @@
+## 2026-11-05: continuous replacements of dominant_freq16 in C10 (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 506: results/rigorous_recipe_v1/domfreq_replacement/SUMMARY_HE.md and NEGATIVE_RESULT.md. JS_flat16 / JS_sent32 / SUR_sent8 (other computer, export_three_v2) as REP or ADD: no PRMBench gain (±0.4), Socratic REP loses 8 of 12, one label-switch collapse (Socratic RLHFlow JS_sent32, -23.83). C12 and threshold rules still fail. C10 stays. Open: a label-switch guard in C10's cross fit; the other computer's search should require a stable new group and stable sign across all 8 cells (context doc docs/experiments/C10_CONTEXT_FOR_FEATURE_SEARCH_2026-11-05.md). Tag rigorous-domfreq-replacement.
+
 ## 2026-11-05: dominant_freq16 diagnostic (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 505: results/rigorous_recipe_v1/diag_dominant_freq/. Near-binary spike, weak signal (PRMBench within-AUC about .58, Socratic at chance). Removing it is neutral on PRMBench but costs up to -4.89 on Socratic via the grouping: C10 depends on a no-signal column. Decision pending (Omri): keep, redefine continuously, or add a label-free channel admission rule.

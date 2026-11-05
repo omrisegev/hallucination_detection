@@ -8,6 +8,7 @@
 | 2b consistent estimator C4 + within-group rule (C5-C9) | done: C4 leads |
 | 2c orientation from the group fit (C10, Step 502) | done: C10 adopted by Omri 2026-11-04 as the carry (replaces C4) |
 | 2d global-threshold votes + answer-level count (C12, Step 503) | done, negative: estimate follows the threshold; C10 stays |
+| 2e continuous replacements of dominant_freq16 (Step 506) | done, negative: no gain, Socratic worse, label-switch collapse found; C10 stays |
 | 3 Markov | pending |
 | 4 decision rule | pending |
 

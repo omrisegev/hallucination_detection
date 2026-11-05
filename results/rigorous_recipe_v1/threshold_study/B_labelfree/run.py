@@ -38,9 +38,12 @@ def logit(p):
 
 
 class Cell:
-    def __init__(self, bench, prm, rep):
+    def __init__(self, bench, prm, rep, X_override=None, G16_override=None):
+        """X_override / G16_override (Step 506): run the same rules on a changed input matrix; default = unchanged."""
         self.bench, self.prm, self.rep = bench, prm, rep
         c, ans_eval, X, ab, wk = W.load(bench, prm, rep)
+        if X_override is not None:
+            X = X_override
         self.c, self.ans_eval, self.X, self.ab, self.wk, self.off = c, ans_eval, X, ab, wk, c.off
         self.keep, self.err = c.keep.astype(bool), c.err.astype(bool)
         off = c.off; self.n = np.diff(off); self.aid = np.repeat(np.arange(len(off) - 1), self.n)
@@ -57,7 +60,8 @@ class Cell:
         self.Z = np.column_stack([RU.answer_z(self.gap_in[:, j], off) for j in range(X.shape[1])])
         self.inputs = {'A': Xo}
         if bench == 'prmbench':
-            cc = C.Cell(prm); Xg = Xo.copy(); Xg[:, 2:] = cc.G16 * sg[2:]; self.inputs['G'] = Xg
+            G16 = C.Cell(prm).G16 if G16_override is None else G16_override
+            Xg = Xo.copy(); Xg[:, 2:] = G16 * sg[2:]; self.inputs['G'] = Xg
         self.groups = [np.flatnonzero(g == k) for k in np.unique(g[g >= 0])]
         Wb, inv, _ = E.boot_weights(c); self.Wa = Wb[:, inv]
 
@@ -213,8 +217,9 @@ def strip(o):
     return {k: v for k, v in o.items() if not k.startswith('_')}
 
 
-def run(bench, prm, rep):
-    t0 = time.time(); cl = Cell(bench, prm, rep); R = dict(_label=dict(true_prev=float(cl.err[cl.keep].mean())))
+def run(bench, prm, rep, cl=None, out_path=None):
+    t0 = time.time(); cl = Cell(bench, prm, rep) if cl is None else cl
+    R = dict(_label=dict(true_prev=float(cl.err[cl.keep].mean())))
     Vg = v_gap(cl)
     assert np.array_equal(Vg, cl.Vgap), 'GAP parity (rules.gap_k vs C10 votes)'
     ref, f10 = cl.evaluate(cl.Vgap, full=True)
@@ -275,7 +280,7 @@ def run(bench, prm, rep):
     print('     alpha curve N', {a: (round(v['prev'], 3), round(v['mem_rate'], 3), round(v['prmscore'], 2)) for a, v in curve.items()}, flush=True)
     R['_time_s'] = time.time() - t0
     OUT.mkdir(exist_ok=True)
-    (OUT / f'{bench}_{prm}_{rep}.json').write_text(json.dumps(R, indent=1, default=float))
+    (out_path or OUT / f'{bench}_{prm}_{rep}.json').write_text(json.dumps(R, indent=1, default=float))
     print(f'  done {time.time() - t0:.0f}s', flush=True)
 
 

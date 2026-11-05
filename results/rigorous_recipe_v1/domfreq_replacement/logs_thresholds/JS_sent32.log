@@ -1,0 +1,260 @@
+JS_sent32 prmbench qwen_prm_7b R1 C12: rep C10 71.19 {'A': (None, 0.287, -3.14, [0.402, 0.358, 0.282, 0.238, 0.198, 0.16, 0.116]), 'G': (None, 0.272, -2.39, [0.394, 0.341, 0.266, 0.233, 0.201, 0.161, 0.123])}
+prmbench qwen_prm_7b R1 load 2s true 0.158 C10 prev 0.188 PRMS 71.19 wAUC 0.839 flipped [9, 12]
+  GMM_A          prev 0.356 mem 0.546 grp 0.479 | PRMS 58.71 (-12.47 [-13.07 -11.85]) wAUC 0.820 wAUC_P 0.753 fl/err 2.70 mae 3.70 memJ 0.136 grpJ 0.161
+     tau curve {'0.3': (0.477, 0.637, 51.01), '0.7': (0.236, 0.436, 60.45)}
+  GMMT_A         prev 0.445 mem 0.466 grp 0.352 | PRMS 57.73 (-13.46 [-14.1  -12.79]) wAUC 0.833 wAUC_P 0.804 fl/err 2.93 mae 4.14 memJ 0.193 grpJ 0.250
+     tau curve {'0.3': (0.547, 0.575, 50.14), '0.7': (0.335, 0.366, 64.04)}
+  OTSU_A         prev 0.408 mem 0.501 grp 0.405 | PRMS 55.02 (-16.17 [-16.79 -15.49]) wAUC 0.816 wAUC_P 0.798 fl/err 3.19 mae 4.67 memJ 0.216 grpJ 0.248
+  VALLEY_A       prev 0.408 mem 0.504 grp 0.405 | PRMS 55.02 (-16.17 [-16.79 -15.49]) wAUC 0.816 wAUC_P 0.798 fl/err 3.19 mae 4.67 memJ 0.214 grpJ 0.248
+     FPQ_A slope 0.798 [(0.05, 0.191, 21, True), (0.25, 0.192, 17, True), (0.5, 0.192, 25, True)]
+  FPQ_A@0.05     prev 0.191 mem 0.191 grp 0.146 | PRMS 68.07 (-3.12 [-3.55 -2.69]) wAUC 0.838 wAUC_P 0.782 fl/err 1.21 mae 1.40 memJ 0.189 grpJ 0.200
+  FPQ_A@0.25     prev 0.192 mem 0.192 grp 0.147 | PRMS 68.05 (-3.14 [-3.56 -2.71]) wAUC 0.838 wAUC_P 0.783 fl/err 1.21 mae 1.40 memJ 0.189 grpJ 0.201
+  FPQ_A@0.5      prev 0.192 mem 0.192 grp 0.147 | PRMS 68.05 (-3.14 [-3.56 -2.7 ]) wAUC 0.838 wAUC_P 0.783 fl/err 1.22 mae 1.40 memJ 0.189 grpJ 0.201
+  YJ_A@gap       prev 0.356 mem 0.373 grp 0.303 | PRMS 61.61 (-9.58 [-10.15  -8.97]) wAUC 0.826 wAUC_P 0.803 fl/err 2.46 mae 3.20 memJ 0.252 grpJ 0.276
+  YJ_A@r.5       prev 0.365 mem 0.378 grp 0.307 | PRMS 61.17 (-10.02 [-10.6  -9.4]) wAUC 0.827 wAUC_P 0.803 fl/err 2.51 mae 3.30 memJ 0.252 grpJ 0.275
+  YJ_A@r.1       prev 0.356 mem 0.373 grp 0.303 | PRMS 61.61 (-9.58 [-10.15  -8.97]) wAUC 0.826 wAUC_P 0.803 fl/err 2.46 mae 3.20 memJ 0.252 grpJ 0.276
+  GMM_G          prev 0.500 mem 0.238 grp 0.176 | PRMS 54.86 (-16.33 [-16.98 -15.69]) wAUC 0.812 wAUC_P 0.566 fl/err 3.18 mae 4.64 memJ 0.039 grpJ 0.028
+     tau curve {'0.3': (0.5, 0.26, 54.73), '0.7': (0.5, 0.165, 32.6)}
+  GMMT_G         prev 0.500 mem 0.162 grp 0.083 | PRMS 56.31 (-14.88 [-15.63 -14.11]) wAUC 0.811 wAUC_P 0.728 fl/err 3.00 mae 4.29 memJ 0.070 grpJ 0.112
+     tau curve {'0.3': (0.5, 0.208, 56.21), '0.7': (0.5, 0.095, 55.96)}
+  OTSU_G         prev 0.398 mem 0.508 grp 0.417 | PRMS 53.54 (-17.65 [-18.73 -16.55]) wAUC 0.817 wAUC_P 0.793 fl/err 3.30 mae 5.07 memJ 0.216 grpJ 0.251
+  VALLEY_G       prev 0.372 mem 0.455 grp 0.320 | PRMS 56.33 (-14.86 [-15.8  -13.86]) wAUC 0.824 wAUC_P 0.770 fl/err 3.05 mae 4.54 memJ 0.180 grpJ 0.193
+     FPQ_G slope 0.729 [(0.05, 0.201, 13, True), (0.25, 0.203, 12, True), (0.5, 0.203, 17, True)]
+  FPQ_G@0.05     prev 0.201 mem 0.200 grp 0.157 | PRMS 68.50 (-2.68 [-3.27 -2.08]) wAUC 0.839 wAUC_P 0.796 fl/err 1.36 mae 1.76 memJ 0.208 grpJ 0.225
+  FPQ_G@0.25     prev 0.203 mem 0.203 grp 0.159 | PRMS 68.43 (-2.75 [-3.34 -2.17]) wAUC 0.839 wAUC_P 0.796 fl/err 1.37 mae 1.78 memJ 0.209 grpJ 0.227
+  FPQ_G@0.5      prev 0.203 mem 0.203 grp 0.159 | PRMS 68.43 (-2.75 [-3.34 -2.17]) wAUC 0.839 wAUC_P 0.796 fl/err 1.37 mae 1.78 memJ 0.209 grpJ 0.227
+  YJ_G@gap       prev 0.343 mem 0.422 grp 0.357 | PRMS 59.80 (-11.39 [-12.34 -10.41]) wAUC 0.826 wAUC_P 0.799 fl/err 2.60 mae 3.75 memJ 0.248 grpJ 0.281
+  YJ_G@r.5       prev 0.343 mem 0.422 grp 0.357 | PRMS 59.80 (-11.39 [-12.34 -10.41]) wAUC 0.826 wAUC_P 0.799 fl/err 2.60 mae 3.75 memJ 0.248 grpJ 0.281
+  YJ_G@r.1       prev 0.343 mem 0.422 grp 0.357 | PRMS 59.80 (-11.39 [-12.34 -10.41]) wAUC 0.826 wAUC_P 0.799 fl/err 2.60 mae 3.75 memJ 0.248 grpJ 0.281
+     FPA slope 0.863 [(0.05, 0.158, 12, True), (0.25, 0.176, 13, True), (0.5, 0.176, 21, True)]
+  FPA@0.05       prev 0.158 mem 0.158 grp 0.116 | PRMS 66.83 (-4.36 [-4.82 -3.9 ]) wAUC 0.837 wAUC_P 0.754 fl/err 0.97 mae 1.34 memJ 0.150 grpJ 0.158
+  FPA@0.25       prev 0.176 mem 0.175 grp 0.130 | PRMS 67.06 (-4.13 [-4.6  -3.67]) wAUC 0.837 wAUC_P 0.762 fl/err 1.08 mae 1.38 memJ 0.160 grpJ 0.170
+  FPA@0.5        prev 0.176 mem 0.175 grp 0.130 | PRMS 67.06 (-4.13 [-4.6  -3.67]) wAUC 0.837 wAUC_P 0.762 fl/err 1.08 mae 1.38 memJ 0.160 grpJ 0.170
+  GAPNC          prev 0.314 mem 0.500 grp 0.400 | PRMS 59.97 (-11.22 [-12.21 -10.22]) wAUC 0.821 wAUC_P 0.782 fl/err 2.45 mae 3.47 memJ 0.163 grpJ 0.210
+  GAPSIG         prev 0.006 mem 0.010 grp 0.004 | PRMS 46.83 (-24.36 [-25.02 -23.73]) wAUC 0.836 wAUC_P 0.542 fl/err 0.02 mae 2.09 memJ 0.014 grpJ 0.013
+     alpha curve {'0.01': (0.744, 0.003, 39.3), '0.05': (0.006, 0.01, 46.83), '0.1': (0.015, 0.017, 48.16), '0.2': (0.03, 0.033, 53.57), '0.35': (0.057, 0.058, 61.23), '0.5': (0.089, 0.084, 66.27)}
+  GAPSIG_N       prev 0.229 mem 0.007 grp 0.003 | PRMS 66.63 (-4.56 [-5.06 -4.04]) wAUC 0.839 wAUC_P 0.528 fl/err 1.45 mae 1.59 memJ 0.010 grpJ 0.009
+     alpha curve N {'0.01': (0.748, 0.002, 39.13), '0.05': (0.229, 0.007, 66.63), '0.1': (0.01, 0.014, 47.26), '0.2': (0.021, 0.029, 51.02), '0.35': (0.045, 0.052, 58.5), '0.5': (0.086, 0.079, 65.57)}
+  done 69s
+JS_sent32 prmbench qwen_prm_7b R1 done 78s
+JS_sent32 prmbench qwen_prm_72b R1 C12: rep C10 72.92 {'A': (None, 0.31, -2.83, [0.412, 0.351, 0.274, 0.228, 0.191, 0.151, 0.102]), 'G': (None, 0.251, -1.49, [0.379, 0.315, 0.25, 0.221, 0.197, 0.153, 0.128])}
+prmbench qwen_prm_72b R1 load 2s true 0.158 C10 prev 0.169 PRMS 72.92 wAUC 0.856 flipped [10]
+  GMM_A          prev 0.457 mem 0.564 grp 0.436 | PRMS 58.58 (-14.35 [-14.99 -13.72]) wAUC 0.853 wAUC_P 0.821 fl/err 2.93 mae 4.14 memJ 0.192 grpJ 0.196
+     tau curve {'0.3': (0.539, 0.676, 51.87), '0.7': (0.364, 0.436, 63.89)}
+  GMMT_A         prev 0.385 mem 0.477 grp 0.351 | PRMS 62.59 (-10.33 [-10.9   -9.74]) wAUC 0.851 wAUC_P 0.819 fl/err 2.46 mae 3.20 memJ 0.224 grpJ 0.193
+     tau curve {'0.3': (0.477, 0.591, 57.15), '0.7': (0.298, 0.363, 67.08)}
+  OTSU_A         prev 0.419 mem 0.498 grp 0.388 | PRMS 60.60 (-12.32 [-12.93 -11.7 ]) wAUC 0.853 wAUC_P 0.823 fl/err 2.69 mae 3.66 memJ 0.227 grpJ 0.225
+  VALLEY_A       prev 0.419 mem 0.499 grp 0.388 | PRMS 60.58 (-12.35 [-12.96 -11.72]) wAUC 0.853 wAUC_P 0.823 fl/err 2.69 mae 3.66 memJ 0.227 grpJ 0.225
+     FPQ_A slope 0.836 [(0.05, 0.012, 6, True), (0.25, 0.155, 13, True), (0.5, 0.156, 18, True)]
+  FPQ_A@0.05     prev 0.012 mem 0.012 grp 0.006 | PRMS 47.88 (-25.04 [-25.84 -24.29]) wAUC 0.854 wAUC_P 0.534 fl/err 0.04 mae 2.04 memJ 0.016 grpJ 0.008
+  FPQ_A@0.25     prev 0.155 mem 0.155 grp 0.103 | PRMS 69.79 (-3.13 [-3.55 -2.7 ]) wAUC 0.855 wAUC_P 0.785 fl/err 0.99 mae 1.27 memJ 0.172 grpJ 0.148
+  FPQ_A@0.5      prev 0.155 mem 0.156 grp 0.103 | PRMS 69.79 (-3.13 [-3.55 -2.7 ]) wAUC 0.855 wAUC_P 0.786 fl/err 0.99 mae 1.27 memJ 0.172 grpJ 0.149
+  YJ_A@gap       prev 0.371 mem 0.386 grp 0.280 | PRMS 63.33 (-9.59 [-10.15  -9.01]) wAUC 0.855 wAUC_P 0.833 fl/err 2.39 mae 3.05 memJ 0.256 grpJ 0.235
+  YJ_A@r.5       prev 0.371 mem 0.386 grp 0.280 | PRMS 63.33 (-9.59 [-10.15  -9.01]) wAUC 0.855 wAUC_P 0.833 fl/err 2.39 mae 3.05 memJ 0.256 grpJ 0.235
+  YJ_A@r.1       prev 0.371 mem 0.386 grp 0.280 | PRMS 63.33 (-9.59 [-10.15  -9.01]) wAUC 0.855 wAUC_P 0.833 fl/err 2.39 mae 3.05 memJ 0.256 grpJ 0.235
+  GMM_G          prev 0.500 mem 0.168 grp 0.175 | PRMS 53.13 (-19.80 [-20.43 -19.15]) wAUC 0.758 wAUC_P 0.686 fl/err 3.17 mae 4.65 memJ 0.049 grpJ 0.060
+     tau curve {'0.3': (0.5, 0.178, 53.13), '0.7': (0.5, 0.146, 53.13)}
+  GMMT_G         prev 0.500 mem 0.122 grp 0.072 | PRMS 56.12 (-16.80 [-17.46 -16.08]) wAUC 0.818 wAUC_P 0.746 fl/err 3.03 mae 4.35 memJ 0.085 grpJ 0.100
+     tau curve {'0.3': (0.5, 0.166, 55.63), '0.7': (0.5, 0.065, 55.4)}
+  OTSU_G         prev 0.376 mem 0.490 grp 0.379 | PRMS 63.24 (-9.69 [-10.26  -9.06]) wAUC 0.854 wAUC_P 0.819 fl/err 2.51 mae 3.33 memJ 0.230 grpJ 0.225
+  VALLEY_G       prev 0.375 mem 0.491 grp 0.379 | PRMS 63.24 (-9.69 [-10.26  -9.06]) wAUC 0.854 wAUC_P 0.819 fl/err 2.51 mae 3.33 memJ 0.230 grpJ 0.225
+     FPQ_G slope 0.634 [(0.05, 0.196, 13, True), (0.25, 0.196, 7, True), (0.5, 0.196, 10, True)]
+  FPQ_G@0.05     prev 0.196 mem 0.195 grp 0.135 | PRMS 71.42 (-1.50 [-1.9  -1.11]) wAUC 0.854 wAUC_P 0.818 fl/err 1.33 mae 1.40 memJ 0.210 grpJ 0.186
+  FPQ_G@0.25     prev 0.197 mem 0.195 grp 0.135 | PRMS 71.43 (-1.50 [-1.91 -1.11]) wAUC 0.854 wAUC_P 0.818 fl/err 1.34 mae 1.40 memJ 0.211 grpJ 0.187
+  FPQ_G@0.5      prev 0.197 mem 0.195 grp 0.135 | PRMS 71.42 (-1.50 [-1.91 -1.11]) wAUC 0.854 wAUC_P 0.818 fl/err 1.34 mae 1.40 memJ 0.211 grpJ 0.187
+  YJ_G@gap       prev 0.309 mem 0.364 grp 0.265 | PRMS 67.08 (-5.84 [-6.36 -5.32]) wAUC 0.855 wAUC_P 0.833 fl/err 2.09 mae 2.51 memJ 0.271 grpJ 0.247
+  YJ_G@r.5       prev 0.309 mem 0.364 grp 0.265 | PRMS 67.08 (-5.84 [-6.36 -5.32]) wAUC 0.855 wAUC_P 0.833 fl/err 2.09 mae 2.51 memJ 0.271 grpJ 0.247
+  YJ_G@r.1       prev 0.309 mem 0.364 grp 0.265 | PRMS 67.08 (-5.84 [-6.36 -5.32]) wAUC 0.855 wAUC_P 0.833 fl/err 2.09 mae 2.51 memJ 0.271 grpJ 0.247
+     FPA slope 0.828 [(0.05, 0.163, 14, True), (0.25, 0.17, 14, True), (0.5, 0.17, 20, True)]
+  FPA@0.05       prev 0.163 mem 0.160 grp 0.105 | PRMS 68.96 (-3.97 [-4.4  -3.53]) wAUC 0.855 wAUC_P 0.776 fl/err 1.04 mae 1.33 memJ 0.160 grpJ 0.139
+  FPA@0.25       prev 0.170 mem 0.172 grp 0.114 | PRMS 69.46 (-3.47 [-3.91 -3.04]) wAUC 0.855 wAUC_P 0.785 fl/err 1.09 mae 1.31 memJ 0.172 grpJ 0.150
+  FPA@0.5        prev 0.170 mem 0.172 grp 0.114 | PRMS 69.46 (-3.47 [-3.91 -3.04]) wAUC 0.855 wAUC_P 0.785 fl/err 1.09 mae 1.31 memJ 0.172 grpJ 0.150
+  GAPNC          prev 0.280 mem 0.495 grp 0.365 | PRMS 67.51 (-5.42 [-6.05 -4.8 ]) wAUC 0.854 wAUC_P 0.810 fl/err 1.80 mae 2.16 memJ 0.185 grpJ 0.202
+  GAPSIG         prev 0.002 mem 0.010 grp 0.004 | PRMS 47.14 (-25.78 [-26.5  -25.09]) wAUC 0.854 wAUC_P 0.530 fl/err 0.02 mae 2.07 memJ 0.014 grpJ 0.007
+     alpha curve {'0.01': (0.752, 0.002, 37.47), '0.05': (0.002, 0.01, 47.14), '0.1': (0.008, 0.02, 47.21), '0.2': (0.026, 0.037, 52.86), '0.35': (0.061, 0.062, 62.3), '0.5': (0.08, 0.088, 66.2)}
+  GAPSIG_N       prev 0.181 mem 0.012 grp 0.006 | PRMS 68.40 (-4.52 [-5.   -4.08]) wAUC 0.853 wAUC_P 0.555 fl/err 1.12 mae 1.39 memJ 0.015 grpJ 0.014
+     alpha curve N {'0.01': (0.441, 0.004, 55.86), '0.05': (0.181, 0.012, 68.4), '0.1': (0.022, 0.02, 51.82), '0.2': (0.034, 0.033, 56.15), '0.35': (0.07, 0.055, 64.64), '0.5': (0.079, 0.08, 66.56)}
+  done 69s
+JS_sent32 prmbench qwen_prm_72b R1 done 77s
+JS_sent32 prmbench pure_prm R1 C12: rep C10 69.84 {'A': (None, 0.332, -2.86, [0.428, 0.327, 0.244, 0.203, 0.166, 0.128, 0.096]), 'G': (None, 0.298, -0.98, [0.42, 0.309, 0.243, 0.217, 0.181, 0.156, 0.123])}
+prmbench pure_prm R1 load 2s true 0.158 C10 prev 0.148 PRMS 69.84 wAUC 0.818 flipped []
+  GMM_A          prev 0.568 mem 0.618 grp 0.493 | PRMS 49.59 (-20.24 [-20.94 -19.62]) wAUC 0.800 wAUC_P 0.733 fl/err 3.61 mae 5.55 memJ 0.141 grpJ 0.174
+     tau curve {'0.3': (0.68, 0.709, 42.31), '0.7': (0.416, 0.489, 57.95)}
+  GMMT_A         prev 0.346 mem 0.496 grp 0.373 | PRMS 61.88 (-7.95 [-8.53 -7.37]) wAUC 0.808 wAUC_P 0.783 fl/err 2.21 mae 2.74 memJ 0.189 grpJ 0.254
+     tau curve {'0.3': (0.442, 0.599, 56.74), '0.7': (0.261, 0.396, 65.53)}
+  OTSU_A         prev 0.421 mem 0.507 grp 0.393 | PRMS 58.00 (-11.84 [-12.43 -11.25]) wAUC 0.803 wAUC_P 0.765 fl/err 2.68 mae 3.64 memJ 0.208 grpJ 0.241
+  VALLEY_A       prev 0.421 mem 0.531 grp 0.393 | PRMS 58.00 (-11.84 [-12.44 -11.26]) wAUC 0.803 wAUC_P 0.765 fl/err 2.68 mae 3.64 memJ 0.191 grpJ 0.242
+     FPQ_A slope 0.788 [(0.05, 0.095, 11, True), (0.25, 0.095, 10, True), (0.5, 0.095, 15, True)]
+  FPQ_A@0.05     prev 0.095 mem 0.095 grp 0.059 | PRMS 64.12 (-5.72 [-6.19 -5.2 ]) wAUC 0.815 wAUC_P 0.726 fl/err 0.61 mae 1.28 memJ 0.114 grpJ 0.116
+  FPQ_A@0.25     prev 0.095 mem 0.095 grp 0.059 | PRMS 64.17 (-5.66 [-6.14 -5.15]) wAUC 0.814 wAUC_P 0.725 fl/err 0.62 mae 1.28 memJ 0.114 grpJ 0.115
+  FPQ_A@0.5      prev 0.095 mem 0.095 grp 0.059 | PRMS 64.12 (-5.72 [-6.19 -5.2 ]) wAUC 0.815 wAUC_P 0.726 fl/err 0.61 mae 1.28 memJ 0.114 grpJ 0.116
+  YJ_A@gap       prev 0.335 mem 0.394 grp 0.274 | PRMS 62.42 (-7.42 [-8.   -6.84]) wAUC 0.810 wAUC_P 0.780 fl/err 2.14 mae 2.63 memJ 0.223 grpJ 0.238
+  YJ_A@r.5       prev 0.335 mem 0.394 grp 0.274 | PRMS 62.42 (-7.42 [-8.   -6.84]) wAUC 0.810 wAUC_P 0.780 fl/err 2.14 mae 2.63 memJ 0.223 grpJ 0.238
+  YJ_A@r.1       prev 0.335 mem 0.394 grp 0.274 | PRMS 62.42 (-7.42 [-8.   -6.84]) wAUC 0.810 wAUC_P 0.780 fl/err 2.14 mae 2.63 memJ 0.223 grpJ 0.238
+  GMM_G          prev 0.500 mem 0.191 grp 0.199 | PRMS 53.34 (-16.50 [-17.15 -15.87]) wAUC 0.775 wAUC_P 0.660 fl/err 3.20 mae 4.69 memJ 0.045 grpJ 0.068
+     tau curve {'0.3': (0.5, 0.201, 53.34), '0.7': (0.5, 0.164, 53.51)}
+  GMMT_G         prev 0.500 mem 0.195 grp 0.094 | PRMS 55.18 (-14.66 [-15.33 -13.98]) wAUC 0.778 wAUC_P 0.710 fl/err 3.05 mae 4.39 memJ 0.063 grpJ 0.113
+     tau curve {'0.3': (0.5, 0.234, 55.13), '0.7': (0.5, 0.131, 54.69)}
+  OTSU_G         prev 0.416 mem 0.506 grp 0.391 | PRMS 58.51 (-11.33 [-11.97 -10.68]) wAUC 0.806 wAUC_P 0.761 fl/err 2.75 mae 3.80 memJ 0.212 grpJ 0.244
+  VALLEY_G       prev 0.482 mem 0.473 grp 0.294 | PRMS 55.28 (-14.56 [-15.23 -13.84]) wAUC 0.812 wAUC_P 0.744 fl/err 3.14 mae 4.59 memJ 0.162 grpJ 0.188
+     FPQ_G slope 0.664 [(0.05, 0.162, 11, True), (0.25, 0.163, 7, True), (0.5, 0.163, 10, True)]
+  FPQ_G@0.05     prev 0.162 mem 0.153 grp 0.104 | PRMS 68.79 (-1.05 [-1.47 -0.59]) wAUC 0.811 wAUC_P 0.785 fl/err 1.09 mae 1.28 memJ 0.176 grpJ 0.191
+  FPQ_G@0.25     prev 0.163 mem 0.153 grp 0.104 | PRMS 68.81 (-1.03 [-1.45 -0.57]) wAUC 0.810 wAUC_P 0.785 fl/err 1.10 mae 1.29 memJ 0.176 grpJ 0.191
+  FPQ_G@0.5      prev 0.163 mem 0.153 grp 0.104 | PRMS 68.80 (-1.04 [-1.46 -0.59]) wAUC 0.810 wAUC_P 0.785 fl/err 1.10 mae 1.29 memJ 0.177 grpJ 0.192
+  YJ_G@gap       prev 0.334 mem 0.391 grp 0.269 | PRMS 63.05 (-6.79 [-7.38 -6.17]) wAUC 0.810 wAUC_P 0.772 fl/err 2.22 mae 2.83 memJ 0.234 grpJ 0.250
+  YJ_G@r.5       prev 0.334 mem 0.391 grp 0.269 | PRMS 63.05 (-6.79 [-7.38 -6.17]) wAUC 0.810 wAUC_P 0.772 fl/err 2.22 mae 2.83 memJ 0.234 grpJ 0.250
+  YJ_G@r.1       prev 0.334 mem 0.391 grp 0.269 | PRMS 63.05 (-6.79 [-7.38 -6.17]) wAUC 0.810 wAUC_P 0.772 fl/err 2.22 mae 2.83 memJ 0.234 grpJ 0.250
+     FPA slope 0.831 [(0.05, 0.08, 8, True), (0.25, 0.085, 10, True), (0.5, 0.085, 13, True)]
+  FPA@0.05       prev 0.080 mem 0.083 grp 0.049 | PRMS 62.92 (-6.92 [-7.46 -6.34]) wAUC 0.814 wAUC_P 0.686 fl/err 0.53 mae 1.29 memJ 0.095 grpJ 0.095
+  FPA@0.25       prev 0.085 mem 0.091 grp 0.054 | PRMS 64.27 (-5.57 [-6.04 -5.05]) wAUC 0.814 wAUC_P 0.706 fl/err 0.56 mae 1.23 memJ 0.108 grpJ 0.108
+  FPA@0.5        prev 0.085 mem 0.091 grp 0.054 | PRMS 64.27 (-5.57 [-6.04 -5.05]) wAUC 0.814 wAUC_P 0.706 fl/err 0.56 mae 1.23 memJ 0.108 grpJ 0.108
+  GAPNC          prev 0.310 mem 0.483 grp 0.353 | PRMS 64.16 (-5.67 [-6.34 -5.01]) wAUC 0.811 wAUC_P 0.767 fl/err 1.99 mae 2.46 memJ 0.173 grpJ 0.228
+  GAPSIG         prev 0.759 mem 0.008 grp 0.004 | PRMS 37.30 (-32.54 [-33.27 -31.85]) wAUC 0.824 wAUC_P 0.543 fl/err 4.84 mae 8.12 memJ 0.014 grpJ 0.012
+     alpha curve {'0.01': (0.81, 0.002, 33.29), '0.05': (0.759, 0.008, 37.3), '0.1': (0.04, 0.017, 55.41), '0.2': (0.04, 0.035, 56.22), '0.35': (0.08, 0.061, 63.36), '0.5': (0.088, 0.087, 65.2)}
+  GAPSIG_N       prev 0.807 mem 0.005 grp 0.003 | PRMS 33.85 (-35.99 [-36.73 -35.27]) wAUC 0.825 wAUC_P 0.532 fl/err 5.10 mae 8.67 memJ 0.011 grpJ 0.009
+     alpha curve N {'0.01': (0.717, 0.002, 40.94), '0.05': (0.807, 0.005, 33.85), '0.1': (0.104, 0.012, 64.33), '0.2': (0.036, 0.026, 55.1), '0.35': (0.071, 0.052, 62.58), '0.5': (0.084, 0.08, 64.71)}
+  done 62s
+JS_sent32 prmbench pure_prm R1 done 69s
+JS_sent32 prmbench rlhflow_prm R1 C12: rep C10 67.56 {'A': (0.85, 0.151, -3.46, [0.303, 0.227, 0.203, 0.187, 0.171, 0.158, 0.152]), 'G': (0.8, 0.121, -2.2, [0.284, 0.243, 0.211, 0.188, 0.176, 0.163, 0.209])}
+prmbench rlhflow_prm R1 load 2s true 0.158 C10 prev 0.123 PRMS 67.56 wAUC 0.784 flipped [9]
+  GMM_A          prev 0.837 mem 0.592 grp 0.494 | PRMS 34.17 (-33.39 [-34.03 -32.76]) wAUC 0.757 wAUC_P 0.722 fl/err 4.99 mae 8.44 memJ 0.132 grpJ 0.145
+     tau curve {'0.3': (0.947, 0.689, 23.85), '0.7': (0.759, 0.455, 29.49)}
+  GMMT_A         prev 0.219 mem 0.415 grp 0.322 | PRMS 62.61 (-4.96 [-5.51 -4.39]) wAUC 0.764 wAUC_P 0.746 fl/err 1.59 mae 1.86 memJ 0.157 grpJ 0.175
+     tau curve {'0.3': (0.251, 0.512, 61.18), '0.7': (0.17, 0.322, 64.07)}
+  OTSU_A         prev 0.270 mem 0.484 grp 0.380 | PRMS 60.63 (-6.94 [-7.48 -6.4 ]) wAUC 0.757 wAUC_P 0.738 fl/err 1.83 mae 2.20 memJ 0.178 grpJ 0.171
+  VALLEY_A       prev 0.269 mem 0.523 grp 0.383 | PRMS 60.65 (-6.91 [-7.45 -6.38]) wAUC 0.757 wAUC_P 0.738 fl/err 1.83 mae 2.20 memJ 0.163 grpJ 0.171
+     FPQ_A slope 0.241 [(0.05, 0.16, 6, True), (0.25, 0.161, 6, True), (0.5, 0.16, 6, True)]
+  FPQ_A@0.05     prev 0.160 mem 0.160 grp 0.112 | PRMS 63.93 (-3.63 [-4.07 -3.2 ]) wAUC 0.779 wAUC_P 0.707 fl/err 1.01 mae 1.34 memJ 0.131 grpJ 0.115
+  FPQ_A@0.25     prev 0.161 mem 0.161 grp 0.112 | PRMS 63.96 (-3.60 [-4.04 -3.17]) wAUC 0.779 wAUC_P 0.707 fl/err 1.02 mae 1.35 memJ 0.131 grpJ 0.115
+  FPQ_A@0.5      prev 0.160 mem 0.160 grp 0.111 | PRMS 63.95 (-3.61 [-4.05 -3.18]) wAUC 0.779 wAUC_P 0.707 fl/err 1.01 mae 1.34 memJ 0.131 grpJ 0.115
+  YJ_A@gap       prev 0.434 mem 0.448 grp 0.334 | PRMS 55.14 (-12.42 [-13.03 -11.78]) wAUC 0.767 wAUC_P 0.739 fl/err 2.77 mae 3.86 memJ 0.188 grpJ 0.192
+  YJ_A@r.5       prev 0.434 mem 0.448 grp 0.334 | PRMS 55.14 (-12.42 [-13.03 -11.78]) wAUC 0.767 wAUC_P 0.739 fl/err 2.77 mae 3.86 memJ 0.188 grpJ 0.192
+  YJ_A@r.1       prev 0.434 mem 0.448 grp 0.334 | PRMS 55.14 (-12.42 [-13.03 -11.78]) wAUC 0.767 wAUC_P 0.739 fl/err 2.77 mae 3.86 memJ 0.188 grpJ 0.192
+  GMM_G          prev 0.500 mem 0.246 grp 0.194 | PRMS 44.30 (-23.27 [-23.91 -22.67]) wAUC 0.537 wAUC_P 0.521 fl/err 3.19 mae 4.68 memJ 0.036 grpJ 0.031
+     tau curve {'0.3': (0.5, 0.267, 44.2), '0.7': (0.5, 0.19, 45.19)}
+  GMMT_G         prev 0.500 mem 0.118 grp 0.080 | PRMS 49.66 (-17.91 [-18.56 -17.24]) wAUC 0.680 wAUC_P 0.630 fl/err 3.17 mae 4.64 memJ 0.041 grpJ 0.047
+     tau curve {'0.3': (0.5, 0.174, 49.77), '0.7': (0.5, 0.058, 48.62)}
+  OTSU_G         prev 0.287 mem 0.493 grp 0.391 | PRMS 60.25 (-7.31 [-7.95 -6.66]) wAUC 0.755 wAUC_P 0.727 fl/err 2.11 mae 2.75 memJ 0.188 grpJ 0.184
+  VALLEY_G       prev 0.499 mem 0.468 grp 0.295 | PRMS 52.82 (-14.74 [-15.5  -13.98]) wAUC 0.780 wAUC_P 0.703 fl/err 3.26 mae 4.84 memJ 0.151 grpJ 0.142
+     FPQ_G slope -0.103 [(0.05, 0.168, 11, True), (0.25, 0.168, 10, True), (0.5, 0.169, 6, True)]
+  FPQ_G@0.05     prev 0.168 mem 0.168 grp 0.116 | PRMS 65.22 (-2.35 [-2.84 -1.88]) wAUC 0.761 wAUC_P 0.725 fl/err 1.12 mae 1.39 memJ 0.146 grpJ 0.136
+  FPQ_G@0.25     prev 0.168 mem 0.167 grp 0.116 | PRMS 65.19 (-2.37 [-2.86 -1.91]) wAUC 0.761 wAUC_P 0.725 fl/err 1.12 mae 1.39 memJ 0.146 grpJ 0.135
+  FPQ_G@0.5      prev 0.169 mem 0.169 grp 0.117 | PRMS 65.22 (-2.34 [-2.83 -1.87]) wAUC 0.761 wAUC_P 0.725 fl/err 1.13 mae 1.40 memJ 0.146 grpJ 0.136
+  YJ_G@gap       prev 0.420 mem 0.529 grp 0.389 | PRMS 54.68 (-12.89 [-13.65 -12.1 ]) wAUC 0.748 wAUC_P 0.725 fl/err 2.84 mae 4.11 memJ 0.186 grpJ 0.195
+  YJ_G@r.5       prev 0.434 mem 0.538 grp 0.399 | PRMS 53.99 (-13.57 [-14.35 -12.76]) wAUC 0.748 wAUC_P 0.723 fl/err 2.93 mae 4.28 memJ 0.185 grpJ 0.193
+  YJ_G@r.1       prev 0.420 mem 0.529 grp 0.389 | PRMS 54.68 (-12.89 [-13.65 -12.1 ]) wAUC 0.748 wAUC_P 0.725 fl/err 2.84 mae 4.11 memJ 0.186 grpJ 0.195
+     FPA slope 0.529 [(0.05, 0.163, 7, True), (0.25, 0.163, 4, True), (0.5, 0.163, 7, True)]
+  FPA@0.05       prev 0.163 mem 0.160 grp 0.110 | PRMS 63.65 (-3.91 [-4.35 -3.48]) wAUC 0.779 wAUC_P 0.698 fl/err 1.04 mae 1.38 memJ 0.118 grpJ 0.104
+  FPA@0.25       prev 0.163 mem 0.159 grp 0.110 | PRMS 63.65 (-3.91 [-4.35 -3.49]) wAUC 0.779 wAUC_P 0.698 fl/err 1.04 mae 1.38 memJ 0.118 grpJ 0.104
+  FPA@0.5        prev 0.163 mem 0.160 grp 0.110 | PRMS 63.65 (-3.91 [-4.35 -3.48]) wAUC 0.779 wAUC_P 0.698 fl/err 1.04 mae 1.38 memJ 0.118 grpJ 0.104
+  GAPNC          prev 0.511 mem 0.456 grp 0.338 | PRMS 51.81 (-15.75 [-16.52 -14.99]) wAUC 0.759 wAUC_P 0.716 fl/err 3.27 mae 4.84 memJ 0.150 grpJ 0.162
+  GAPSIG         prev 0.739 mem 0.007 grp 0.003 | PRMS 37.25 (-30.31 [-30.98 -29.66]) wAUC 0.714 wAUC_P 0.500 fl/err 4.67 mae 7.76 memJ 0.008 grpJ 0.004
+     alpha curve {'0.01': (0.978, 0.002, 14.4), '0.05': (0.739, 0.007, 37.25), '0.1': (0.972, 0.014, 15.29), '0.2': (0.282, 0.029, 60.32), '0.35': (0.24, 0.052, 61.82), '0.5': (0.107, 0.077, 63.3)}
+  GAPSIG_N       prev 0.985 mem 0.006 grp 0.003 | PRMS 14.02 (-53.54 [-54.2  -52.92]) wAUC 0.741 wAUC_P 0.513 fl/err 6.32 mae 11.26 memJ 0.006 grpJ 0.004
+     alpha curve N {'0.01': (0.889, 0.002, 25.41), '0.05': (0.985, 0.006, 14.02), '0.1': (0.964, 0.012, 16.61), '0.2': (0.041, 0.026, 50.11), '0.35': (0.196, 0.05, 62.27), '0.5': (0.092, 0.076, 62.9)}
+  done 59s
+JS_sent32 prmbench rlhflow_prm R1 done 67s
+JS_sent32 socratic qwen_prm_7b R0 C12: rep C10 71.69 {'A': (None, 0.395, -0.49, [0.524, 0.426, 0.319, 0.268, 0.229, 0.189, 0.129])}
+socratic qwen_prm_7b R0 load 1s true 0.343 C10 prev 0.315 PRMS 71.69 wAUC 0.806 flipped [12]
+  GMM_A          prev 0.521 mem 0.573 grp 0.465 | PRMS 64.58 (-7.12 [-7.69 -6.55]) wAUC 0.783 wAUC_P 0.753 fl/err 1.53 mae 1.86 memJ 0.185 grpJ 0.249
+     tau curve {'0.3': (0.56, 0.624, 62.4), '0.7': (0.473, 0.522, 66.49)}
+  GMMT_A         prev 0.538 mem 0.512 grp 0.410 | PRMS 62.86 (-8.84 [-9.44 -8.26]) wAUC 0.771 wAUC_P 0.752 fl/err 1.59 mae 1.99 memJ 0.174 grpJ 0.264
+     tau curve {'0.3': (0.581, 0.558, 60.17), '0.7': (0.498, 0.466, 65.09)}
+  OTSU_A         prev 0.545 mem 0.550 grp 0.427 | PRMS 62.23 (-9.47 [-10.08  -8.86]) wAUC 0.771 wAUC_P 0.746 fl/err 1.62 mae 2.05 memJ 0.186 grpJ 0.251
+  VALLEY_A       prev 0.574 mem 0.553 grp 0.418 | PRMS 61.27 (-10.42 [-11.06  -9.78]) wAUC 0.775 wAUC_P 0.742 fl/err 1.70 mae 2.25 memJ 0.165 grpJ 0.241
+     FPQ_A slope 0.999 [(0.05, 0.7, 26, True), (0.25, 0.7, 18, True), (0.5, 0.7, 7, True)]
+  FPQ_A@0.05     prev 0.740 mem 0.699 grp 0.574 | PRMS 50.90 (-20.80 [-21.55 -20.06]) wAUC 0.761 wAUC_P 0.699 fl/err 2.16 mae 3.50 memJ 0.126 grpJ 0.192
+  FPQ_A@0.25     prev 0.740 mem 0.699 grp 0.574 | PRMS 50.90 (-20.80 [-21.55 -20.06]) wAUC 0.761 wAUC_P 0.699 fl/err 2.16 mae 3.50 memJ 0.126 grpJ 0.192
+  FPQ_A@0.5      prev 0.740 mem 0.699 grp 0.574 | PRMS 50.90 (-20.80 [-21.55 -20.06]) wAUC 0.761 wAUC_P 0.699 fl/err 2.16 mae 3.50 memJ 0.126 grpJ 0.192
+  YJ_A@gap       prev 0.417 mem 0.356 grp 0.265 | PRMS 71.98 (+0.28 [-0.19  0.74]) wAUC 0.814 wAUC_P 0.789 fl/err 1.22 mae 1.24 memJ 0.231 grpJ 0.245
+  YJ_A@r.5       prev 0.417 mem 0.356 grp 0.265 | PRMS 71.98 (+0.28 [-0.19  0.74]) wAUC 0.814 wAUC_P 0.789 fl/err 1.22 mae 1.24 memJ 0.231 grpJ 0.245
+  YJ_A@r.1       prev 0.417 mem 0.356 grp 0.265 | PRMS 71.98 (+0.28 [-0.19  0.74]) wAUC 0.814 wAUC_P 0.789 fl/err 1.22 mae 1.24 memJ 0.231 grpJ 0.245
+     FPA slope 1.103 [(0.05, 0.7, 5, True), (0.25, 0.7, 5, True), (0.5, 0.7, 3, True)]
+  FPA@0.05       prev 0.772 mem 0.708 grp 0.582 | PRMS 48.49 (-23.20 [-23.94 -22.41]) wAUC 0.751 wAUC_P 0.647 fl/err 2.25 mae 3.75 memJ 0.107 grpJ 0.170
+  FPA@0.25       prev 0.772 mem 0.708 grp 0.582 | PRMS 48.49 (-23.20 [-23.94 -22.41]) wAUC 0.751 wAUC_P 0.647 fl/err 2.25 mae 3.75 memJ 0.107 grpJ 0.170
+  FPA@0.5        prev 0.772 mem 0.708 grp 0.582 | PRMS 48.49 (-23.20 [-23.94 -22.41]) wAUC 0.751 wAUC_P 0.647 fl/err 2.25 mae 3.75 memJ 0.107 grpJ 0.170
+  GAPNC          prev 0.448 mem 0.544 grp 0.425 | PRMS 69.20 (-2.49 [-3.02 -1.96]) wAUC 0.797 wAUC_P 0.758 fl/err 1.31 mae 1.47 memJ 0.168 grpJ 0.237
+  GAPSIG         prev 0.896 mem 0.013 grp 0.006 | PRMS 41.08 (-30.61 [-31.46 -29.8 ]) wAUC 0.816 wAUC_P 0.525 fl/err 2.58 mae 4.72 memJ 0.013 grpJ 0.007
+     alpha curve {'0.01': (0.5, 0.003, 68.3), '0.05': (0.896, 0.013, 41.08), '0.1': (0.007, 0.024, 40.8), '0.2': (0.331, 0.047, 68.92), '0.35': (0.226, 0.08, 66.66), '0.5': (0.192, 0.116, 67.23)}
+  GAPSIG_N       prev 0.948 mem 0.012 grp 0.010 | PRMS 28.25 (-43.45 [-44.33 -42.65]) wAUC 0.795 wAUC_P 0.535 fl/err 2.87 mae 5.56 memJ 0.012 grpJ 0.010
+     alpha curve N {'0.01': (0.5, 0.004, 68.62), '0.05': (0.948, 0.012, 28.25), '0.1': (0.974, 0.023, 25.52), '0.2': (0.197, 0.047, 64.58), '0.35': (0.38, 0.078, 69.66), '0.5': (0.404, 0.106, 69.7)}
+  done 12s
+JS_sent32 socratic qwen_prm_7b R0 done 34s
+JS_sent32 socratic qwen_prm_72b R0 C12: rep C10 61.37 {'A': (None, 0.203, 0.85, [0.352, 0.307, 0.239, 0.21, 0.189, 0.179, 0.149])}
+socratic qwen_prm_72b R0 load 1s true 0.343 C10 prev 0.215 PRMS 61.37 wAUC 0.685 flipped []
+  GMM_A          prev 0.549 mem 0.500 grp 0.386 | PRMS 58.18 (-3.18 [-3.88 -2.46]) wAUC 0.693 wAUC_P 0.682 fl/err 1.62 mae 2.08 memJ 0.122 grpJ 0.195
+     tau curve {'0.3': (0.567, 0.541, 56.73), '0.7': (0.499, 0.459, 60.47)}
+  GMMT_A         prev 0.356 mem 0.579 grp 0.453 | PRMS 62.45 (+1.08 [0.54 1.65]) wAUC 0.660 wAUC_P 0.638 fl/err 1.04 mae 1.12 memJ 0.098 grpJ 0.159
+     tau curve {'0.3': (0.379, 0.619, 63.06), '0.7': (0.351, 0.533, 62.12)}
+  OTSU_A         prev 0.365 mem 0.564 grp 0.456 | PRMS 62.11 (+0.74 [0.19 1.32]) wAUC 0.653 wAUC_P 0.647 fl/err 1.07 mae 1.16 memJ 0.113 grpJ 0.175
+  VALLEY_A       prev 0.371 mem 0.593 grp 0.478 | PRMS 62.95 (+1.59 [1.04 2.15]) wAUC 0.669 wAUC_P 0.649 fl/err 1.09 mae 1.14 memJ 0.099 grpJ 0.166
+     FPQ_A slope 0.487 [(0.05, 0.185, 5, True), (0.25, 0.185, 8, True), (0.5, 0.187, 7, True)]
+  FPQ_A@0.05     prev 0.185 mem 0.185 grp 0.130 | PRMS 60.43 (-0.94 [-1.37 -0.51]) wAUC 0.693 wAUC_P 0.701 fl/err 0.54 mae 1.55 memJ 0.110 grpJ 0.133
+  FPQ_A@0.25     prev 0.185 mem 0.185 grp 0.131 | PRMS 60.41 (-0.95 [-1.38 -0.51]) wAUC 0.693 wAUC_P 0.701 fl/err 0.54 mae 1.54 memJ 0.110 grpJ 0.133
+  FPQ_A@0.5      prev 0.187 mem 0.187 grp 0.132 | PRMS 60.62 (-0.75 [-1.16 -0.34]) wAUC 0.694 wAUC_P 0.702 fl/err 0.54 mae 1.53 memJ 0.111 grpJ 0.134
+  YJ_A@gap       prev 0.516 mem 0.609 grp 0.538 | PRMS 58.62 (-2.75 [-3.41 -2.09]) wAUC 0.650 wAUC_P 0.676 fl/err 1.51 mae 1.85 memJ 0.144 grpJ 0.216
+  YJ_A@r.5       prev 0.516 mem 0.609 grp 0.538 | PRMS 58.62 (-2.75 [-3.41 -2.09]) wAUC 0.650 wAUC_P 0.676 fl/err 1.51 mae 1.85 memJ 0.144 grpJ 0.216
+  YJ_A@r.1       prev 0.516 mem 0.609 grp 0.538 | PRMS 58.62 (-2.75 [-3.41 -2.09]) wAUC 0.650 wAUC_P 0.676 fl/err 1.51 mae 1.85 memJ 0.144 grpJ 0.216
+     FPA slope 0.302 [(0.05, 0.195, 8, True), (0.25, 0.195, 3, True), (0.5, 0.195, 6, True)]
+  FPA@0.05       prev 0.195 mem 0.218 grp 0.158 | PRMS 60.81 (-0.56 [-1.   -0.13]) wAUC 0.690 wAUC_P 0.696 fl/err 0.57 mae 1.48 memJ 0.116 grpJ 0.147
+  FPA@0.25       prev 0.195 mem 0.218 grp 0.158 | PRMS 60.81 (-0.56 [-1.   -0.13]) wAUC 0.690 wAUC_P 0.696 fl/err 0.57 mae 1.48 memJ 0.116 grpJ 0.147
+  FPA@0.5        prev 0.195 mem 0.218 grp 0.158 | PRMS 60.81 (-0.56 [-1.   -0.13]) wAUC 0.690 wAUC_P 0.696 fl/err 0.57 mae 1.48 memJ 0.116 grpJ 0.147
+  GAPNC          prev 0.387 mem 0.562 grp 0.443 | PRMS 62.49 (+1.12 [0.55 1.74]) wAUC 0.661 wAUC_P 0.648 fl/err 1.13 mae 1.32 memJ 0.098 grpJ 0.158
+  GAPSIG         prev 0.918 mem 0.012 grp 0.007 | PRMS 40.38 (-20.99 [-21.82 -20.12]) wAUC 0.760 wAUC_P 0.520 fl/err 2.58 mae 4.72 memJ 0.006 grpJ 0.006
+     alpha curve {'0.01': (0.865, 0.004, 41.17), '0.05': (0.918, 0.012, 40.38), '0.1': (0.736, 0.022, 49.76), '0.2': (0.142, 0.043, 55.58), '0.35': (0.216, 0.079, 57.3), '0.5': (0.213, 0.115, 57.53)}
+  GAPSIG_N       prev 0.284 mem 0.012 grp 0.012 | PRMS 60.13 (-1.24 [-1.81 -0.66]) wAUC 0.671 wAUC_P 0.526 fl/err 0.81 mae 1.24 memJ 0.006 grpJ 0.008
+     alpha curve N {'0.01': (0.933, 0.005, 37.15), '0.05': (0.284, 0.012, 60.13), '0.1': (0.2, 0.021, 56.54), '0.2': (0.191, 0.041, 56.97), '0.35': (0.188, 0.067, 57.22), '0.5': (0.305, 0.093, 61.22)}
+  done 12s
+JS_sent32 socratic qwen_prm_72b R0 done 33s
+JS_sent32 socratic pure_prm R0 C12: rep C10 67.13 {'A': (None, 0.335, 0.21, [0.435, 0.326, 0.256, 0.215, 0.182, 0.14, 0.1])}
+socratic pure_prm R0 load 1s true 0.343 C10 prev 0.232 PRMS 67.13 wAUC 0.737 flipped []
+  GMM_A          prev 0.528 mem 0.555 grp 0.530 | PRMS 56.45 (-10.67 [-11.41  -9.99]) wAUC 0.685 wAUC_P 0.666 fl/err 1.61 mae 2.08 memJ 0.134 grpJ 0.158
+     tau curve {'0.3': (0.606, 0.601, 51.86), '0.7': (0.451, 0.513, 60.44)}
+  GMMT_A         prev 0.342 mem 0.511 grp 0.457 | PRMS 64.51 (-2.61 [-3.17 -2.05]) wAUC 0.687 wAUC_P 0.685 fl/err 1.04 mae 1.13 memJ 0.132 grpJ 0.160
+     tau curve {'0.3': (0.39, 0.545, 62.7), '0.7': (0.304, 0.476, 65.48)}
+  OTSU_A         prev 0.399 mem 0.519 grp 0.477 | PRMS 62.70 (-4.43 [-5.07 -3.83]) wAUC 0.684 wAUC_P 0.675 fl/err 1.21 mae 1.30 memJ 0.147 grpJ 0.169
+  VALLEY_A       prev 0.432 mem 0.503 grp 0.480 | PRMS 61.51 (-5.61 [-6.26 -4.99]) wAUC 0.686 wAUC_P 0.674 fl/err 1.30 mae 1.44 memJ 0.147 grpJ 0.169
+     FPQ_A slope 0.780 [(0.05, 0.065, 3, True), (0.25, 0.1, 17, True), (0.5, 0.101, 20, True)]
+  FPQ_A@0.05     prev 0.065 mem 0.065 grp 0.053 | PRMS 51.23 (-15.90 [-16.68 -15.13]) wAUC 0.733 wAUC_P 0.657 fl/err 0.16 mae 2.52 memJ 0.059 grpJ 0.056
+  FPQ_A@0.25     prev 0.100 mem 0.100 grp 0.086 | PRMS 56.96 (-10.16 [-10.86  -9.48]) wAUC 0.733 wAUC_P 0.693 fl/err 0.27 mae 2.19 memJ 0.084 grpJ 0.084
+  FPQ_A@0.5      prev 0.100 mem 0.101 grp 0.086 | PRMS 56.98 (-10.15 [-10.85  -9.47]) wAUC 0.734 wAUC_P 0.694 fl/err 0.27 mae 2.19 memJ 0.085 grpJ 0.084
+  YJ_A@gap       prev 0.411 mem 0.527 grp 0.523 | PRMS 62.98 (-4.15 [-4.77 -3.56]) wAUC 0.694 wAUC_P 0.685 fl/err 1.21 mae 1.35 memJ 0.159 grpJ 0.178
+  YJ_A@r.5       prev 0.412 mem 0.528 grp 0.523 | PRMS 62.99 (-4.14 [-4.78 -3.57]) wAUC 0.694 wAUC_P 0.685 fl/err 1.21 mae 1.35 memJ 0.159 grpJ 0.178
+  YJ_A@r.1       prev 0.412 mem 0.528 grp 0.523 | PRMS 62.99 (-4.14 [-4.78 -3.57]) wAUC 0.694 wAUC_P 0.685 fl/err 1.21 mae 1.35 memJ 0.159 grpJ 0.178
+     FPA slope 0.484 [(0.05, 0.195, 10, True), (0.25, 0.195, 3, True), (0.5, 0.195, 8, True)]
+  FPA@0.05       prev 0.195 mem 0.218 grp 0.203 | PRMS 64.99 (-2.14 [-2.6  -1.69]) wAUC 0.745 wAUC_P 0.741 fl/err 0.56 mae 1.48 memJ 0.119 grpJ 0.126
+  FPA@0.25       prev 0.195 mem 0.218 grp 0.203 | PRMS 64.99 (-2.14 [-2.6  -1.69]) wAUC 0.745 wAUC_P 0.741 fl/err 0.56 mae 1.48 memJ 0.119 grpJ 0.126
+  FPA@0.5        prev 0.195 mem 0.218 grp 0.203 | PRMS 64.99 (-2.14 [-2.6  -1.69]) wAUC 0.745 wAUC_P 0.741 fl/err 0.56 mae 1.48 memJ 0.119 grpJ 0.126
+  GAPNC          prev 0.361 mem 0.499 grp 0.452 | PRMS 64.60 (-2.52 [-3.1  -1.93]) wAUC 0.691 wAUC_P 0.688 fl/err 1.09 mae 1.32 memJ 0.135 grpJ 0.162
+  GAPSIG         prev 0.611 mem 0.011 grp 0.010 | PRMS 57.99 (-9.14 [-9.94 -8.4 ]) wAUC 0.734 wAUC_P 0.546 fl/err 1.78 mae 2.45 memJ 0.012 grpJ 0.011
+     alpha curve {'0.01': (0.179, 0.003, 44.32), '0.05': (0.611, 0.011, 57.99), '0.1': (0.065, 0.021, 48.48), '0.2': (0.06, 0.041, 50.58), '0.35': (0.1, 0.073, 56.66), '0.5': (0.128, 0.106, 59.38)}
+  GAPSIG_N       prev 0.535 mem 0.017 grp 0.016 | PRMS 61.84 (-5.28 [-6.01 -4.57]) wAUC 0.736 wAUC_P 0.555 fl/err 1.51 mae 1.86 memJ 0.018 grpJ 0.014
+     alpha curve N {'0.01': (0.894, 0.007, 39.19), '0.05': (0.535, 0.017, 61.84), '0.1': (0.145, 0.029, 59.8), '0.2': (0.171, 0.052, 61.27), '0.35': (0.185, 0.082, 62.88), '0.5': (0.171, 0.108, 62.6)}
+  done 12s
+JS_sent32 socratic pure_prm R0 done 33s
+JS_sent32 socratic rlhflow_prm R0 C12: rep C10 32.04 {'A': (None, 0.092, 24.93, [0.196, 0.201, 0.169, 0.141, 0.111, 0.178, 0.109])}
+socratic rlhflow_prm R0 load 1s true 0.343 C10 prev 0.888 PRMS 32.04 wAUC 0.411 flipped [13]
+  GMM_A          prev 0.292 mem 0.507 grp 0.450 | PRMS 56.44 (+24.40 [23.43 25.35]) wAUC 0.591 wAUC_P 0.573 fl/err 1.09 mae 1.29 memJ 0.047 grpJ 0.046
+     tau curve {'0.3': (0.352, 0.55, 55.77), '0.7': (0.289, 0.465, 57.15)}
+  GMMT_A         prev 0.810 mem 0.509 grp 0.439 | PRMS 39.41 (+7.36 [6.57 8.11]) wAUC 0.583 wAUC_P 0.504 fl/err 2.33 mae 3.99 memJ 0.030 grpJ 0.025
+     tau curve {'0.3': (0.825, 0.544, 37.95), '0.7': (0.791, 0.474, 40.48)}
+  OTSU_A         prev 0.526 mem 0.524 grp 0.451 | PRMS 47.33 (+15.29 [14.46 16.11]) wAUC 0.591 wAUC_P 0.550 fl/err 1.89 mae 2.77 memJ 0.039 grpJ 0.032
+  VALLEY_A       prev 0.343 mem 0.531 grp 0.450 | PRMS 47.87 (+15.83 [15.12 16.58]) wAUC 0.431 wAUC_P 0.489 fl/err 0.99 mae 1.29 memJ 0.024 grpJ 0.017
+     FPQ_A slope -1.311 [(0.05, 0.121, 40, True), (0.25, 0.069, 40, True), (0.5, 0.069, 40, True)]
+  FPQ_A@0.05     prev 0.110 mem 0.121 grp 0.089 | PRMS 51.23 (+19.19 [18.21 20.17]) wAUC 0.588 wAUC_P 0.576 fl/err 0.27 mae 2.25 memJ 0.042 grpJ 0.034
+  FPQ_A@0.25     prev 0.790 mem 0.069 grp 0.047 | PRMS 35.24 (+3.20 [2.7  3.72]) wAUC 0.418 wAUC_P 0.462 fl/err 2.38 mae 4.12 memJ 0.025 grpJ 0.015
+  FPQ_A@0.5      prev 0.790 mem 0.069 grp 0.047 | PRMS 35.24 (+3.20 [2.7  3.72]) wAUC 0.418 wAUC_P 0.462 fl/err 2.38 mae 4.12 memJ 0.025 grpJ 0.015
+  YJ_A@gap       prev 0.553 mem 0.634 grp 0.535 | PRMS 47.68 (+15.64 [14.82 16.47]) wAUC 0.588 wAUC_P 0.558 fl/err 1.89 mae 2.78 memJ 0.049 grpJ 0.043
+  YJ_A@r.5       prev 0.553 mem 0.634 grp 0.535 | PRMS 47.68 (+15.64 [14.82 16.47]) wAUC 0.588 wAUC_P 0.558 fl/err 1.89 mae 2.78 memJ 0.049 grpJ 0.043
+  YJ_A@r.1       prev 0.553 mem 0.635 grp 0.535 | PRMS 47.65 (+15.60 [14.79 16.42]) wAUC 0.588 wAUC_P 0.558 fl/err 1.89 mae 2.78 memJ 0.049 grpJ 0.043
+     FPA slope -1.103 [(0.05, 0.155, 40, True), (0.25, 0.083, 40, True), (0.5, 0.155, 40, True)]
+  FPA@0.05       prev 0.030 mem 0.137 grp 0.101 | PRMS 45.86 (+13.82 [12.92 14.73]) wAUC 0.592 wAUC_P 0.588 fl/err 0.10 mae 2.69 memJ 0.039 grpJ 0.038
+  FPA@0.25       prev 0.840 mem 0.114 grp 0.082 | PRMS 32.00 (-0.04 [-0.42  0.33]) wAUC 0.416 wAUC_P 0.431 fl/err 2.58 mae 4.71 memJ 0.037 grpJ 0.035
+  FPA@0.5        prev 0.030 mem 0.137 grp 0.101 | PRMS 45.86 (+13.82 [12.92 14.73]) wAUC 0.592 wAUC_P 0.588 fl/err 0.10 mae 2.69 memJ 0.039 grpJ 0.038
+  GAPNC          prev 0.823 mem 0.512 grp 0.441 | PRMS 37.38 (+5.34 [4.55 6.1 ]) wAUC 0.585 wAUC_P 0.523 fl/err 2.42 mae 4.24 memJ 0.038 grpJ 0.031
+  GAPSIG         prev 0.968 mem 0.012 grp 0.009 | PRMS 27.10 (-4.94 [-5.5  -4.38]) wAUC 0.514 wAUC_P 0.490 fl/err 2.85 mae 5.52 memJ 0.002 grpJ 0.000
+     alpha curve {'0.01': (0.501, 0.004, 48.45), '0.05': (0.968, 0.012, 27.1), '0.1': (0.96, 0.021, 27.3), '0.2': (0.944, 0.04, 29.04), '0.35': (0.602, 0.072, 41.11), '0.5': (0.779, 0.105, 37.01)}
+  GAPSIG_N       prev 0.898 mem 0.018 grp 0.018 | PRMS 35.22 (+3.18 [2.67 3.72]) wAUC 0.510 wAUC_P 0.494 fl/err 2.57 mae 4.67 memJ 0.006 grpJ 0.003
+     alpha curve N {'0.01': (0.955, 0.009, 27.93), '0.05': (0.898, 0.018, 35.22), '0.1': (0.919, 0.028, 31.65), '0.2': (0.915, 0.049, 33.35), '0.35': (0.912, 0.077, 34.61), '0.5': (0.915, 0.101, 33.79)}
+  done 18s
+JS_sent32 socratic rlhflow_prm R0 done 40s
