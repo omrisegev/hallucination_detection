@@ -10,7 +10,7 @@
 | 2d global-threshold votes + answer-level count (C12, Step 503) | done, negative: estimate follows the threshold; C10 stays |
 | 2e continuous replacements of dominant_freq16 (Step 506) | done, negative: no gain, Socratic worse, label-switch collapse found; C10 stays |
 | 2f all rules C4-C10 on the changed banks (Step 507) | done, negative: no (rule, bank) beats C10 on the original bank |
-| 3 Markov | pending |
+| 3 Markov | next, on C10 (handoff docs/HANDOFF_RIGOROUS_RECIPE_2026-11-06.md, which refines stages 3-4) |
 | 4 decision rule | pending |
 
 # תוכנית: גרסה מבוססת מתמטית של המתכון (2026-11-04)
