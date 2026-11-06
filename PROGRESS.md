@@ -1,3 +1,8 @@
+## 2026-11-06: stage 3 addendum after a three-agent audit (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 510: results/rigorous_recipe_v1/markov_stage3/addendum/ADDENDUM_HE.md. Missing naive-fill comparison, off-diagonal lambda, literal tau and pi_1 floor added; four claims in stage 3 corrected (tau artifact is algebraic, validity robust 12/16, Socratic lambda .64 is a clip, the one win needs corrected lambda). No HMM variant helps. Forward run extension wins on Socratic (C10 +2.70/+1.84/+1.35, mostly location vs the same count) and loses on all PRMBench cells; hole fill beats the next-ranked steps on PRMBench (+0.27 to +0.45) but adds only +0.17 to +0.19.
+- Open (Omri): a label-free switch or ranking-side version of forward extension / hole fill, or straight to stage 4 on C10 and C13.
+
 ## 2026-11-06: stage 3, Markov inside the estimation (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 509: results/rigorous_recipe_v1/markov_stage3/SUMMARY_HE.md and NEGATIVE_RESULT.md. Moment-estimated chain + forward-backward on C10 and C13: COUNT barely moves (as predicted), RANK by q loses in 8/8 PRMBench and 6/8 Socratic carry-cells (one win, C13 Socratic Qwen-7B +1.08); validity test rejects the chain in 15/16; tau from the C_0 residual is unidentifiable (DEFF ~ 1); the labels themselves are not a stationary chain. Not adopted. Omri 2026-11-06: stage 3 before 4; max(1) only as a labelled reference in stage 4; untouched confirmation data decided at the end of the line. Next: stage 4 on C10 and C13, pending Omri. Tag rigorous-markov-stage3.

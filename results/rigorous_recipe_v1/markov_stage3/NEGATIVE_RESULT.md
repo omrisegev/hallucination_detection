@@ -11,7 +11,22 @@
 
 ## Arms compared
 
-PRMScore minus the carry, ordered Qwen-7B / Qwen-72B / PURE / RLHFlow (`RESULTS.json`). Bold means the 95% CI excludes 0. The lambda estimator is the permutation-corrected one with tau = 1; plain lambda and the softened tau give the same picture (tau = 1/DEFF equals 1 to within 0.3% in every cell).
+PRMScore minus the carry, ordered Qwen-7B / Qwen-72B / PURE / RLHFlow (`RESULTS.json`). Bold means the 95% CI excludes 0. The lambda estimator is the permutation-corrected one with tau = 1. The softened tau gives identical numbers (tau = 1/DEFF equals 1 to within 0.3% in every cell, by construction: see the corrections below). Plain lambda gives the same picture except for the single win: C13 Socratic Qwen-7B RANK falls from +1.08 [.58, 1.58] to +0.17 [−.30, .63].
+
+> **Corrections (Step 510 addendum, `addendum/ADDENDUM_HE.md`, after a three-agent audit):**
+> - **The validity test is not calibrated.** Under a true chain with GAP votes the corrected statistic is biased: −.008 ± .010 PRMBench-like, −.021 ± .017 Socratic-like. Robust rejections (CI excludes 0 and |z| > 2 against that band) are **12/16**, not 15/16.
+> - **DEFF ≈ 1 is algebraic, not a data property.**
+>   - At the fixed point of `rank_one_offdiag`, R_off·u = 0.
+>   - The naive-Bayes weights are nearly parallel to u (cos .97–.998).
+>   - The residual itself reaches 20% of the variance.
+>   - The plan's literal tau = DEFF/K was run in the addendum and hurts almost everywhere.
+> - **Socratic lambda = .64** (C10 Qwen-7B votes, and the labels) is the clip at the branch end, not an estimate.
+> - **pi_1 was clipped to [0, 1].** Flooring it at .01 barely changes anything.
+> - **The off-diagonal-only lambda** (.33–.39 on PRMBench) was computed but not run here. The addendum runs it: RANK still loses −1.3 to −3.7 on PRMBench.
+> - **The naive-fill comparison the plan required was missing.** The addendum adds it, together with simple asymmetric flag rules and count-matched controls.
+>   - **Forward run extension** beats the carry on Socratic for C10: +2.70 / +1.84 / +1.35 (Qwen-72B / PURE / RLHFlow).
+>   - **Against the same count taken by the carry ranking,** it gains +1.73 / +2.53 / +0.97 there. So most of that gain is location.
+>   - **On PRMBench** it loses everywhere.
 
 | arm | what it is | PRMBench R1 | Socratic R0 | vs reference |
 |---|---|---|---|---|
@@ -28,13 +43,13 @@ PRMScore minus the carry, ordered Qwen-7B / Qwen-72B / PURE / RLHFlow (`RESULTS.
 
 1. **The votes violate the model's conditional independence across steps.**
    - **On PRMBench:** vote lag-1 dependence (~.44) exceeds the labels' (.29), so lambda is overestimated and the ranking is smoothed too much. The cause is that telemetry channels are smooth in time even given the label.
-   - **The label-free validity test rejects the chain:** in 15 of 16 carry-cells (C_2 against lambda C_1, corrected version). The one passing cell (C13 PRMBench RLHFlow) still loses −3.21 under RANK.
+   - **The label-free validity test rejects the chain:** the CI excludes 0 in 15 of 16 carry-cells (C_2 against lambda C_1, corrected version). After calibrating against the test's own bias under a true chain, the rejection is robust in 12 of 16 (see corrections). The cell whose CI includes 0 (C13 PRMBench RLHFlow) still loses −3.21 under RANK.
 2. **The labels themselves are not a stationary chain.**
    - **The permutation null on the true labels is nearly 0** (.022 / .008), against .057 / .123 for a chain with the same lag-1 correlation. Almost every answer has an error: 2.8% / 0.2% are clean.
    - **Consequence:** lambda from transitions (.29 / .38) and lambda from the corrected lag profile (.34 / .64) disagree.
    - **In simulation the permutation correction does remove the GAP artifact** on Socratic-like chains (.389 vs true .38, plain .317). It cannot repair a misspecified process.
 3. **The softening and the first-step prevalence carry no information here.**
-   - **DEFF from the C_0 residual is 0.997–1.002 in every cell:** the rank-one off-diagonal fit absorbs the residual, so tau cannot be estimated this way.
+   - **DEFF from the C_0 residual is 0.997–1.002 in every cell.** This is forced by the algebra: R_off·u = 0 at the fit's fixed point, and the weights are nearly parallel to u. It is not because the residual is small. So tau cannot be estimated this way.
    - **The first-step prevalence is estimated at 0 in 5 of 8 C10 cells,** and above the overall rate in both RLHFlow cells. So the HMM does not use the position signal that, by itself, ties C10 on Socratic Qwen-72B.
 
 ## Verdict

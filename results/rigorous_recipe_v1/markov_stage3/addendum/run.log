@@ -1,0 +1,330 @@
+validity null band (true chain, GAP votes): {'PRMBench-like': (-0.0079, 0.0102), 'Socratic-like': (-0.0214, 0.0169)}
+prmbench qwen_prm_7b R1 14s parity OK  step err rate 0.158
+  C10: PRMS 71.47 fl/err 1.19 prec 0.485 | lam plain 0.443 corr 0.446 od 0.388 od.corr 0.356 pi1 0.000 tau_lit 0.199 | valid +0.043 z +5.0 robust True | fill a,b 0.381,0.162 lam-fill a,b 0.563,0.117
+     C10.od.plain.COUNT 71.57 wAUC 0.843 fl/err 1.22 d +0.10[-0.08  0.27] add 1279 rem 863 prec+ 0.286
+     C10.od.plain.RANK  70.15 wAUC 0.824 fl/err 1.19 d -1.32[-1.62 -1.01] add 2974 rem 2974 prec+ 0.229
+     C10.od.corr.COUNT  71.57 wAUC 0.843 fl/err 1.23 d +0.10[-0.06  0.27] add 1217 rem 793 prec+ 0.288
+     C10.od.corr.RANK   70.14 wAUC 0.823 fl/err 1.19 d -1.33[-1.64 -1.04] add 2958 rem 2958 prec+ 0.228
+     C10.corr.tlit.COUNT 70.49 wAUC 0.843 fl/err 1.01 d -0.98[-1.25 -0.71] add 781 rem 3180 prec+ 0.188
+     C10.corr.tlit.RANK 69.97 wAUC 0.822 fl/err 1.19 d -1.50[-1.84 -1.16] add 3428 rem 3428 prec+ 0.237
+     C10.corr.pi1.COUNT 71.53 wAUC 0.843 fl/err 1.23 d +0.06[-0.12  0.24] add 1439 rem 921 prec+ 0.286
+     C10.corr.pi1.RANK  70.18 wAUC 0.825 fl/err 1.19 d -1.30[-1.61 -0.99] add 2938 rem 2938 prec+ 0.232
+     C10.FILL           71.14 wAUC 0.843 fl/err 1.36 d -0.33[-0.51 -0.16] add 2168 rem 0 prec+ 0.278  vsKM -0.01[-0.13  0.12]
+     C10.HOLE           71.44 wAUC 0.843 fl/err 1.31 d -0.03[-0.18  0.12] add 1474 rem 0 prec+ 0.311  vsKM +0.27[0.12 0.4 ]
+     C10.FWD            67.80 wAUC 0.843 fl/err 1.80 d -3.67[-3.96 -3.39] add 8007 rem 0 prec+ 0.195  vsKM -0.55[-0.8  -0.31]
+     C10.BWD            66.07 wAUC 0.843 fl/err 1.97 d -5.40[-5.81 -5.01] add 10191 rem 0 prec+ 0.173
+     C10.FILL.lam       70.36 wAUC 0.843 fl/err 1.57 d -1.11[-1.37 -0.86] add 4941 rem 0 prec+ 0.261
+     C10.FILL.K         71.01 wAUC 0.843 fl/err 1.19 d -0.47[-0.7  -0.24] add 2168 rem 2168 prec+ 0.278
+     C10.FILL.KM        71.14 wAUC 0.843 fl/err 1.36 d -0.33[-0.5  -0.15] add 2168 rem 0 prec+ 0.279
+     C10.HOLE.K         71.25 wAUC 0.843 fl/err 1.19 d -0.22[-0.42 -0.03] add 1474 rem 1474 prec+ 0.311
+     C10.HOLE.KM        71.18 wAUC 0.843 fl/err 1.31 d -0.29[-0.44 -0.15] add 1474 rem 0 prec+ 0.267
+     C10.FWD.K          64.40 wAUC 0.843 fl/err 1.19 d -7.07[-7.55 -6.63] add 8007 rem 8007 prec+ 0.195
+     C10.FWD.KM         68.35 wAUC 0.843 fl/err 1.80 d -3.12[-3.41 -2.83] add 8007 rem 0 prec+ 0.215
+  C13: PRMS 70.94 fl/err 1.35 prec 0.458 | lam plain 0.494 corr 0.497 od 0.374 od.corr 0.367 pi1 0.000 tau_lit 0.200 | valid +0.029 z +3.6 robust True | fill a,b 0.400,0.182 lam-fill a,b 0.621,0.124
+     C13.od.plain.COUNT 70.93 wAUC 0.844 fl/err 1.40 d -0.01[-0.19  0.16] add 1556 rem 886 prec+ 0.264
+     C13.od.plain.RANK  70.45 wAUC 0.835 fl/err 1.35 d -0.49[-0.76 -0.23] add 2846 rem 2846 prec+ 0.227
+     C13.od.corr.COUNT  70.93 wAUC 0.844 fl/err 1.40 d -0.01[-0.18  0.16] add 1535 rem 871 prec+ 0.264
+     C13.od.corr.RANK   70.46 wAUC 0.835 fl/err 1.35 d -0.48[-0.76 -0.23] add 2835 rem 2835 prec+ 0.227
+     C13.corr.tlit.COUNT 70.47 wAUC 0.844 fl/err 1.16 d -0.47[-0.74 -0.21] add 686 rem 3110 prec+ 0.176
+     C13.corr.tlit.RANK 69.88 wAUC 0.830 fl/err 1.35 d -1.06[-1.4  -0.73] add 3894 rem 3894 prec+ 0.225
+     C13.corr.pi1.COUNT 70.87 wAUC 0.844 fl/err 1.41 d -0.07[-0.27  0.12] add 1926 rem 1083 prec+ 0.256
+     C13.corr.pi1.RANK  70.42 wAUC 0.837 fl/err 1.35 d -0.52[-0.79 -0.26] add 2871 rem 2871 prec+ 0.231
+     C13.FILL           70.23 wAUC 0.844 fl/err 1.58 d -0.71[-0.92 -0.51] add 3061 rem 0 prec+ 0.259  vsKM +0.25[0.12 0.36]
+     C13.HOLE           70.64 wAUC 0.844 fl/err 1.49 d -0.30[-0.46 -0.16] add 1864 rem 0 prec+ 0.277  vsKM +0.33[0.19 0.47]
+     C13.FWD            66.47 wAUC 0.844 fl/err 2.01 d -4.47[-4.78 -4.19] add 8754 rem 0 prec+ 0.178  vsKM -0.33[-0.58 -0.09]
+     C13.BWD            64.76 wAUC 0.844 fl/err 2.18 d -6.18[-6.56 -5.81] add 10992 rem 0 prec+ 0.160
+     C13.FILL.lam       68.39 wAUC 0.844 fl/err 1.91 d -2.55[-2.88 -2.24] add 7324 rem 0 prec+ 0.227
+     C13.FILL.K         70.26 wAUC 0.844 fl/err 1.35 d -0.69[-0.96 -0.43] add 3045 rem 3045 prec+ 0.258
+     C13.FILL.KM        69.98 wAUC 0.844 fl/err 1.58 d -0.96[-1.17 -0.77] add 3061 rem 0 prec+ 0.238
+     C13.HOLE.K         70.76 wAUC 0.844 fl/err 1.35 d -0.18[-0.37  0.01] add 1864 rem 1864 prec+ 0.277
+     C13.HOLE.KM        70.30 wAUC 0.844 fl/err 1.49 d -0.64[-0.78 -0.49] add 1864 rem 0 prec+ 0.230
+     C13.FWD.K          64.12 wAUC 0.844 fl/err 1.35 d -6.82[-7.31 -6.37] add 8754 rem 8754 prec+ 0.178
+     C13.FWD.KM         66.80 wAUC 0.844 fl/err 2.01 d -4.14[-4.44 -3.86] add 8754 rem 0 prec+ 0.189
+prmbench qwen_prm_72b R1 13s parity OK  step err rate 0.158
+  C10: PRMS 73.06 fl/err 1.07 prec 0.530 | lam plain 0.435 corr 0.428 od 0.372 od.corr 0.342 pi1 0.000 tau_lit 0.167 | valid +0.040 z +4.7 robust True | fill a,b 0.303,0.157 lam-fill a,b 0.536,0.109
+     C10.od.plain.COUNT 72.94 wAUC 0.855 fl/err 1.12 d -0.11[-0.32  0.07] add 1460 rem 848 prec+ 0.291
+     C10.od.plain.RANK  71.63 wAUC 0.840 fl/err 1.07 d -1.42[-1.74 -1.08] add 3184 rem 3184 prec+ 0.244
+     C10.od.corr.COUNT  72.94 wAUC 0.855 fl/err 1.12 d -0.12[-0.31  0.06] add 1365 rem 748 prec+ 0.290
+     C10.od.corr.RANK   71.63 wAUC 0.840 fl/err 1.07 d -1.42[-1.74 -1.07] add 3163 rem 3163 prec+ 0.242
+     C10.corr.tlit.COUNT 71.23 wAUC 0.855 fl/err 0.92 d -1.83[-2.14 -1.51] add 1155 rem 3149 prec+ 0.175
+     C10.corr.tlit.RANK 71.53 wAUC 0.843 fl/err 1.07 d -1.53[-1.88 -1.18] add 3709 rem 3709 prec+ 0.255
+     C10.corr.pi1.COUNT 72.90 wAUC 0.855 fl/err 1.13 d -0.16[-0.36  0.04] add 1620 rem 950 prec+ 0.287
+     C10.corr.pi1.RANK  71.70 wAUC 0.844 fl/err 1.07 d -1.36[-1.68 -1.03] add 3163 rem 3163 prec+ 0.248
+     C10.FILL           72.89 wAUC 0.855 fl/err 1.23 d -0.17[-0.34  0.02] add 1995 rem 0 prec+ 0.302  vsKM +0.12[0.   0.25]
+     C10.HOLE           73.22 wAUC 0.855 fl/err 1.18 d +0.17[0.01 0.31] add 1392 rem 0 prec+ 0.349  vsKM +0.35[0.19 0.5 ]
+     C10.FWD            69.63 wAUC 0.855 fl/err 1.72 d -3.43[-3.77 -3.12] add 8463 rem 0 prec+ 0.218  vsKM -0.14[-0.41  0.14]
+     C10.BWD            67.04 wAUC 0.855 fl/err 1.84 d -6.02[-6.43 -5.62] add 10111 rem 0 prec+ 0.162
+     C10.FILL.lam       72.13 wAUC 0.855 fl/err 1.44 d -0.92[-1.2  -0.66] add 4856 rem 0 prec+ 0.277
+     C10.FILL.K         72.48 wAUC 0.855 fl/err 1.07 d -0.58[-0.83 -0.33] add 1995 rem 1995 prec+ 0.302
+     C10.FILL.KM        72.77 wAUC 0.855 fl/err 1.23 d -0.29[-0.47 -0.12] add 1995 rem 0 prec+ 0.287
+     C10.HOLE.K         73.12 wAUC 0.855 fl/err 1.07 d +0.07[-0.13  0.27] add 1392 rem 1392 prec+ 0.349
+     C10.HOLE.KM        72.87 wAUC 0.855 fl/err 1.18 d -0.19[-0.33 -0.05] add 1392 rem 0 prec+ 0.289
+     C10.FWD.K          64.19 wAUC 0.855 fl/err 1.07 d -8.87[-9.41 -8.36] add 8463 rem 8463 prec+ 0.218
+     C10.FWD.KM         69.76 wAUC 0.855 fl/err 1.72 d -3.29[-3.64 -2.97] add 8463 rem 0 prec+ 0.223
+  C13: PRMS 71.39 fl/err 1.36 prec 0.463 | lam plain 0.431 corr 0.377 od 0.328 od.corr 0.284 pi1 0.000 tau_lit 0.167 | valid +0.066 z +7.2 robust True | fill a,b 0.368,0.191 lam-fill a,b 0.527,0.150
+     C13.od.plain.COUNT 71.41 wAUC 0.853 fl/err 1.41 d +0.02[-0.14  0.17] add 1357 rem 776 prec+ 0.265
+     C13.od.plain.RANK  70.79 wAUC 0.847 fl/err 1.36 d -0.61[-0.89 -0.34] add 3057 rem 3057 prec+ 0.205
+     C13.od.corr.COUNT  71.44 wAUC 0.853 fl/err 1.40 d +0.04[-0.11  0.18] add 1218 rem 675 prec+ 0.271
+     C13.od.corr.RANK   70.77 wAUC 0.846 fl/err 1.36 d -0.62[-0.89 -0.36] add 3018 rem 3018 prec+ 0.204
+     C13.corr.tlit.COUNT 70.66 wAUC 0.853 fl/err 1.19 d -0.74[-1.06 -0.41] add 1430 rem 3672 prec+ 0.161
+     C13.corr.tlit.RANK 71.26 wAUC 0.853 fl/err 1.36 d -0.14[-0.45  0.16] add 3861 rem 3861 prec+ 0.225
+     C13.corr.pi1.COUNT 71.41 wAUC 0.853 fl/err 1.41 d +0.02[-0.15  0.19] add 1500 rem 815 prec+ 0.263
+     C13.corr.pi1.RANK  70.89 wAUC 0.851 fl/err 1.36 d -0.51[-0.79 -0.24] add 3031 rem 3031 prec+ 0.208
+     C13.FILL           70.84 wAUC 0.853 fl/err 1.55 d -0.55[-0.73 -0.37] add 2477 rem 0 prec+ 0.265  vsKM +0.15[0.04 0.27]
+     C13.HOLE           70.84 wAUC 0.853 fl/err 1.52 d -0.55[-0.72 -0.39] add 2126 rem 0 prec+ 0.255  vsKM +0.27[0.11 0.42]
+     C13.FWD            66.17 wAUC 0.853 fl/err 2.11 d -5.23[-5.56 -4.91] add 9836 rem 0 prec+ 0.173  vsKM -0.20[-0.46  0.05]
+     C13.BWD            64.08 wAUC 0.853 fl/err 2.25 d -7.31[-7.72 -6.92] add 11684 rem 0 prec+ 0.142
+     C13.FILL.lam       69.82 wAUC 0.853 fl/err 1.72 d -1.58[-1.83 -1.32] add 4766 rem 0 prec+ 0.236
+     C13.FILL.K         71.07 wAUC 0.853 fl/err 1.36 d -0.33[-0.56 -0.09] add 2477 rem 2477 prec+ 0.265
+     C13.FILL.KM        70.69 wAUC 0.853 fl/err 1.55 d -0.70[-0.88 -0.53] add 2477 rem 0 prec+ 0.249
+     C13.HOLE.K         71.27 wAUC 0.853 fl/err 1.36 d -0.12[-0.32  0.08] add 2126 rem 2126 prec+ 0.255
+     C13.HOLE.KM        70.57 wAUC 0.853 fl/err 1.52 d -0.82[-0.99 -0.66] add 2126 rem 0 prec+ 0.222
+     C13.FWD.K          63.69 wAUC 0.853 fl/err 1.36 d -7.70[-8.19 -7.24] add 9836 rem 9836 prec+ 0.173
+     C13.FWD.KM         66.36 wAUC 0.853 fl/err 2.11 d -5.03[-5.38 -4.69] add 9836 rem 0 prec+ 0.180
+prmbench pure_prm R1 13s parity OK  step err rate 0.158
+  C10: PRMS 69.93 fl/err 1.08 prec 0.479 | lam plain 0.366 corr 0.322 od 0.326 od.corr 0.278 pi1 0.131 tau_lit 0.200 | valid +0.064 z +7.0 robust True | fill a,b 0.298,0.151 lam-fill a,b 0.438,0.116
+     C10.od.plain.COUNT 70.03 wAUC 0.818 fl/err 1.12 d +0.10[-0.07  0.27] add 1268 rem 669 prec+ 0.296
+     C10.od.plain.RANK  68.55 wAUC 0.804 fl/err 1.08 d -1.38[-1.69 -1.08] add 2772 rem 2772 prec+ 0.221
+     C10.od.corr.COUNT  69.97 wAUC 0.818 fl/err 1.12 d +0.04[-0.13  0.21] add 1098 rem 565 prec+ 0.287
+     C10.od.corr.RANK   68.57 wAUC 0.804 fl/err 1.08 d -1.36[-1.65 -1.08] add 2726 rem 2726 prec+ 0.221
+     C10.corr.tlit.COUNT 68.32 wAUC 0.818 fl/err 0.87 d -1.61[-1.91 -1.3 ] add 841 rem 3529 prec+ 0.161
+     C10.corr.tlit.RANK 68.58 wAUC 0.811 fl/err 1.08 d -1.35[-1.68 -1.04] add 3023 rem 3023 prec+ 0.232
+     C10.corr.pi1.COUNT 70.03 wAUC 0.818 fl/err 1.12 d +0.10[-0.08  0.27] add 1255 rem 665 prec+ 0.295
+     C10.corr.pi1.RANK  68.55 wAUC 0.804 fl/err 1.08 d -1.38[-1.69 -1.09] add 2768 rem 2768 prec+ 0.220
+     C10.FILL           69.89 wAUC 0.818 fl/err 1.21 d -0.04[-0.21  0.12] add 1707 rem 0 prec+ 0.295  vsKM +0.10[-0.02  0.23]
+     C10.HOLE           70.12 wAUC 0.818 fl/err 1.19 d +0.19[0.03 0.36] add 1497 rem 0 prec+ 0.331  vsKM +0.34[0.18 0.51]
+     C10.FWD            66.98 wAUC 0.818 fl/err 1.72 d -2.94[-3.26 -2.63] add 8440 rem 0 prec+ 0.215  vsKM -0.14[-0.41  0.14]
+     C10.BWD            64.98 wAUC 0.818 fl/err 1.85 d -4.95[-5.36 -4.56] add 10120 rem 0 prec+ 0.174
+     C10.FILL.lam       69.29 wAUC 0.818 fl/err 1.37 d -0.64[-0.89 -0.4 ] add 3893 rem 0 prec+ 0.263
+     C10.FILL.K         69.50 wAUC 0.818 fl/err 1.08 d -0.43[-0.66 -0.21] add 1701 rem 1701 prec+ 0.295
+     C10.FILL.KM        69.78 wAUC 0.818 fl/err 1.21 d -0.14[-0.3   0.01] add 1707 rem 0 prec+ 0.281
+     C10.HOLE.K         69.74 wAUC 0.818 fl/err 1.08 d -0.19[-0.4   0.01] add 1497 rem 1497 prec+ 0.331
+     C10.HOLE.KM        69.78 wAUC 0.818 fl/err 1.19 d -0.15[-0.3 -0. ] add 1497 rem 0 prec+ 0.277
+     C10.FWD.K          62.05 wAUC 0.818 fl/err 1.08 d -7.88[-8.39 -7.36] add 8440 rem 8440 prec+ 0.215
+     C10.FWD.KM         67.12 wAUC 0.818 fl/err 1.72 d -2.81[-3.12 -2.5 ] add 8440 rem 0 prec+ 0.220
+  C13: PRMS 69.52 fl/err 1.27 prec 0.446 | lam plain 0.423 corr 0.377 od 0.313 od.corr 0.283 pi1 0.115 tau_lit 0.200 | valid +0.064 z +7.1 robust True | fill a,b 0.339,0.178 lam-fill a,b 0.507,0.131
+     C13.od.plain.COUNT 69.71 wAUC 0.821 fl/err 1.32 d +0.19[0.04 0.36] add 1262 rem 632 prec+ 0.301
+     C13.od.plain.RANK  69.04 wAUC 0.818 fl/err 1.27 d -0.48[-0.72 -0.23] add 2773 rem 2773 prec+ 0.221
+     C13.od.corr.COUNT  69.66 wAUC 0.821 fl/err 1.32 d +0.14[-0.   0.3] add 1185 rem 562 prec+ 0.296
+     C13.od.corr.RANK   69.04 wAUC 0.818 fl/err 1.27 d -0.48[-0.73 -0.24] add 2740 rem 2740 prec+ 0.220
+     C13.corr.tlit.COUNT 68.93 wAUC 0.821 fl/err 1.06 d -0.59[-0.88 -0.3 ] add 761 rem 3520 prec+ 0.197
+     C13.corr.tlit.RANK 69.15 wAUC 0.826 fl/err 1.27 d -0.37[-0.66 -0.08] add 3437 rem 3437 prec+ 0.239
+     C13.corr.pi1.COUNT 69.70 wAUC 0.821 fl/err 1.33 d +0.18[-0.    0.36] add 1471 rem 773 prec+ 0.292
+     C13.corr.pi1.RANK  69.10 wAUC 0.819 fl/err 1.27 d -0.42[-0.68 -0.15] add 2832 rem 2832 prec+ 0.227
+     C13.FILL           69.14 wAUC 0.821 fl/err 1.46 d -0.38[-0.56 -0.2 ] add 2504 rem 0 prec+ 0.269  vsKM +0.09[-0.03  0.23]
+     C13.HOLE           69.42 wAUC 0.821 fl/err 1.42 d -0.10[-0.26  0.06] add 1946 rem 0 prec+ 0.295  vsKM +0.45[0.29 0.61]
+     C13.FWD            65.48 wAUC 0.821 fl/err 1.99 d -4.04[-4.34 -3.75] add 9429 rem 0 prec+ 0.193  vsKM -0.07[-0.33  0.19]
+     C13.BWD            63.54 wAUC 0.821 fl/err 2.13 d -5.98[-6.39 -5.6 ] add 11320 rem 0 prec+ 0.161
+     C13.FILL.lam       68.14 wAUC 0.821 fl/err 1.66 d -1.38[-1.65 -1.11] add 5075 rem 0 prec+ 0.239
+     C13.FILL.K         69.03 wAUC 0.821 fl/err 1.27 d -0.49[-0.75 -0.23] add 2497 rem 2497 prec+ 0.269
+     C13.FILL.KM        69.05 wAUC 0.821 fl/err 1.46 d -0.47[-0.65 -0.31] add 2504 rem 0 prec+ 0.260
+     C13.HOLE.K         69.40 wAUC 0.821 fl/err 1.27 d -0.12[-0.32  0.09] add 1946 rem 1946 prec+ 0.295
+     C13.HOLE.KM        68.97 wAUC 0.821 fl/err 1.42 d -0.55[-0.7 -0.4] add 1946 rem 0 prec+ 0.235
+     C13.FWD.K          62.24 wAUC 0.821 fl/err 1.27 d -7.28[-7.76 -6.8 ] add 9429 rem 9429 prec+ 0.193
+     C13.FWD.KM         65.54 wAUC 0.821 fl/err 1.99 d -3.98[-4.29 -3.66] add 9429 rem 0 prec+ 0.195
+prmbench rlhflow_prm R1 13s parity OK  step err rate 0.158
+  C10: PRMS 67.20 fl/err 0.81 prec 0.489 | lam plain 0.444 corr 0.336 od 0.388 od.corr 0.247 pi1 0.278 tau_lit 0.200 | valid +0.030 z +3.7 robust True | fill a,b 0.190,0.112 lam-fill a,b 0.406,0.070
+     C10.od.plain.COUNT 67.11 wAUC 0.782 fl/err 0.88 d -0.08[-0.31  0.14] add 1743 rem 863 prec+ 0.283
+     C10.od.plain.RANK  63.52 wAUC 0.726 fl/err 0.81 d -3.67[-4.08 -3.28] add 3503 rem 3503 prec+ 0.164
+     C10.od.corr.COUNT  67.28 wAUC 0.782 fl/err 0.87 d +0.09[-0.08  0.27] add 1254 rem 500 prec+ 0.293
+     C10.od.corr.RANK   63.67 wAUC 0.728 fl/err 0.81 d -3.52[-3.94 -3.12] add 3404 rem 3404 prec+ 0.160
+     C10.corr.tlit.COUNT 65.19 wAUC 0.782 fl/err 0.64 d -2.00[-2.28 -1.71] add 650 rem 2854 prec+ 0.178
+     C10.corr.tlit.RANK 56.05 wAUC 0.651 fl/err 0.81 d -11.15[-11.67 -10.63] add 5365 rem 5365 prec+ 0.047
+     C10.corr.pi1.COUNT 67.12 wAUC 0.782 fl/err 0.87 d -0.08[-0.29  0.14] add 1579 rem 734 prec+ 0.280
+     C10.corr.pi1.RANK  63.59 wAUC 0.727 fl/err 0.81 d -3.60[-4.02 -3.21] add 3461 rem 3461 prec+ 0.164
+     C10.FILL           67.20 wAUC 0.782 fl/err 0.93 d +0.01[-0.17  0.17] add 1571 rem 0 prec+ 0.270  vsKM -0.24[-0.4 -0.1]
+     C10.HOLE           67.36 wAUC 0.782 fl/err 0.87 d +0.17[0.03 0.31] add 742 rem 0 prec+ 0.314  vsKM +0.08[-0.05  0.22]
+     C10.FWD            65.91 wAUC 0.782 fl/err 1.41 d -1.29[-1.61 -0.98] add 7910 rem 0 prec+ 0.239  vsKM -0.11[-0.45  0.22]
+     C10.BWD            63.66 wAUC 0.782 fl/err 1.42 d -3.54[-3.92 -3.17] add 8037 rem 0 prec+ 0.168
+     C10.FILL.lam       67.00 wAUC 0.782 fl/err 1.13 d -0.19[-0.47  0.08] add 4257 rem 0 prec+ 0.263
+     C10.FILL.K         66.36 wAUC 0.782 fl/err 0.81 d -0.84[-1.09 -0.61] add 1559 rem 1559 prec+ 0.270
+     C10.FILL.KM        67.45 wAUC 0.782 fl/err 0.93 d +0.25[0.08 0.42] add 1571 rem 0 prec+ 0.303
+     C10.HOLE.K         67.10 wAUC 0.782 fl/err 0.81 d -0.10[-0.25  0.04] add 742 rem 742 prec+ 0.314
+     C10.HOLE.KM        67.28 wAUC 0.782 fl/err 0.87 d +0.09[-0.04  0.21] add 742 rem 0 prec+ 0.291
+     C10.FWD.K          58.98 wAUC 0.782 fl/err 0.81 d -8.22[-8.81 -7.64] add 7910 rem 7910 prec+ 0.239
+     C10.FWD.KM         66.02 wAUC 0.782 fl/err 1.41 d -1.18[-1.53 -0.82] add 7910 rem 0 prec+ 0.243
+  C13: PRMS 65.70 fl/err 1.41 prec 0.380 | lam plain 0.550 corr 0.453 od 0.416 od.corr 0.324 pi1 0.595 tau_lit 0.200 | valid +0.016 z +2.3 robust False | fill a,b 0.309,0.180 lam-fill a,b 0.542,0.089
+     C13.od.plain.COUNT 65.36 wAUC 0.778 fl/err 1.51 d -0.34[-0.57 -0.12] add 2425 rem 1160 prec+ 0.207
+     C13.od.plain.RANK  62.56 wAUC 0.724 fl/err 1.41 d -3.14[-3.5  -2.78] add 4692 rem 4692 prec+ 0.122
+     C13.od.corr.COUNT  65.44 wAUC 0.778 fl/err 1.50 d -0.26[-0.45 -0.06] add 1962 rem 873 prec+ 0.212
+     C13.od.corr.RANK   62.73 wAUC 0.726 fl/err 1.41 d -2.97[-3.31 -2.62] add 4570 rem 4570 prec+ 0.122
+     C13.corr.tlit.COUNT 66.21 wAUC 0.778 fl/err 1.28 d +0.51[0.32 0.73] add 795 rem 2575 prec+ 0.205
+     C13.corr.tlit.RANK 53.63 wAUC 0.598 fl/err 1.41 d -12.07[-12.63 -11.49] add 7845 rem 7845 prec+ 0.042
+     C13.corr.pi1.COUNT 65.25 wAUC 0.778 fl/err 1.51 d -0.45[-0.69 -0.22] add 2625 rem 1283 prec+ 0.201
+     C13.corr.pi1.RANK  62.49 wAUC 0.724 fl/err 1.41 d -3.21[-3.57 -2.86] add 4751 rem 4751 prec+ 0.123
+     C13.FILL           64.66 wAUC 0.778 fl/err 1.64 d -1.03[-1.22 -0.84] add 2930 rem 0 prec+ 0.197  vsKM -0.05[-0.18  0.08]
+     C13.HOLE           65.24 wAUC 0.778 fl/err 1.56 d -0.46[-0.62 -0.3 ] add 1988 rem 0 prec+ 0.229  vsKM +0.15[-0.01  0.33]
+     C13.FWD            60.68 wAUC 0.778 fl/err 2.26 d -5.02[-5.35 -4.7 ] add 11206 rem 0 prec+ 0.168  vsKM -0.13[-0.41  0.12]
+     C13.BWD            60.25 wAUC 0.778 fl/err 2.21 d -5.45[-5.82 -5.09] add 10546 rem 0 prec+ 0.146
+     C13.FILL.lam       61.89 wAUC 0.778 fl/err 2.17 d -3.81[-4.15 -3.47] add 9917 rem 0 prec+ 0.188
+     C13.FILL.K         65.11 wAUC 0.778 fl/err 1.41 d -0.59[-0.82 -0.36] add 2921 rem 2921 prec+ 0.196
+     C13.FILL.KM        64.72 wAUC 0.778 fl/err 1.64 d -0.98[-1.17 -0.8 ] add 2930 rem 0 prec+ 0.201
+     C13.HOLE.K         65.57 wAUC 0.778 fl/err 1.41 d -0.13[-0.32  0.05] add 1988 rem 1988 prec+ 0.229
+     C13.HOLE.KM        65.08 wAUC 0.778 fl/err 1.56 d -0.62[-0.76 -0.47] add 1988 rem 0 prec+ 0.208
+     C13.FWD.K          59.59 wAUC 0.778 fl/err 1.41 d -6.11[-6.59 -5.63] add 11206 rem 11206 prec+ 0.168
+     C13.FWD.KM         60.81 wAUC 0.778 fl/err 2.26 d -4.89[-5.22 -4.54] add 11206 rem 0 prec+ 0.171
+socratic qwen_prm_7b R0 15s parity OK  step err rate 0.343
+  C10: PRMS 72.69 fl/err 0.99 prec 0.644 | lam plain 0.531 corr 0.639 od 0.476 od.corr 0.639 pi1 0.000 tau_lit 0.200 | valid +0.034 z +3.3 robust True | fill a,b 0.471,0.316 lam-fill a,b 0.822,0.183
+     C10.od.plain.COUNT 73.19 wAUC 0.828 fl/err 0.97 d +0.51[0.2  0.81] add 599 rem 747 prec+ 0.466
+     C10.od.plain.RANK  70.31 wAUC 0.794 fl/err 0.99 d -2.37[-2.89 -1.91] add 1863 rem 1863 prec+ 0.341
+     C10.od.corr.COUNT  73.00 wAUC 0.828 fl/err 0.98 d +0.31[-0.06  0.68] add 881 rem 984 prec+ 0.449
+     C10.od.corr.RANK   70.11 wAUC 0.794 fl/err 0.99 d -2.58[-3.11 -2.06] add 1982 rem 1982 prec+ 0.335
+     C10.corr.tlit.COUNT 71.37 wAUC 0.828 fl/err 1.24 d -1.32[-1.73 -0.93] add 2337 rem 77 prec+ 0.355
+     C10.corr.tlit.RANK 69.89 wAUC 0.783 fl/err 0.99 d -2.79[-3.4  -2.21] add 2482 rem 2482 prec+ 0.352
+     C10.corr.pi1.COUNT 73.17 wAUC 0.828 fl/err 1.01 d +0.48[0.13 0.85] add 960 rem 807 prec+ 0.451
+     C10.corr.pi1.RANK  70.46 wAUC 0.801 fl/err 0.99 d -2.22[-2.72 -1.72] add 1849 rem 1849 prec+ 0.324
+     C10.FILL           72.85 wAUC 0.828 fl/err 1.07 d +0.16[-0.06  0.41] add 685 rem 0 prec+ 0.445  vsKM -0.13[-0.31  0.04]
+     C10.HOLE           72.49 wAUC 0.828 fl/err 1.08 d -0.19[-0.42  0.04] add 815 rem 0 prec+ 0.389  vsKM -0.28[-0.5  -0.07]
+     C10.FWD            69.49 wAUC 0.828 fl/err 1.40 d -3.19[-3.64 -2.74] add 3640 rem 0 prec+ 0.321  vsKM -0.90[-1.28 -0.5 ]
+     C10.BWD            64.91 wAUC 0.828 fl/err 1.53 d -7.78[-8.26 -7.29] add 4865 rem 0 prec+ 0.234
+     C10.FILL.lam       61.20 wAUC 0.828 fl/err 1.85 d -11.48[-12.11 -10.83] add 7690 rem 0 prec+ 0.259
+     C10.FILL.K         72.22 wAUC 0.828 fl/err 0.99 d -0.46[-0.76 -0.16] add 685 rem 685 prec+ 0.445
+     C10.FILL.KM        72.98 wAUC 0.828 fl/err 1.07 d +0.30[0.07 0.52] add 685 rem 0 prec+ 0.469
+     C10.HOLE.K         71.81 wAUC 0.828 fl/err 0.99 d -0.87[-1.18 -0.58] add 815 rem 815 prec+ 0.389
+     C10.HOLE.KM        72.78 wAUC 0.828 fl/err 1.08 d +0.09[-0.14  0.33] add 815 rem 0 prec+ 0.431
+     C10.FWD.K          66.36 wAUC 0.828 fl/err 0.99 d -6.33[-6.92 -5.73] add 3640 rem 3640 prec+ 0.321
+     C10.FWD.KM         70.39 wAUC 0.828 fl/err 1.40 d -2.30[-2.75 -1.86] add 3640 rem 0 prec+ 0.352
+  C13: PRMS 69.08 fl/err 1.02 prec 0.589 | lam plain 0.237 corr 0.554 od 0.156 od.corr 0.400 pi1 0.000 tau_lit 0.200 | valid -0.136 z -6.8 robust True | fill a,b 0.449,0.354 lam-fill a,b 0.762,0.208
+     C13.od.plain.COUNT 68.46 wAUC 0.772 fl/err 1.05 d -0.63[-0.82 -0.45] add 412 rem 126 prec+ 0.265
+     C13.od.plain.RANK  69.08 wAUC 0.792 fl/err 1.02 d +0.00[-0.47  0.47] add 1450 rem 1450 prec+ 0.414
+     C13.od.corr.COUNT  68.30 wAUC 0.772 fl/err 1.06 d -0.78[-1.01 -0.54] add 644 rem 269 prec+ 0.293
+     C13.od.corr.RANK   69.83 wAUC 0.796 fl/err 1.02 d +0.75[0.26 1.22] add 1558 rem 1558 prec+ 0.435
+     C13.corr.tlit.COUNT 68.43 wAUC 0.772 fl/err 1.04 d -0.65[-0.9 -0.4] add 560 rem 441 prec+ 0.275
+     C13.corr.tlit.RANK 71.17 wAUC 0.818 fl/err 1.02 d +2.08[1.52 2.65] add 2391 rem 2391 prec+ 0.446
+     C13.corr.pi1.COUNT 68.31 wAUC 0.772 fl/err 1.07 d -0.77[-1.03 -0.5 ] add 782 rem 382 prec+ 0.311
+     C13.corr.pi1.RANK  70.22 wAUC 0.804 fl/err 1.02 d +1.14[0.64 1.64] add 1657 rem 1657 prec+ 0.439
+     C13.FILL           69.07 wAUC 0.772 fl/err 1.12 d -0.02[-0.25  0.22] add 846 rem 0 prec+ 0.408  vsKM +0.67[0.46 0.88]
+     C13.HOLE           68.35 wAUC 0.772 fl/err 1.13 d -0.73[-0.99 -0.47] add 977 rem 0 prec+ 0.320  vsKM -0.06[-0.33  0.2 ]
+     C13.FWD            65.32 wAUC 0.772 fl/err 1.60 d -3.77[-4.25 -3.25] add 5155 rem 0 prec+ 0.342  vsKM +2.66[2.18 3.21]
+     C13.BWD            59.23 wAUC 0.772 fl/err 1.61 d -9.85[-10.3   -9.39] add 5253 rem 0 prec+ 0.195
+     C13.FILL.lam       65.80 wAUC 0.772 fl/err 1.52 d -3.29[-3.78 -2.8 ] add 4439 rem 0 prec+ 0.337
+     C13.FILL.K         69.42 wAUC 0.772 fl/err 1.02 d +0.34[0.01 0.66] add 846 rem 846 prec+ 0.408
+     C13.FILL.KM        68.39 wAUC 0.772 fl/err 1.12 d -0.69[-0.91 -0.45] add 846 rem 0 prec+ 0.312
+     C13.HOLE.K         68.27 wAUC 0.772 fl/err 1.02 d -0.81[-1.14 -0.5 ] add 977 rem 977 prec+ 0.320
+     C13.HOLE.KM        68.41 wAUC 0.772 fl/err 1.13 d -0.67[-0.92 -0.43] add 977 rem 0 prec+ 0.328
+     C13.FWD.K          62.40 wAUC 0.772 fl/err 1.02 d -6.69[-7.43 -5.96] add 5155 rem 5155 prec+ 0.342
+     C13.FWD.KM         62.65 wAUC 0.772 fl/err 1.60 d -6.43[-6.95 -5.93] add 5155 rem 0 prec+ 0.275
+socratic qwen_prm_72b R0 15s parity OK  step err rate 0.343
+  C10: PRMS 60.14 fl/err 0.67 prec 0.537 | lam plain 0.091 corr 0.309 od 0.001 od.corr 0.155 pi1 0.000 tau_lit 0.167 | valid -0.100 z -4.7 robust True | fill a,b 0.266,0.249 lam-fill a,b 0.498,0.190
+     C10.od.plain.COUNT 60.20 wAUC 0.658 fl/err 0.69 d +0.06[-0.1   0.24] add 234 rem 82 prec+ 0.440
+     C10.od.plain.RANK  59.41 wAUC 0.695 fl/err 0.67 d -0.73[-1.18 -0.29] add 1076 rem 1076 prec+ 0.438
+     C10.od.corr.COUNT  60.36 wAUC 0.658 fl/err 0.70 d +0.21[0.02 0.42] add 345 rem 122 prec+ 0.458
+     C10.od.corr.RANK   59.78 wAUC 0.702 fl/err 0.67 d -0.36[-0.81  0.08] add 1084 rem 1084 prec+ 0.455
+     C10.corr.tlit.COUNT 59.70 wAUC 0.658 fl/err 0.64 d -0.44[-0.77 -0.12] add 437 rem 700 prec+ 0.453
+     C10.corr.tlit.RANK 60.68 wAUC 0.725 fl/err 0.67 d +0.54[0.07 1.  ] add 1228 rem 1228 prec+ 0.486
+     C10.corr.pi1.COUNT 60.56 wAUC 0.658 fl/err 0.70 d +0.42[0.15 0.68] add 502 rem 218 prec+ 0.476
+     C10.corr.pi1.RANK  59.80 wAUC 0.709 fl/err 0.67 d -0.34[-0.78  0.11] add 1103 rem 1103 prec+ 0.448
+     C10.FILL           60.81 wAUC 0.658 fl/err 0.72 d +0.67[0.47 0.87] add 468 rem 0 prec+ 0.489  vsKM +0.05[-0.08  0.18]
+     C10.HOLE           60.50 wAUC 0.658 fl/err 0.75 d +0.36[0.13 0.59] add 687 rem 0 prec+ 0.392  vsKM -0.25[-0.52  0.03]
+     C10.FWD            62.84 wAUC 0.658 fl/err 1.17 d +2.70[2.2 3.2] add 4484 rem 0 prec+ 0.437  vsKM +1.73[1.09 2.35]
+     C10.BWD            56.85 wAUC 0.658 fl/err 1.17 d -3.29[-3.78 -2.8 ] add 4430 rem 0 prec+ 0.273
+     C10.FILL.lam       62.77 wAUC 0.658 fl/err 0.86 d +2.63[2.29 3.  ] add 1701 rem 0 prec+ 0.518
+     C10.FILL.K         60.17 wAUC 0.658 fl/err 0.67 d +0.03[-0.25  0.29] add 468 rem 468 prec+ 0.489
+     C10.FILL.KM        60.77 wAUC 0.658 fl/err 0.72 d +0.63[0.43 0.83] add 468 rem 0 prec+ 0.479
+     C10.HOLE.K         59.59 wAUC 0.658 fl/err 0.67 d -0.55[-0.85 -0.26] add 687 rem 687 prec+ 0.392
+     C10.HOLE.KM        60.74 wAUC 0.658 fl/err 0.75 d +0.60[0.36 0.84] add 687 rem 0 prec+ 0.431
+     C10.FWD.K          57.10 wAUC 0.658 fl/err 0.67 d -3.04[-3.76 -2.29] add 4484 rem 4484 prec+ 0.437
+     C10.FWD.KM         61.11 wAUC 0.658 fl/err 1.17 d +0.97[0.45 1.49] add 4484 rem 0 prec+ 0.390
+  C13: PRMS 59.87 fl/err 0.76 prec 0.509 | lam plain 0.063 corr 0.241 od -0.058 od.corr 0.076 pi1 0.000 tau_lit 0.167 | valid -0.127 z -6.2 robust True | fill a,b 0.295,0.282 lam-fill a,b 0.473,0.232
+     C13.od.plain.COUNT 59.77 wAUC 0.642 fl/err 0.77 d -0.10[-0.26  0.06] add 204 rem 113 prec+ 0.377
+     C13.od.plain.RANK  59.29 wAUC 0.682 fl/err 0.76 d -0.58[-1.01 -0.15] add 1160 rem 1160 prec+ 0.410
+     C13.od.corr.COUNT  59.99 wAUC 0.642 fl/err 0.78 d +0.12[-0.06  0.29] add 284 rem 102 prec+ 0.451
+     C13.od.corr.RANK   59.60 wAUC 0.685 fl/err 0.76 d -0.27[-0.71  0.16] add 1149 rem 1149 prec+ 0.431
+     C13.corr.tlit.COUNT 59.50 wAUC 0.642 fl/err 0.72 d -0.37[-0.71 -0.04] add 488 rem 845 prec+ 0.441
+     C13.corr.tlit.RANK 60.46 wAUC 0.708 fl/err 0.76 d +0.59[0.14 1.04] add 1212 rem 1212 prec+ 0.465
+     C13.corr.pi1.COUNT 60.06 wAUC 0.642 fl/err 0.79 d +0.19[-0.02  0.4 ] add 437 rem 172 prec+ 0.439
+     C13.corr.pi1.RANK  59.64 wAUC 0.692 fl/err 0.76 d -0.23[-0.67  0.2 ] add 1170 rem 1170 prec+ 0.427
+     C13.FILL           60.33 wAUC 0.642 fl/err 0.82 d +0.46[0.25 0.67] add 588 rem 0 prec+ 0.432  vsKM -0.04[-0.18  0.12]
+     C13.HOLE           59.82 wAUC 0.642 fl/err 0.86 d -0.05[-0.3   0.19] add 878 rem 0 prec+ 0.341  vsKM -0.50[-0.8  -0.22]
+     C13.FWD            61.49 wAUC 0.642 fl/err 1.30 d +1.62[1.11 2.12] add 4874 rem 0 prec+ 0.419  vsKM +2.28[1.68 2.88]
+     C13.BWD            54.83 wAUC 0.642 fl/err 1.29 d -5.04[-5.52 -4.55] add 4778 rem 0 prec+ 0.246
+     C13.FILL.lam       61.05 wAUC 0.642 fl/err 0.91 d +1.18[0.86 1.49] add 1362 rem 0 prec+ 0.450
+     C13.FILL.K         59.76 wAUC 0.642 fl/err 0.76 d -0.11[-0.42  0.19] add 588 rem 588 prec+ 0.432
+     C13.FILL.KM        60.36 wAUC 0.642 fl/err 0.82 d +0.49[0.28 0.7 ] add 588 rem 0 prec+ 0.439
+     C13.HOLE.K         59.17 wAUC 0.642 fl/err 0.76 d -0.70[-1.04 -0.38] add 878 rem 878 prec+ 0.341
+     C13.HOLE.KM        60.32 wAUC 0.642 fl/err 0.86 d +0.45[0.21 0.7 ] add 878 rem 0 prec+ 0.405
+     C13.FWD.K          56.72 wAUC 0.642 fl/err 0.76 d -3.15[-3.87 -2.4 ] add 4874 rem 4874 prec+ 0.419
+     C13.FWD.KM         59.20 wAUC 0.642 fl/err 1.30 d -0.66[-1.2  -0.12] add 4874 rem 0 prec+ 0.361
+socratic pure_prm R0 14s parity OK  step err rate 0.343
+  C10: PRMS 67.38 fl/err 0.67 prec 0.664 | lam plain 0.187 corr 0.452 od 0.128 od.corr 0.332 pi1 0.000 tau_lit 0.167 | valid -0.024 z -0.2 robust False | fill a,b 0.293,0.244 lam-fill a,b 0.614,0.162
+     C10.od.plain.COUNT 67.55 wAUC 0.749 fl/err 0.69 d +0.17[0.01 0.35] add 237 rem 114 prec+ 0.477
+     C10.od.plain.RANK  66.53 wAUC 0.771 fl/err 0.67 d -0.84[-1.23 -0.47] add 911 rem 911 prec+ 0.415
+     C10.od.corr.COUNT  67.58 wAUC 0.749 fl/err 0.69 d +0.20[-0.03  0.44] add 393 rem 256 prec+ 0.466
+     C10.od.corr.RANK   66.74 wAUC 0.777 fl/err 0.67 d -0.64[-1.03 -0.26] add 925 rem 925 prec+ 0.430
+     C10.corr.tlit.COUNT 66.57 wAUC 0.749 fl/err 0.60 d -0.80[-1.12 -0.5 ] add 246 rem 870 prec+ 0.402
+     C10.corr.tlit.RANK 67.54 wAUC 0.800 fl/err 0.67 d +0.16[-0.31  0.63] add 1291 rem 1291 prec+ 0.492
+     C10.corr.pi1.COUNT 67.56 wAUC 0.749 fl/err 0.69 d +0.19[-0.07  0.46] add 486 rem 331 prec+ 0.457
+     C10.corr.pi1.RANK  66.96 wAUC 0.782 fl/err 0.67 d -0.41[-0.81 -0.02] add 933 rem 933 prec+ 0.445
+     C10.FILL           67.90 wAUC 0.749 fl/err 0.73 d +0.52[0.31 0.73] add 517 rem 0 prec+ 0.474  vsKM -0.07[-0.23  0.07]
+     C10.HOLE           68.03 wAUC 0.749 fl/err 0.74 d +0.66[0.45 0.87] add 561 rem 0 prec+ 0.492  vsKM +0.52[0.28 0.77]
+     C10.FWD            69.22 wAUC 0.749 fl/err 1.12 d +1.84[1.34 2.37] add 4028 rem 0 prec+ 0.441  vsKM +2.53[1.93 3.11]
+     C10.BWD            63.37 wAUC 0.749 fl/err 1.16 d -4.00[-4.5  -3.52] add 4316 rem 0 prec+ 0.275
+     C10.FILL.lam       68.10 wAUC 0.749 fl/err 0.92 d +0.72[0.32 1.11] add 2200 rem 0 prec+ 0.412
+     C10.FILL.K         67.17 wAUC 0.749 fl/err 0.67 d -0.21[-0.48  0.07] add 517 rem 517 prec+ 0.474
+     C10.FILL.KM        67.97 wAUC 0.749 fl/err 0.73 d +0.60[0.39 0.81] add 517 rem 0 prec+ 0.489
+     C10.HOLE.K         67.29 wAUC 0.749 fl/err 0.67 d -0.08[-0.35  0.18] add 561 rem 561 prec+ 0.492
+     C10.HOLE.KM        67.51 wAUC 0.749 fl/err 0.74 d +0.13[-0.07  0.34] add 561 rem 0 prec+ 0.390
+     C10.FWD.K          60.65 wAUC 0.749 fl/err 0.67 d -6.73[-7.48 -5.98] add 4028 rem 4028 prec+ 0.441
+     C10.FWD.KM         66.69 wAUC 0.749 fl/err 1.12 d -0.69[-1.2  -0.16] add 4028 rem 0 prec+ 0.365
+  C13: PRMS 67.21 fl/err 0.64 prec 0.677 | lam plain 0.206 corr 0.452 od 0.099 od.corr 0.285 pi1 0.000 tau_lit 0.167 | valid -0.024 z -0.2 robust False | fill a,b 0.279,0.231 lam-fill a,b 0.607,0.154
+     C13.od.plain.COUNT 67.31 wAUC 0.730 fl/err 0.65 d +0.10[-0.1   0.29] add 241 rem 160 prec+ 0.465
+     C13.od.plain.RANK  66.50 wAUC 0.773 fl/err 0.64 d -0.71[-1.08 -0.34] add 794 rem 794 prec+ 0.414
+     C13.od.corr.COUNT  67.35 wAUC 0.730 fl/err 0.65 d +0.14[-0.09  0.37] add 380 rem 273 prec+ 0.466
+     C13.od.corr.RANK   66.72 wAUC 0.778 fl/err 0.64 d -0.49[-0.87 -0.1 ] add 810 rem 810 prec+ 0.433
+     C13.corr.tlit.COUNT 65.80 wAUC 0.730 fl/err 0.54 d -1.42[-1.75 -1.06] add 152 rem 1057 prec+ 0.375
+     C13.corr.tlit.RANK 67.08 wAUC 0.803 fl/err 0.64 d -0.13[-0.58  0.34] add 1179 rem 1179 prec+ 0.468
+     C13.corr.pi1.COUNT 67.31 wAUC 0.730 fl/err 0.65 d +0.10[-0.16  0.37] add 483 rem 372 prec+ 0.462
+     C13.corr.pi1.RANK  66.75 wAUC 0.786 fl/err 0.64 d -0.47[-0.88 -0.08] add 818 rem 818 prec+ 0.428
+     C13.FILL           67.78 wAUC 0.730 fl/err 0.70 d +0.56[0.34 0.77] add 524 rem 0 prec+ 0.475  vsKM +0.10[-0.04  0.23]
+     C13.HOLE           67.69 wAUC 0.730 fl/err 0.70 d +0.48[0.28 0.67] add 511 rem 0 prec+ 0.460  vsKM +0.31[0.08 0.53]
+     C13.FWD            69.43 wAUC 0.730 fl/err 1.10 d +2.21[1.7  2.76] add 4069 rem 0 prec+ 0.447  vsKM +3.15[2.52 3.84]
+     C13.BWD            63.40 wAUC 0.730 fl/err 1.10 d -3.82[-4.3  -3.32] add 4140 rem 0 prec+ 0.272
+     C13.FILL.lam       68.66 wAUC 0.730 fl/err 0.87 d +1.44[1.05 1.83] add 2029 rem 0 prec+ 0.450
+     C13.FILL.K         66.83 wAUC 0.730 fl/err 0.64 d -0.39[-0.68 -0.1 ] add 524 rem 524 prec+ 0.475
+     C13.FILL.KM        67.67 wAUC 0.730 fl/err 0.70 d +0.46[0.24 0.69] add 524 rem 0 prec+ 0.454
+     C13.HOLE.K         66.94 wAUC 0.730 fl/err 0.64 d -0.28[-0.52 -0.03] add 511 rem 511 prec+ 0.460
+     C13.HOLE.KM        67.38 wAUC 0.730 fl/err 0.70 d +0.17[-0.03  0.37] add 511 rem 0 prec+ 0.395
+     C13.FWD.K          59.51 wAUC 0.730 fl/err 0.64 d -7.71[-8.45 -6.96] add 4069 rem 4069 prec+ 0.447
+     C13.FWD.KM         66.27 wAUC 0.730 fl/err 1.10 d -0.94[-1.46 -0.43] add 4069 rem 0 prec+ 0.354
+socratic rlhflow_prm R0 14s parity OK  step err rate 0.343
+  C10: PRMS 55.87 fl/err 0.50 prec 0.518 | lam plain 0.087 corr 0.162 od 0.174 od.corr 0.428 pi1 0.223 tau_lit 0.199 | valid +0.073 z +5.6 robust True | fill a,b 0.190,0.150 lam-fill a,b 0.248,0.085
+     C10.od.plain.COUNT 54.80 wAUC 0.591 fl/err 0.53 d -1.07[-1.36 -0.76] add 586 rem 327 prec+ 0.273
+     C10.od.plain.RANK  50.91 wAUC 0.562 fl/err 0.50 d -4.96[-5.51 -4.42] add 1536 rem 1536 prec+ 0.249
+     C10.od.corr.COUNT  53.18 wAUC 0.591 fl/err 0.49 d -2.69[-3.09 -2.29] add 785 rem 812 prec+ 0.268
+     C10.od.corr.RANK   50.26 wAUC 0.559 fl/err 0.50 d -5.61[-6.21 -5.06] add 1652 rem 1652 prec+ 0.240
+     C10.corr.tlit.COUNT 47.68 wAUC 0.591 fl/err 0.17 d -8.19[-8.8  -7.63] add 0 rem 2900
+     C10.corr.tlit.RANK 49.38 wAUC 0.541 fl/err 0.50 d -6.49[-7.08 -5.96] add 1676 rem 1676 prec+ 0.217
+     C10.corr.pi1.COUNT 54.80 wAUC 0.591 fl/err 0.52 d -1.07[-1.37 -0.77] add 561 rem 316 prec+ 0.273
+     C10.corr.pi1.RANK  50.90 wAUC 0.562 fl/err 0.50 d -4.97[-5.51 -4.45] add 1528 rem 1528 prec+ 0.247
+     C10.FILL           56.03 wAUC 0.591 fl/err 0.61 d +0.16[-0.12  0.44] add 993 rem 0 prec+ 0.310  vsKM -0.30[-0.48 -0.12]
+     C10.HOLE           55.54 wAUC 0.591 fl/err 0.54 d -0.33[-0.49 -0.17] add 382 rem 0 prec+ 0.202  vsKM -0.35[-0.55 -0.14]
+     C10.FWD            57.23 wAUC 0.591 fl/err 0.92 d +1.35[0.9  1.84] add 3801 rem 0 prec+ 0.358  vsKM +0.97[0.34 1.65]
+     C10.BWD            54.86 wAUC 0.591 fl/err 0.84 d -1.01[-1.47 -0.57] add 3079 rem 0 prec+ 0.274
+     C10.FILL.lam       56.48 wAUC 0.591 fl/err 0.68 d +0.60[0.23 0.97] add 1599 rem 0 prec+ 0.339
+     C10.FILL.K         54.99 wAUC 0.591 fl/err 0.50 d -0.89[-1.25 -0.54] add 985 rem 985 prec+ 0.311
+     C10.FILL.KM        56.33 wAUC 0.591 fl/err 0.61 d +0.46[0.17 0.74] add 993 rem 0 prec+ 0.341
+     C10.HOLE.K         55.37 wAUC 0.591 fl/err 0.50 d -0.50[-0.71 -0.29] add 382 rem 382 prec+ 0.202
+     C10.HOLE.KM        55.89 wAUC 0.591 fl/err 0.54 d +0.02[-0.16  0.19] add 382 rem 0 prec+ 0.293
+     C10.FWD.K          49.84 wAUC 0.591 fl/err 0.50 d -6.03[-6.68 -5.41] add 3801 rem 3801 prec+ 0.358
+     C10.FWD.KM         56.25 wAUC 0.591 fl/err 0.92 d +0.38[-0.14  0.9 ] add 3801 rem 0 prec+ 0.329
+  C13: PRMS 42.64 fl/err 1.82 prec 0.315 | lam plain 0.127 corr 0.204 od 0.147 od.corr 0.419 pi1 0.816 tau_lit 0.200 | valid -0.038 z -1.0 robust False | fill a,b 0.627,0.583 lam-fill a,b 0.666,0.462
+     C13.od.plain.COUNT 42.75 wAUC 0.456 fl/err 1.80 d +0.11[-0.01  0.24] add 67 rem 196 prec+ 0.343
+     C13.od.plain.RANK  42.35 wAUC 0.410 fl/err 1.82 d -0.28[-0.71  0.14] add 1593 rem 1593 prec+ 0.347
+     C13.od.corr.COUNT  43.10 wAUC 0.456 fl/err 1.75 d +0.47[0.25 0.69] add 169 rem 738 prec+ 0.391
+     C13.od.corr.RANK   42.87 wAUC 0.418 fl/err 1.82 d +0.23[-0.23  0.71] add 1835 rem 1835 prec+ 0.356
+     C13.corr.tlit.COUNT 44.80 wAUC 0.456 fl/err 1.56 d +2.17[1.8 2.5] add 5 rem 2354 prec+ 0.800
+     C13.corr.tlit.RANK 42.90 wAUC 0.407 fl/err 1.82 d +0.26[-0.18  0.73] add 1872 rem 1872 prec+ 0.355
+     C13.corr.pi1.COUNT 42.81 wAUC 0.456 fl/err 1.80 d +0.18[0.03 0.32] add 105 rem 270 prec+ 0.390
+     C13.corr.pi1.RANK  42.44 wAUC 0.412 fl/err 1.82 d -0.19[-0.62  0.24] add 1584 rem 1584 prec+ 0.350
+     C13.FILL           39.81 wAUC 0.456 fl/err 2.14 d -2.82[-3.24 -2.41] add 2905 rem 0 prec+ 0.387  vsKM +0.24[0.05 0.42]
+     C13.HOLE           40.62 wAUC 0.456 fl/err 2.11 d -2.02[-2.39 -1.63] add 2575 rem 0 prec+ 0.407  vsKM +0.40[0.09 0.72]
+     C13.FWD            35.92 wAUC 0.456 fl/err 2.37 d -6.72[-7.17 -6.26] add 4950 rem 0 prec+ 0.362  vsKM -0.52[-0.97 -0.1 ]
+     C13.BWD            37.72 wAUC 0.456 fl/err 2.44 d -4.91[-5.44 -4.4 ] add 5554 rem 0 prec+ 0.430
+     C13.FILL.lam       39.81 wAUC 0.456 fl/err 2.14 d -2.82[-3.24 -2.41] add 2905 rem 0 prec+ 0.387
+     C13.FILL.K         43.84 wAUC 0.456 fl/err 1.82 d +1.21[0.63 1.74] add 2905 rem 2905 prec+ 0.387
+     C13.FILL.KM        39.57 wAUC 0.456 fl/err 2.14 d -3.06[-3.49 -2.66] add 2905 rem 0 prec+ 0.376
+     C13.HOLE.K         44.20 wAUC 0.456 fl/err 1.82 d +1.57[1.09 2.04] add 2575 rem 2575 prec+ 0.407
+     C13.HOLE.KM        40.21 wAUC 0.456 fl/err 2.11 d -2.42[-2.81 -2.05] add 2575 rem 0 prec+ 0.387
+     C13.FWD.K          44.46 wAUC 0.456 fl/err 1.82 d +1.82[1.19 2.47] add 4950 rem 4950 prec+ 0.362
+     C13.FWD.KM         36.44 wAUC 0.456 fl/err 2.37 d -6.20[-6.7  -5.71] add 4950 rem 0 prec+ 0.376
+111s
