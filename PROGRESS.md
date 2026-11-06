@@ -1,3 +1,8 @@
+## 2026-11-06: stage 4, decision rule (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 511: results/rigorous_recipe_v1/stage4_decision/SUMMARY_HE.md and NEGATIVE_RESULT.md. Global plug-in threshold (hybrid, direct, isotonic on the ranking) instead of top-k(round sum P): not adopted. Hybrid loses on C10 in 5/8, direct in 7/8; isotonic wins Socratic 3/4 (+0.68 to +1.40) and loses PRMBench 4/4. The posterior is overconfident (plug-in predicts 70-89, realized 39-74); even the labelled oracle threshold gains at most +0.23 on PRMBench. C13 is not above C10 under any rule.
+- Open (Omri): end of the line (equal vs spectral cross weights, refit bootstrap, new recipe id, untouched confirmation data), or a label-free posterior calibration / cross-answer-comparable ranking for the Socratic b2 gain, or the ranking-side forward extension from the stage-3 addendum.
+
 ## 2026-11-06: stage 3 addendum after a three-agent audit (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 510: results/rigorous_recipe_v1/markov_stage3/addendum/ADDENDUM_HE.md. Missing naive-fill comparison, off-diagonal lambda, literal tau and pi_1 floor added; four claims in stage 3 corrected (tau artifact is algebraic, validity robust 12/16, Socratic lambda .64 is a clip, the one win needs corrected lambda). No HMM variant helps. Forward run extension wins on Socratic (C10 +2.70/+1.84/+1.35, mostly location vs the same count) and loses on all PRMBench cells; hole fill beats the next-ranked steps on PRMBench (+0.27 to +0.45) but adds only +0.17 to +0.19.
