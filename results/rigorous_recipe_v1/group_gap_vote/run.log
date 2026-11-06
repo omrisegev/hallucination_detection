@@ -1,0 +1,61 @@
+prmbench qwen_prm_7b R1 7s parity OK true prev 0.158 AUTO 69.87
+   C10     PRMS 71.47 wAUC 0.843 prev 0.183 fl/err 1.19 mae 1.15 rho_k 0.161 cross_res 0.056 w [2.212, 1.583, 0.265, 0.936, 1.177]
+   GV      PRMS 70.94 wAUC 0.844 prev 0.211 fl/err 1.35 mae 1.33 rho_k 0.148 cross_res 0.046 w [1.811, 1.531, 0.324, 1.124, 0.945]  -C10 -0.53[-0.81 -0.24] auc +0.0009
+   GV_PRM  PRMS 71.02 wAUC 0.844 prev 0.204 fl/err 1.33 mae 1.31 rho_k 0.181 cross_res 0.063 w [1.964, 1.747, 0.354, 1.06, 0.932]  -C10 -0.45[-0.71 -0.19] auc +0.0007  -GV +0.08[-0.1   0.27] auc -0.0002
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(5, 0.922, 0.0, None), (2, 0.913, 0.132, 0.295), (5, 0.879, 0.0, None), (3, 0.95, 0.0, None), (3, 0.917, 0.0, None)]
+prmbench qwen_prm_72b R1 7s parity OK true prev 0.158 AUTO 70.18
+   C10     PRMS 73.06 wAUC 0.855 prev 0.165 fl/err 1.07 mae 1.03 rho_k 0.180 cross_res 0.149 w [0.803, 1.365, 1.486, 1.907, 0.855, 0.143]
+   GV      PRMS 71.39 wAUC 0.853 prev 0.213 fl/err 1.36 mae 1.36 rho_k 0.167 cross_res 0.121 w [0.905, 1.094, 1.216, 1.887, 0.789, 0.259]  -C10 -1.66[-1.97 -1.36] auc -0.0026
+   GV_PRM  PRMS 71.53 wAUC 0.853 prev 0.214 fl/err 1.39 mae 1.35 rho_k 0.191 cross_res 0.131 w [0.905, 1.083, 1.443, 1.766, 0.868, 0.345]  -C10 -1.53[-1.84 -1.24] auc -0.0025  -GV +0.14[-0.07  0.33] auc +0.0001
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(3, 0.945, 0.0, None), (2, 0.907, 0.173, 0.273), (2, 0.904, 0.189, 0.235), (6, 0.908, 0.067, 0.287), (2, 0.838, 0.307, 0.189), (3, 0.899, 0.0, None)]
+prmbench pure_prm R1 7s parity OK true prev 0.158 AUTO 69.06
+   C10     PRMS 69.93 wAUC 0.818 prev 0.167 fl/err 1.08 mae 1.09 rho_k 0.105 cross_res 0.048 w [1.752, 1.3, 0.598, 0.825, 1.799]
+   GV      PRMS 69.52 wAUC 0.821 prev 0.198 fl/err 1.27 mae 1.27 rho_k 0.139 cross_res 0.052 w [1.567, 1.283, 0.501, 0.96, 1.643]  -C10 -0.41[-0.68 -0.12] auc +0.0025
+   GV_PRM  PRMS 69.28 wAUC 0.820 prev 0.196 fl/err 1.26 mae 1.27 rho_k 0.127 cross_res 0.053 w [1.641, 1.292, 0.548, 0.9, 1.622]  -C10 -0.65[-0.92 -0.38] auc +0.0015  -GV -0.24[-0.41 -0.08] auc -0.0011
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(5, 0.918, 0.0, None), (2, 0.915, 0.129, 0.28), (5, 0.856, 0.0, None), (3, 0.951, 0.0, None), (3, 0.945, 0.0, None)]
+prmbench rlhflow_prm R1 8s parity OK true prev 0.158 AUTO 65.92
+   C10     PRMS 67.20 wAUC 0.782 prev 0.125 fl/err 0.81 mae 1.03 rho_k 0.077 cross_res 0.091 w [1.821, 1.144, 0.466, 0.852, 0.779]
+   GV      PRMS 65.70 wAUC 0.778 prev 0.221 fl/err 1.41 mae 1.42 rho_k 0.129 cross_res 0.117 w [1.612, 0.89, 0.269, 1.079, 0.717]  -C10 -1.50[-1.87 -1.13] auc -0.0034
+   GV_PRM  PRMS 66.68 wAUC 0.782 prev 0.171 fl/err 1.10 mae 1.16 rho_k 0.121 cross_res 0.154 w [1.563, 0.978, 0.366, 0.795, 0.755]  -C10 -0.52[-0.8  -0.21] auc +0.0006  -GV +0.98[0.73 1.24] auc +0.0040
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(6, 0.894, 0.071, 0.253), (3, 0.931, 0.0, None), (4, 0.859, 0.149, 0.178), (2, 0.914, 0.141, 0.263), (3, 0.957, 0.0, None)]
+prmbench qwen_prm_7b R0 7s parity OK true prev 0.158 AUTO 69.87
+   C10     PRMS 71.50 wAUC 0.842 prev 0.181 fl/err 1.18 mae 1.13 rho_k 0.192 cross_res 0.082 w [1.598, 2.033, 0.944, 0.536, 1.306, 0.346, 0.323]
+   GV      PRMS 71.15 wAUC 0.841 prev 0.198 fl/err 1.28 mae 1.24 rho_k 0.159 cross_res 0.066 w [1.528, 1.807, 1.13, 0.545, 1.041, 0.282, 0.306]  -C10 -0.35[-0.65 -0.06] auc -0.0001
+   GV_PRM  PRMS 71.43 wAUC 0.842 prev 0.189 fl/err 1.23 mae 1.21 rho_k 0.191 cross_res 0.091 w [1.724, 1.952, 1.076, 0.537, 1.035, 0.241, 0.326]  -C10 -0.07[-0.33  0.2 ] auc +0.0004  -GV +0.28[0.08 0.48] auc +0.0005
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(2, 0.913, 0.132, 0.295), (5, 0.924, 0.0, None), (3, 0.96, 0.0, None), (1, 1.0, 0.0, None), (3, 0.926, 0.0, None), (3, 0.959, 0.0, None), (1, 0.998, 0.0, None)]
+prmbench qwen_prm_72b R0 7s parity OK true prev 0.158 AUTO 70.18
+   C10     PRMS 72.20 wAUC 0.854 prev 0.194 fl/err 1.26 mae 1.21 rho_k 0.197 cross_res 0.067 w [0.659, 1.648, 0.752, 1.332, 0.019, 2.322]
+   GV      PRMS 71.72 wAUC 0.853 prev 0.204 fl/err 1.32 mae 1.32 rho_k 0.161 cross_res 0.093 w [0.895, 1.337, 0.726, 1.248, 0.262, 1.944]  -C10 -0.48[-0.75 -0.18] auc -0.0012
+   GV_PRM  PRMS 71.95 wAUC 0.854 prev 0.199 fl/err 1.29 mae 1.28 rho_k 0.173 cross_res 0.106 w [0.898, 1.304, 0.78, 1.409, 0.331, 1.926]  -C10 -0.25[-0.53  0.04] auc -0.0004  -GV +0.23[0.06 0.39] auc +0.0008
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(3, 0.961, 0.0, None), (3, 0.94, 0.0, None), (2, 0.89, 0.319, 0.187), (2, 0.904, 0.189, 0.235), (3, 0.878, 0.0, None), (5, 0.905, 0.0, None)]
+prmbench pure_prm R0 6s parity OK true prev 0.158 AUTO 69.06
+   C10     PRMS 70.03 wAUC 0.819 prev 0.167 fl/err 1.07 mae 1.06 rho_k 0.144 cross_res 0.058 w [1.682, 0.501, 1.261, 0.805, 1.93]
+   GV      PRMS 70.00 wAUC 0.821 prev 0.183 fl/err 1.18 mae 1.15 rho_k 0.164 cross_res 0.038 w [1.617, 0.599, 1.308, 0.953, 1.814]  -C10 -0.04[-0.31  0.24] auc +0.0018
+   GV_PRM  PRMS 70.04 wAUC 0.820 prev 0.178 fl/err 1.15 mae 1.14 rho_k 0.143 cross_res 0.043 w [1.671, 0.636, 1.303, 0.9, 1.805]  -C10 +0.01[-0.25  0.27] auc +0.0011  -GV +0.04[-0.12  0.2 ] auc -0.0008
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(5, 0.921, 0.0, None), (5, 0.847, 0.0, None), (2, 0.915, 0.129, 0.28), (3, 0.959, 0.0, None), (3, 0.962, 0.0, None)]
+prmbench rlhflow_prm R0 6s parity OK true prev 0.158 AUTO 65.92
+   C10     PRMS 67.10 wAUC 0.780 prev 0.124 fl/err 0.80 mae 1.04 rho_k 0.072 cross_res 0.127 w [1.83, 0.287, 1.164, 0.746, 0.861]
+   GV      PRMS 65.80 wAUC 0.775 prev 0.217 fl/err 1.40 mae 1.39 rho_k 0.146 cross_res 0.086 w [1.792, 0.191, 0.931, 0.705, 1.089]  -C10 -1.31[-1.65 -0.96] auc -0.0045
+   GV_PRM  PRMS 66.97 wAUC 0.778 prev 0.153 fl/err 0.98 mae 1.11 rho_k 0.131 cross_res 0.121 w [1.796, 0.266, 1.014, 0.717, 0.849]  -C10 -0.13[-0.42  0.15] auc -0.0022  -GV +1.17[0.91 1.44] auc +0.0023
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(6, 0.912, 0.077, 0.245), (4, 0.847, 0.212, 0.174), (3, 0.942, 0.0, None), (3, 0.971, 0.0, None), (2, 0.914, 0.141, 0.263)]
+socratic qwen_prm_7b R0 21s parity OK true prev 0.343 AUTO 65.48
+   C10     PRMS 72.69 wAUC 0.828 prev 0.349 fl/err 0.99 mae 1.14 rho_k 0.341 cross_res 0.263 w [0.035, 0.824, 0.928, 0.616, 3.532]
+   GV      PRMS 69.08 wAUC 0.772 prev 0.347 fl/err 1.02 mae 1.20 rho_k 0.236 cross_res 0.083 w [1.546, 1.112, 1.139, 0.378, 1.396]  -C10 -3.60[-4.17 -3.05] auc -0.0561
+   GV_PRM  PRMS 68.57 wAUC 0.757 prev 0.328 fl/err 0.96 mae 1.20 rho_k 0.244 cross_res 0.089 w [1.737, 1.098, 1.081, 0.286, 1.224]  -C10 -4.12[-4.71 -3.53] auc -0.0708  -GV -0.51[-0.81 -0.22] auc -0.0147
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(5, 0.709, 0.0, None), (3, 0.957, 0.0, None), (5, 0.894, 0.0, None), (3, 0.882, 0.0, None), (2, 0.91, 0.151, 0.517)]
+socratic qwen_prm_72b R0 20s parity OK true prev 0.343 AUTO 60.41
+   C10     PRMS 60.14 wAUC 0.658 prev 0.229 fl/err 0.67 mae 1.32 rho_k 0.138 cross_res 0.280 w [1.445, 0.902, 0.266, 1.089, 0.679, 0.998]
+   GV      PRMS 59.87 wAUC 0.642 prev 0.260 fl/err 0.76 mae 1.28 rho_k 0.095 cross_res 0.262 w [1.222, 1.039, 0.686, 1.24, 0.577, 0.946]  -C10 -0.27[-0.64  0.12] auc -0.0165
+   GV_PRM  PRMS 58.92 wAUC 0.628 prev 0.259 fl/err 0.76 mae 1.27 rho_k 0.113 cross_res 0.217 w [1.169, 0.917, 0.762, 1.394, 0.513, 0.945]  -C10 -1.22[-1.65 -0.83] auc -0.0309  -GV -0.95[-1.23 -0.69] auc -0.0144
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(3, 0.962, 0.0, None), (6, 0.888, 0.098, 0.388), (3, 0.847, 0.0, None), (3, 0.917, 0.0, None), (2, 0.918, 0.143, 0.512), (1, 1.0, 0.0, None)]
+socratic pure_prm R0 20s parity OK true prev 0.343 AUTO 63.45
+   C10     PRMS 67.38 wAUC 0.749 prev 0.234 fl/err 0.67 mae 1.30 rho_k 0.232 cross_res 0.078 w [0.666, -0.512, 1.528, 0.906, 0.983, 1.69]
+   GV      PRMS 67.21 wAUC 0.730 prev 0.223 fl/err 0.64 mae 1.37 rho_k 0.247 cross_res 0.170 w [0.685, 0.161, 1.377, 0.974, 0.934, 1.78]  -C10 -0.16[-0.57  0.21] auc -0.0181
+   GV_PRM  PRMS 67.04 wAUC 0.729 prev 0.220 fl/err 0.63 mae 1.38 rho_k 0.249 cross_res 0.151 w [0.675, 0.201, 1.373, 0.955, 0.947, 1.842]  -C10 -0.34[-0.73  0.06] auc -0.0199  -GV -0.18[-0.35 -0.  ] auc -0.0018
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(1, 1.0, 0.0, None), (4, 0.793, 0.16, 0.297), (3, 0.935, 0.0, None), (3, 0.965, 0.0, None), (2, 0.937, 0.302, 0.323), (5, 0.91, 0.0, None)]
+socratic rlhflow_prm R0 20s parity OK true prev 0.343 AUTO 57.66
+   C10     PRMS 55.87 wAUC 0.591 prev 0.118 fl/err 0.50 mae 1.70 rho_k -0.025 cross_res 0.331 w [4.47, 0.482, 0.336, 0.246, 0.275]
+   GV      PRMS 42.64 wAUC 0.456 prev 0.614 fl/err 1.82 mae 2.69 rho_k 0.039 cross_res 0.444 w [-0.251, 0.239, -3.83, -0.692, 0.211]  -C10 -13.24[-14.21 -12.25] auc -0.1350
+   GV_PRM  PRMS 42.34 wAUC 0.448 prev 0.618 fl/err 1.80 mae 2.64 rho_k 0.043 cross_res 0.335 w [-0.302, 0.236, -2.69, -0.755, 0.176]  -C10 -13.54[-14.51 -12.52] auc -0.1427  -GV -0.30[-0.53 -0.06] auc -0.0077
+   groups (size, agree GV/maj, tie share, err rate on ties [labelled]): [(5, 0.914, 0.0, None), (3, 0.926, 0.0, None), (5, 0.851, 0.0, None), (3, 0.965, 0.0, None), (2, 0.907, 0.152, 0.392)]
+136s

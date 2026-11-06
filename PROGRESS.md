@@ -1,3 +1,7 @@
+## 2026-11-06: group vote = GAP on the group score (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 508: results/rigorous_recipe_v1/group_gap_vote/. Better group votes (labelled J up 58/66) but overcounting under k = round(sum posterior): PRMBench R1 -0.41 to -1.66, Socratic down to -13.24 (RLHFlow label switch). Not adopted; Omri to decide. Suggested: test GV vs C10 under the same stage-4 decision rule. Handoff docs/HANDOFF_RIGOROUS_RECIPE_2026-11-06.md is current otherwise. Tag rigorous-group-gap-vote.
+
 ## 2026-11-05: continuous replacements of dominant_freq16 in C10 (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 506: results/rigorous_recipe_v1/domfreq_replacement/SUMMARY_HE.md and NEGATIVE_RESULT.md. JS_flat16 / JS_sent32 / SUR_sent8 (other computer, export_three_v2) as REP or ADD: no PRMBench gain (±0.4), Socratic REP loses 8 of 12, one label-switch collapse (Socratic RLHFlow JS_sent32, -23.83). C12 and threshold rules still fail. C10 stays. Open: a label-switch guard in C10's cross fit; the other computer's search should require a stable new group and stable sign across all 8 cells (context doc docs/experiments/C10_CONTEXT_FOR_FEATURE_SEARCH_2026-11-05.md). Tag rigorous-domfreq-replacement.

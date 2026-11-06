@@ -73,6 +73,9 @@ Omri, 2026-11-06: proceed to the next plan stage with C10, before investigating 
 - **The PRM pair {zPRM, rawPRM} and the AND tie in even groups,** as a declared convention.
 - **The 18-column bank,** including dominant_freq16 and the weak "change" group (Steps 505–507).
 - **Within-group mean/majority.** C5–C9 were rejected (Steps 498–501, 507).
+  - **Step 508 (2026-11-06) tested GV:** each group votes GAP on its own continuous score.
+  - **The result:** the votes improve, but GV overcounts under k = round(Σposterior) and loses to C10 (`group_gap_vote/SUMMARY_HE.md`).
+  - **Status:** not adopted, Omri to decide. If he keeps it as a candidate, test GV against C10 under the same stage-4 rule.
 - **Negative cross weights are allowed.** C11 was dropped; in Omri's words: "I don't see the problem".
 - **Spectral estimator, not DS-EM.** DS-EM appears only as a labelled reference.
 - **min k = 0 everywhere.**
