@@ -1,3 +1,7 @@
+## 2026-11-06: stage 3, Markov inside the estimation (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 509: results/rigorous_recipe_v1/markov_stage3/SUMMARY_HE.md and NEGATIVE_RESULT.md. Moment-estimated chain + forward-backward on C10 and C13: COUNT barely moves (as predicted), RANK by q loses in 8/8 PRMBench and 6/8 Socratic carry-cells (one win, C13 Socratic Qwen-7B +1.08); validity test rejects the chain in 15/16; tau from the C_0 residual is unidentifiable (DEFF ~ 1); the labels themselves are not a stationary chain. Not adopted. Omri 2026-11-06: stage 3 before 4; max(1) only as a labelled reference in stage 4; untouched confirmation data decided at the end of the line. Next: stage 4 on C10 and C13, pending Omri. Tag rigorous-markov-stage3.
+
 ## 2026-11-06: group vote = GAP on the group score (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 508: results/rigorous_recipe_v1/group_gap_vote/. Better group votes (labelled J up 58/66) but overcounting under k = round(sum posterior): PRMBench R1 -0.41 to -1.66, Socratic down to -13.24 (RLHFlow label switch). Named C13. Omri 2026-11-06: keep both C10 and C13 as carries into stages 3-4 (every arm on both); the 'rank from C10, count from C13 votes' variant was dropped. Handoff docs/HANDOFF_RIGOROUS_RECIPE_2026-11-06.md is current otherwise. Tag rigorous-group-gap-vote.
