@@ -2,6 +2,7 @@
 
 **Hypothesis (one sentence):** Each group already has a continuous score that the ranking uses. Voting with GAP on that score, instead of taking the majority of the members' GAP votes, would make the ranking side and the vote side consistent and remove the even-group tie, and so improve C10.
 
+**Name:** GV is **C13** from now on. Omri decided on 2026-11-06 to carry both C10 and C13 into stages 3-4, despite this loss; the votes are better and the tie convention is gone. GV_PRM is a record only.
 **Date / step:** 2026-11-06, Step 508 (Omri's proposal).
 
 **Benchmark / population:** C10's evaluation rows.

@@ -1,6 +1,6 @@
 ## 2026-11-06: group vote = GAP on the group score (Claude, branch claude/rigorous-recipe-2026-11-04)
 
-- Step 508: results/rigorous_recipe_v1/group_gap_vote/. Better group votes (labelled J up 58/66) but overcounting under k = round(sum posterior): PRMBench R1 -0.41 to -1.66, Socratic down to -13.24 (RLHFlow label switch). Not adopted; Omri to decide. Suggested: test GV vs C10 under the same stage-4 decision rule. Handoff docs/HANDOFF_RIGOROUS_RECIPE_2026-11-06.md is current otherwise. Tag rigorous-group-gap-vote.
+- Step 508: results/rigorous_recipe_v1/group_gap_vote/. Better group votes (labelled J up 58/66) but overcounting under k = round(sum posterior): PRMBench R1 -0.41 to -1.66, Socratic down to -13.24 (RLHFlow label switch). Named C13. Omri 2026-11-06: keep both C10 and C13 as carries into stages 3-4 (every arm on both); the 'rank from C10, count from C13 votes' variant was dropped. Handoff docs/HANDOFF_RIGOROUS_RECIPE_2026-11-06.md is current otherwise. Tag rigorous-group-gap-vote.
 
 ## 2026-11-05: continuous replacements of dominant_freq16 in C10 (Claude, branch claude/rigorous-recipe-2026-11-04)
 

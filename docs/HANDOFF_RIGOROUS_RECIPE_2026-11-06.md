@@ -1,4 +1,4 @@
-# Handoff prompt: rigorous recipe, stage 3 (Markov) and stage 4 (decision rule) on C10
+# Handoff prompt: rigorous recipe, stage 3 (Markov) and stage 4 (decision rule) on two carries, C10 and C13
 
 Paste everything below the line into the next session's first message.
 
@@ -22,7 +22,7 @@ You are continuing the **rigorous recipe** plan for Omri's thesis.
 ## Where you work
 
 - **Worktree:** `/Users/osegev/Desktop/hallucination_detection/.worktrees/rigorous-recipe`
-- **Branch:** `claude/rigorous-recipe-2026-11-04`. HEAD is `bf50223e`, tag `rigorous-domfreq-all-rules`, unless later commits exist; check `git log`.
+- **Branch:** `claude/rigorous-recipe-2026-11-04`. HEAD is the commit after `13f81fbf` (tag `rigorous-group-gap-vote`) that names C13, unless later commits exist; check `git log`.
 - **Python:** `/Users/osegev/Desktop/hallucination_detection/.venv/bin/python`. System `python3` has no numpy.
 - **Data:** `COLLECTION_DATA=/Users/osegev/Desktop/hd_collection_data`.
 - **Files to leave alone:**
@@ -35,15 +35,18 @@ You are continuing the **rigorous recipe** plan for Omri's thesis.
 1. `docs/experiments/RIGOROUS_RECIPE_PLAN_2026-11-04_HE.md`: the approved plan. Stages 3 and 4 are described there; the refinements below take precedence.
 2. `results/theory_audit_2026-11-04/SUMMARY_HE.md`: the three-agent audit that started this line. Its Markov row is the basis for stage 3.
 3. `results/rigorous_recipe_v1/review_after_stage2/SUMMARY_HE.md`: each audit issue mapped to what was tried.
-4. `results/rigorous_recipe_v1/orientation_c10/SUMMARY_HE.md` and `run.py:method_c10`: **C10, the carry.**
+4. `results/rigorous_recipe_v1/orientation_c10/SUMMARY_HE.md` and `run.py:method_c10`: **C10, carry 1.**
+   `results/rigorous_recipe_v1/group_gap_vote/SUMMARY_HE.md` and `run.py:method(c, X, ab, 'GV')`: **C13, carry 2** (Step 508).
 5. `results/rigorous_recipe_v1/global_votes_c12/NEGATIVE_RESULT.md`: why GAP stays.
 6. `results/rigorous_recipe_v1/domfreq_replacement/SUMMARY_HE.md`: Steps 506–507, including the label-switch collapse.
-7. HISTORY.md Steps 495–507, and the top of PROGRESS.md.
+7. HISTORY.md Steps 495–508, and the top of PROGRESS.md.
 8. `docs/experiments/C10_CONTEXT_FOR_FEATURE_SEARCH_2026-11-05.md`: a compact description of C10 with its code, the clearest one-page spec.
 
-## C10, the carry (do not change it)
+## The two carries, C10 and C13 (do not change them)
 
-The pipeline, step by step:
+**Omri, 2026-11-06:** carry both into stages 3–4, and run every stage-3 and stage-4 arm on both. C13 is better founded, but it loses on PRMScore under the current count.
+
+**C10, step by step:**
 1. **Inputs:** 18 columns: zPRM, rawPRM (absolute vote p > .5), and 16 telemetry channels.
    - **PRMBench uses R1:** answer-z of a global rank→normal map.
    - **Socratic uses R0:** answer-z, because its raw channels are missing.
@@ -55,27 +58,36 @@ The pipeline, step by step:
 7. **Ranking:** Σ_k w_k·(standardized group mean), with w_k = ½(logit ψ_k + logit η_k).
 8. **Count:** k_a = round(Σ posterior), **min k = 0**; then top-k.
 
-**Results.** Sources: `orientation_c10/RESULTS.json`, `global_votes_c12/NEGATIVE_RESULT.md`.
+**C13 = C10 with one change: step 5's group vote is GAP on the group's own continuous score**, the same standardized group mean that step 7 ranks with. It replaces the majority of member votes.
+- **What follows:** the vote side and the ranking side use one group score, and there is no tie convention.
+- **What it costs:** the votes feed step 6, so ψ, η and the ranking weights change too.
+- **Labelled diagnostic:** Youden J of the group vote rises in 58 of 66 groups.
+- **Why it loses PRMScore:** the vote rate rises from .12–.15 to about .20, and step 8's count follows it.
+- **Code:** `group_gap_vote/run.py:method(c, X, ab, 'GV')`, with C10 parity asserted in the same script (arm `'C10'`).
+
+**Results.** Sources: `orientation_c10/RESULTS.json`, `group_gap_vote/RESULTS.json`, `global_votes_c12/NEGATIVE_RESULT.md`.
 
 | | PRMBench R1 | Socratic R0 |
 |---|---|---|
 | C10 PRMScore | 71.47 / 73.06 / 69.93 / 67.20 | 72.69 / 60.14 / 67.38 / 55.87 |
 | C10 within-AUC | .843 / .855 / .818 / .782 | .828 / .658 / .749 / .591 |
 | C10 estimated prevalence (true .158 / .343) | .183 / .165 / .167 / .125 | .349 / .229 / .234 / .118 |
+| C13 PRMScore | 70.94 / 71.39 / 69.52 / 65.70 | 69.08 / 59.87 / 67.21 / 42.64 (RLHFlow label switch) |
+| C13 within-AUC | .844 / .853 / .821 / .778 | .772 / .642 / .730 / .456 |
+| C13 estimated prevalence | .211 / .213 / .198 / .221 | .347 / .260 / .223 / .614 |
 | AUTO+GAP, the advisors' reference | 69.87 / 70.18 / 69.06 / 65.92 | 65.48 / 60.41 / 63.45 / 57.66 |
 
 ## Decisions that stay, even though they are not optimal
 
-Omri, 2026-11-06: proceed to the next plan stage with C10, before investigating the problematic features. Choices we could not beat stay as declared conventions. **Do not reopen them** unless Omri asks:
+Omri, 2026-11-06: proceed to the next plan stage with C10 (and C13, below), before investigating the problematic features. Choices we could not beat stay as declared conventions. **Do not reopen them** unless Omri asks:
 - **GAP votes per feature.** C12 (Step 503) and the threshold study (Step 504) lost, as did continuous replacements under thresholds (Step 506).
   - **The known theoretical cost:** the per-answer quota biases prevalence toward the GAP flag rate, and it induces negative within-answer dependence. State it as a declared limitation.
 - **R1 representation with per-answer z.** Centering (R2) and one PRM view (R3) were tested and rejected (Steps 495–496).
 - **The PRM pair {zPRM, rawPRM} and the AND tie in even groups,** as a declared convention.
 - **The 18-column bank,** including dominant_freq16 and the weak "change" group (Steps 505–507).
-- **Within-group mean/majority.** C5–C9 were rejected (Steps 498–501, 507).
-  - **Step 508 (2026-11-06) tested GV:** each group votes GAP on its own continuous score.
-  - **The result:** the votes improve, but GV overcounts under k = round(Σposterior) and loses to C10 (`group_gap_vote/SUMMARY_HE.md`).
-  - **Status:** not adopted, Omri to decide. If he keeps it as a candidate, test GV against C10 under the same stage-4 rule.
+- **Within-group mean as the group score** in both carries. C5–C9 were rejected (Steps 498–501, 507).
+  - **The group vote is the one difference between the carries:** the majority of member votes in C10, GAP on the group score in C13.
+  - **A dropped variant:** the alternative "rank from C10, count from a second fit on C13's votes" was discussed and dropped by Omri on 2026-11-06. It would break the one-estimator principle; do not run it.
 - **Negative cross weights are allowed.** C11 was dropped; in Omri's words: "I don't see the problem".
 - **Spectral estimator, not DS-EM.** DS-EM appears only as a labelled reference.
 - **min k = 0 everywhere.**
@@ -88,7 +100,7 @@ Omri, 2026-11-06: proceed to the next plan stage with C10, before investigating 
 - **One change per arm.** When Omri asks for a change, implement exactly that change and say what else, if anything, differs.
 - **Same rule on the ranking side and the count side.**
 - **Statistics:** paired bootstrap, `E.boot_weights`, 2,000 draws; on Socratic, grouped by source problem.
-- **Parity:** every new script asserts that C10 is reproduced exactly against `orientation_c10/RESULTS.json`.
+- **Parity:** every new script asserts that C10 and C13 are reproduced exactly, against `orientation_c10/RESULTS.json` and `group_gap_vote/RESULTS.json` (arm `GV`).
 - **Compute:** no GPU, no new inference. Ask before downloading anything.
 - **Every stage ends with:**
   - charts (PNG, `git add -f`) and tables;
@@ -122,7 +134,8 @@ Omri, 2026-11-06: proceed to the next plan stage with C10, before investigating 
 - **Lag profile:** for C10's group votes VG and for the continuous group scores, lags 1–4, within answers only.
 - **Labelled diagnostic:** the true label lag profile and the true a, b. The theory audit has a = .42 on PRMBench Qwen-7B.
 - **Rank-one checks:** the share of C_1 explained by λ·u uᵀ, and the validity test C_2 ≈ λ̂ C_1 per cell.
-- **Calibration diagnostic (labelled):** the reliability curve of C10's posterior. It feeds stage 4.
+- **Calibration diagnostic (labelled):** the reliability curve of each carry's posterior. It feeds stage 4.
+- **Run everything on both carries.** C13's group votes have a higher vote rate and no ties, so its lag profile can differ from C10's. Report both side by side.
 - **Scripts to reuse:**
   - agent C's `results/theory_audit_2026-11-04/scripts/agentC/lagmom.py` and `lagglob.py`;
   - `global_votes_c12/answer_prev.py:cross_step_cov`.
@@ -133,11 +146,11 @@ Omri, 2026-11-06: proceed to the next plan stage with C10, before investigating 
 - **First check it on simulation:** agent B's `scripts/agentB/sim.py`, extended with a Markov chain, GAP votes and per-answer z. Known a and b must be recovered, with the plain estimate as the comparison.
 - **New unit test:** for the λ estimator, as the plan requires.
 
-**3.2 The estimator inside C10.**
+**3.2 The estimator inside each carry.**
 - **Formulas:** λ̂ from lag 1, rank-one with C10's u (an off-diagonal-only version too). Then b = π(1 − λ), a = b + λ, and π₁ from first-step moments.
-- **The posterior:** `results/hmm_fill_v1/hmm.py:forward_backward(le1, le0, off, pi, a, b)` with C10's group-vote emissions (it has tests, `test_hmm.py`).
+- **The posterior:** `results/hmm_fill_v1/hmm.py:forward_backward(le1, le0, off, pi, a, b)` with the carry's own group-vote emissions (it has tests, `test_hmm.py`).
 - **Arms, one change each:**
-  1. emissions as in C10 (τ = 1);
+  1. emissions as in the carry (τ = 1);
   2. emissions softened by τ = 1/K_eff from the C_0 residual, as in the plan.
 - **Readouts, one change each:**
   - (i) the count from Σq, ranking unchanged;
@@ -145,19 +158,21 @@ Omri, 2026-11-06: proceed to the next plan stage with C10, before investigating 
 
 **3.3 Report per cell:**
 - **Validity:** whether the test passes. Omri decides by judgment whether to switch the HMM on only where the model is valid.
-- **References:** C10 itself, the Step 494 EM-HMM as context, and pure step position as a labelled simple control.
+- **References:** each carry itself, the Step 494 EM-HMM as context, and pure step position as a labelled simple control.
 - **Why the position control matters:** PROGRESS ("Open (Omri)") records that position alone beats C10's ranking on Socratic Qwen-72B and RLHFlow, with within-AUC .731 against C10's .658 / .591. So any temporal method must show it adds more than position.
 
 ## Stage 4: the decision rule
 
 **The background:** PRMScore is computed from pooled counts, so the Bayes-optimal rule for a calibrated posterior is one global threshold on it (Lipton 2014). The arms:
-- **(a)** C10's top-k(round Σq) per answer, the current rule.
+- **(a)** each carry's top-k(round Σq) per answer, the current rule.
 - **(b1)** a global plug-in threshold on the posterior, maximizing expected PRMScore with q as soft truth: `results/count_calibration_v1/calib.py:plug_in(p, f)`.
   - **Known issue:** with K groups the binary posterior takes at most 2^K values. This made "full binary L-SML" too coarse (review_after_stage2, design A).
-- **(b2)** the same threshold on a label-free isotonic projection of the posterior onto C10's ranking, as the reviewer suggested. It keeps the fine ranking and the posterior's scale, and keeps both sides consistent.
+- **(b2)** the same threshold on a label-free isotonic projection of the posterior onto the carry's ranking, as the reviewer suggested. It keeps the fine ranking and the posterior's scale, and keeps both sides consistent.
 - **(c)** max(1), only if Omri keeps it (question 2).
 
-**Run on:** C10, and on stage 3's posterior if adopted.
+**Run on:** C10 and C13, and on stage 3's posterior if adopted.
+
+**The key comparison for C13:** its votes are better, but they lose under (a) only because the count follows the vote rate. So (b1)/(b2) is where C13 can turn into a gain. Report C13 − C10 under each rule.
 
 **Report:** flags per error, the zero-flag answer share, the count calibration (labelled), and the reliability curves.
 
@@ -183,9 +198,10 @@ Omri, 2026-11-06: proceed to the next plan stage with C10, before investigating 
 - **Grouping validity** (a within-group residual or a 1-SE rule on K), and the weight correction v/(1 − v²).
 - **Housekeeping:** `threshold_study/C_selfsup_continuous/cache` (431 MB, labels inside) is scratch. It is never committed and can be deleted with Omri's OK.
 
-## Known C10 fragilities to watch in every table
+## Known fragilities to watch in every table (C10 unless marked)
 
 - **Socratic RLHFlow is the fragile cell:** a weak baseline of 55.87, and collapses there under C7, C8, C9, and C10 with JS_sent32.
-- **The cross-group rank-one residual rose after C10** in every changed cell (Socratic Qwen-7B .054 → .263). Socratic RLHFlow sits at K = 3, which is just-identified.
+- **The cross-group rank-one residual rose after C10** in every changed cell (Socratic Qwen-7B .054 → .263). Socratic RLHFlow has the highest residual (.331).
 - **Two groups fail only in the GAP vote layer:** Socratic Qwen-7B group 0 and Socratic RLHFlow group 2.
+- **C13 label-switches on Socratic RLHFlow:** prevalence .614, three negative cross weights, PRMScore 42.64. This is the same open weakness.
 - **The count is biased toward the GAP flag rate:** it overcounts on PRMBench Qwen-7B and undercounts on Socratic Qwen-72B, PURE and RLHFlow.
