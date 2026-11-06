@@ -1,0 +1,89 @@
+prmbench qwen_prm_7b R1 17s parity OK  true prev 0.158
+   C10                       71.47 wAUC 0.843 fl/err 1.19 rho_k 0.161 mae 1.15 prev 0.183
+   C10.ISOK                  69.12 wAUC 0.843 fl/err 1.19 rho_k 0.123 mae 1.26 | carry -2.35[-2.75,-1.95]
+   C13                       70.94 wAUC 0.844 fl/err 1.35 rho_k 0.148 mae 1.33 prev 0.211
+   C13.ISOK                  68.81 wAUC 0.844 fl/err 1.36 rho_k 0.144 mae 1.39 | carry -2.13[-2.56,-1.72]
+   C10.TIEGV                 71.24 wAUC 0.843 fl/err 1.24 rho_k 0.128 mae 1.20 prev 0.193 | carry -0.23[-0.40,-0.05] | C13 +0.30[+0.03,+0.56]
+   C10.GVPAIR                71.24 wAUC 0.843 fl/err 1.24 rho_k 0.127 mae 1.20 prev 0.193 | carry -0.23[-0.40,-0.05] | C13 +0.29[+0.04,+0.55]
+   C10.GVBIG                 71.02 wAUC 0.844 fl/err 1.33 rho_k 0.181 mae 1.31 prev 0.204 | carry -0.45[-0.71,-0.19] | C13 +0.08[-0.10,+0.27]
+   C10.C5                    70.77 wAUC 0.841 fl/err 1.32 rho_k 0.194 mae 1.28 prev 0.202 | carry -0.70[-0.91,-0.49]
+   C10.C5.b1h                69.89 wAUC 0.841 fl/err 1.46 rho_k 0.196 mae 1.55 | carry -1.58[-1.86,-1.30] | C10b1h -1.19[-1.45,-0.96] | C5a -0.88[-1.07,-0.69]
+   label_oracle_C10.C5.b1h   71.35 wAUC 0.841 fl/err 1.04 rho_k 0.135 mae 1.18 | carry -0.12[-0.38,+0.14]
+prmbench qwen_prm_72b R1 17s parity OK  true prev 0.158
+   C10                       73.06 wAUC 0.855 fl/err 1.07 rho_k 0.180 mae 1.03 prev 0.165
+   C10.ISOK                  70.66 wAUC 0.855 fl/err 1.08 rho_k 0.140 mae 1.17 | carry -2.40[-2.77,-2.02]
+   C13                       71.39 wAUC 0.853 fl/err 1.36 rho_k 0.167 mae 1.36 prev 0.213
+   C13.ISOK                  69.54 wAUC 0.853 fl/err 1.37 rho_k 0.137 mae 1.42 | carry -1.86[-2.31,-1.38]
+   C10.TIEGV                 72.54 wAUC 0.854 fl/err 1.23 rho_k 0.178 mae 1.16 prev 0.193 | carry -0.52[-0.77,-0.27] | C13 +1.14[+0.91,+1.37]
+   C10.GVPAIR                72.42 wAUC 0.853 fl/err 1.16 rho_k 0.159 mae 1.11 prev 0.182 | carry -0.64[-0.88,-0.40] | C13 +1.03[+0.76,+1.29]
+   C10.GVBIG                 72.06 wAUC 0.855 fl/err 1.27 rho_k 0.188 mae 1.23 prev 0.196 | carry -1.00[-1.26,-0.72] | C13 +0.67[+0.43,+0.88]
+   C10.C5                    72.15 wAUC 0.854 fl/err 1.28 rho_k 0.220 mae 1.19 prev 0.198 | carry -0.91[-1.18,-0.66]
+   C10.C5.b1h                72.65 wAUC 0.854 fl/err 1.01 rho_k 0.160 mae 1.14 | carry -0.41[-0.69,-0.14] | C10b1h +0.06[-0.19,+0.30] | C5a +0.50[+0.23,+0.77]
+   label_oracle_C10.C5.b1h   72.65 wAUC 0.854 fl/err 1.00 rho_k 0.160 mae 1.14 | carry -0.41[-0.69,-0.14]
+prmbench pure_prm R1 16s parity OK  true prev 0.158
+   C10                       69.93 wAUC 0.818 fl/err 1.08 rho_k 0.105 mae 1.09 prev 0.167
+   C10.ISOK                  67.55 wAUC 0.818 fl/err 1.08 rho_k 0.094 mae 1.21 | carry -2.38[-2.77,-1.96]
+   C13                       69.52 wAUC 0.821 fl/err 1.27 rho_k 0.139 mae 1.27 prev 0.198
+   C13.ISOK                  67.60 wAUC 0.821 fl/err 1.28 rho_k 0.114 mae 1.34 | carry -1.92[-2.34,-1.52]
+   C10.TIEGV                 69.87 wAUC 0.819 fl/err 1.12 rho_k 0.127 mae 1.10 prev 0.175 | carry -0.06[-0.23,+0.10] | C13 +0.35[+0.08,+0.61]
+   C10.GVPAIR                69.85 wAUC 0.819 fl/err 1.12 rho_k 0.127 mae 1.10 prev 0.175 | carry -0.08[-0.24,+0.09] | C13 +0.33[+0.06,+0.59]
+   C10.GVBIG                 69.28 wAUC 0.820 fl/err 1.26 rho_k 0.127 mae 1.27 prev 0.196 | carry -0.65[-0.92,-0.38] | C13 -0.24[-0.41,-0.08]
+   C10.C5                    69.82 wAUC 0.819 fl/err 1.18 rho_k 0.132 mae 1.15 prev 0.184 | carry -0.11[-0.28,+0.06]
+   C10.C5.b1h                69.94 wAUC 0.819 fl/err 1.06 rho_k 0.112 mae 1.19 | carry +0.01[-0.22,+0.23] | C10b1h +0.15[-0.05,+0.33] | C5a +0.12[-0.07,+0.31]
+   label_oracle_C10.C5.b1h   70.01 wAUC 0.819 fl/err 1.15 rho_k 0.109 mae 1.26 | carry +0.08[-0.16,+0.30]
+prmbench rlhflow_prm R1 16s parity OK  true prev 0.158
+   C10                       67.20 wAUC 0.782 fl/err 0.81 rho_k 0.077 mae 1.03 prev 0.125
+   C10.ISOK                  63.95 wAUC 0.782 fl/err 0.82 rho_k 0.081 mae 1.21 | carry -3.24[-3.63,-2.83]
+   C13                       65.70 wAUC 0.778 fl/err 1.41 rho_k 0.129 mae 1.42 prev 0.221
+   C13.ISOK                  63.21 wAUC 0.778 fl/err 1.41 rho_k 0.103 mae 1.60 | carry -2.49[-2.96,-2.02]
+   C10.TIEGV                 66.76 wAUC 0.778 fl/err 1.25 rho_k 0.108 mae 1.20 prev 0.194 | carry -0.44[-0.76,-0.10] | C13 +1.06[+0.85,+1.29]
+   C10.GVPAIR                67.02 wAUC 0.777 fl/err 1.07 rho_k 0.069 mae 1.09 prev 0.166 | carry -0.18[-0.45,+0.11] | C13 +1.32[+1.04,+1.62]
+   C10.GVBIG                 66.68 wAUC 0.782 fl/err 1.10 rho_k 0.121 mae 1.16 prev 0.171 | carry -0.52[-0.80,-0.21] | C13 +0.98[+0.73,+1.24]
+   C10.C5                    65.69 wAUC 0.773 fl/err 1.32 rho_k 0.135 mae 1.31 prev 0.202 | carry -1.51[-1.88,-1.14]
+   C10.C5.b1h                65.20 wAUC 0.773 fl/err 1.42 rho_k 0.121 mae 1.55 | carry -2.00[-2.42,-1.57] | C10b1h -1.40[-1.87,-0.91] | C5a -0.49[-0.68,-0.31]
+   label_oracle_C10.C5.b1h   66.29 wAUC 0.773 fl/err 0.79 rho_k 0.099 mae 1.18 | carry -0.91[-1.27,-0.56]
+socratic qwen_prm_7b R0 16s parity OK  true prev 0.343
+   C10                       72.69 wAUC 0.828 fl/err 0.99 rho_k 0.341 mae 1.14 prev 0.349
+   C10.ISOK                  72.86 wAUC 0.828 fl/err 0.99 rho_k 0.378 mae 1.05 | carry +0.18[-0.14,+0.48]
+   C13                       69.08 wAUC 0.772 fl/err 1.02 rho_k 0.236 mae 1.20 prev 0.347
+   C13.ISOK                  69.32 wAUC 0.772 fl/err 1.02 rho_k 0.339 mae 1.05 | carry +0.24[-0.13,+0.60]
+   C10.TIEGV                 72.18 wAUC 0.827 fl/err 1.08 rho_k 0.251 mae 1.22 prev 0.382 | carry -0.50[-0.86,-0.17] | C13 +3.10[+2.53,+3.64]
+   C10.GVPAIR                72.15 wAUC 0.827 fl/err 1.08 rho_k 0.246 mae 1.23 prev 0.382 | carry -0.53[-0.89,-0.19] | C13 +3.07[+2.51,+3.62]
+   C10.GVBIG                 68.57 wAUC 0.757 fl/err 0.96 rho_k 0.244 mae 1.20 prev 0.328 | carry -4.12[-4.71,-3.53] | C13 -0.51[-0.81,-0.22]
+   C10.C5                    69.76 wAUC 0.808 fl/err 1.36 rho_k 0.323 mae 1.54 prev 0.468 | carry -2.92[-3.42,-2.46]
+   C10.C5.b1h                69.49 wAUC 0.808 fl/err 1.37 rho_k 0.279 mae 1.63 | carry -3.20[-3.75,-2.69] | C10b1h -2.53[-3.14,-1.91] | C5a -0.27[-0.58,+0.03]
+   label_oracle_C10.C5.b1h   71.02 wAUC 0.808 fl/err 1.19 rho_k 0.310 mae 1.36 | carry -1.66[-2.17,-1.15]
+socratic qwen_prm_72b R0 16s parity OK  true prev 0.343
+   C10                       60.14 wAUC 0.658 fl/err 0.67 rho_k 0.138 mae 1.32 prev 0.229
+   C10.ISOK                  60.40 wAUC 0.658 fl/err 0.68 rho_k 0.193 mae 1.23 | carry +0.25[-0.13,+0.63]
+   C13                       59.87 wAUC 0.642 fl/err 0.76 rho_k 0.095 mae 1.28 prev 0.260
+   C13.ISOK                  60.41 wAUC 0.642 fl/err 0.76 rho_k 0.207 mae 1.14 | carry +0.54[+0.17,+0.91]
+   C10.TIEGV                 62.15 wAUC 0.684 fl/err 0.75 rho_k 0.149 mae 1.22 prev 0.257 | carry +2.01[+1.69,+2.35] | C13 +2.28[+1.88,+2.67]
+   C10.GVPAIR                62.04 wAUC 0.683 fl/err 0.73 rho_k 0.129 mae 1.25 prev 0.250 | carry +1.90[+1.59,+2.23] | C13 +2.17[+1.78,+2.57]
+   C10.GVBIG                 58.92 wAUC 0.628 fl/err 0.76 rho_k 0.113 mae 1.27 prev 0.259 | carry -1.22[-1.65,-0.83] | C13 -0.95[-1.23,-0.69]
+   C10.C5                    60.43 wAUC 0.664 fl/err 0.72 rho_k 0.166 mae 1.26 prev 0.246 | carry +0.28[+0.03,+0.53]
+   C10.C5.b1h                59.81 wAUC 0.664 fl/err 0.65 rho_k 0.113 mae 1.46 | carry -0.33[-0.67,+0.03] | C10b1h +0.14[-0.13,+0.40] | C5a -0.61[-0.94,-0.30]
+   label_oracle_C10.C5.b1h   61.90 wAUC 0.664 fl/err 1.07 rho_k 0.169 mae 1.36 | carry +1.76[+1.23,+2.25]
+socratic pure_prm R0 17s parity OK  true prev 0.343
+   C10                       67.38 wAUC 0.749 fl/err 0.67 rho_k 0.232 mae 1.30 prev 0.234
+   C10.ISOK                  67.19 wAUC 0.749 fl/err 0.68 rho_k 0.228 mae 1.22 | carry -0.19[-0.59,+0.19]
+   C13                       67.21 wAUC 0.730 fl/err 0.64 rho_k 0.247 mae 1.37 prev 0.223
+   C13.ISOK                  66.58 wAUC 0.730 fl/err 0.65 rho_k 0.219 mae 1.27 | carry -0.64[-1.04,-0.21]
+   C10.TIEGV                 66.83 wAUC 0.733 fl/err 0.65 rho_k 0.208 mae 1.34 prev 0.226 | carry -0.54[-0.82,-0.27] | C13 -0.38[-0.75,-0.04]
+   C10.GVPAIR                67.51 wAUC 0.754 fl/err 0.70 rho_k 0.213 mae 1.28 prev 0.241 | carry +0.13[-0.07,+0.36] | C13 +0.29[-0.10,+0.66]
+   C10.GVBIG                 67.04 wAUC 0.729 fl/err 0.63 rho_k 0.249 mae 1.38 prev 0.220 | carry -0.34[-0.73,+0.06] | C13 -0.18[-0.35,-0.00]
+   C10.C5                    67.64 wAUC 0.743 fl/err 0.72 rho_k 0.244 mae 1.26 prev 0.248 | carry +0.26[+0.00,+0.51]
+   C10.C5.b1h                67.82 wAUC 0.743 fl/err 0.73 rho_k 0.230 mae 1.32 | carry +0.45[+0.13,+0.81] | C10b1h +0.40[+0.13,+0.68] | C5a +0.19[-0.07,+0.42]
+   label_oracle_C10.C5.b1h   67.97 wAUC 0.743 fl/err 0.91 rho_k 0.266 mae 1.23 | carry +0.60[+0.19,+1.03]
+socratic rlhflow_prm R0 16s parity OK  true prev 0.343
+   C10                       55.87 wAUC 0.591 fl/err 0.50 rho_k -0.025 mae 1.70 prev 0.118
+   C10.ISOK                  56.16 wAUC 0.591 fl/err 0.48 rho_k 0.032 mae 1.65 | carry +0.28[-0.06,+0.65]
+   C13                       42.64 wAUC 0.456 fl/err 1.82 rho_k 0.039 mae 2.69 prev 0.614
+   C13.ISOK                  42.65 wAUC 0.456 fl/err 1.82 rho_k 0.139 mae 2.56 | carry +0.02[-0.37,+0.41]
+   C10.TIEGV                 56.16 wAUC 0.587 fl/err 0.89 rho_k -0.011 mae 1.50 prev 0.397 | carry +0.29[-0.20,+0.80] | C13 +13.53[+12.55,+14.54]
+   C10.GVPAIR                56.16 wAUC 0.587 fl/err 0.89 rho_k -0.011 mae 1.50 prev 0.396 | carry +0.29[-0.20,+0.80] | C13 +13.53[+12.55,+14.54]
+   C10.GVBIG                 42.34 wAUC 0.448 fl/err 1.80 rho_k 0.043 mae 2.64 prev 0.618 | carry -13.54[-14.51,-12.52] | C13 -0.30[-0.53,-0.06] COLLAPSE
+   C10.C5                    54.88 wAUC 0.592 fl/err 0.40 rho_k -0.013 mae 1.88 prev 0.097 | carry -0.99[-1.40,-0.59]
+   C10.C5.b1h                54.01 wAUC 0.592 fl/err 0.44 rho_k -0.014 mae 1.97 | carry -1.86[-2.36,-1.32] | C10b1h -2.25[-2.88,-1.64] | C5a -0.86[-1.29,-0.45]
+   label_oracle_C10.C5.b1h   56.34 wAUC 0.592 fl/err 0.77 rho_k -0.009 mae 1.53 | carry +0.47[+0.02,+0.94]
+131s

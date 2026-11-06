@@ -23,6 +23,10 @@ PRMScore minus (a), ordered Qwen-7B / Qwen-72B / PURE / RLHFlow (`RESULTS.json`)
 | C13 b1h | as C10 b1h, on C13 | +0.02, **+0.42, +0.26, +0.65** | **−0.38**, −0.22, **−0.72, −3.42** | 3 / 3 / 2; C13 − C10 under b1h: 0 wins |
 | labelled ceiling: oracle b1h on C10 | best hybrid threshold chosen with labels | **+0.23**, −0.14, −0.12, +0.10 | −0.23, **+1.69, +0.65, +0.57** | little headroom on PRMBench |
 
+> **Correction (Step 512, `review_after_stage4/SUMMARY_HE.md`):** miscalibration explains only the hybrid rule's small loss (up to 0.6).
+> - **The direct and isotonic rules lose on all 4 PRMBench cells even with a labelled oracle threshold** (direct −0.57/−1.41/−1.09/−1.28; isotonic −1.10/−1.04/−1.42/−2.84). So the binding constraint is the rule family itself: a global threshold on answer-normalized scores.
+> - **The "+0.23 ceiling" holds for C10 only.** C13's oracle hybrid reaches +0.94 over its own (a).
+
 ## Three plausible reasons it failed
 
 1. **The posterior is not calibrated.**

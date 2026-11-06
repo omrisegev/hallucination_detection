@@ -1,0 +1,41 @@
+prmbench qwen_prm_7b R1 C10 flips [8, 10] labelled wAUC(C4 orient) {8: 0.611, 10: 0.586, 13: 0.572}
+   C10    PRMS 71.47 wAUC 0.8429 prev 0.183
+   C4     PRMS 71.77 wAUC 0.8432 prev 0.168 fl/err 1.10 flips [] lw [2.266, 1.53, 1.106, 0.922, 1.199]  minus_C10 +0.30[0.09 0.52] dAUC +0.0004
+   XB     PRMS 71.01 wAUC 0.8323 prev 0.155 fl/err 1.01 flips [13] lw [2.296, 1.492, 1.095, 0.953, 1.636]  minus_C10 -0.46[-0.73 -0.21] dAUC -0.0106  minus_C4 -0.77[-1.02 -0.51] dAUC -0.0110
+   XBall  PRMS 71.01 wAUC 0.8323 prev 0.155 fl/err 1.01 flips [13] lw [2.296, 1.492, 1.095, 0.953, 1.636]  minus_C10 -0.46[-0.73 -0.21] dAUC -0.0106  minus_C4 -0.77[-1.02 -0.51] dAUC -0.0110
+prmbench qwen_prm_72b R1 C10 flips [10] labelled wAUC(C4 orient) {8: 0.444, 10: 0.605}
+   C10    PRMS 73.06 wAUC 0.8553 prev 0.165
+   C4     PRMS 72.85 wAUC 0.8510 prev 0.160 fl/err 1.04 flips [] lw [0.798, 1.348, 1.435, 1.969, 0.865, 0.747]  minus_C10 -0.21[-0.4  -0.01] dAUC -0.0043
+   XB     PRMS 72.84 wAUC 0.8535 prev 0.167 fl/err 1.10 flips [8] lw [0.668, 1.475, 1.479, 2.088, 0.733, 0.714]  minus_C10 -0.22[-0.44 -0.  ] dAUC -0.0017  minus_C4 -0.01[-0.27  0.24] dAUC +0.0026
+   XBall  PRMS 72.84 wAUC 0.8535 prev 0.167 fl/err 1.10 flips [8] lw [0.668, 1.475, 1.479, 2.088, 0.733, 0.714]  minus_C10 -0.22[-0.44 -0.  ] dAUC -0.0017  minus_C4 -0.01[-0.27  0.24] dAUC +0.0026
+prmbench pure_prm R1 C10 flips [] labelled wAUC(C4 orient) {10: 0.498}
+   C10    PRMS 69.93 wAUC 0.8181 prev 0.167
+   C4     PRMS 69.93 wAUC 0.8181 prev 0.167 fl/err 1.08 flips [] lw [1.752, 1.3, 0.598, 0.825, 1.799]  minus_C10 +0.00[0. 0.] dAUC +0.0000
+   XB     PRMS 69.62 wAUC 0.8148 prev 0.162 fl/err 1.05 flips [10] lw [1.789, 1.299, 0.901, 0.81, 1.793]  minus_C10 -0.31[-0.47 -0.13] dAUC -0.0033  minus_C4 -0.31[-0.47 -0.13] dAUC -0.0033
+   XBall  PRMS 69.62 wAUC 0.8148 prev 0.162 fl/err 1.05 flips [10] lw [1.789, 1.299, 0.901, 0.81, 1.793]  minus_C10 -0.31[-0.47 -0.13] dAUC -0.0033  minus_C4 -0.31[-0.47 -0.13] dAUC -0.0033
+prmbench rlhflow_prm R1 C10 flips [8] labelled wAUC(C4 orient) {8: 0.614, 10: 0.507}
+   C10    PRMS 67.20 wAUC 0.7815 prev 0.125
+   C4     PRMS 67.55 wAUC 0.7870 prev 0.115 fl/err 0.74 flips [] lw [1.902, 1.158, 0.98, 0.852, 0.766]  minus_C10 +0.35[0.12 0.59] dAUC +0.0055
+   XB     PRMS 67.41 wAUC 0.7824 prev 0.117 fl/err 0.76 flips [10] lw [1.997, 1.143, 1.173, 0.857, 0.707]  minus_C10 +0.21[-0.09  0.5 ] dAUC +0.0008  minus_C4 -0.15[-0.43  0.14] dAUC -0.0046
+   XBall  PRMS 67.41 wAUC 0.7824 prev 0.117 fl/err 0.76 flips [10] lw [1.997, 1.143, 1.173, 0.857, 0.707]  minus_C10 +0.21[-0.09  0.5 ] dAUC +0.0008  minus_C4 -0.15[-0.43  0.14] dAUC -0.0046
+socratic qwen_prm_7b R0 C10 flips [12] labelled wAUC(C4 orient) {12: 0.552, 13: 0.439}
+   C10    PRMS 72.69 wAUC 0.8281 prev 0.349
+   C4     PRMS 71.50 wAUC 0.8204 prev 0.259 fl/err 0.76 flips [] lw [0.167, 0.84, 1.202, 1.388, 1.579]  minus_C10 -1.18[-1.74 -0.67] dAUC -0.0077
+   XB     PRMS 71.42 wAUC 0.8179 prev 0.255 fl/err 0.75 flips [13] lw [0.174, 0.873, 1.582, 1.471, 1.402]  minus_C10 -1.27[-1.85 -0.71] dAUC -0.0103  minus_C4 -0.08[-0.45  0.29] dAUC -0.0026
+   XBall  PRMS 71.42 wAUC 0.8179 prev 0.255 fl/err 0.75 flips [13] lw [0.174, 0.873, 1.582, 1.471, 1.402]  minus_C10 -1.27[-1.85 -0.71] dAUC -0.0103  minus_C4 -0.08[-0.45  0.29] dAUC -0.0026
+socratic qwen_prm_72b R0 C10 flips [] labelled wAUC(C4 orient) {}
+   C10    PRMS 60.14 wAUC 0.6584 prev 0.229
+   C4     PRMS 60.14 wAUC 0.6584 prev 0.229 fl/err 0.67 flips [] lw [1.445, 0.902, 0.266, 1.089, 0.679, 0.998]  minus_C10 +0.00[0. 0.] dAUC +0.0000
+   XB     PRMS 60.14 wAUC 0.6584 prev 0.229 fl/err 0.67 flips [] lw [1.445, 0.902, 0.266, 1.089, 0.679, 0.998]  minus_C10 +0.00[0. 0.] dAUC +0.0000  minus_C4 +0.00[0. 0.] dAUC +0.0000
+   XBall  PRMS 60.14 wAUC 0.6584 prev 0.229 fl/err 0.67 flips [] lw [1.445, 0.902, 0.266, 1.089, 0.679, 0.998]  minus_C10 +0.00[0. 0.] dAUC +0.0000  minus_C4 +0.00[0. 0.] dAUC +0.0000
+socratic pure_prm R0 C10 flips [] labelled wAUC(C4 orient) {}
+   C10    PRMS 67.38 wAUC 0.7485 prev 0.234
+   C4     PRMS 67.38 wAUC 0.7485 prev 0.234 fl/err 0.67 flips [] lw [0.666, -0.512, 1.528, 0.906, 0.983, 1.69]  minus_C10 +0.00[0. 0.] dAUC +0.0000
+   XB     PRMS 67.38 wAUC 0.7485 prev 0.234 fl/err 0.67 flips [] lw [0.666, -0.512, 1.528, 0.906, 0.983, 1.69]  minus_C10 +0.00[0. 0.] dAUC +0.0000  minus_C4 +0.00[0. 0.] dAUC +0.0000
+   XBall  PRMS 67.38 wAUC 0.7485 prev 0.234 fl/err 0.67 flips [] lw [0.666, -0.512, 1.528, 0.906, 0.983, 1.69]  minus_C10 +0.00[0. 0.] dAUC +0.0000  minus_C4 +0.00[0. 0.] dAUC +0.0000
+socratic rlhflow_prm R0 C10 flips [13] labelled wAUC(C4 orient) {13: 0.469}
+   C10    PRMS 55.87 wAUC 0.5910 prev 0.118
+   C4     PRMS 55.45 wAUC 0.5954 prev 0.157 fl/err 0.47 flips [] lw [4.248, 0.846, 0.524, 0.401, 0.271]  minus_C10 -0.42[-0.78 -0.08] dAUC +0.0043
+   XB     PRMS 55.45 wAUC 0.5954 prev 0.157 fl/err 0.47 flips [] lw [4.248, 0.846, 0.524, 0.401, 0.271]  minus_C10 -0.42[-0.78 -0.08] dAUC +0.0043  minus_C4 +0.00[0. 0.] dAUC +0.0000
+   XBall  PRMS 55.45 wAUC 0.5954 prev 0.157 fl/err 0.47 flips [] lw [4.248, 0.846, 0.524, 0.401, 0.271]  minus_C10 -0.42[-0.78 -0.08] dAUC +0.0043  minus_C4 +0.00[0. 0.] dAUC +0.0000
+66s

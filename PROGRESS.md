@@ -1,3 +1,8 @@
+## 2026-11-06: review of the rigorous line after stage 4 (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 512: results/rigorous_recipe_v1/review_after_stage4/SUMMARY_HE.md. C10's orientation premise refuted by a labelled check (5 of 6 flips misorient); stage-4 headline corrected; Parisi rank-one weights inside groups cost at most 0.21; C10 beats AUTO and TELE16 on PRMBench 4/4; the plain PRM beats C10 on Socratic Qwen-72B and PURE.
+- Open (Omri): adopt C4.Us (C4 orientation + Parisi group-score weights) as the carry, after a refit bootstrap of C10 / C10.Us / C4.Us / C4.U.
+
 ## 2026-11-06: stage 4, decision rule (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 511: results/rigorous_recipe_v1/stage4_decision/SUMMARY_HE.md and NEGATIVE_RESULT.md. Global plug-in threshold (hybrid, direct, isotonic on the ranking) instead of top-k(round sum P): not adopted. Hybrid loses on C10 in 5/8, direct in 7/8; isotonic wins Socratic 3/4 (+0.68 to +1.40) and loses PRMBench 4/4. The posterior is overconfident (plug-in predicts 70-89, realized 39-74); even the labelled oracle threshold gains at most +0.23 on PRMBench. C13 is not above C10 under any rule.
