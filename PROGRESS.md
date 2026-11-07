@@ -1,3 +1,8 @@
+## 2026-11-07: refit bootstrap of the leading variants (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 513: results/rigorous_recipe_v1/refit_bootstrap/SUMMARY_HE.md. Refitting the whole pipeline on 1000 draws makes no difference vs C10 significant in any cell; the pre-declared rule adopts C4.U (C4 orientation + Parisi |u| weights for score and vote), though the C4.U-over-C4.Us step passes only through a tie at 0. New: on Socratic Qwen-7B all C4/C10 variants collapse in ~1 draw in 5, triggered by the unstable C4 sign of energy_innovation. C4.U stays above AUTO and TELE16 on PRMBench 4/4 under refit.
+- Open (Omri): freeze C4.U now under a new recipe id, or first test dropping members with no identifiable sign (targets the collapse found here).
+
 ## 2026-11-06: review of the rigorous line after stage 4 (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 512: results/rigorous_recipe_v1/review_after_stage4/SUMMARY_HE.md. C10's orientation premise refuted by a labelled check (5 of 6 flips misorient); stage-4 headline corrected; Parisi rank-one weights inside groups cost at most 0.21; C10 beats AUTO and TELE16 on PRMBench 4/4; the plain PRM beats C10 on Socratic Qwen-72B and PURE.

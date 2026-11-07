@@ -1,0 +1,32 @@
+prmbench|pure_prm|R1: C4 signs stable in 1.000 of draws, partition same in 1.000
+   collapse share C4.EQ 0.000 C4.Us 0.000 C4.U 0.000 C10.EQ 0.000 C10.Us 0.000 C10.U 0.000 AUTO+GAP 0.000 TELE16+GAP 0.000
+   stable-sign draws: C4.Us-C10.EQ [-0.07,+0.11] C4.U-C4.Us [-0.12,+0.15] C4.U-C10.EQ [-0.10,+0.18] C4.Us-C4.EQ [-0.07,+0.11]
+prmbench|qwen_prm_72b|R1: C4 signs stable in 0.710 of draws, partition same in 0.504
+   collapse share C4.EQ 0.000 C4.Us 0.000 C4.U 0.000 C10.EQ 0.000 C10.Us 0.000 C10.U 0.000 AUTO+GAP 0.000 TELE16+GAP 0.000
+   col 10 top50_js: C4 sign differs in 0.290; C4 collapse share if it differs 0.000, if same 0.000
+   C4 collapse share if partition differs 0.000, if same 0.000
+   stable-sign draws: C4.Us-C10.EQ [-0.44,+0.12] C4.U-C4.Us [-0.48,+0.01] C4.U-C10.EQ [-0.76,-0.06]* C4.Us-C4.EQ [-0.30,+0.17]
+prmbench|qwen_prm_7b|R1: C4 signs stable in 1.000 of draws, partition same in 0.975
+   collapse share C4.EQ 0.000 C4.Us 0.000 C4.U 0.000 C10.EQ 0.000 C10.Us 0.000 C10.U 0.000 AUTO+GAP 0.000 TELE16+GAP 0.000
+   C4 collapse share if partition differs 0.000, if same 0.000
+   stable-sign draws: C4.Us-C10.EQ [-0.20,+0.31] C4.U-C4.Us [-0.28,+0.12] C4.U-C10.EQ [-0.27,+0.21] C4.Us-C4.EQ [-0.41,-0.08]*
+prmbench|rlhflow_prm|R1: C4 signs stable in 0.801 of draws, partition same in 1.000
+   collapse share C4.EQ 0.000 C4.Us 0.000 C4.U 0.002 C10.EQ 0.000 C10.Us 0.000 C10.U 0.000 AUTO+GAP 0.000 TELE16+GAP 0.000
+   col 8 energy_innovation: C4 sign differs in 0.195; C4 collapse share if it differs 0.000, if same 0.000
+   stable-sign draws: C4.Us-C10.EQ [-0.05,+0.62] C4.U-C4.Us [-0.00,+0.84] C4.U-C10.EQ [+0.40,+1.02]* C4.Us-C4.EQ [-0.14,+0.14]
+socratic|pure_prm|R0: C4 signs stable in 1.000 of draws, partition same in 0.748
+   collapse share C4.EQ 0.000 C4.Us 0.000 C4.U 0.000 C10.EQ 0.000 C10.Us 0.000 C10.U 0.000 AUTO+GAP 0.000 TELE16+GAP 0.000
+   C4 collapse share if partition differs 0.000, if same 0.000
+   stable-sign draws: C4.Us-C10.EQ [-0.35,+0.03] C4.U-C4.Us [-0.90,+0.00] C4.U-C10.EQ [-1.09,+0.01] C4.Us-C4.EQ [-0.35,+0.03]
+socratic|qwen_prm_72b|R0: C4 signs stable in 1.000 of draws, partition same in 0.945
+   collapse share C4.EQ 0.001 C4.Us 0.001 C4.U 0.002 C10.EQ 0.001 C10.Us 0.001 C10.U 0.002 AUTO+GAP 0.011 TELE16+GAP 0.000
+   C4 collapse share if partition differs 0.000, if same 0.001
+   stable-sign draws: C4.Us-C10.EQ [-0.08,+0.13] C4.U-C4.Us [-0.68,+0.68] C4.U-C10.EQ [-0.65,+0.70] C4.Us-C4.EQ [-0.08,+0.13]
+socratic|qwen_prm_7b|R0: C4 signs stable in 0.575 of draws, partition same in 0.564
+   collapse share C4.EQ 0.213 C4.Us 0.211 C4.U 0.180 C10.EQ 0.258 C10.Us 0.256 C10.U 0.179 AUTO+GAP 0.000 TELE16+GAP 0.000
+   col 8 energy_innovation: C4 sign differs in 0.425; C4 collapse share if it differs 0.501, if same 0.000
+   C4 collapse share if partition differs 0.450, if same 0.030
+   stable-sign draws: C4.Us-C10.EQ [-1.87,+0.05] C4.U-C4.Us [-0.27,+1.06] C4.U-C10.EQ [-1.48,+0.30] C4.Us-C4.EQ [-0.33,+0.47]
+socratic|rlhflow_prm|R0: C4 signs stable in 1.000 of draws, partition same in 1.000
+   collapse share C4.EQ 0.010 C4.Us 0.007 C4.U 0.007 C10.EQ 0.055 C10.Us 0.060 C10.U 0.060 AUTO+GAP 0.000 TELE16+GAP 0.000
+   stable-sign draws: C4.Us-C10.EQ [-1.26,+1.01] C4.U-C4.Us [+0.00,+0.00] C4.U-C10.EQ [-1.26,+1.01] C4.Us-C4.EQ [-0.14,+0.30]
