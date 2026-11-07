@@ -59,3 +59,28 @@ C4.U-D is put to Omri as a successor recipe (new id; the frozen C4.U is not edit
 
 Otherwise C4.U stays the frozen recipe unchanged and the result is recorded as a negative result. No threshold,
 B_in or arm is changed after the run. No multiplicity correction (declared).
+
+## Amendment before any result: version 2 of the test (written while version 1 runs, before its output)
+
+**Why.** A label-free check on the full data, done after committing version 1 and before any score was seen, showed
+that version 1 cannot catch the instability it targets. With s held fixed, even r = −0.031 (energy_innovation,
+Socratic Qwen-7B, 26,052 steps) has an answer-bootstrap interval of [−0.045, −0.018], so nothing is dropped there.
+The instability in Step 513 comes from refitting s, not from the sampling of answers:
+
+| cell, column | r on full data | sign agreement, s fixed, source-grouped draws | sign agreement, s refit (Step 513) |
+|---|---|---|---|
+| Socratic Qwen-7B, energy_innovation | −0.031 | 1.000 | 0.575 |
+| PRMBench Qwen-72B, top50_js | −0.010 | 0.853 | 0.710 |
+| PRMBench RLHFlow, energy_innovation | −0.018 | 0.978 | 0.805 |
+
+Answer-level resampling WITH s refit (50 draws, full data) flags exactly these three columns (agreement .72, .88,
+.94) and no other column in these cells. Version 1 still runs and is reported as declared.
+
+**Arm C4.U-D2.** As C4.U-D, with one different test: on `B_in = 50` answer-level bootstrap resamples of the cell
+(multinomial counts, fixed seed 0), refit L-SML (partition and s) and compute corr(x_j, s_b). Agreement = share of
+resamples whose sign equals the sign of corr(x_j, s) on the cell itself. **Drop if agreement < 0.95** (that is, at
+most 47 of 50). Same tested columns (j >= 1, assigned to a group), same removal, failure handling, evaluation draws,
+parity checks, reported quantities and **the same three-part decision rule**, applied to C4.U-D2 − C4.U.
+
+Code: `run_refit.py` (imports `run.py` unchanged and replaces only the test). Outputs: `cells_refit/`,
+`RESULTS_refit.json`, `run_refit.log`.
