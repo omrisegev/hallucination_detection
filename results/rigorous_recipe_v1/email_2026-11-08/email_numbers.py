@@ -33,6 +33,8 @@ LR = {}
 for r in csv.DictReader(open(RES / 'bracha_lr_transfer_v1' / 'RESULTS.csv')):
     LR[(r['benchmark'], r['prm'], r['arm'], r['metric'], r['telemetry'])] = float(r['value'])
 
+A18 = json.loads((RES / 'auto18_spectral_v1' / 'RESULTS.json').read_text()) if (RES / 'auto18_spectral_v1').exists() else \
+    json.loads(Path('/Users/osegev/Desktop/hallucination_detection/results/auto18_spectral_v1/RESULTS.json').read_text())
 bad = []
 
 
@@ -75,10 +77,12 @@ for prm in PRMS:
     zp = X[:, 0]
     s_auto, _ = S8.auto(E.channels(c, 'N16'), zp)
     r = N.c4u(c, X, ab)
+    # AUTO18 (auto18_spectral_v1): L-SML over [answer-z PRM, raw PRM probability, 16 stored answer-z channels]
+    s_auto18, _ = S8.fit(np.column_stack([zp, X[:, 1], E.channels(c, 'N16')]), anchor=zp)
     # PRM alone: the stored reference scale of the Oct 22 email (1-reward for Qwen/PURE, logit for RLHFlow);
     # same within-answer order as zp, different spacing, which matters for GAP and Q80.
     prm_arm = 'PRM_Q80_PROB' if META[f'prmbench/{prm}']['prm_reference_scale'] == '1-reward' else 'PRM_Q80'
-    ranks = {'PRM': c.arms[prm_arm], 'AUTO': s_auto, 'CHAIN': c.arms['CHAIN_N16'], 'C4U': r['rank']}
+    ranks = {'PRM': c.arms[prm_arm], 'AUTO': s_auto, 'AUTO18': s_auto18, 'CHAIN': c.arms['CHAIN_N16'], 'C4U': r['rank']}
     cell = {}
     for name, s in ranks.items():
         cell[name] = {'Q80': score(c, ans_eval, q80_flags(s, c.off)),
@@ -104,6 +108,9 @@ for prm in PRMS:
     gate(f'{prm} AUTO within vs LR table', cell['AUTO']['within_auc'], LR[('prmbench', prm, 'AUTO_N16', 'within_auc', 'backbone')], 1e-6)
     gate(f'{prm} CHAIN within vs LR table', cell['CHAIN']['within_auc'], LR[('prmbench', prm, 'CHAIN_N16', 'within_auc', 'backbone')], 1e-6)
     gate(f'{prm} PRM within vs LR table', cell['PRM']['within_auc'], LR[('prmbench', prm, 'PRM', 'within_auc', 'backbone')], 1e-6)
+    a18 = A18[f'prmbench|{prm}']['AUTO18+GAP']
+    gate(f'{prm} AUTO18 GAP vs auto18_spectral_v1', cell['AUTO18']['GAP'], a18['gap_prmscore'], 1e-9)
+    gate(f'{prm} AUTO18 within vs auto18_spectral_v1', cell['AUTO18']['within_auc'], a18['within_auc'], 1e-9)
     out['prmbench'][prm] = cell
 
 # ---- section 1: LR on PRM800K vs label-free arms (stored, bracha_lr_transfer_v1)

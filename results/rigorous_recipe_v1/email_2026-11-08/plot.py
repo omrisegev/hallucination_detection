@@ -74,7 +74,7 @@ fig.suptitle('PRMBench with in-domain labels: mean of 20 random 50/50 splits by 
              x=.07, ha='left', fontsize=12, color=INK)
 save(fig, '03_lr_in_domain.png')
 
-# ---------------------------------------------------------------- section 2: C4.U vs the Oct 22 arms (PRMBench)
+# ---------------------------------------------------------------- section 2: GSP (frozen id C4.U) vs the Oct 22 arms (PRMBench)
 S2 = D['section2_prmbench']
 ROWS = [  # (label, method, rule-key, color, hatch, group)
     ('PRM alone, native threshold', 'PRM', 'native', GRAY, None),
@@ -85,8 +85,8 @@ ROWS = [  # (label, method, rule-key, color, hatch, group)
     ('PRM + telemetry, L-SML (sent Oct 22), Q80', 'CHAIN', 'Q80', INK2, '////'),
     ('PRM + telemetry, L-SML (sent Oct 22), GAP', 'CHAIN', 'GAP', INK2, None),
     ('AUTO (PRM + telemetry, L-SML), GAP', 'AUTO', 'GAP', BLUE, None),
-    ('C4.U, its own estimated count', 'C4U', 'own_count', ORANGE, None),
-    ('C4.U ranking + TRUE count from labels (reference)', 'C4U', 'TRUE_COUNT', LIGHT, 'xx'),
+    ('GSP (Grouped Spectral Posterior)', 'C4U', 'own_count', ORANGE, None),
+    ('GSP ranking + TRUE count from labels (reference)', 'C4U', 'TRUE_COUNT', LIGHT, 'xx'),
 ]
 fig, axs = plt.subplots(2, 2, figsize=(13, 9.4), sharex=True)
 for ax, p in zip(axs.flat, PRMS):
@@ -104,20 +104,39 @@ for ax, p in zip(axs.flat, PRMS):
     ax.set_title(PRM_LABEL[p], loc='left', fontsize=11, color=INK)
     if p not in ('qwen_prm_7b', 'pure_prm'): ax.tick_params(labelleft=False)
 for ax in axs[1]: ax.set_xlabel('PRMScore (official; x axis starts at 50)')
-fig.suptitle('PRMBench PRMScore: C4.U against what we sent on Oct 22 (Q80 and GAP) and the true-count reference',
+fig.suptitle('PRMBench PRMScore: GSP against what we sent on Oct 22 (Q80 and GAP) and the true-count reference',
              x=.02, ha='left', fontsize=12.5, color=INK)
 fig.text(.02, .935, 'Hatched "////" = Q80 rule; solid = GAP or own count; "xx" grey = uses the labels '
          '(number of erroneous steps per answer), not a method.', fontsize=8.5, color=INK2)
 fig.tight_layout(rect=(0, 0, 1, .93))
-save(fig, '04_c4u_prmscore.png')
+save(fig, '04_gsp_prmscore.png')
 
 RANKS = [('PRM alone', 'PRM', GRAY), ('TELE16 (telemetry only)', 'TELE16', AQUA),
          ('PRM + telemetry, L-SML (sent Oct 22)', 'CHAIN', INK2), ('AUTO (PRM + telemetry, L-SML)', 'AUTO', BLUE),
-         ('C4.U', 'C4U', ORANGE)]
+         ('GSP', 'C4U', ORANGE)]
 fig, ax = plt.subplots(figsize=(13, 4.8))
 grouped(ax, [(lab, {p: S2[p][m]['within_auc'] for p in PRMS}, c, None) for lab, m, c in RANKS], 'Within-answer AUC',
         .5, .9, '{:.3f}', 'PRMBench within-answer AUC of each ranking (y axis starts at 0.5 = chance)')
 ax.legend(loc='upper center', ncol=5, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.09))
 fig.text(.125, -.1, 'The flag-count rule (native / Q80 / GAP / own count / true count) does not change this metric: '
          'it only measures the order of steps inside each answer.', fontsize=8.5, color=INK2)
-save(fig, '05_c4u_within_auc.png')
+save(fig, '05_gsp_within_auc.png')
+
+# ---------------------------------------------------------------- section 2b: what each change adds (PRMBench)
+STEPS = [('AUTO, GAP (before)', 'AUTO', 'GAP', LIGHT, None),
+         ('+ raw PRM probability as an extra signal, GAP', 'AUTO18', 'GAP', BLUE, '////'),
+         ('+ GSP weighting (Parisi within groups, Jaffe 2015 across), GAP', 'C4U', 'GAP', ORANGE, '////'),
+         ('+ GSP estimated count = GSP', 'C4U', 'own_count', ORANGE, None)]
+fig, axs = plt.subplots(1, 2, figsize=(13, 4.8))
+for ax, (key, ylab, lo, hi, fmt) in zip(axs, (('prm', 'PRMScore (official; axis from 64)', 64, 74, '{:.2f}'),
+                                             ('within_auc', 'Within-answer AUC (axis from 0.7)', .7, .88, '{:.3f}'))):
+    ser = []
+    for lab, m, rule, col, hatch in STEPS:
+        if key == 'within_auc' and rule == 'own_count':
+            continue  # the count does not change the ranking
+        k = rule if key == 'prm' else 'within_auc'
+        ser.append((lab, {p: S2[p][m][k] for p in PRMS}, col if col != LIGHT else GRAY, hatch))
+    grouped(ax, ser, ylab, lo, hi, fmt, 'PRMScore' if key == 'prm' else 'Within-answer AUC (the count does not change it)')
+fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.11))
+fig.suptitle('PRMBench: what each change from AUTO to GSP adds, one change at a time', x=.07, ha='left', fontsize=12.5, color=INK)
+save(fig, '06_gsp_steps.png')
