@@ -1,3 +1,8 @@
+## 2026-11-07: C4.U frozen as recipe C4U-parisi-within-jaffe-cross-v1 (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 514: results/rigorous_recipe_v1/frozen_c4u/ (RECIPE.md, SUMMARY_HE.md). Omri: "Freeze C4.U now". C4.U replaces C10 as the carried recipe. Frozen code (c4u.py) reproduces lit_within C4.U bit for bit in 8/8 cells; `python results/rigorous_recipe_v1/frozen_c4u/freeze.py` checks code hashes (49 files), input/label hashes, flags/rank hashes and scores, and exits 1 on any drift. Any change needs a new recipe id. PRMScore PRMBench 71.44/72.58/69.94/67.88, Socratic 72.07/60.43/66.62/55.45 (development data).
+- Open (Omri): choose untouched confirmation data for the frozen recipe. Still open from earlier: dropping members with no identifiable sign (targets the Socratic Qwen-7B collapse; would be a new recipe id), GVPAIR, equal vs spectral cross weights.
+
 ## 2026-11-07: refit bootstrap of the leading variants (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 513: results/rigorous_recipe_v1/refit_bootstrap/SUMMARY_HE.md. Refitting the whole pipeline on 1000 draws makes no difference vs C10 significant in any cell; the pre-declared rule adopts C4.U (C4 orientation + Parisi |u| weights for score and vote), though the C4.U-over-C4.Us step passes only through a tie at 0. New: on Socratic Qwen-7B all C4/C10 variants collapse in ~1 draw in 5, triggered by the unstable C4 sign of energy_innovation. C4.U stays above AUTO and TELE16 on PRMBench 4/4 under refit.

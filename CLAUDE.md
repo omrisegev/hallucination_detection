@@ -1,3 +1,14 @@
+## Frozen recipe C4.U - Omri, 2026-11-07
+
+Omri froze `C4U-parisi-within-jaffe-cross-v1` (Step 514); it replaces the C10 carry of the rigorous-recipe line.
+- **Spec:** `results/rigorous_recipe_v1/frozen_c4u/RECIPE.md`.
+- **Code:** `frozen_c4u/c4u.py`.
+- **Drift check:** run `frozen_c4u/freeze.py`. It refuses changes to code (49 hashed files), inputs, flags, ranks or scores.
+
+Do not change its inputs, groups, C4 orientation, Parisi |u| weights, cross-group fit, count or flags. Any change gets
+a new recipe id. Its numbers are development evidence: all 8 cells were inspected repeatedly. Never report them as
+confirmed; untouched confirmation data are still to be chosen.
+
 ## Omri decision update 2026-10-08: next advisor meeting focuses on PRMBench
 
 The advisor meeting was held on 2026-10-08; the next one is next week and must be more focused.

@@ -11,8 +11,12 @@
 | 2e continuous replacements of dominant_freq16 (Step 506) | done, negative: no gain, Socratic worse, label-switch collapse found; C10 stays |
 | 2f all rules C4-C10 on the changed banks (Step 507) | done, negative: no (rule, bank) beats C10 on the original bank |
 | 2g group vote = GAP on the group score (GV = C13, Step 508) | done: loses PRMScore under the current count, better votes; Omri 2026-11-06: C13 kept as a second carry with C10 for stages 3-4 |
-| 3 Markov | next, on C10 and C13 (handoff docs/HANDOFF_RIGOROUS_RECIPE_2026-11-06.md, which refines stages 3-4) |
-| 4 decision rule | pending |
+| 3 Markov | done, negative (Steps 509-510): not adopted |
+| 4 decision rule | done, negative (Step 511): not adopted |
+| review after stage 4 (Step 512) | done: C10's orientation premise refuted by a labelled check; consultant proposes C4.Us + refit bootstrap |
+| refit bootstrap (Step 513) | done: no difference vs C10 significant; the pre-declared rule adopts C4.U |
+| freeze (Step 514) | done: Omri froze C4.U on 2026-11-07 as `C4U-parisi-within-jaffe-cross-v1` (replaces C10); `results/rigorous_recipe_v1/frozen_c4u/` |
+| untouched confirmation | next: choose the data |
 
 # תוכנית: גרסה מבוססת מתמטית של המתכון (2026-11-04)
 

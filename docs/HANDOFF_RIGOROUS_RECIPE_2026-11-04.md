@@ -77,6 +77,17 @@ Stage 1 also tested R2 (centering) and R3 (one PRM view). Stage 2 tested one-pos
 - **Why splitting fails:** if the group is split into singletons, the violation moves to the cross-group layer. Weak singletons get negative weights, cross-group prevalence jumps to .31–.62, and the PRM group's weight collapses (1.87 → 0.06 on PRMBench RLHFlow, R0).
 - **Socratic RLHFlow:** this collapse is in the cross-group fit. It persists after C9 removes the leftover group: flags/errors 1.97, and one group was dropped on an entry of only −0.011.
 
+## Update 2026-11-07 (Step 514): C4.U frozen, replaces C10
+
+After the refit bootstrap (Step 513) the pre-declared rule adopted C4.U: C4 orientation, with Parisi |u| weights for
+both the group score and the group vote. **Omri froze it as `C4U-parisi-within-jaffe-cross-v1`.** It is the carried
+recipe from now on; C10 below is a record.
+- **Spec:** `results/rigorous_recipe_v1/frozen_c4u/RECIPE.md`.
+- **Code:** `frozen_c4u/c4u.py`.
+- **Drift check:** `frozen_c4u/freeze.py` exits 1 on any change.
+
+Any change to the recipe gets a new recipe id. Next: untouched confirmation data.
+
 ## Update 2026-11-04 (Step 502): C10 adopted
 
 An independent rigor-first review found the C6-C9 "non-rank-one" groups were mostly sign errors from the circular
