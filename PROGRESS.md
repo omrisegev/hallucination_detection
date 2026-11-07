@@ -1,3 +1,7 @@
+## 2026-11-08: advisor email material, LR follow-up + C4.U (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- results/rigorous_recipe_v1/email_2026-11-08/: EMAIL_DRAFT.md (English) and five bar charts (PRMScore, within-AUC). No new experiment: stored LR results (bracha_lr_transfer_v1, supervised_budget_v1) plus a CPU recompute of PRM/AUTO/CHAIN/C4.U under Q80, GAP and the true count (labelled reference) on PRMBench; 44/44 parity checks against the Oct 22 email, the LR tables and frozen C4.U. With the C4.U ranking the true count would add +4.1 to +5.2; its own count adds only +0.1 to +0.5 over GAP. email_numbers.py needs the untracked c4u_standalone/ and COLLECTION_DATA=hd_collection_data.
+
 ## 2026-11-08: dropping members with an unidentified sign, tested after the freeze (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 515: results/rigorous_recipe_v1/drop_unidentified_sign/SUMMARY_HE.md and NEGATIVE_RESULT.md. Negative: C4.U stays frozen unchanged. Both tests (s fixed / s refit) fail the pre-declared rule; the s-refit test drops exactly the unstable members and every drop costs points (Socratic Qwen-7B -6.37, collapse 18% -> 88%). The dropped members are informative (labelled within-AUC .605-.636): the problem is the C4 orientation of complementary members, not the members. Tag rigorous-drop-unidentified-sign.
