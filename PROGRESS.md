@@ -1,3 +1,8 @@
+## 2026-11-07: protocol for C4.U on Hard2Verify and in the PRISM / CROP protocols (Claude, draft, not run)
+
+- results/rigorous_recipe_v1/c4u_external_v1/PROTOCOL.md, written before any run at Omri's request ("hard2verify? ... prism and crop", relayed from the experiment-review session). Hard2Verify = external development check (exposed), R0, 177 answers / 79 problems, problem-grouped refit bootstrap; PRM+GAP mandatory on every benchmark; PRISM matched-TPR and CROP verbatim on PRMBench, adapted on Socratic and Hard2Verify (labelled access, separate panel).
+- Open (Omri): approve or change the protocol (Section 10 lists the declared choices). Nothing runs before approval.
+
 ## 2026-11-07: C4.U frozen as recipe C4U-parisi-within-jaffe-cross-v1 (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 514: results/rigorous_recipe_v1/frozen_c4u/ (RECIPE.md, SUMMARY_HE.md). Omri: "Freeze C4.U now". C4.U replaces C10 as the carried recipe. Frozen code (c4u.py) reproduces lit_within C4.U bit for bit in 8/8 cells; `python results/rigorous_recipe_v1/frozen_c4u/freeze.py` checks code hashes (49 files), input/label hashes, flags/rank hashes and scores, and exits 1 on any drift. Any change needs a new recipe id. PRMScore PRMBench 71.44/72.58/69.94/67.88, Socratic 72.07/60.43/66.62/55.45 (development data).
