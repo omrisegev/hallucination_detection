@@ -34,6 +34,25 @@ def sign_unstable_refit(X, s, off, cols):
 
 R.sign_unidentified = sign_unstable_refit           # the only change (fit_two looks the name up at call time)
 
+CHUNKS = HERE / 'chunks_refit'
+
+
+def task_cached(args):
+    """R.task with an on-disk cache per (cell, row chunk), so an interrupted run resumes (infrastructure only)."""
+    import pickle
+    bench, prm, rep, rows = args
+    f = CHUNKS / f'{bench}__{prm}__{rep}__{rows[0]:04d}_{rows[-1]:04d}.pkl'
+    if f.exists():
+        return pickle.loads(f.read_bytes())
+    out = R.task(args)
+    if len(rows) > 4:
+        CHUNKS.mkdir(exist_ok=True); tmp = f.with_suffix('.tmp'); tmp.write_bytes(pickle.dumps(out))
+        try:
+            tmp.replace(f)
+        except OSError:                                                # seen once on this machine: fall back
+            f.write_bytes(tmp.read_bytes())
+    return out
+
 
 def main():
     import argparse
@@ -45,7 +64,7 @@ def main():
     rows = np.arange(a.B + 1); parts = np.array_split(rows, a.chunks if a.B >= a.chunks else 1)
     tasks = [(b, p, r, part.tolist()) for b, p, r in cells for part in parts]
     t0 = time.time(); got = {}
-    results = map(R.task, tasks) if a.workers == 1 else ProcessPoolExecutor(a.workers).map(R.task, tasks)
+    results = map(task_cached, tasks) if a.workers == 1 else ProcessPoolExecutor(a.workers).map(task_cached, tasks)
     for key, res in results:
         got.setdefault(key, []).append(res)
         print(f'{key} rows {res["rows"][0]}-{res["rows"][-1]} {res["sec"]:.0f}s', flush=True)

@@ -1,3 +1,8 @@
+## 2026-11-08: dropping members with an unidentified sign, tested after the freeze (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 515: results/rigorous_recipe_v1/drop_unidentified_sign/SUMMARY_HE.md and NEGATIVE_RESULT.md. Negative: C4.U stays frozen unchanged. Both tests (s fixed / s refit) fail the pre-declared rule; the s-refit test drops exactly the unstable members and every drop costs points (Socratic Qwen-7B -6.37, collapse 18% -> 88%). The dropped members are informative (labelled within-AUC .605-.636): the problem is the C4 orientation of complementary members, not the members. Tag rigorous-drop-unidentified-sign.
+- Open (Omri): accept the collapse as a declared weakness of C4.U, or a new candidate with a different orientation source for near-zero-correlation members.
+
 ## 2026-11-07: protocol for C4.U on Hard2Verify and in the PRISM / CROP protocols (Claude, draft, not run)
 
 - results/rigorous_recipe_v1/c4u_external_v1/PROTOCOL.md, written before any run at Omri's request ("hard2verify? ... prism and crop", relayed from the experiment-review session). Hard2Verify = external development check (exposed), R0, 177 answers / 79 problems, problem-grouped refit bootstrap; PRM+GAP mandatory on every benchmark; PRISM matched-TPR and CROP verbatim on PRMBench, adapted on Socratic and Hard2Verify (labelled access, separate panel).

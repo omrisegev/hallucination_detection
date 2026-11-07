@@ -16,6 +16,7 @@
 | review after stage 4 (Step 512) | done: C10's orientation premise refuted by a labelled check; consultant proposes C4.Us + refit bootstrap |
 | refit bootstrap (Step 513) | done: no difference vs C10 significant; the pre-declared rule adopts C4.U |
 | freeze (Step 514) | done: Omri froze C4.U on 2026-11-07 as `C4U-parisi-within-jaffe-cross-v1` (replaces C10); `results/rigorous_recipe_v1/frozen_c4u/` |
+| drop members with an unidentified sign (C4.U-D, Step 515) | done, negative: collapse worsens (18% -> 88%), dropped members are informative; C4.U stays frozen unchanged |
 | untouched confirmation | next: choose the data |
 
 # תוכנית: גרסה מבוססת מתמטית של המתכון (2026-11-04)

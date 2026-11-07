@@ -1,0 +1,43 @@
+prmbench|qwen_prm_7b|R1 rows 0-250 545s
+prmbench|qwen_prm_7b|R1 rows 251-500 540s
+prmbench|qwen_prm_7b|R1 rows 501-750 538s
+prmbench|qwen_prm_7b|R1 rows 751-1000 538s
+prmbench|qwen_prm_72b|R1 rows 0-250 545s
+prmbench|qwen_prm_72b|R1 rows 251-500 537s
+prmbench|qwen_prm_72b|R1 rows 501-750 536s
+prmbench|qwen_prm_72b|R1 rows 751-1000 537s
+prmbench|pure_prm|R1 rows 0-250 543s
+prmbench|pure_prm|R1 rows 251-500 539s
+prmbench|pure_prm|R1 rows 501-750 538s
+prmbench|pure_prm|R1 rows 751-1000 539s
+prmbench|rlhflow_prm|R1 rows 0-250 543s
+prmbench|rlhflow_prm|R1 rows 251-500 542s
+prmbench|rlhflow_prm|R1 rows 501-750 473s
+prmbench|rlhflow_prm|R1 rows 751-1000 471s
+socratic|qwen_prm_7b|R0 rows 0-250 284s
+socratic|qwen_prm_7b|R0 rows 251-500 283s
+socratic|qwen_prm_7b|R0 rows 501-750 282s
+socratic|qwen_prm_7b|R0 rows 751-1000 282s
+socratic|qwen_prm_72b|R0 rows 0-250 284s
+socratic|qwen_prm_72b|R0 rows 251-500 282s
+socratic|qwen_prm_72b|R0 rows 501-750 282s
+socratic|qwen_prm_72b|R0 rows 751-1000 281s
+socratic|pure_prm|R0 rows 0-250 284s
+socratic|pure_prm|R0 rows 251-500 280s
+socratic|pure_prm|R0 rows 501-750 280s
+socratic|pure_prm|R0 rows 751-1000 279s
+socratic|rlhflow_prm|R0 rows 0-250 187s
+socratic|rlhflow_prm|R0 rows 251-500 185s
+socratic|rlhflow_prm|R0 rows 501-750 184s
+socratic|rlhflow_prm|R0 rows 751-1000 184s
+prmbench|qwen_prm_7b|R1 dropped [] K [5, 5] D-U +0.00 [0. 0.] collapse {'C4.U': 0.0, 'C4.U-D': 0.0} fail 0.0
+prmbench|qwen_prm_72b|R1 dropped [] K [6, 6] D-U +0.00 [-0.34  0.01] collapse {'C4.U': 0.0, 'C4.U-D': 0.0} fail 0.0
+prmbench|pure_prm|R1 dropped [] K [5, 5] D-U +0.00 [0. 0.] collapse {'C4.U': 0.0, 'C4.U-D': 0.0} fail 0.0
+prmbench|rlhflow_prm|R1 dropped [] K [5, 5] D-U +0.00 [-0.61  0.12] collapse {'C4.U': 0.002, 'C4.U-D': 0.0} fail 0.0
+socratic|qwen_prm_7b|R0 dropped [] K [5, 5] D-U +0.00 [-6.65  0.  ] collapse {'C4.U': 0.18, 'C4.U-D': 0.271} fail 0.0
+socratic|qwen_prm_72b|R0 dropped [] K [6, 6] D-U +0.00 [0. 0.] collapse {'C4.U': 0.002, 'C4.U-D': 0.002} fail 0.0
+socratic|pure_prm|R0 dropped [] K [6, 6] D-U +0.00 [0. 0.] collapse {'C4.U': 0.0, 'C4.U-D': 0.0} fail 0.0
+socratic|rlhflow_prm|R0 dropped [] K [5, 5] D-U +0.00 [0. 0.] collapse {'C4.U': 0.007, 'C4.U-D': 0.007} fail 0.0
+DECISION {"sig_loss_cells": [], "rule1": true, "collapse_socratic_qwen7b": {"C4.U": 0.18, "C4.U-D": 0.271}, "rule2": false, "fail_cells": [], "rule3": true, "verdict": "C4.U stays; negative result"}
+1013s
+EXIT 0
