@@ -5,6 +5,12 @@ experiment review" session: "hard2verify? הייתי רוצה גם להשוות 
 takes effect only after Omri approves it. After approval, a change to anything below needs a dated amendment
 written before the affected numbers are computed.
 
+**Revision 2 (2026-11-07, before any run): R1 everywhere.** Omri rejected R0 for Hard2Verify: "הפרוטוקול שדרוש לנו
+הוא r1, זה מה שאיבחנו כמוצלח ... r0 נידון לכישלון מראש".
+- **What changed from revision 1** (commit e4517081): R1 replaces R0 on Hard2Verify and on Socratic.
+- **Status: the run waits for raw step values.** R1 needs per-step channel values before any normalization, and this
+  Mac does not have them for either benchmark. The request for them is in `REQUEST_R1_INPUTS.md`.
+
 The method is the frozen recipe `C4U-parisi-within-jaffe-cross-v1` (`frozen_c4u/RECIPE.md`), called through
 `frozen_c4u/c4u.py:c4u(c, X, ab)`, with no change. No new inference, no GPU; everything runs on stored scores.
 
@@ -35,26 +41,35 @@ The method is the frozen recipe `C4U-parisi-within-jaffe-cross-v1` (`frozen_c4u/
 | benchmark | PRMs | representation | fit set | evaluation set | bootstrap groups |
 |---|---|---|---|---|---|
 | PRMBench | Qwen-7B, Qwen-72B, PURE, RLHFlow | R1 (frozen) | the cell (6,969 answers) | all 6,969 | `c.groups`, as in Steps 495-513 |
-| Socratic | same 4 | R0 (frozen) | the cell (2,995) | all 2,995 | source, as in `within_group_sml/run.py:load` |
-| Hard2Verify | same 4 | **R0** (declared here) | every answer the PRM scored: 181 / 181 / 182 / 200 | the fixed 177-answer common set | **problem** (79 problems in the 177) |
+| Socratic | same 4 | **R1** (revision 2; the frozen R0 numbers stay as a record) | the cell (2,995) | all 2,995 | source, as in `within_group_sml/run.py:load` |
+| Hard2Verify | same 4 | **R1** (revision 2) | every answer the PRM scored: 181 / 181 / 182 / 200 | the fixed 177-answer common set | **problem** (79 problems in the 177) |
 
 - **Math-Shepherd is excluded**, as in the line since 2026-10-26.
-- **Hard2Verify representation: R0**, declared before the run. It uses:
-  - zp = answer-z of the PRM arm `PRM`;
-  - the PRM error probability `PRMPROB`, standardized over the cell, with the absolute vote `PRMPROB > .5`;
-  - the 16 stored answer-z channels N16 from `SCORES_<prm>_CHANNELS.npz`.
+- **R1 on every benchmark (Omri, revision 2).** R1 is the representation stage 1 chose, and the one PRMBench's frozen
+  numbers use. Its 18 columns:
+  - zp = answer-z of the PRM arm;
+  - the PRM error probability, standardized over the cell, with the absolute vote p > .5 (`PRMPROB` on the external
+    benchmarks, as in R0);
+  - the 16 N16 channels, each first mapped to a global rank→normal score over all steps of the cell, then answer-z.
 
-  Reasons:
-  - R0 is what the other external benchmark (Socratic) uses.
-  - R1 needs the global rank→normal channels, and those exist only in the PRMBench bundle (`auto_raw_plus_z_bundle`).
-    Building them for Hard2Verify would be new input engineering.
-- **Hard2Verify input builder.** It is a copy of the Socratic branch of `within_group_sml/run.py:load` with
-  `bench='hard2verify'`. Two things change, nothing else:
-  - the evaluation mask `K.eval_rows(c, 'hard2verify')`, the 177 answers;
-  - the problem groups.
+  The mapping is `rank_gauss` of the CAT34 bundle's `code/auto_raw_plus_z.py`, the code that produced PRMBench's
+  channels. Digit channels are ranked over their active steps only and are 0 elsewhere, as on PRMBench.
+- **Why R1 cannot be built from what is on this Mac.**
+  - The stored external channels (`SCORES_<prm>_CHANNELS.npz`, Socratic and Hard2Verify) are already answer-z. Checked
+    2026-11-07: every answer has mean 0 and sd 1 in every channel.
+  - The global rank needs the values before that normalization.
+  - Those values are the bank files that the stored scores name as their source:
+    `$SHARED/results/prm_boost_external_v1/full_<prm>_<bench>/bank_v2/FEATURES.npz` and `REWARDS.npz` on AIRCC.
+  - They are requested in `REQUEST_R1_INPUTS.md`.
+- **External input builder.** It is the Socratic branch of `within_group_sml/run.py:load`, with three changes:
+  - the 16 channel columns are R1's, built from the received FEATURES.npz;
+  - on Hard2Verify, the evaluation mask `K.eval_rows(c, 'hard2verify')`, the 177 answers;
+  - on Hard2Verify, the problem groups.
 
-  Parity: the builder run with `bench='socratic'` must reproduce `load('socratic', prm, 'R0')` bit for bit (X, ab,
-  groups).
+  Parity gates for the inputs (Section 8):
+  - **Same R1 transform as PRMBench:** run on PRMBench's `raw17`, the builder reproduces `rr_common.build_R1`'s X.
+  - **Same data as the stored scores:** the answer-z of the received raw channels equals the stored
+    `channels__N16`. Digit channels are compared with the masked sd.
 - **Problem groups on Hard2Verify.**
   - Group = the uid without its model suffix, matched by `-(claude-sonnet-4|gemini-2\.5-pro|GPT-5)$`.
   - It must match all 200 uids (asserted). That gives 80 problems; the 177-answer set covers 79 of them.
@@ -137,10 +152,12 @@ TELE_N16, and the PRM (its native risk, plus its best scale where the function u
 - **Hard2Verify, primary CIs: refit bootstrap.** Rows 1..1,000 of those draws. Each draw materializes the cell and
   refits C4.U, C10, AUTO and TELE16 (TELE16 = `S8.fit(N16)`, parity with the stored arm to 1e-6). This is the
   machinery of `refit_bootstrap/run.py`. The PRM rows need no refit. Fixed-fit CIs are reported beside.
-- **PRMBench and Socratic, refit CIs:**
+- **PRMBench, refit CIs:**
   - C4.U vs C10, AUTO and TELE16: taken from Step 513 (`refit_bootstrap/RESULTS.json`).
   - C4.U vs PRM native and vs PRM+GAP: built from the Step-513 per-draw C4.U scores (`refit_bootstrap/cells/*.npz`),
     with the PRM rows scored on the same draw rows.
+- **Socratic, refit CIs (revision 2).** Step 513 refit Socratic on R0, so Socratic is refit again on R1 with the same
+  machinery: rows 1..1,000 of the same draws, and C4.U, C10, AUTO and TELE16 refit.
 - **Contrasts:** C4.U minus each of C10, AUTO+GAP, TELE16+GAP, PRM native and PRM+GAP, on the official metric and on
   within-AUC. No multiplicity correction (declared).
 
@@ -171,14 +188,27 @@ not a gate):
 ## 8. Parity gates: a failure stops the run before any C4.U number is read
 
 1. `frozen_c4u/freeze.py` check PASS (8 cells, 49 code files) at the start of the run.
-2. **PRMBench and Socratic.**
+2. **PRMBench.**
    - C4.U PRMScore and within-AUC equal `FROZEN_C4U.json` to < 1e-9.
    - C10, AUTO+GAP, TELE16+GAP, PRM native and PRM+GAP equal `papers_cmp/out/RESULTS.json`: overall to < 1e-6, and
-     categories / subtypes to < 1e-6.
+     categories to < 1e-6.
    - The PRISM, CROP, ARES and SLIDER rows of C10, AUTO, TELE_N16 and the PRM equal papers_cmp's to < 1e-6. This shows
      the protocol code is unchanged.
-3. **Hard2Verify.**
-   - The input builder's Socratic parity (Section 2), and the problem-group regex matching all 200 uids.
+3. **R1 inputs (revision 2).**
+   - On PRMBench, the R1 builder fed with the bundle's `raw17` reproduces `rr_common.build_R1`'s X: column 1 exactly,
+     the channel columns to < 1e-12.
+   - For each of the 8 external cells, the received files:
+     - match their SHA256SUMS;
+     - have the uids and non-empty step layout of the stored `SCORES_<prm>.npz`;
+     - give an answer-z that equals the stored `channels__N16` to < 1e-6 (digit channels with the masked sd).
+   - The received rewards give the stored `PRMPROB` to < 1e-6.
+   - Any mismatch stops the run before an R1 input is fitted.
+4. **Socratic.**
+   - AUTO+GAP, TELE16+GAP, PRM native and PRM+GAP do not depend on the representation; they equal papers_cmp to < 1e-6.
+   - C4.U and C10 on R1 have no stored reference. Their R0 values stay in `FROZEN_C4U.json` and papers_cmp as the
+     record, and are shown beside them.
+5. **Hard2Verify.**
+   - The problem-group regex matches all 200 uids.
    - 177 evaluation answers covering 79 problems.
    - AUTO+GAP official metric and within-AUC equal Stage 8 `auto` to < 1e-6.
    - TELE16+GAP official metric equals `neighbor_readout_v1/RESULTS.csv` (GAP, reference) to < 1e-6.
@@ -186,7 +216,8 @@ not a gate):
    - TELE16 refit (`S8.fit(N16)`) equals the stored `TELE_N16` to < 1e-6.
    - If a stored reference turns out to use a different answer set, the run stops and reports it. It is not
      silently re-based.
-4. **Record.** The C4.U flags and rank on Hard2Verify are hashed into this experiment's RESULTS.json.
+6. **Record.** The R1 inputs and C4.U's flags and rank on Socratic and Hard2Verify are hashed into this experiment's
+   RESULTS.json.
    `FROZEN_C4U.json` is not modified.
 
 ## 9. Outputs and runtime
@@ -204,12 +235,18 @@ not a gate):
 - **Runtime estimate (CPU, local):**
   - papers_cmp took 114 s for 8 cells;
   - the Hard2Verify refit bootstrap is 4 cells × 1,000 draws on about 200 answers, a few minutes;
+  - the Socratic refit bootstrap on R1 takes as long as Step 513's Socratic half;
   - 100 CROP seeds on Socratic, a few minutes.
 
 ## 10. Choices declared here that Omri may change before approval
 
-1. **R0 on Hard2Verify.** The alternative is to build R1's global channels for Hard2Verify, which is new input
-   engineering.
+1. **Decided by Omri (revision 2): R1 on Hard2Verify and Socratic.** Still open is how the recipe id records it.
+   - RECIPE.md step 1 names R0 for Socratic, because the raw values were missing when it was frozen. The algorithm
+     (`c4u.py`) does not change.
+   - **Recommended:** R1 is the recipe's representation on every benchmark, since stage 1 chose it. Keep the id, add a
+     dated note to RECIPE.md once the R1 inputs pass their gates, and keep the Socratic R0 numbers as a record.
+   - **Alternative:** the freeze rule read strictly (an input change gets a new id), so a new id for "C4.U on R1
+     everywhere".
 2. **The 177-answer set**, rather than the 4-PRM intersection of 181.
 3. **The adaptations.** Running PRISM matched-TPR and CROP on Socratic and Hard2Verify at all (adapted), with 100 seeds
    there instead of 10.

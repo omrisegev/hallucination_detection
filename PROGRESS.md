@@ -1,7 +1,8 @@
 ## 2026-11-07: protocol for C4.U on Hard2Verify and in the PRISM / CROP protocols (Claude, draft, not run)
 
 - results/rigorous_recipe_v1/c4u_external_v1/PROTOCOL.md, written before any run at Omri's request ("hard2verify? ... prism and crop", relayed from the experiment-review session). Hard2Verify = external development check (exposed), R0, 177 answers / 79 problems, problem-grouped refit bootstrap; PRM+GAP mandatory on every benchmark; PRISM matched-TPR and CROP verbatim on PRMBench, adapted on Socratic and Hard2Verify (labelled access, separate panel).
-- Open (Omri): approve or change the protocol (Section 10 lists the declared choices). Nothing runs before approval.
+- Revision 2 (same day, before any run): Omri chose R1 on Hard2Verify and Socratic. The Mac has only answer-z external channels, so R1 needs the raw AIRCC bank files (FEATURES.npz + REWARDS.npz, full_<prm>_<bench>/bank_v2); request in c4u_external_v1/REQUEST_R1_INPUTS.md, to be pasted on the AIRCC computer by Omri and returned through Drive (inbound download only).
+- Open (Omri): send the request; approve the protocol; recipe-id handling for R1 on Socratic (Section 10.1). Nothing runs before the inputs pass their gates and the protocol is approved.
 
 ## 2026-11-07: C4.U frozen as recipe C4U-parisi-within-jaffe-cross-v1 (Claude, branch claude/rigorous-recipe-2026-11-04)
 
