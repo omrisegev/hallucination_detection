@@ -2,8 +2,9 @@ Subject: LLM Hallucinations - prm boosting: supervised weights + GSP
 
 Hi Ofir, Bracha and Amir,
 
-I hope the little one is feeling better, Bracha.
-Two updates since my Oct 22 mail: the experiment Bracha suggested (learning the fusion weights with labels instead of L-SML), and a new version of the label-free method, which I now call GSP (Grouped Spectral Posterior).
+Bracha, first of all - how is the little one doing? I hope the fever is long gone, that everything is fine now, and that you got some rest after a hard week. Wishing you all good health.
+
+As promised after your question on Oct 29, I tried using labelled error-detection data to find the weights instead of finding them without labels. Below are the results, together with a new version of the label-free method, which I now call GSP (Grouped Spectral Posterior).
 
 TL;DR:
 
