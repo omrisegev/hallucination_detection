@@ -8,22 +8,30 @@ As promised after your question on Oct 29, I tried learning the weights from lab
 
 TL;DR:
 
-a. Supervised weights do not help. A logistic regression trained on PRM800K labels loses to the label-free fusion I sent on Oct 22 on PRMBench, on all 4 PRMs. With labels from PRMBench itself, about 50 labelled answers are needed just to match it.
+a. Labels help only when they come from the benchmark itself. Trained on PRM800K, the supervised weights lose to the Oct 22 label-free fusion on PRMBench; trained on PRMBench's own labels, they need more than 50 labelled answers to pass the new label-free fusion (b.), and the full labelled set adds under a point on average.
 b. The ranking improved, with nothing set by hand. The new fusion, GSP (Grouped Spectral Posterior), keeps the L-SML grouping but replaces its weights with label-free estimates from Parisi et al. [2] and Jaffe et al. [3], and feeds the signals in differently. On PRMBench it ranks slightly better than the Oct 22 fusion and beats PRISM on PRISM's own base PRM without labels. Outside PRMBench it is clearly better than the Oct 22 fusion, but in general no better than the PRM alone.
 c. The count does not work yet.
 
 1. Supervised weights (Bracha's question)
-The PRMs' own training data is not public, so I used PRM800K [1], the closest public set with human step labels. I took CROP's 8,000 answers, removed every problem that appears in a test set (823), and trained one logistic regression per PRM on exactly the inputs of the Oct 22 fusion (the PRM score + 16 telemetry channels), with L2, balanced classes and CV grouped by problem. The weights are applied with the same GAP count, so only the weighting differs.
+I fitted the weights with a logistic regression (LR), using two sources of labels.
+
+Another dataset. The PRMs' training data is not public, so I used PRM800K [1], the closest public set with human step labels, minus the problems that also appear in the test benchmarks.
+a. On PRMBench the LR is below the Oct 22 fusion, and even below the PRM alone, on all 4 PRMs (Figures 1-2).
+b. It gives the PRM little weight.
+[To update: PRM800K rerun on the same inputs as GSP, pending data]
 
 [Figure 1: 01_lr_prmscore.png]
 [Figure 2: 02_lr_within_auc.png]
 
-a. On PRMBench the LR is below the label-free fusion, and even below the PRM alone, on all 4 PRMs.
-b. On Socratic-PRMBench it beats the label-free fusion for the three strong PRMs, but the PRM alone only on Qwen-7B and RLHFlow.
-c. It gives the PRM little weight (0.4% to 30% of the coefficients).
-d. This looks like distribution shift more than a lack of labels: with labels from PRMBench itself, about 50 labelled answers only match the label-free fusion, and all ~3,100 add about 1 to 2 points, in all 20 random splits (Figure 3).
+The benchmark itself. In 20 random splits by problem, the LR learns from labelled answers in one half (same inputs as GSP, same GAP count), and both it and GSP are scored on the other half (Figure 3).
+a. PRMBench: with 50 labelled answers GSP, without labels, is still ahead on the official score on all 4 PRMs; with all ~3,100 the LR is ahead in every split, by 0.4 to 1.2 points.
+b. Socratic-PRMBench, where GSP is weaker: 50 labelled answers already put the LR clearly ahead on 3 of 4 PRMs.
+c. The LR sits near GSP in TPR/FPR; with its own threshold (probability above 0.5) it flags many more steps and scores lower on PRMBench (Figure 3b).
 
 [Figure 3: 03_lr_in_domain.png]
+[Figure 3b: 03b_lr_tpr_fpr.png]
+
+So on PRMBench, labels from another distribution do not help and its own labels add under a point on average: the obstacle is distribution shift more than the lack of labels.
 
 2. A better ranking
 Both fusions use L-SML [4]: it splits the signals into groups of signals that depend on each other, and each step gets a weighted sum inside each group and then across the groups. Two things changed: the weights, and how the signals are fed in.

@@ -72,20 +72,61 @@ for key, ylab, lo, hi, fmt, fname in (('prmscore', 'PRMScore (official, GAP rule
                   ('PRMScore' if key == 'prmscore' else 'within-answer AUC')), x=.07, ha='left', fontsize=12.5, color=INK)
     save(fig, fname)
 
-# ---------------------------------------------------------------- section 1b: in-domain labels (PRMBench)
-S1b = D['section1b_in_domain']
-ARMS1b = [('Label-free L-SML (sent Oct 22)', 'oct22', OCT, None), ('LR, 50 labelled PRMBench answers', 'lr50', ORANGE, '////'),
-          ('LR, all ~3,100 labelled PRMBench answers', 'lrall', ORANGE, None)]
-fig, axs = plt.subplots(1, 2, figsize=(13, 4.6))
-for ax, (key, ylab, lo, hi, fmt) in zip(axs, (('prmscore', 'PRMScore (official, GAP rule)', 60, 76, '{:.1f}'),
-                                             ('within_auc', 'Within-answer AUC', .5, .9, '{:.3f}'))):
-    kk = 'prmscore' if key == 'prmscore' else 'within'
-    grouped(ax, [(lab, {p: ID[p][f'{arm}_{kk}'] for p in PRMS}, c, h) for lab, arm, c, h in ARMS1b], ylab, lo, hi, fmt,
-            ('PRMScore' if key == 'prmscore' else 'Within-answer AUC') + f'  (y axis starts at {lo})')
-fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.06))
-fig.suptitle('PRMBench with in-domain labels: mean of 20 random 50/50 splits by source problem, scored on the held-out half',
-             x=.07, ha='left', fontsize=12, color=INK)
+# ---------------------------------------------------------------- section 1b: labels from the benchmark itself
+# results/bracha_lr_r1_v1/RESULTS.json (lr_r1.py): LR on the same inputs as GSP, 20 random 50/50 problem splits,
+# means over the 20 test halves. GSP = label-free, its own count; LR arms use the GAP count.
+LR1 = json.loads((HERE.parents[1] / 'bracha_lr_r1_v1' / 'RESULTS.json').read_text())['cells']
+def lr1(b, arm, budget, m):
+    bud = 'reference (budget-independent)' if budget is None else budget
+    return {p: LR1[f'{b}|{p}']['arms'][arm][bud]['mean'][m] for p in PRMS}
+ARMS1b = [('GSP, no labels (its own count)', 'GSP own count', None, ORANGE, None),
+          ('LR, 50 labelled answers (GAP count)', 'LR-R1 GAP', '50', BLUE, '////'),
+          ('LR, all labelled answers of the pool (GAP count)', 'LR-R1 GAP', 'all', BLUE, None)]
+BN1b = {'prmbench': ('PRMBench', 60, 76), 'socratic': ('Socratic-PRMBench', 50, 80)}
+fig, axs = plt.subplots(2, 2, figsize=(13, 8.4))
+for row, b in enumerate(('prmbench', 'socratic')):
+    name, lo, hi = BN1b[b]
+    for ax, (m, ylab, lo_, hi_, fmt) in zip(axs[row], (('official', f'Official metric (axis from {lo})', lo, hi, '{:.1f}'),
+                                                      ('within_auc', 'Within-answer AUC (axis from 0.5)', .5, .9, '{:.3f}'))):
+        grouped(ax, [(lab, lr1(b, arm, bud, m), c, h) for lab, arm, bud, c, h in ARMS1b], ylab, lo_, hi_, fmt,
+                f'{name}: ' + ('official metric' if m == 'official' else 'within-answer AUC'))
+fig.legend(*axs[0, 0].get_legend_handles_labels(), loc='lower center', ncol=3, frameon=False, fontsize=9.5,
+           bbox_to_anchor=(.5, -.02))
+fig.suptitle('Labels from the benchmark itself: LR on the same inputs as GSP, against GSP without labels',
+             x=.05, ha='left', fontsize=12.5, color=INK)
+fig.text(.05, .935, 'Test halves, mean of 20 random splits by problem (half the problems = labelled pool, half = test). '
+         'Labelled pool: ~3,100 answers on PRMBench, ~1,500 on Socratic-PRMBench.', fontsize=8.5, color=INK2)
+fig.tight_layout(rect=(0, .03, 1, .93))
 save(fig, '03_lr_in_domain.png')
+
+# Figure 3b: PRMBench TPR vs FPR (positive = a correct step, as in PRISM), all labelled answers
+PRISM_PUB = (47.13, 87.30)  # PRISM Table 2, Qwen2.5-Math-PRM-7B, full PRMBench (published, not our test halves)
+PTS = [('GSP, no labels (its own count)', lr1('prmbench', 'GSP own count', None, 'FPR'),
+        lr1('prmbench', 'GSP own count', None, 'TPR'), ORANGE, 'o'),
+       ('LR, all labels, GAP count', lr1('prmbench', 'LR-R1 GAP', 'all', 'FPR'),
+        lr1('prmbench', 'LR-R1 GAP', 'all', 'TPR'), BLUE, 's'),
+       ('LR, all labels, its own threshold (p > 0.5)', lr1('prmbench', 'LR-R1 p>.5', 'all', 'FPR'),
+        lr1('prmbench', 'LR-R1 p>.5', 'all', 'TPR'), BLUE, '^')]
+fig, axs = plt.subplots(1, 4, figsize=(15, 4.4), sharex=True, sharey=True)
+for ax, p in zip(axs, PRMS):
+    for lab, fpr, tpr, col, mk in PTS:
+        ax.scatter([fpr[p]], [tpr[p]], s=70, marker=mk, color=col if mk != '^' else 'white', edgecolor=col,
+                   linewidth=1.5, zorder=3, label=lab)
+    if p == 'qwen_prm_7b':
+        ax.scatter(*PRISM_PUB, s=80, marker='D', facecolor='white', edgecolor=INK, linewidth=1.5, zorder=3,
+                   label='PRISM, published (full PRMBench)')
+    ax.set_xlim(20, 60); ax.set_ylim(70, 94); ax.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True)
+    ax.set_title(SHORT[p], loc='left', fontsize=11, color=INK)
+    ax.set_xlabel('FPR % (errors passed; lower is better)', fontsize=9)
+axs[0].set_ylabel('TPR % (correct steps kept)')
+h, l = axs[0].get_legend_handles_labels()
+fig.legend(h, l, loc='lower center', ncol=4, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.04))
+fig.suptitle('PRMBench TPR vs FPR (positive = a correct step, as in the PRISM paper): '
+             'LR with all labels vs GSP without labels', x=.04, ha='left', fontsize=12.5, color=INK)
+fig.text(.04, .9, 'Our points: test halves, mean of 20 random splits. PRISM: its published point on the full PRMBench, '
+         'Qwen-PRM-7B only.', fontsize=8.5, color=INK2)
+fig.tight_layout(rect=(0, .04, 1, .9))
+save(fig, '03b_lr_tpr_fpr.png')
 
 # ---------------------------------------------------------------- section 2: GSP (frozen id C4.U)
 S2 = D['section2_prmbench']
