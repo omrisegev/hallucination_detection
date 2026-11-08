@@ -1,3 +1,9 @@
+## 2026-11-08: C4.U on telemetry only, R0, vs TELE16 (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 517: results/rigorous_recipe_v1/c4u_tele16_r0/SUMMARY_HE.md and NEGATIVE_RESULT.md. On TELE16's own R0 channels, all C4.U stages (no PRM) still do not consistently beat TELE16 on PRMBench: PURE -1.18 (significant loss), Qwen-7B -0.17 / Qwen-72B +0.33 / RLHFlow +0.72 inconclusive (refit CIs). The C4.U ranking under GAP's count beats TELE16 in 3/4 cells (+0.59 / +0.57 / +0.93); the posterior count without a PRM is miscalibrated and removes the gain. Same draws as Step 516 (asserted). New recipe id C4U-T16-R0; frozen C4.U unchanged (freeze.py PASS). Tag rigorous-c4u-tele16-r0.
+- Omri confirmed (same day) that TELE16's own telemetry was the intended input for Steps 516-517; the standalone base-model telemetry is not part of this question.
+- Open (Omri): close the telemetry-only question here, or run both telemetry-only versions on Socratic (raw R1 inputs now local, 5ac998f4). A "C4.U ranking + GAP count" recipe would mix rules and needs his decision.
+
 ## 2026-11-08: C4.U on telemetry only vs TELE16 (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 516: results/rigorous_recipe_v1/c4u_tele16/SUMMARY_HE.md and NEGATIVE_RESULT.md. All C4.U stages on the 16 telemetry channels (no PRM, R1) do not consistently beat TELE16 on PRMBench: +1.15 RLHFlow (significant), -0.76 PURE (significant loss), Qwen-7B / Qwen-72B inconclusive (refit CIs). R1 alone hurts telemetry in 3/4 cells; C4.U's ranking helps on the same inputs in 3/4; the PRM columns carry most of C4.U's edge. New recipe id C4U-T16; frozen C4.U unchanged (freeze.py PASS). Tag rigorous-c4u-tele16.

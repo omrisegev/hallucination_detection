@@ -1,0 +1,86 @@
+prmbench|qwen_prm_7b|R0 rows 0-125 293s
+prmbench|qwen_prm_7b|R0 rows 126-250 291s
+prmbench|qwen_prm_7b|R0 rows 251-375 291s
+prmbench|qwen_prm_7b|R0 rows 376-500 290s
+prmbench|qwen_prm_7b|R0 rows 501-625 290s
+prmbench|qwen_prm_7b|R0 rows 626-750 291s
+prmbench|qwen_prm_7b|R0 rows 751-875 288s
+prmbench|qwen_prm_7b|R0 rows 876-1000 290s
+prmbench|qwen_prm_72b|R0 rows 0-125 294s
+prmbench|qwen_prm_72b|R0 rows 126-250 293s
+prmbench|qwen_prm_72b|R0 rows 251-375 293s
+prmbench|qwen_prm_72b|R0 rows 376-500 292s
+prmbench|qwen_prm_72b|R0 rows 501-625 291s
+prmbench|qwen_prm_72b|R0 rows 626-750 290s
+prmbench|qwen_prm_72b|R0 rows 751-875 287s
+prmbench|qwen_prm_72b|R0 rows 876-1000 288s
+prmbench|pure_prm|R0 rows 0-125 288s
+prmbench|pure_prm|R0 rows 126-250 287s
+prmbench|pure_prm|R0 rows 251-375 289s
+prmbench|pure_prm|R0 rows 376-500 288s
+prmbench|pure_prm|R0 rows 501-625 289s
+prmbench|pure_prm|R0 rows 626-750 287s
+prmbench|pure_prm|R0 rows 751-875 287s
+prmbench|pure_prm|R0 rows 876-1000 287s
+prmbench|rlhflow_prm|R0 rows 0-125 290s
+prmbench|rlhflow_prm|R0 rows 126-250 288s
+prmbench|rlhflow_prm|R0 rows 251-375 288s
+prmbench|rlhflow_prm|R0 rows 376-500 290s
+prmbench|rlhflow_prm|R0 rows 501-625 189s
+prmbench|rlhflow_prm|R0 rows 626-750 189s
+prmbench|rlhflow_prm|R0 rows 751-875 189s
+prmbench|rlhflow_prm|R0 rows 876-1000 188s
+prmbench|qwen_prm_7b|R0 K 4 K same 0.817 ARI med 1.0 fail 0 orient mism 0 copy mism 0
+   TELE16               PRMScore 69.26 within 0.8176
+   C4U-T16-R0 rank+GAP  PRMScore 69.85 within 0.8170
+   C4U-T16-R0           PRMScore 69.08 within 0.8170
+   C4U-T16              PRMScore 69.24 within 0.8108
+   C4.U                 PRMScore 71.44 within 0.8398
+   AUTO+GAP             PRMScore 69.87 within 0.8243
+   C4U-T16-R0 - TELE16                    -0.17 fixed [-0.58  0.28] refit [-0.7   0.83] | within -0.0006 refit [-0.0031  0.0021]
+   C4U-T16-R0 rank+GAP - TELE16           +0.59 fixed [0.26 0.95] refit [0.02 0.92] GAIN | within -0.0006 refit [-0.0031  0.0021]
+   C4U-T16-R0 - C4U-T16-R0 rank+GAP       -0.77 fixed [-1.13 -0.39] refit [-1.2  0.6] | within +0.0000 refit [0. 0.]
+   C4U-T16-R0 - C4U-T16                   -0.16 fixed [-0.45  0.14] refit [-0.52  1.35] | within +0.0062 refit [0.0016 0.0118]
+   C4U-T16-R0 - C4.U                      -2.35 fixed [-2.67 -2.01] refit [-2.79 -0.83] LOSS | within -0.0228 refit [-0.0258 -0.0181]
+   C4U-T16-R0 - AUTO+GAP                  -0.78 fixed [-1.16 -0.36] refit [-1.34  0.72] | within -0.0073 refit [-0.0117 -0.0034]
+prmbench|qwen_prm_72b|R0 K 6 K same 0.774 ARI med 1.0 fail 0 orient mism 0 copy mism 0
+   TELE16               PRMScore 69.68 within 0.8230
+   C4U-T16-R0 rank+GAP  PRMScore 70.25 within 0.8269
+   C4U-T16-R0           PRMScore 70.01 within 0.8269
+   C4U-T16              PRMScore 68.73 within 0.8224
+   C4.U                 PRMScore 72.58 within 0.8527
+   AUTO+GAP             PRMScore 70.18 within 0.8278
+   C4U-T16-R0 - TELE16                    +0.33 fixed [-0.07  0.72] refit [-0.31  0.96] | within +0.0038 refit [0.0004 0.0058]
+   C4U-T16-R0 rank+GAP - TELE16           +0.57 fixed [0.17 0.94] refit [0.1  1.04] GAIN | within +0.0038 refit [0.0004 0.0058]
+   C4U-T16-R0 - C4U-T16-R0 rank+GAP       -0.24 fixed [-0.62  0.17] refit [-0.81  0.42] | within +0.0000 refit [0. 0.]
+   C4U-T16-R0 - C4U-T16                   +1.28 fixed [0.97 1.61] refit [0.03 2.45] GAIN | within +0.0045 refit [-0.0016  0.0128]
+   C4U-T16-R0 - C4.U                      -2.57 fixed [-2.92 -2.22] refit [-3.15 -1.8 ] LOSS | within -0.0258 refit [-0.0315 -0.0218]
+   C4U-T16-R0 - AUTO+GAP                  -0.17 fixed [-0.55  0.2 ] refit [-1.27  0.48] | within -0.0009 refit [-0.0143  0.0011]
+prmbench|pure_prm|R0 K 4 K same 1.0 ARI med 1.0 fail 0 orient mism 0 copy mism 0
+   TELE16               PRMScore 68.71 within 0.7918
+   C4U-T16-R0 rank+GAP  PRMScore 68.80 within 0.7879
+   C4U-T16-R0           PRMScore 67.53 within 0.7879
+   C4U-T16              PRMScore 67.95 within 0.7872
+   C4.U                 PRMScore 69.94 within 0.8181
+   AUTO+GAP             PRMScore 69.06 within 0.7990
+   C4U-T16-R0 - TELE16                    -1.18 fixed [-1.56 -0.81] refit [-1.65 -0.53] LOSS | within -0.0039 refit [-0.0062 -0.0014]
+   C4U-T16-R0 rank+GAP - TELE16           +0.09 fixed [-0.16  0.35] refit [-0.29  0.35] | within -0.0039 refit [-0.0062 -0.0014]
+   C4U-T16-R0 - C4U-T16-R0 rank+GAP       -1.27 fixed [-1.62 -0.94] refit [-1.63 -0.67] LOSS | within +0.0000 refit [0. 0.]
+   C4U-T16-R0 - C4U-T16                   -0.42 fixed [-0.7  -0.15] refit [-0.8  0.2] | within +0.0006 refit [-0.0022  0.0031]
+   C4U-T16-R0 - C4.U                      -2.41 fixed [-2.73 -2.07] refit [-2.89 -1.8 ] LOSS | within -0.0302 refit [-0.0337 -0.027 ]
+   C4U-T16-R0 - AUTO+GAP                  -1.53 fixed [-1.92 -1.16] refit [-2.06 -0.87] LOSS | within -0.0111 refit [-0.0133 -0.0083]
+prmbench|rlhflow_prm|R0 K 4 K same 0.993 ARI med 1.0 fail 0 orient mism 0 copy mism 0
+   TELE16               PRMScore 66.17 within 0.7668
+   C4U-T16-R0 rank+GAP  PRMScore 67.10 within 0.7719
+   C4U-T16-R0           PRMScore 66.89 within 0.7719
+   C4U-T16              PRMScore 67.32 within 0.7794
+   C4.U                 PRMScore 67.88 within 0.7900
+   AUTO+GAP             PRMScore 65.92 within 0.7647
+   C4U-T16-R0 - TELE16                    +0.72 fixed [0.31 1.16] refit [-0.15  1.51] | within +0.0051 refit [0.0002 0.0101]
+   C4U-T16-R0 rank+GAP - TELE16           +0.93 fixed [0.6  1.27] refit [0.38 1.31] GAIN | within +0.0051 refit [0.0002 0.0101]
+   C4U-T16-R0 - C4U-T16-R0 rank+GAP       -0.21 fixed [-0.62  0.2 ] refit [-0.91  0.56] | within +0.0000 refit [0. 0.]
+   C4U-T16-R0 - C4U-T16                   -0.43 fixed [-0.7  -0.16] refit [-1.08  0.17] | within -0.0075 refit [-0.0109 -0.0014]
+   C4U-T16-R0 - C4.U                      -0.99 fixed [-1.39 -0.61] refit [-1.95  0.11] | within -0.0181 refit [-0.0236 -0.0079]
+   C4U-T16-R0 - AUTO+GAP                  +0.97 fixed [0.54 1.39] refit [0.12 1.7 ] GAIN | within +0.0072 refit [0.0021 0.0119]
+772s
+EXIT 0
