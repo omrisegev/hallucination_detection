@@ -25410,3 +25410,11 @@ Negative result recorded: results/rigorous_recipe_v1/c4u_external_v1/NEGATIVE_RE
 **Result**: Development evidence. F1 SUFFIX 0.0 x4 (the last step of every answer is flagged by every GAP column, so never "no error"; exact location 41 / 57 / 37 / 29% vs the PRM's 60 / 69 / 36 / 15%); FIRST 7.7 / 24.7 / 19.9 / 1.2 (columns flag different steps, group votes rarely agree, mostly too early); SUFFIX+FLOOR 42.7 / 39.0 / 13.6 / 10.9 ("no error" 3-14% vs 34.7% true). The shape of GAP's votes does not give a first-crossing location or a "no error" decision; both need a per-step score on an absolute, calibrated scale. Files: `results/gsp_suffix_votes_v1/`.
 
 ---
+
+### Step 526 [ProcessBench, PRM-anchored calibrated step probability] - A label-free mixture that adds un-normalized telemetry to the PRM's own error probability in logit space, read at the first step above .5, says "no error" at about the true rate (33-44% vs 34.7%) and beats the PRM alone on PURE (+2.3 [+0.2, +4.6]), but loses on Qwen-7B (-3.7), Qwen-72B (-2.1) and RLHFlow (-17.0); un-normalized telemetry beats per-answer z in 4/4 (2026-11-09)
+
+**What**: Omri chose (2026-11-09) an absolute, calibrated per-step score after Steps 521-525. Design fixed before the run (`results/absolute_score_v1/run.py`): latent step error y with prior P(y=1) = the PRM's p = 1 - reward; telemetry | y Gaussian with a shared full covariance; EM from responsibilities = p; posterior q = sigmoid(logit p + w.x + b); readout = first step with q > .5. Telemetry either un-normalized (global rank->normal, standardized) or per-answer z. ProcessBench, 4 PRMs. A new fusion, not C4.U.
+**Why**: Steps 524-525 showed ProcessBench needs a "no error" decision and a first-crossing location, both on an absolute scale that GSP's answer-relative votes lack.
+**Result**: Development evidence. F1 un-normalized 69.2 / 76.1 / 54.9 / 12.1, per-answer z 68.4 / 75.3 / 48.3 / 5.4, PRM alone 72.9 / 78.2 / 52.6 / 29.2. Un-normalized minus PRM: -3.7 [-5.1, -2.4], -2.1 [-3.1, -1.1], +2.3 [+0.2, +4.6], -17.0 [-19.7, -14.4]; un-normalized minus per-answer z: +0.8, +0.8 (n.s.), +6.6, +6.7. "No error" share 37.8 / 32.8 / 43.9 / 5.0% (true 34.7%). The telemetry log-odds spread (about 3.6 logit units on Qwen) may let telemetry override confident PRM decisions (untested). Files: `results/absolute_score_v1/`.
+
+---

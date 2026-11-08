@@ -1,3 +1,8 @@
+## 2026-11-09: PRM-anchored calibrated step probability on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 526: results/absolute_score_v1/TABLES.md. Label-free mixture (PRM probability as per-step prior + un-normalized telemetry, EM), read at the first step above .5: "no error" at about the true rate, above the PRM alone on PURE (+2.3, significant), below on Qwen-7B / 72B (-3.7 / -2.1) and RLHFlow (-17.0). Un-normalized telemetry beats per-answer z in 4/4 PRMs. New fusion, not C4.U; development evidence.
+- Open (Omri): whether to pursue it (e.g. why telemetry overrides confident PRM decisions on Qwen), and whether to check it on PRMBench.
+
 ## 2026-11-09: first-flag votes for GSP on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 525: results/gsp_suffix_votes_v1/TABLES.md. Votes from each column's first GAP flag to the end (or only the first flag), read at the first posterior > .5: F1 0-43 on ProcessBench vs PRM alone 29-78. Negative. GAP's votes stay relative to the answer whatever their shape.
