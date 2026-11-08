@@ -1,0 +1,27 @@
+# input check 2026-11-08T08:12:54Z; files from gdrive:hallucination_detection/cluster_results/c4u_r1_external_inputs_v1 -> /Users/osegev/Desktop/hd_collection_data/c4u_r1_external_inputs_v1
+# sha256 vs C4U_R1_SHA256SUMS.txt (math_shepherd lines skipped, not downloaded):
+OK  socratic/pure_prm/FEATURES.npz
+OK  socratic/qwen_prm_72b/FEATURES.npz
+OK  socratic/qwen_prm/FEATURES.npz
+OK  socratic/rlhflow_prm/FEATURES.npz
+OK  socratic/pure_prm/REWARDS.npz
+OK  socratic/qwen_prm_72b/REWARDS.npz
+OK  socratic/qwen_prm/REWARDS.npz
+OK  socratic/rlhflow_prm/REWARDS.npz
+OK  hard2verify/pure_prm/FEATURES.npz
+OK  hard2verify/qwen_prm_72b/FEATURES.npz
+OK  hard2verify/qwen_prm/FEATURES.npz
+OK  hard2verify/rlhflow_prm/FEATURES.npz
+OK  hard2verify/pure_prm/REWARDS.npz
+OK  hard2verify/qwen_prm_72b/REWARDS.npz
+OK  hard2verify/qwen_prm/REWARDS.npz
+OK  hard2verify/rlhflow_prm/REWARDS.npz
+# content checks (input_check.py):
+socratic    qwen_prm      N=2995 steps=26052 layout=True N16_maxdiff=1.19e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 3.0e+00
+socratic    qwen_prm_72b  N=2995 steps=26052 layout=True N16_maxdiff=1.19e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 3.1e+00
+socratic    pure_prm      N=2995 steps=26052 layout=True N16_maxdiff=1.19e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 3.8e+00
+socratic    rlhflow_prm   N=2995 steps=26052 layout=True N16_maxdiff=1.19e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 2.7e+00
+hard2verify qwen_prm      N= 181 steps= 1738 layout=True N16_maxdiff=1.92e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 3.5e+00
+hard2verify qwen_prm_72b  N= 181 steps= 1738 layout=True N16_maxdiff=1.19e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 3.9e+00
+hard2verify pure_prm      N= 182 steps= 1744 layout=True N16_maxdiff=1.92e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 2.9e+00
+hard2verify rlhflow_prm   N= 200 steps= 1860 layout=True N16_maxdiff=1.92e-07 flipped=[] missing=[] finite=True PRMPROB: 1-r 0.0e+00 az(1-r) 3.3e+00
