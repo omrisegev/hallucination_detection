@@ -140,3 +140,30 @@ for ax, (key, ylab, lo, hi, fmt) in zip(axs, (('prm', 'PRMScore (official; axis 
 fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.11))
 fig.suptitle('PRMBench: what each change from AUTO to GSP adds, one change at a time', x=.07, ha='left', fontsize=12.5, color=INK)
 save(fig, '06_gsp_steps.png')
+
+# ---------------------------------------------------------------- section 3: the count out of domain (COUNT_ABLATION.json)
+CA = json.loads((HERE / 'COUNT_ABLATION.json').read_text())['cells']
+OBN = {'socratic': ('Socratic-PRMBench (2,995 answers)', 'official: ½(F1 valid + F1 error)', 45, 82),
+       'hard2verify': ('Hard2Verify (177 answers)', 'official: harmonic mean of TPR, TNR', 15, 78)}
+CROWS = [('AUTO ranking, GAP count', 'AUTO+GAP', GRAY, None), ('GSP ranking, GAP count', 'GSP rank + GAP', BLUE, None),
+         ('GSP ranking, GSP count (= GSP)', 'GSP', ORANGE, None),
+         ('GSP ranking, true count (uses labels)', 'GSP rank + true count', GRAY, 'xx')]
+fig, axs = plt.subplots(2, 2, figsize=(13, 8.6), gridspec_kw=dict(width_ratios=[1.6, 1]))
+for row, b in enumerate(('socratic', 'hard2verify')):
+    title, ylab, lo, hi = OBN[b]
+    get = lambda arm, m: {p: CA[f'{b}|{p}|R1'][arm][m] for p in PRMS}
+    grouped(axs[row, 0], [(lab, get(arm, 'official'), c, h) for lab, arm, c, h in CROWS], ylab, lo, hi, '{:.1f}',
+            f'{title}: official metric')
+    grouped(axs[row, 1], [('AUTO ranking', get('AUTO+GAP', 'within_auc'), GRAY, None),
+                          ('GSP ranking', get('GSP', 'within_auc'), BLUE, None)], 'Within-answer AUC', .4, .9, '{:.3f}',
+            f'{title.split(" (")[0]}: within-answer AUC')
+    for ax in axs[row]:
+        ax.tick_params(axis='x', labelsize=8)
+fig.legend(*axs[0, 0].get_legend_handles_labels(), loc='lower center', ncol=4, frameon=False, fontsize=9,
+           bbox_to_anchor=(.5, -.03))
+fig.suptitle('Out of PRMBench: the GSP ranking mostly holds, the GSP count hurts', x=.02, ha='left', fontsize=12.5, color=INK)
+fig.text(.02, .94, 'Same four rankings and counts on each benchmark. The count does not change within-answer AUC. '
+         'Axes do not start at 0. Hard2Verify: 177 answers, so differences of a few points are within noise.',
+         fontsize=8.5, color=INK2)
+fig.tight_layout(rect=(0, .02, 1, .93))
+save(fig, '09_count_out_of_domain.png')

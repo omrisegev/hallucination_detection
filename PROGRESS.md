@@ -1,3 +1,7 @@
+## 2026-11-08: advisor email rewritten (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- results/rigorous_recipe_v1/email_2026-11-08/EMAIL_DRAFT.md rewritten around ranking vs count: LR answer, ranking ablation, PRISM (Figures 7-8 from the other computer's report, numbers checked against c4u_external_v1/FIXED.json), and why the posterior count does not work yet. count_ablation.py -> COUNT_ABLATION.json (frozen C4.U ranking with GAP count / own count / true count on PRMBench, Socratic, Hard2Verify, R1; 56 parity checks, max diff 0): out of PRMBench the GSP ranking with GAP beats AUTO+GAP on Socratic 4/4 (+0.7 to +8.3) and is mixed on Hard2Verify; the GSP count hurts in 7/8 external cells. PRMBench has 934 clean answers of 6,969; GSP flags none in only 3-19. Not sent.
+
 ## 2026-11-08: frozen C4.U on Hard2Verify + PRISM / CROP protocols, R1 everywhere (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 518: results/rigorous_recipe_v1/c4u_external_v1/SUMMARY_HE.md, TABLES.md, NEGATIVE_RESULT.md. Protocol approved by Omri 2026-11-08 (keep the recipe id; RECIPE.md has the dated R1 note). Frozen C4.U does not transfer to Hard2Verify: below AUTO+GAP and TELE16+GAP in 4/4 cells, significant only on RLHFlow (-13.54); ranking level with AUTO, the count halves the error rate (prevalence .18 vs true .40; RLHFlow .85). PRMBench unchanged and best in PRISM matched-TPR and CROP. Socratic on R1 mixed; prevalence under-estimated on Qwen-72B / PURE / RLHFlow. 1,565 parity checks pass. Tag rigorous-c4u-external.
