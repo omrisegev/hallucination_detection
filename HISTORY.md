@@ -25394,3 +25394,11 @@ Negative result recorded: results/rigorous_recipe_v1/c4u_external_v1/NEGATIVE_RE
 **Result**: Development evidence, one PRM. The information is there mainly on ProcessBench (global step AUC much higher). C4.U official / F1, frozen -> label-free -> label-calibrated: PRMBench 71.44 / 67.69 / 64.48; Socratic 72.49 / 73.09 / 72.22; Hard2Verify 37.79 / 14.61 / 59.35 (thresholds set on Hard2Verify's own labels); ProcessBench 1.3 / 65.1 / 52.2 (PRM alone 72.9). Global vs answer-z continuous inputs change little. The prevalence estimate follows the thresholds (PRMBench .110 label-free, .334 calibrated, true .158), which points to dependence between the votes, not normalization, as the estimation problem. Files: `results/gsp_rawthr_v1/`.
 
 ---
+
+### Step 524 [GSP on ProcessBench, answer-level gate] - A perfect (oracle) gate does not lift GSP above the PRM alone on ProcessBench (72.2 / 76.4 / 50.9 / 28.7 vs 72.9 / 78.2 / 52.6 / 29.2), while the same gate with the PRM's first-crossing location gives 81.8 / 84.9 / 64.0 / 41.6: GSP's location is the second weak link. The label-free answer-level mixture gate failed (opens on 93-98% of answers) (2026-11-09)
+
+**What**: Omri agreed (2026-11-09) to first bound the gain from a gate and then build a label-free answer-level gate from un-normalized features. ProcessBench, 4 PRMs. Oracle gate (labels, upper bound) x location rules (GSP count, GSP top-1, PRM first step with reward < .5); label-free gate = 2-component full-covariance Gaussian mixture on rank->normal answer features (max and mean of the un-normalized PRM risk and 16 C4-oriented channels, log length), error component = higher PRM max risk. Frozen C4.U unchanged.
+**Why**: Steps 521-523 pointed to the count / "no error" decision as GSP's weak part on ProcessBench.
+**Result**: Development evidence. Oracle gate + GSP count 72.2 / 76.4 / 50.9 / 28.7, below the PRM alone on 3 PRMs; oracle gate + PRM location 81.8 / 84.9 / 64.0 / 41.6. GSP's rank orders steps by how erroneous they look, not which is first: with the oracle gate its top-1 is late in 48% / 47% of erroneous answers (Qwen-7B / 72B), the PRM's first crossing is exact in 67% / 72% vs GSP count 54% / 60%. The mixture split off a 2-7% cluster of short answers instead of erroneous vs correct (F1 7-17). Files: `results/gsp_answer_gate_v1/`.
+
+---

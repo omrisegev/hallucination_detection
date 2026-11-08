@@ -1,3 +1,8 @@
+## 2026-11-09: answer-level gate for GSP on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 524: results/gsp_answer_gate_v1/TABLES.md. Even a perfect gate leaves GSP below the PRM alone on ProcessBench; the PRM's first-crossing location (first reward < .5) beats GSP's rank-based location by ~10 points under the same gate. The label-free mixture gate failed.
+- Open (Omri): a per-step GSP score on an absolute, calibrated scale, so both the "no error" decision and a first-crossing location are possible.
+
 ## 2026-11-09: per-feature thresholds on un-normalized data, Qwen-PRM-7B (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 523: results/gsp_rawthr_v1/TABLES.md. Omri's suspicion holds for the data: on ProcessBench the un-normalized features separate errors much better than their per-answer z. Fed to C4.U as per-feature thresholds it does not give a consistent gain (PRMBench loses 3.8-7.0, ProcessBench 65.1 vs PRM 72.9); the prevalence estimate follows where the votes are cut.
