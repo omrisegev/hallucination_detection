@@ -8,55 +8,65 @@ As promised after your question on Oct 29, I tried learning the weights from lab
 
 TL;DR:
 
-Supervised weights do not help. An LR trained on PRM800K labels, on the same inputs as the label-free fusion I sent on Oct 22, loses to it on PRMBench on all 4 PRMs. With labels from PRMBench itself, about 50 labelled answers only match it.
-
-The ranking improved. The new fusion, GSP (Grouped Spectral Posterior), keeps the L-SML grouping and replaces its weights with the ones from Parisi et al. [2] and Jaffe et al. [3]. On PRMBench it ranks the steps inside an answer with within-answer AUC 0.840 / 0.853 / 0.818 / 0.790 (Qwen-7B / Qwen-72B / PURE / RLHFlow), against 0.838 / 0.843 / 0.816 / 0.775 for the Oct 22 fusion and 0.801 / 0.795 / 0.763 / 0.662 for the PRM alone. On PRMBench this is a small step, but it no longer needs any choice made by hand, and it is clearly better outside PRMBench (Socratic-PRMBench: 0.826 / 0.812 / 0.733 / 0.596 against 0.776 / 0.613 / 0.698 / 0.590). Its PRMScore is 71.4 / 72.6 / 69.9 / 67.9; on the same base PRM that is above PRISM (71.4 vs 68.0) without any labels.
-
-The count does not work yet. Estimating the number of erroneous steps per answer with [3] gets the overall error rate right on PRMBench, but adds only +0.1 to +0.5 there and hurts outside PRMBench.
+a. Supervised weights do not help. A logistic regression trained on PRM800K labels loses to the label-free fusion I sent on Oct 22 on PRMBench, on all 4 PRMs. With labels from PRMBench itself, about 50 labelled answers are needed just to match it.
+b. The ranking improved, with nothing set by hand. The new fusion, GSP (Grouped Spectral Posterior), keeps the L-SML grouping but replaces its weights with label-free estimates from Parisi et al. [2] and Jaffe et al. [3], and feeds the signals in differently. On PRMBench it ranks slightly better than the Oct 22 fusion and beats PRISM on PRISM's own base PRM without labels. Outside PRMBench it is clearly better than the Oct 22 fusion, but in general no better than the PRM alone.
+c. The count does not work yet.
 
 1. Supervised weights (Bracha's question)
-The PRMs' own training data is not public, so I used PRM800K [1], the closest public set with human step labels. I took CROP's 8,000 answers, removed every problem that appears in a test set (823), and trained one logistic regression per PRM on exactly the inputs of the Oct 22 fusion (the PRM score + 16 telemetry channels), with L2, balanced classes and CV grouped by problem. The weights are applied with the same GAP count, so only the weighting differs (Figures 1-2).
+The PRMs' own training data is not public, so I used PRM800K [1], the closest public set with human step labels. I took CROP's 8,000 answers, removed every problem that appears in a test set (823), and trained one logistic regression per PRM on exactly the inputs of the Oct 22 fusion (the PRM score + 16 telemetry channels), with L2, balanced classes and CV grouped by problem. The weights are applied with the same GAP count, so only the weighting differs.
 
-PRMBench	PRM alone	Telemetry only	Oct 22 fusion	LR (PRM800K)
-Qwen-7B	68.01	68.26	70.40	67.13
-Qwen-72B	69.49	67.80	71.09	68.00
-PURE	66.24	67.63	69.51	64.89
-RLHFlow	59.39	68.20	66.25	56.35
+[Figure 1: 01_lr_prmscore.png]
+[Figure 2: 02_lr_within_auc.png]
 
-The LR is below the label-free fusion, and even below the PRM alone, on all 4 PRMs. On Socratic-PRMBench it beats the label-free fusion for the three strong PRMs, but the PRM alone only on Qwen-7B and RLHFlow. It also gives the PRM little weight (0.4% to 30% of the coefficients). This looks like distribution shift more than a lack of labels: with labels from PRMBench itself (Figure 3), about 50 labelled answers roughly match the label-free fusion (-0.4 to +0.6), and all ~3,100 add +0.9 to +2.2, ahead in 20 of 20 random splits.
+a. On PRMBench the LR is below the label-free fusion, and even below the PRM alone, on all 4 PRMs.
+b. On Socratic-PRMBench it beats the label-free fusion for the three strong PRMs, but the PRM alone only on Qwen-7B and RLHFlow.
+c. It gives the PRM little weight (0.4% to 30% of the coefficients).
+d. This looks like distribution shift more than a lack of labels: with labels from PRMBench itself, about 50 labelled answers only match the label-free fusion, and all ~3,100 add about 1 to 2 points, in all 20 random splits (Figure 3).
+
+[Figure 3: 03_lr_in_domain.png]
 
 2. A better ranking
-Both fusions start the same way: L-SML [4] splits the signals into groups of signals that depend on each other, and each step gets a weighted sum inside each group and then across the groups. They differ in the weights.
+Both fusions use L-SML [4]: it splits the signals into groups of signals that depend on each other, and each step gets a weighted sum inside each group and then across the groups. Two things changed: the weights, and how the signals are fed in.
 
-Oct 22: in both places a signal's weight was its entry in the leading eigenvector of the covariance with the diagonal removed, i.e. a signal counts as much as it agrees with the others. The grouping tended to put the PRM together with telemetry channels, where it was diluted, so I placed the PRM in a group of its own by hand.
+The weights:
+a. Inside a group. Oct 22: a signal's weight was its entry in the leading eigenvector of the covariance with the diagonal removed, i.e. a signal counts as much as it agrees with the others. Now: the weights come from fitting the rank-one off-diagonal covariance model of Parisi et al. [2]. In practice they stay close to equal.
+b. Across groups. Oct 22: the same eigenvector weights. Now: each group is turned into an error / no-error vote, the method of [3] estimates each group's sensitivity and specificity without labels, and the groups are weighed by the resulting log-odds. These are the optimal weights if the groups are conditionally independent. The same estimates also give each step a probability of being wrong, which section 3 uses.
 
-Now (GSP), three changes:
-(a) The raw PRM probability is added as a second PRM signal. Until now the PRM entered only after normalizing within each answer, which loses its absolute scale. The two PRM signals are strongly correlated, so the grouping now puts them in a group of their own on all 4 PRMs, with nothing set by hand.
-(b) Inside a group, the weights come from fitting the rank-one off-diagonal covariance model of Parisi et al. [2]. In practice they stay close to equal.
-(c) Across groups, each group is turned into an error / no-error vote, the method of [3] estimates each group's sensitivity and specificity without labels, and the groups are weighed by the resulting log-odds. These are the optimal weights if the groups are conditionally independent. For example, on Qwen-7B the PRM group is estimated to catch 80% of the errors and clear 97% of the correct steps and gets weight 2.4; a telemetry group estimated at 31% and 92% gets 0.82. The same estimates give each step a probability of being wrong, which is what the count in section 3 uses.
+The inputs:
+a. Oct 22: every signal was normalized within its answer.
+b. Now: each telemetry channel first goes through one fixed rank-to-normal transform over the whole dataset, and only then is normalized within its answer. The PRM enters twice: normalized within its answer, and as its raw probability, which keeps its absolute scale. The two PRM signals are strongly correlated, so the grouping puts them in a group of their own. On Oct 22 I had to place the PRM in its own group by hand.
 
-What each change adds on PRMBench, with the same GAP count (Figure 6):
-the PRM separated by the data instead of by hand (a): +0.1 to +0.7 PRMScore, within-answer AUC -0.003 to +0.006, i.e. the same quality without the hand-made choice
-the weights from the papers (b, c, which also rank-normalize the telemetry): +0.0 to +1.0 PRMScore, within-answer AUC +0.003 to +0.014
-So on PRMBench the papers add a real but modest part (Figures 4-5). Outside PRMBench the new ranking helps more: on Socratic-PRMBench its official score is +4.1 / +11.3 / +2.8 / +1.3 over the Oct 22 fusion with the same GAP count (though still below the PRM alone for Qwen-72B and PURE); on Hard2Verify, only 177 answers, it is slightly higher on 3 of 4 PRMs, within noise (Figure 9).
+What each change gives (Figure 4, within-answer AUC):
+a. Alone, neither change does much. The new weights on the Oct 22 inputs do not beat the Oct 22 fusion on PRMBench and are mixed on Socratic-PRMBench. The new inputs with the Oct 22 weights are close to the Oct 22 fusion on PRMBench and close only part of the gap outside it.
+b. Together they give the gain. On PRMBench GSP is slightly above the Oct 22 fusion on all 4 PRMs. On Socratic-PRMBench the gain is large on 3 of 4 PRMs: for the two Qwen PRMs GSP reaches the PRM alone, which the Oct 22 fusion was far below, while for PURE it stays below it.
 
-Against PRISM [5] (Figures 7-8). PRISM retrains Qwen2.5-Math-PRM-7B on PRM800K labels and reaches 68.0 PRMScore, with FPR 47.1 at TPR 87.3. On the same PRM, without labels, GSP gets TPR 88.6 with FPR 42.5. The gain is where PRISM aimed: Simplicity (redundant and circular steps) goes from 52.0 for the PRM to 72.2, against 59.7 for PRISM, at the cost of 0.9 to 2.5 points of Sensitivity on 3 of 4 PRMs. On ProcessBench (first wrong step or "no error") neither helps: PRISM stays at the PRM's level, and GSP with the PRM deciding "no error" is below it on 3 of 4 PRMs (69.7 vs 72.9 on Qwen-7B).
+[Figure 4: 04_ranking_inputs_vs_weights.png]
+
+On the official metric GSP is above the Oct 22 fusion on PRMBench on all 4 PRMs (Figure 5). Outside PRMBench, with the same GAP count, the GSP ranking is above the Oct 22 fusion on Socratic-PRMBench on all 4 PRMs, but above the PRM alone only for Qwen-7B and RLHFlow. Hard2Verify has only 177 answers and its differences are within noise (Figure 8).
+
+[Figure 5: 05_prmbench_prmscore.png]
+
+Against PRISM [5]. PRISM retrains Qwen2.5-Math-PRM-7B on PRM800K labels and reaches 68.0 PRMScore. On the same PRM, without labels, GSP reaches 71.4, with both a higher TPR and a lower FPR (Figure 6). The gain is where PRISM aimed, Simplicity (redundant and circular steps), at a small cost in Sensitivity on 3 of 4 PRMs (Figure 7). On ProcessBench (first wrong step or "no error") neither helps: PRISM stays at the PRM's level, and GSP, with the PRM deciding "no error", is below the PRM alone on 3 of 4 PRMs.
+
+[Figure 6: 06_prism_tpr_fpr.png]
+[Figure 7: 07_categories.png]
 
 3. The count, and why it does not work yet
-So far the number of steps to flag came from a heuristic (Q80, then GAP). The idea was to take it from the same theory: [3] also estimates the error prevalence, so each step gets a posterior probability of being wrong, and the answer's count is the rounded sum of its posteriors.
-On PRMBench the overall rate is right (0.15 to 0.18, against 0.158), but per answer it is weak: it adds only +0.1 to +0.5 over GAP, while the true number of errors per answer would add about 4 to 5 more points. It also almost never says "no error": 934 of 6,969 answers are clean, yet GSP leaves only 3 to 19 answers unflagged.
-Outside PRMBench it under-estimates the error rate (0.12 to 0.22 instead of 0.34 on Socratic-PRMBench, 0.18 to 0.20 instead of 0.40 on Hard2Verify) and costs points against GAP in 7 of 8 cases, up to -14 on Hard2Verify (Figure 9).
-My reading: the theory assumes binary, conditionally independent voters, while here the votes come from continuous scores and the groups share information such as step position.
+So far the number of steps to flag came from a heuristic (GAP). The idea was to take it from the same theory: [3] also estimates the error prevalence, so each step gets a posterior probability of being wrong, and the answer's count is the rounded sum of its posteriors.
+a. On PRMBench the overall error rate comes out right, but per answer the count is weak: it adds less than a point over GAP, while the true number of errors per answer would add 4 to 5 more points (Figure 5).
+b. It almost never says "no error": 934 of the 6,969 answers are clean, yet GSP leaves only 3 to 19 answers unflagged.
+c. Outside PRMBench it estimates about half the true error rate and loses to GAP in 7 of 8 cases (Figure 8).
+My reading: the theory assumes binary, conditionally independent votes, while here the votes come from continuous scores and the groups share information such as step position.
 
-Bottom line - the ranking improved over Oct 22, slightly on PRMBench and more on Socratic-PRMBench, without any choice made by hand, and beats PRISM on its own PRM without labels. The principled count is not there yet, so for now GAP is still the better count. All of this is development data that I have looked at many times.
+[Figure 8: 08_out_of_prmbench.png]
 
-Next: a count that tracks the error rate outside PRMBench, with an explicit "no error" decision, and then a benchmark we have not looked at for confirmation.
+Bottom line - the ranking improved over Oct 22 with nothing set by hand, slightly on PRMBench and more outside it, and it beats PRISM on its own PRM without labels. The count is not there yet: I am still working on the rule, and until then GAP is the better count.
 
-Lightman et al. Let's Verify Step by Step. ICLR 2024, arXiv:2305.20050.
-Parisi, Strino, Nadler, Kluger. Ranking and Combining Multiple Predictors Without Labeled Data. PNAS 2014, arXiv:1303.3257.
-Jaffe, Nadler, Kluger. Estimating the Accuracies of Multiple Classifiers Without Labeled Data. AISTATS 2015, arXiv:1407.7644.
-Jaffe, Fetaya, Nadler, Jiang, Kluger. Unsupervised Ensemble Learning with Dependent Classifiers. AISTATS 2016, arXiv:1510.05830.
-Agrawal et al. PRISM: The Hidden Bias of PRMs. arXiv:2606.09078, 2026.
+[1] Lightman et al. Let's Verify Step by Step. ICLR 2024, arXiv:2305.20050.
+[2] Parisi, Strino, Nadler, Kluger. Ranking and Combining Multiple Predictors Without Labeled Data. PNAS 2014, arXiv:1303.3257.
+[3] Jaffe, Nadler, Kluger. Estimating the Accuracies of Multiple Classifiers Without Labeled Data. AISTATS 2015, arXiv:1407.7644.
+[4] Jaffe, Fetaya, Nadler, Jiang, Kluger. Unsupervised Ensemble Learning with Dependent Classifiers. AISTATS 2016, arXiv:1510.05830.
+[5] Agrawal et al. PRISM: The Hidden Bias of PRMs. arXiv:2606.09078, 2026.
 
 Let's set a meeting, what works for you next week?
 Thanks,

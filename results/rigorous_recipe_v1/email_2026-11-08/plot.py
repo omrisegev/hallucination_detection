@@ -87,9 +87,38 @@ fig.suptitle('PRMBench with in-domain labels: mean of 20 random 50/50 splits by 
              x=.07, ha='left', fontsize=12, color=INK)
 save(fig, '03_lr_in_domain.png')
 
-# ---------------------------------------------------------------- section 2: GSP (frozen id C4.U) vs the Oct 22 arms (PRMBench)
+# ---------------------------------------------------------------- section 2: GSP (frozen id C4.U)
 S2 = D['section2_prmbench']
-ROWS = [  # (label, method, rule-key, color, hatch, group)
+SPLIT = json.loads((HERE / 'SPLIT_ABLATION.json').read_text())['cells']          # split_ablation.py
+FIXED = json.loads((HERE.parent / 'c4u_external_v1' / 'FIXED.json').read_text())  # Step 518 fixed fits
+CA = json.loads((HERE / 'COUNT_ABLATION.json').read_text())['cells']             # count_ablation.py
+fx = lambda b, arm, m: {p: FIXED[f'{b}|{p}|R1']['methods'][arm][m] for p in PRMS}
+sp = lambda b, arm: {p: SPLIT[f'{b}|{p}|R1'][arm]['within_auc'] for p in PRMS}
+
+# Figure 4: inputs vs weights, within-answer AUC (ranking only)
+SERIES4 = [('PRM alone', None, GRAY, None),
+           ('Oct 22 fusion (Oct 22 inputs and weights; PRM placed in its own group by hand)',
+            'Oct 22 fusion (PRM group by hand)', OCT, None),
+           ('Oct 22 inputs + weights from the papers', 'old inputs, papers weights', BLUE, '////'),
+           ('new inputs + Oct 22 weights', 'new inputs, old weights', AQUA, '////'),
+           ('new inputs + weights from the papers = GSP', 'new inputs, papers weights (GSP)', ORANGE, None)]
+fig, axs = plt.subplots(1, 2, figsize=(14, 5.2))
+for ax, b, title in ((axs[0], 'prmbench', 'PRMBench'), (axs[1], 'socratic', 'Socratic-PRMBench')):
+    ser = [(lab, fx(b, 'PRM+GAP', 'within_auc') if arm is None else sp(b, arm), c, h) for lab, arm, c, h in SERIES4]
+    grouped(ax, ser, 'Within-answer AUC (axis from 0.5 = chance)', .5, .9, '{:.3f}', title)
+    ax.tick_params(axis='x', labelsize=8.5)
+fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=2, frameon=False, fontsize=9,
+           bbox_to_anchor=(.5, -.13))
+fig.suptitle('What improved the ranking: the new inputs and the new weights, alone and together',
+             x=.07, ha='left', fontsize=12.5, color=INK)
+fig.text(.07, .905, 'Within-answer AUC: how well each fusion orders the steps inside an answer (the count does not '
+         'change it). The two hatched bars group the signals freely, with nothing placed by hand.',
+         fontsize=8.5, color=INK2)
+fig.tight_layout(rect=(0, 0, 1, .9))
+save(fig, '04_ranking_inputs_vs_weights.png')
+
+# Figure 5: PRMBench PRMScore
+ROWS = [  # (label, method, rule-key, color, hatch)
     ('PRM alone, its own threshold', 'PRM', 'native', GRAY, '////'),
     ('PRM alone, GAP count', 'PRM', 'GAP', GRAY, None),
     ('L-SML fusion sent Oct 22, GAP count', 'CHAIN', 'GAP', INK2, None),
@@ -117,60 +146,82 @@ fig.suptitle('PRMBench PRMScore: GSP against the PRM alone and the fusion sent o
 fig.text(.02, .935, '"xx" grey = GSP ranking with the true number of errors per answer (uses the labels): '
          'a reference, not a method.', fontsize=8.5, color=INK2)
 fig.tight_layout(rect=(0, 0, 1, .93))
-save(fig, '04_gsp_prmscore.png')
+save(fig, '05_prmbench_prmscore.png')
 
-RANKS = [('PRM alone', 'PRM', GRAY), ('L-SML fusion sent Oct 22', 'CHAIN', INK2), ('GSP', 'C4U', ORANGE)]
-fig, ax = plt.subplots(figsize=(13, 4.8))
-grouped(ax, [(lab, {p: S2[p][m]['within_auc'] for p in PRMS}, c, None) for lab, m, c in RANKS], 'Within-answer AUC',
-        .5, .9, '{:.3f}', 'PRMBench within-answer AUC of each ranking (y axis starts at 0.5 = chance)')
-ax.legend(loc='upper center', ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.09))
-fig.text(.125, -.1, 'How many steps are flagged does not change this metric: '
-         'it only measures the order of steps inside each answer.', fontsize=8.5, color=INK2)
-save(fig, '05_gsp_within_auc.png')
+# Figure 6: PRMBench TPR vs FPR (positive = valid step, as in PRISM Table 2); PRISM = its published point
+PRISM = dict(TPR=87.30, FPR=47.13, Simplicity=59.7, Soundness=71.0)  # PRISM Tables 2 and 7, Qwen2.5-Math-PRM-7B
+SHORT6 = {'qwen_prm_7b': 'Qwen-7B', 'qwen_prm_72b': 'Qwen-72B', 'pure_prm': 'PURE', 'rlhflow_prm': 'RLHFlow'}
+fig, ax = plt.subplots(figsize=(10, 5.4))
+nat, gsp = fx('prmbench', 'PRM native', 'TPR'), fx('prmbench', 'C4.U', 'TPR')
+natf, gspf = fx('prmbench', 'PRM native', 'FPR'), fx('prmbench', 'C4.U', 'FPR')
+for p in PRMS:
+    ax.annotate('', xy=(gspf[p], gsp[p]), xytext=(natf[p], nat[p]),
+                arrowprops=dict(arrowstyle='->', color=GRAY, lw=1.1, shrinkA=6, shrinkB=6), zorder=2)
+    ax.text(natf[p] + .6, nat[p] + .25, SHORT6[p], fontsize=9, color=INK2)
+    ax.text(gspf[p] - .6, gsp[p] - .55, SHORT6[p], fontsize=9, color=INK2, ha='right')
+ax.scatter([natf[p] for p in PRMS], [nat[p] for p in PRMS], s=70, color=GRAY, zorder=3, label='PRM alone, its own threshold')
+ax.scatter([gspf[p] for p in PRMS], [gsp[p] for p in PRMS], s=70, color=ORANGE, zorder=3, label='GSP (no labels)')
+ax.scatter([PRISM['FPR']], [PRISM['TPR']], s=90, marker='D', facecolor='white', edgecolor=INK, linewidth=1.5, zorder=3,
+           label='PRISM: Qwen-7B retrained on PRM800K labels (published)')
+ax.set_xlabel('FPR % (lower is better)'); ax.set_ylabel('TPR %')
+ax.set_xlim(35, 88); ax.set_ylim(85, 97); ax.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True)
+ax.legend(loc='lower right', frameon=False, fontsize=9)
+ax.set_title('PRMBench TPR vs FPR (positive = a correct step, as in the PRISM paper)', loc='left', fontsize=12, color=INK)
+save(fig, '06_prism_tpr_fpr.png')
 
-# ---------------------------------------------------------------- section 2b: what each change adds (PRMBench)
-STEPS = [('L-SML fusion sent Oct 22 (PRM put in its own group by hand), GAP', 'CHAIN', 'GAP', LIGHT, None),
-         ('raw PRM probability added: the grouping separates the PRM by itself, GAP', 'AUTO18', 'GAP', BLUE, '////'),
-         ('+ weights from Parisi 2014 (within groups) and Jaffe 2015 (across groups), GAP', 'C4U', 'GAP', ORANGE, '////'),
-         ('+ estimated count = GSP', 'C4U', 'own_count', ORANGE, None)]
-fig, axs = plt.subplots(1, 2, figsize=(13, 4.8))
-for ax, (key, ylab, lo, hi, fmt) in zip(axs, (('prm', 'PRMScore (official; axis from 64)', 64, 74.5, '{:.2f}'),
-                                             ('within_auc', 'Within-answer AUC (axis from 0.7)', .7, .88, '{:.3f}'))):
-    ser = []
-    for lab, m, rule, col, hatch in STEPS:
-        if key == 'within_auc' and rule == 'own_count':
-            continue  # the count does not change the ranking
-        k = rule if key == 'prm' else 'within_auc'
-        ser.append((lab, {p: S2[p][m][k] for p in PRMS}, col if col != LIGHT else GRAY, hatch))
-    grouped(ax, ser, ylab, lo, hi, fmt, 'PRMScore' if key == 'prm' else 'Within-answer AUC (the count does not change it)')
-fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.11))
-fig.suptitle('PRMBench: from the Oct 22 fusion to GSP, one change at a time', x=.07, ha='left', fontsize=12.5, color=INK)
-save(fig, '06_gsp_steps.png')
+# Figure 7: PRMBench category scores (official per-class PRMScore)
+CATS = ['Simplicity', 'Soundness', 'Sensitivity']
+cat = lambda arm, k: {p: FIXED[f'prmbench|{p}|R1']['methods'][arm]['cat'][k] for p in PRMS}
+fig, axs = plt.subplots(1, 3, figsize=(15, 4.8), sharey=True)
+for ax, k in zip(axs, CATS):
+    grouped(ax, [('PRM alone, its own threshold', cat('PRM native', k), GRAY, '////'),
+                 ('PRM alone, GAP count', cat('PRM+GAP', k), GRAY, None),
+                 ('GSP', cat('C4.U', k), ORANGE, None)], 'Category score (axis from 40)', 40, 82, '{:.1f}', k)
+    ax.tick_params(axis='x', labelsize=8)
+    if k in PRISM:
+        w = 0.8 / 3
+        ax.scatter([0 + w], [PRISM[k]], marker='D', s=60, facecolor='white', edgecolor=INK, linewidth=1.5, zorder=4)
+        ax.annotate(f'PRISM {PRISM[k]:.1f}', (0 + w, PRISM[k]), xytext=(-.42, 79), fontsize=8,
+                    color=INK, arrowprops=dict(arrowstyle='-', color=INK2, lw=.8))
+for ax in axs[1:]: ax.set_ylabel('')
+fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=3, frameon=False, fontsize=9,
+           bbox_to_anchor=(.5, -.07))
+fig.suptitle('PRMBench by category: GSP gains mostly on Simplicity (redundant and circular steps)',
+             x=.05, ha='left', fontsize=12.5, color=INK)
+fig.text(.05, .9, 'Diamond = PRISM (Qwen-7B retrained on PRM800K labels), published Table 7; '
+         'the paper gives no overall Sensitivity score.', fontsize=8.5, color=INK2)
+fig.tight_layout(rect=(0, .02, 1, .89))
+save(fig, '07_categories.png')
 
-# ---------------------------------------------------------------- section 3: the count out of domain (COUNT_ABLATION.json)
-CA = json.loads((HERE / 'COUNT_ABLATION.json').read_text())['cells']
-OBN = {'socratic': ('Socratic-PRMBench (2,995 answers)', 'official: ½(F1 valid + F1 error)', 45, 82),
-       'hard2verify': ('Hard2Verify (177 answers)', 'official: harmonic mean of TPR, TNR', 15, 78)}
-CROWS = [('Oct 22 fusion, GAP count', 'OCT22', OCT, None), ('GSP ranking, GAP count', 'GSP rank + GAP', BLUE, None),
+# ---------------------------------------------------------------- section 3: out of PRMBench (COUNT_ABLATION.json)
+OBN = {'socratic': ('Socratic-PRMBench (2,995 answers)', 'official: ½(F1 valid + F1 error)', 40, 84),
+       'hard2verify': ('Hard2Verify (177 answers)', 'official: harmonic mean of TPR, TNR', 0, 78)}
+CROWS = [('PRM alone, GAP count', 'PRM', GRAY, None), ('Oct 22 fusion, GAP count', 'OCT22', OCT, None),
+         ('GSP ranking, GAP count', 'GSP rank + GAP', BLUE, None),
          ('GSP ranking, GSP count (= GSP)', 'GSP', ORANGE, None),
          ('GSP ranking, true count (uses labels)', 'GSP rank + true count', GRAY, 'xx')]
-fig, axs = plt.subplots(2, 2, figsize=(13, 8.6), gridspec_kw=dict(width_ratios=[1.6, 1]))
+fig, axs = plt.subplots(2, 2, figsize=(14, 8.8), gridspec_kw=dict(width_ratios=[1.75, 1]))
 for row, b in enumerate(('socratic', 'hard2verify')):
     title, ylab, lo, hi = OBN[b]
-    get = lambda arm, m: oct22(b, 'official' if m == 'official' else 'within') if arm == 'OCT22' else \
-        {p: CA[f'{b}|{p}|R1'][arm][m] for p in PRMS}
+    def get(arm, m, b=b):
+        if arm == 'OCT22':
+            return oct22(b, 'official' if m == 'official' else 'within')
+        if arm == 'PRM':
+            return fx(b, 'PRM+GAP', m)
+        return {p: CA[f'{b}|{p}|R1'][arm][m] for p in PRMS}
     grouped(axs[row, 0], [(lab, get(arm, 'official'), c, h) for lab, arm, c, h in CROWS], ylab, lo, hi, '{:.1f}',
             f'{title}: official metric')
-    grouped(axs[row, 1], [('Oct 22 fusion', get('OCT22', 'within_auc'), OCT, None),
-                          ('GSP ranking', get('GSP', 'within_auc'), BLUE, None)], 'Within-answer AUC', .4, .9, '{:.3f}',
+    grouped(axs[row, 1], [('PRM alone', get('PRM', 'within_auc'), GRAY, None),
+                          ('Oct 22 fusion', get('OCT22', 'within_auc'), OCT, None),
+                          ('GSP ranking', get('GSP', 'within_auc'), BLUE, None)], 'Within-answer AUC', .15, .9, '{:.3f}',
             f'{title.split(" (")[0]}: within-answer AUC')
     for ax in axs[row]:
         ax.tick_params(axis='x', labelsize=8)
-fig.legend(*axs[0, 0].get_legend_handles_labels(), loc='lower center', ncol=4, frameon=False, fontsize=9,
+fig.legend(*axs[0, 0].get_legend_handles_labels(), loc='lower center', ncol=5, frameon=False, fontsize=8.5,
            bbox_to_anchor=(.5, -.03))
-fig.suptitle('Out of PRMBench: the GSP ranking mostly holds, the GSP count hurts', x=.02, ha='left', fontsize=12.5, color=INK)
-fig.text(.02, .94, 'Same rankings and counts on each benchmark. The count does not change within-answer AUC. '
-         'Axes do not start at 0. Hard2Verify: 177 answers, so differences of a few points are within noise.',
-         fontsize=8.5, color=INK2)
+fig.suptitle('Out of PRMBench: the GSP ranking beats the Oct 22 fusion but not the PRM alone; the GSP count hurts',
+             x=.02, ha='left', fontsize=12.5, color=INK)
+fig.text(.02, .94, 'Axes do not start at 0. PRM alone uses the better of its two score scales. '
+         'Hard2Verify has 177 answers, so differences of a few points are within noise.', fontsize=8.5, color=INK2)
 fig.tight_layout(rect=(0, .02, 1, .93))
-save(fig, '09_count_out_of_domain.png')
+save(fig, '08_out_of_prmbench.png')
