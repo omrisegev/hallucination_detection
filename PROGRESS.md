@@ -1,3 +1,8 @@
+## 2026-11-08: GAP that can flag nothing (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 522: results/gsp_gap0_v1/TABLES.md, NEGATIVE_RESULT.md. Omri's diagnosis holds for "no error": with votes that can flag nothing GSP says "no error" on ProcessBench at about the true rate on the Qwen PRMs, and its own-count F1 rises from ~1 to 63-74. No variant is consistent: all stay below the PRM alone on ProcessBench, the fixed-point variants lose 1-5 points on PRMBench, and the Hard2Verify / Socratic under-count stays. Frozen C4.U unchanged.
+- Open (Omri): keep the absolute "no error" decision only at the answer level (a gate) so the step votes, prevalence and PRMBench stay as frozen; and look for the separate cause of the Hard2Verify / Socratic under-count.
+
 ## 2026-11-08: GSP (frozen C4.U) on ProcessBench, first-error rule (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 521: results/c4u_processbench_v1/TABLES.md. Raw banks for all 4 PRMs local and gated (84/84); parity with the stored PRM and Oct 22 numbers exact. GSP's own count never says "no error" on ProcessBench (F1 0.0-1.3). Best label-free GSP rule: PRM gate + count, GSP order, 69.7 / 75.6 / 42.6 / 29.8 vs PRM alone 72.9 / 78.2 / 52.6 / 29.2 (below on 3/4); above the Oct 22 fusion on both Qwen PRMs. Development evidence.
