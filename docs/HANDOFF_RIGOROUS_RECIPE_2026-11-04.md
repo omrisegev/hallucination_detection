@@ -77,6 +77,20 @@ Stage 1 also tested R2 (centering) and R3 (one PRM view). Stage 2 tested one-pos
 - **Why splitting fails:** if the group is split into singletons, the violation moves to the cross-group layer. Weak singletons get negative weights, cross-group prevalence jumps to .31–.62, and the PRM group's weight collapses (1.87 → 0.06 on PRMBench RLHFlow, R0).
 - **Socratic RLHFlow:** this collapse is in the cross-group fit. It persists after C9 removes the leftover group: flags/errors 1.97, and one group was dropped on an entry of only −0.011.
 
+## Update 2026-11-08 (Step 518): external check on R1
+
+- **Representation.** Omri approved R1 on every benchmark with the same recipe id. RECIPE.md has the dated note.
+- **Raw inputs.** The Socratic and Hard2Verify raw bank files are in
+  `$COLLECTION_DATA/c4u_r1_external_inputs_v1/`. They passed the input checks in commit 5ac998f4.
+- **Result** (`results/rigorous_recipe_v1/c4u_external_v1/SUMMARY_HE.md`):
+  - **Hard2Verify:** no transfer. C4.U is below AUTO and TELE16 in 4/4 cells, significant only on RLHFlow.
+  - **Why:** the ranking is level, but the posterior count under-estimates the error rate (.18 vs .40).
+  - **PRMBench:** C4.U is best in the PRISM and CROP protocols.
+  - **Socratic on R1:** mixed.
+- **Still open:**
+  - a count whose prevalence tracks the true rate (a new recipe id);
+  - untouched confirmation data.
+
 ## Update 2026-11-07 (Step 514): C4.U frozen, replaces C10
 
 After the refit bootstrap (Step 513) the pre-declared rule adopted C4.U: C4 orientation, with Parisi |u| weights for

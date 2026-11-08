@@ -6,7 +6,8 @@ Omri froze `C4U-parisi-within-jaffe-cross-v1` (Step 514); it replaces the C10 ca
 - **Drift check:** run `frozen_c4u/freeze.py`. It refuses changes to code (49 hashed files), inputs, flags, ranks or scores.
 
 Do not change its inputs, groups, C4 orientation, Parisi |u| weights, cross-group fit, count or flags. Any change gets
-a new recipe id. Its numbers are development evidence: all 8 cells were inspected repeatedly. Never report them as
+a new recipe id. **2026-11-08:** R1 on every benchmark, the same id (Omri; dated note in RECIPE.md). The external check
+(Step 518, `c4u_external_v1/`) found no transfer to Hard2Verify, because the posterior count under-estimates the error rate. Its numbers are development evidence: all 8 cells were inspected repeatedly. Never report them as
 confirmed; untouched confirmation data are still to be chosen.
 
 ## Omri decision update 2026-10-08: next advisor meeting focuses on PRMBench

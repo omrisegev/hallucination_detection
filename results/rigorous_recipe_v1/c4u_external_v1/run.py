@@ -551,6 +551,14 @@ def refit_contrasts(key):
         for j, mname in ((0, 'official'), (1, 'auc')):
             d = draws[a_][:, j] - draws[b_][:, j]
             o[mname] = dict(point=float(d[0]), refit_ci=ci(d), sig_gain=bool(ci(d)[0] > 0), sig_loss=bool(ci(d)[1] < 0))
+    if b != 'prmbench':                                                # row 0 of the saved refit == the fixed fit
+        FX = json.loads((HERE / 'FIXED.json').read_text())[key]['methods']
+        for m in col:
+            gate(f'{key} refit row0 {m} official vs fixed (saved npz)', draws[m][0, 0], FX[m]['official'], 1e-9)
+            gate(f'{key} refit row0 {m} within vs fixed (saved npz)', draws[m][0, 1], FX[m]['within_auc'], 1e-9)
+    for m in PRM_ROWS:
+        FX_ = json.loads((HERE / 'FIXED.json').read_text())[key]['methods'][m]
+        gate(f'{key} PRM draws row0 {m} official vs fixed', draws[m][0, 0], FX_['official'], 1e-9)
     if b == 'prmbench':                                                # parity with Step 513's own summary
         S = REF_RB['summary'][f'prmbench|{p}|R1']['contrasts']
         for ref_name, ours in (('C4.U - C10.EQ', 'C4.U - C10'), ('C4.U - AUTO+GAP', 'C4.U - AUTO+GAP'), ('C4.U - TELE16+GAP', 'C4.U - TELE16+GAP')):

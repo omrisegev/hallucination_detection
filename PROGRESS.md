@@ -1,3 +1,8 @@
+## 2026-11-08: frozen C4.U on Hard2Verify + PRISM / CROP protocols, R1 everywhere (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 518: results/rigorous_recipe_v1/c4u_external_v1/SUMMARY_HE.md, TABLES.md, NEGATIVE_RESULT.md. Protocol approved by Omri 2026-11-08 (keep the recipe id; RECIPE.md has the dated R1 note). Frozen C4.U does not transfer to Hard2Verify: below AUTO+GAP and TELE16+GAP in 4/4 cells, significant only on RLHFlow (-13.54); ranking level with AUTO, the count halves the error rate (prevalence .18 vs true .40; RLHFlow .85). PRMBench unchanged and best in PRISM matched-TPR and CROP. Socratic on R1 mixed; prevalence under-estimated on Qwen-72B / PURE / RLHFlow. 1,565 parity checks pass. Tag rigorous-c4u-external.
+- Open (Omri): whether to look for a count whose prevalence estimate tracks the true error share on Socratic and Hard2Verify (new recipe id, new protocol); untouched confirmation data still to be chosen.
+
 ## 2026-11-08: C4.U on telemetry only, R0, vs TELE16 (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Step 517: results/rigorous_recipe_v1/c4u_tele16_r0/SUMMARY_HE.md and NEGATIVE_RESULT.md. On TELE16's own R0 channels, all C4.U stages (no PRM) still do not consistently beat TELE16 on PRMBench: PURE -1.18 (significant loss), Qwen-7B -0.17 / Qwen-72B +0.33 / RLHFlow +0.72 inconclusive (refit CIs). The C4.U ranking under GAP's count beats TELE16 in 3/4 cells (+0.59 / +0.57 / +0.93); the posterior count without a PRM is miscalibrated and removes the gain. Same draws as Step 516 (asserted). New recipe id C4U-T16-R0; frozen C4.U unchanged (freeze.py PASS). Tag rigorous-c4u-tele16-r0.

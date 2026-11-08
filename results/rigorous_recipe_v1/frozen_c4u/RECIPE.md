@@ -4,6 +4,15 @@ Frozen by Omri ("Freeze C4.U now", 2026-11-07), after the rule fixed before the 
 (`refit_bootstrap/README.md`, Step 513) adopted C4.U. It replaces C10, the carry since 2026-11-04 (Step 502).
 Any change to what follows gets a new recipe id. `freeze.py` refuses drift (code hashes, input hashes, outputs).
 
+**Note 2026-11-08 (Omri approved, `c4u_external_v1/PROTOCOL.md` section 10.1): R1 on every benchmark.**
+- **The change.** The recipe's representation is R1 on every benchmark, the representation stage 1 chose. Step 1's
+  Socratic line (R0) recorded only that Socratic's raw channel values were not available on 2026-11-07.
+- **The check.** The raw bank files arrived and passed the input gates in `c4u_external_v1/PARITY.json`:
+  - their per-answer z reproduces the stored Socratic and Hard2Verify channels to 1.9e-7;
+  - the R1 builder reproduces PRMBench's `build_R1` to < 1e-12.
+- **What did not change.** The id, `c4u.py` and `freeze.py`. The Socratic R0 numbers in this file and in
+  `FROZEN_C4U.json` stay as the record of the run on 2026-11-07.
+
 The recipe works on one cell: one PRM × one benchmark. It costs what AUTO costs: one backbone pass plus one PRM.
 Everything is fitted on the cell's own answers, without labels.
 
