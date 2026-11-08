@@ -1,6 +1,7 @@
 ## 2026-11-08: advisor email rewritten (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - results/rigorous_recipe_v1/email_2026-11-08/EMAIL_DRAFT.md rewritten around ranking vs count: LR answer, ranking ablation, PRISM (Figures 7-8 from the other computer's report, numbers checked against c4u_external_v1/FIXED.json), and why the posterior count does not work yet. count_ablation.py -> COUNT_ABLATION.json (frozen C4.U ranking with GAP count / own count / true count on PRMBench, Socratic, Hard2Verify, R1; 56 parity checks, max diff 0): out of PRMBench the GSP ranking with GAP beats AUTO+GAP on Socratic 4/4 (+0.7 to +8.3) and is mixed on Hard2Verify; the GSP count hurts in 7/8 external cells. PRMBench has 934 clean answers of 6,969; GSP flags none in only 3-19. Not sent.
+- Same day, at Omri's request: no internal version names in the email (AUTO/CHAIN/TELE16). Every comparison is now against the Oct 22 fusion (stored CHAIN_N16) and the PRM alone, and section 2 describes the fusion then vs now (same L-SML grouping; eigenvector weights by hand-placed PRM group -> raw PRM probability separates the PRM by itself in 4/4, Parisi within, Jaffe-2015 log-odds across). in_domain_oct22.py -> IN_DOMAIN_OCT22.json: Oct 22 fusion on the same 20 held-out halves (parity with BUDGET.csv, max diff 0); 50 labels match it (-0.4 to +0.6), all labels +0.9 to +2.2. Not sent.
 
 ## 2026-11-08: frozen C4.U on Hard2Verify + PRISM / CROP protocols, R1 everywhere (Claude, branch claude/rigorous-recipe-2026-11-04)
 
