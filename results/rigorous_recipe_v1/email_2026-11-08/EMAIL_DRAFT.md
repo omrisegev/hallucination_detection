@@ -10,7 +10,7 @@ TL;DR:
 
 Supervised weights do not help. An LR trained on PRM800K labels loses to our label-free fusion on PRMBench on all 4 PRMs. About 50 labelled answers from PRMBench itself do pass it.
 
-The ranking improved again. The new version, GSP (Grouped Spectral Posterior), reaches 71.4 / 72.6 / 69.9 / 67.9 PRMScore on PRMBench (Qwen-7B / Qwen-72B / PURE / RLHFlow), above the fusion I sent on Oct 22 on all 4 PRMs, and above PRISM on the same base PRM (71.4 vs 68.0) without any labels. It also holds on Socratic-PRMBench.
+The ranking improved again. The new version, GSP (Grouped Spectral Posterior), ranks the steps inside an answer with within-answer AUC 0.840 / 0.853 / 0.818 / 0.790 on PRMBench (Qwen-7B / Qwen-72B / PURE / RLHFlow), against 0.824 / 0.828 / 0.799 / 0.765 for AUTO and 0.801 / 0.795 / 0.763 / 0.662 for the PRM alone. It is also slightly above the fusion I sent on Oct 22 (0.838 / 0.843 / 0.816 / 0.775), which forced the PRM into its own group; GSP needs no such prior. In PRMScore, which also depends on how many steps are flagged, it reaches 71.4 / 72.6 / 69.9 / 67.9, and on the same base PRM it is above PRISM (71.4 vs 68.0, and 71.2 even with the old GAP count) without any labels. On Socratic-PRMBench the ranking is also well above AUTO.
 
 The count does not work yet. Estimating the number of erroneous steps per answer with Jaffe, Nadler and Kluger's spectral method [3] gets the overall error rate right on PRMBench, but adds only +0.1 to +0.5 there and hurts outside PRMBench.
 
@@ -26,12 +26,12 @@ RLHFlow	59.39	68.20	65.92	56.35
 The LR is below AUTO, and even below the PRM alone, on all 4 PRMs. On Socratic-PRMBench it beats AUTO for the three strong PRMs but the PRM alone only on Qwen-7B. It also gives the PRM little weight (0.4% to 30% of the coefficients). This looks like distribution shift more than a lack of labels: with labels from PRMBench itself (Figure 3), about 50 labelled answers pass AUTO on 3 of 4 PRMs, and all ~3,100 add +1.3 to +2.6.
 
 2. A better ranking
-Before (AUTO, Oct 22): L-SML [4] gives one fused score per step. Now (GSP): L-SML only groups the signals. Inside each group the weights come from the rank-one off-diagonal covariance of Parisi et al. [2]. Across groups, "Estimating the Accuracies of Multiple Classifiers Without Labeled Data" [3] estimates each group's sensitivity and specificity, and the groups are weighed by the resulting log-odds.
+Before (AUTO: the Oct 22 fusion without forcing the PRM into its own group): L-SML [4] gives one fused score per step. Now (GSP): L-SML only groups the signals. Inside each group the weights come from the rank-one off-diagonal covariance of Parisi et al. [2]. Across groups, "Estimating the Accuracies of Multiple Classifiers Without Labeled Data" [3] estimates each group's sensitivity and specificity, and the groups are weighed by the resulting log-odds.
 
 What each change adds on PRMBench, with the same GAP count (Figure 6):
 the raw PRM probability as an extra signal (my addition): +0.5 to +1.7 PRMScore
 the weights from the papers [2, 3]: +0.0 to +1.0 PRMScore, within-answer AUC +0.003 to +0.014
-So on PRMBench the papers add a real but modest part. Together, within-answer AUC goes from 0.824 / 0.828 / 0.799 / 0.765 (AUTO) to 0.840 / 0.853 / 0.818 / 0.790 (Figures 4-5). Outside PRMBench the new ranking helps more: on Socratic-PRMBench it is +5.5 / +8.3 / +4.3 / +0.7 over AUTO (still below the PRM alone for Qwen-72B and PURE); on Hard2Verify, only 177 answers, it is mixed (Figure 9).
+So on PRMBench the papers add a real but modest part (Figures 4-5 show all the rankings). Outside PRMBench the new ranking helps more: on Socratic-PRMBench its within-answer AUC is 0.826 / 0.812 / 0.733 / 0.596 against 0.722 / 0.661 / 0.660 / 0.595 for AUTO, and PRMScore +5.5 / +8.3 / +4.3 / +0.7 with the same GAP count (though still below the PRM alone for Qwen-72B and PURE); on Hard2Verify, only 177 answers, it is mixed (Figure 9).
 
 Against PRISM [5] (Figures 7-8). PRISM retrains Qwen2.5-Math-PRM-7B on PRM800K labels and reaches 68.0 PRMScore, with FPR 47.1 at TPR 87.3. On the same PRM, without labels, GSP gets TPR 88.6 with FPR 42.5. The gain is where PRISM aimed: Simplicity (redundant and circular steps) goes from 52.0 for the PRM to 72.2, against 59.7 for PRISM, at the cost of 0.9 to 2.5 points of Sensitivity on 3 of 4 PRMs. On ProcessBench (first wrong step or "no error") neither helps: PRISM stays at the PRM's level, and GSP with the PRM deciding "no error" is below it on 3 of 4 PRMs (69.7 vs 72.9 on Qwen-7B).
 
