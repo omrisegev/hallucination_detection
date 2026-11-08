@@ -1,3 +1,8 @@
+## 2026-11-08: C4.U on telemetry only vs TELE16 (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Step 516: results/rigorous_recipe_v1/c4u_tele16/SUMMARY_HE.md and NEGATIVE_RESULT.md. All C4.U stages on the 16 telemetry channels (no PRM, R1) do not consistently beat TELE16 on PRMBench: +1.15 RLHFlow (significant), -0.76 PURE (significant loss), Qwen-7B / Qwen-72B inconclusive (refit CIs). R1 alone hurts telemetry in 3/4 cells; C4.U's ranking helps on the same inputs in 3/4; the PRM columns carry most of C4.U's edge. New recipe id C4U-T16; frozen C4.U unchanged (freeze.py PASS). Tag rigorous-c4u-tele16.
+- Open (Omri): which telemetry he meant (TELE16's PRM-backbone telemetry, used here, or the standalone base-model telemetry, which needs a Drive download); Socratic R1 (download); the same stages on R0.
+
 ## 2026-11-08: advisor email material, LR follow-up + C4.U (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - results/rigorous_recipe_v1/email_2026-11-08/: EMAIL_DRAFT.md (English) and five bar charts (PRMScore, within-AUC). No new experiment: stored LR results (bracha_lr_transfer_v1, supervised_budget_v1) plus a CPU recompute of PRM/AUTO/CHAIN/C4.U under Q80, GAP and the true count (labelled reference) on PRMBench; 44/44 parity checks against the Oct 22 email, the LR tables and frozen C4.U. With the C4.U ranking the true count would add +4.1 to +5.2; its own count adds only +0.1 to +0.5 over GAP. email_numbers.py needs the untracked c4u_standalone/ and COLLECTION_DATA=hd_collection_data.
