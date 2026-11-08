@@ -1,3 +1,8 @@
+## 2026-11-09: per-feature thresholds on un-normalized data, Qwen-PRM-7B (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 523: results/gsp_rawthr_v1/TABLES.md. Omri's suspicion holds for the data: on ProcessBench the un-normalized features separate errors much better than their per-answer z. Fed to C4.U as per-feature thresholds it does not give a consistent gain (PRMBench loses 3.8-7.0, ProcessBench 65.1 vs PRM 72.9); the prevalence estimate follows where the votes are cut.
+- Open (Omri): use the global information for an answer-level error / no-error decision instead of the step votes; test whether vote dependence explains the prevalence error.
+
 ## 2026-11-08: GAP that can flag nothing (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 522: results/gsp_gap0_v1/TABLES.md, NEGATIVE_RESULT.md. Omri's diagnosis holds for "no error": with votes that can flag nothing GSP says "no error" on ProcessBench at about the true rate on the Qwen PRMs, and its own-count F1 rises from ~1 to 63-74. No variant is consistent: all stay below the PRM alone on ProcessBench, the fixed-point variants lose 1-5 points on PRMBench, and the Hard2Verify / Socratic under-count stays. Frozen C4.U unchanged.
