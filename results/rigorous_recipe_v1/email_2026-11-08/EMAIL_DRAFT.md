@@ -18,6 +18,7 @@ a. PRMBench: the LR is below both label-free fusions on all 4 PRMs, and at best 
 b. It passes more errors: its FPR is clearly higher than both label-free fusions on all 4 PRMs, with no comparable gain in TPR, and on Qwen-7B it is also higher than PRISM's. Its own threshold (probability above 0.5) does not fix this (Figure 3).
 c. Outside PRMBench the picture is mixed. On Socratic-PRMBench the LR is far above the Oct 22 fusion for the two Qwen PRMs and splits 2-2 with the new fusion; on Hard2Verify (177 answers) it is above the new fusion on all 4 PRMs, whose count fails there (section 3). Neither is consistently above the PRM alone.
 d. It does give the PRM real weight, about 30% for every PRM; still, on PRMBench this does not help.
+e. For PURE, PRM800K is the PRM's own training data, so this is Bracha's question in its most literal form; the result is the same.
 
 [Figure 1: 01_lr_prmscore.png]
 [Figure 2: 02_lr_within_auc.png]

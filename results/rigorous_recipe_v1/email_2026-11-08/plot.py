@@ -65,8 +65,8 @@ ARMS1 = [('PRM alone', 'PRM alone + GAP', GRAY, None),
          ('LR trained on PRM800K labels', 'LR-R1 + GAP', BLUE, None),
          ('GSP (label-free, new)', 'GSP', ORANGE, None)]
 BN = {'prmbench': ('PRMBench (6,211 answers)', 'PRMScore', 50, 78),
-      'socratic': ('Socratic-PRMBench (2,995 answers)', 'official: ½(F1 valid + F1 error)', 40, 80),
-      'hard2verify': ('Hard2Verify (177 answers)', 'official: harmonic mean of TPR, TNR', 0, 80)}
+      'socratic': ('Socratic-PRMBench (2,995 answers)', 'PRMScore (Socratic official, same formula)', 40, 80),
+      'hard2verify': ('Hard2Verify (177 answers)', 'Balanced F1 (official: harmonic mean of TPR, TNR)', 0, 80)}
 for key, fname in (('official', '01_lr_prmscore.png'), ('within_auc', '02_lr_within_auc.png')):
     fig, axs = plt.subplots(1, 3, figsize=(17, 4.8))
     for ax, b in zip(axs, BENCHES1):
@@ -223,8 +223,8 @@ fig.tight_layout(rect=(0, .02, 1, .89))
 save(fig, '07_categories.png')
 
 # ---------------------------------------------------------------- section 3: out of PRMBench (COUNT_ABLATION.json)
-OBN = {'socratic': ('Socratic-PRMBench (2,995 answers)', 'official: ½(F1 valid + F1 error)', 40, 84),
-       'hard2verify': ('Hard2Verify (177 answers)', 'official: harmonic mean of TPR, TNR', 0, 78)}
+OBN = {'socratic': ('Socratic-PRMBench (2,995 answers)', 'PRMScore (Socratic official, same formula)', 40, 84),
+       'hard2verify': ('Hard2Verify (177 answers)', 'Balanced F1 (official: harmonic mean of TPR, TNR)', 0, 78)}
 CROWS = [('PRM alone, GAP count', 'PRM', GRAY, None), ('Oct 22 fusion, GAP count', 'OCT22', OCT, None),
          ('GSP ranking, GAP count', 'GSP rank + GAP', BLUE, None),
          ('GSP ranking, GSP count (= GSP)', 'GSP', ORANGE, None),
