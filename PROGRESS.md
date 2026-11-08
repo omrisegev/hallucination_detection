@@ -1,3 +1,8 @@
+## 2026-11-08: GSP (frozen C4.U) on ProcessBench, first-error rule (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 521: results/c4u_processbench_v1/TABLES.md. Raw banks for all 4 PRMs local and gated (84/84); parity with the stored PRM and Oct 22 numbers exact. GSP's own count never says "no error" on ProcessBench (F1 0.0-1.3). Best label-free GSP rule: PRM gate + count, GSP order, 69.7 / 75.6 / 42.6 / 29.8 vs PRM alone 72.9 / 78.2 / 52.6 / 29.2 (below on 3/4); above the Oct 22 fusion on both Qwen PRMs. Development evidence.
+- Open (Omri): a "no error" decision for GSP needs either the PRM's gate (hybrid, reported as such) or a new count/gate rule (new recipe id, developed on already-inspected ProcessBench).
+
 ## 2026-11-08: advisor email rewritten (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - results/rigorous_recipe_v1/email_2026-11-08/EMAIL_DRAFT.md rewritten around ranking vs count: LR answer, ranking ablation, PRISM (Figures 7-8 from the other computer's report, numbers checked against c4u_external_v1/FIXED.json), and why the posterior count does not work yet. count_ablation.py -> COUNT_ABLATION.json (frozen C4.U ranking with GAP count / own count / true count on PRMBench, Socratic, Hard2Verify, R1; 56 parity checks, max diff 0): out of PRMBench the GSP ranking with GAP beats AUTO+GAP on Socratic 4/4 (+0.7 to +8.3) and is mixed on Hard2Verify; the GSP count hurts in 7/8 external cells. PRMBench has 934 clean answers of 6,969; GSP flags none in only 3-19. Not sent.
