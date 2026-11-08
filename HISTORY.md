@@ -25402,3 +25402,11 @@ Negative result recorded: results/rigorous_recipe_v1/c4u_external_v1/NEGATIVE_RE
 **Result**: Development evidence. Oracle gate + GSP count 72.2 / 76.4 / 50.9 / 28.7, below the PRM alone on 3 PRMs; oracle gate + PRM location 81.8 / 84.9 / 64.0 / 41.6. GSP's rank orders steps by how erroneous they look, not which is first: with the oracle gate its top-1 is late in 48% / 47% of erroneous answers (Qwen-7B / 72B), the PRM's first crossing is exact in 67% / 72% vs GSP count 54% / 60%. The mixture split off a 2-7% cluster of short answers instead of erroneous vs correct (F1 7-17). Files: `results/gsp_answer_gate_v1/`.
 
 ---
+
+### Step 525 [GSP on ProcessBench, first-flag votes] - Omri's idea (votes from each column's first GAP flag to the end of the answer, or only the first flag, read out at the first step with posterior > .5) does not work on ProcessBench: F1 0.0 (suffix), 1.2-24.7 (first only), 10.9-42.7 (suffix + absolute floor) vs the PRM alone 72.9 / 78.2 / 52.6 / 29.2 (2026-11-09)
+
+**What**: Omri (2026-11-09): replace step 3's GAP votes by "first GAP flag to the end" (as errors persist) or "only the first flag". Checked first that more than step 3 changes: the PRM column must vote the same way (one shared latent label for the spectral fit), the posterior becomes P(an error has already occurred), and the readout becomes the first step with posterior > .5 instead of the count. Three arms fixed before the run (`results/gsp_suffix_votes_v1/run.py`): SUFFIX, FIRST, SUFFIX+FLOOR (Step 522 median floor so a column can have no flag). ProcessBench, 4 PRMs; frozen C4.U reproduced bitwise (56/56 gates).
+**Why**: Step 524 showed GSP's location (most erroneous-looking step) misses the FIRST error that ProcessBench scores.
+**Result**: Development evidence. F1 SUFFIX 0.0 x4 (the last step of every answer is flagged by every GAP column, so never "no error"; exact location 41 / 57 / 37 / 29% vs the PRM's 60 / 69 / 36 / 15%); FIRST 7.7 / 24.7 / 19.9 / 1.2 (columns flag different steps, group votes rarely agree, mostly too early); SUFFIX+FLOOR 42.7 / 39.0 / 13.6 / 10.9 ("no error" 3-14% vs 34.7% true). The shape of GAP's votes does not give a first-crossing location or a "no error" decision; both need a per-step score on an absolute, calibrated scale. Files: `results/gsp_suffix_votes_v1/`.
+
+---

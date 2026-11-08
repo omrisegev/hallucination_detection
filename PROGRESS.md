@@ -1,3 +1,8 @@
+## 2026-11-09: first-flag votes for GSP on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 525: results/gsp_suffix_votes_v1/TABLES.md. Votes from each column's first GAP flag to the end (or only the first flag), read at the first posterior > .5: F1 0-43 on ProcessBench vs PRM alone 29-78. Negative. GAP's votes stay relative to the answer whatever their shape.
+- Open (Omri): a per-step fused score on an absolute, calibrated scale (anchored on the PRM's probability) with a first-crossing readout; or report GSP on ProcessBench with the PRM's gate and count (69.7 / 75.6 / 42.6 / 29.8) as the hybrid result.
+
 ## 2026-11-09: answer-level gate for GSP on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 524: results/gsp_answer_gate_v1/TABLES.md. Even a perfect gate leaves GSP below the PRM alone on ProcessBench; the PRM's first-crossing location (first reward < .5) beats GSP's rank-based location by ~10 points under the same gate. The label-free mixture gate failed.
