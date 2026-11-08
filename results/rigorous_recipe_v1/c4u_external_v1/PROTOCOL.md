@@ -1,6 +1,23 @@
 # C4.U on Hard2Verify and in the PRISM / CROP protocols: pre-declared protocol (draft 2026-11-07)
 
-**Status: written before any run; nothing has been run.** Omri asked on 2026-11-07, in the "Rigorous Recipe
+**Approved by Omri on 2026-11-08 ("Approve, keep the name").** Section 10.1 is settled: the recipe id stays
+`C4U-parisi-within-jaffe-cross-v1`, and RECIPE.md gets a dated note that R1 is the representation on every
+benchmark. The note is added once the R1 input gates pass. Sections 10.2–10.4 are approved as written.
+
+**Amendment 1 (2026-11-08, written before any C4.U number was computed): the TELE16 reference on Hard2Verify.**
+- **What was found.** `neighbor_readout_v1/RESULTS.csv` (GAP, reference) scored Hard2Verify on every answer each
+  PRM scored (181 / 181 / 182 / 200), not on the 177. Its `count_mae × n` gives integers only for those n.
+- **Recomputed from the stored TELE_N16 score:**
+  - on all scored answers it matches the reference exactly: official 46.953071 / 45.916189 / 38.841421 / 37.533173;
+  - on the 177 it gives 46.708283 / 45.368683 / 38.194607 / 35.358174;
+  - its 177-answer within-AUC (.560976 / .562394 / .479647 / .499918) equals the `TELE_N16_Q80` within-AUC in
+    `refs/hard2verify_common_177_RESULTS.csv`. That file is the 177-answer reference.
+- **Change to gate 8.5.** TELE16+GAP is checked against `neighbor_readout_v1` on that reference's own answer set (all
+  scored), and its 177-answer within-AUC against the 177-answer refs file. Both to < 1e-6.
+- **Unchanged:** the evaluation set stays the 177 for every row. This changes how one reference is checked, not
+  which answers are scored. Any other reference that disagrees still stops the run.
+
+**Status of the original draft: written before any run.** Omri asked on 2026-11-07, in the "Rigorous Recipe
 experiment review" session: "hard2verify? הייתי רוצה גם להשוות מול הפרוטוקולים של prism וcrop". This protocol
 takes effect only after Omri approves it. After approval, a change to anything below needs a dated amendment
 written before the affected numbers are computed.
