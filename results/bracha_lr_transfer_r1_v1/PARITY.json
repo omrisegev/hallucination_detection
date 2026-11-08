@@ -1,0 +1,870 @@
+{
+ "n_checks": 96,
+ "failed": [],
+ "checks": [
+  {
+   "check": "qwen_prm_7b prm800k answers",
+   "got": 8000.0,
+   "ref": 8000.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_7b prm800k steps",
+   "got": 70698.0,
+   "ref": 70698.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_7b removed problems",
+   "got": 823.0,
+   "ref": 823.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_7b R0 C vs WEIGHTS.csv",
+   "got": 10.0,
+   "ref": 10.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_7b R0 training steps vs WEIGHTS.csv",
+   "got": 50184.0,
+   "ref": 50184.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_7b R0 CV AUROC vs WEIGHTS.csv (info: sklearn fold assignment)",
+   "got": 0.8810059250520086,
+   "ref": 0.8807092681199278,
+   "diff": 0.0002966569320808077,
+   "tol": 1e-06,
+   "ok": false,
+   "info": true
+  },
+  {
+   "check": "qwen_prm_7b R0 coefficients vs WEIGHTS.csv (max abs diff)",
+   "got": 4.275690912436403e-12,
+   "ref": 0.0,
+   "diff": 4.275690912436403e-12,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_7b prm800k PRMPROB arm == 1 - bank reward",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_7b prm800k raw-bank answer-z vs stored N16 (non-constant answers)",
+   "got": 2.3830602202679074e-07,
+   "ref": 0.0,
+   "diff": 2.3830602202679074e-07,
+   "tol": 1e-05,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_7b GSP official vs FIXED.json C4.U",
+   "got": 71.43530743776877,
+   "ref": 71.43530743776877,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_7b GSP within_auc vs FIXED.json C4.U",
+   "got": 0.8398301640154042,
+   "ref": 0.8398301640154042,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_7b GSP TPR vs FIXED.json C4.U",
+   "got": 88.64031215288657,
+   "ref": 88.64031215288657,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_7b GSP FPR vs FIXED.json C4.U",
+   "got": 42.520343752376604,
+   "ref": 42.520343752376604,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_7b LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 67.12897437950664,
+   "ref": 67.12897437950664,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "socratic qwen_prm_7b GSP official vs FIXED.json C4.U",
+   "got": 72.48766749023434,
+   "ref": 72.48766749023434,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_7b GSP within_auc vs FIXED.json C4.U",
+   "got": 0.8257931268358597,
+   "ref": 0.8257931268358597,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_7b GSP TPR vs FIXED.json C4.U",
+   "got": 83.52309219361243,
+   "ref": 83.52309219361243,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_7b GSP FPR vs FIXED.json C4.U",
+   "got": 39.33691756272401,
+   "ref": 39.33691756272401,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_7b LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 71.10538976688572,
+   "ref": 71.10538976688572,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "hard2verify qwen_prm_7b GSP official vs FIXED.json C4.U",
+   "got": 37.79334976803773,
+   "ref": 37.79334976803773,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_7b GSP within_auc vs FIXED.json C4.U",
+   "got": 0.6099371245953611,
+   "ref": 0.6099371245953611,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_7b GSP TPR vs FIXED.json C4.U",
+   "got": 86.76470588235294,
+   "ref": 86.76470588235294,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_7b GSP FPR vs FIXED.json C4.U",
+   "got": 75.84187408491947,
+   "ref": 75.84187408491947,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_7b LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 49.87784412346264,
+   "ref": 49.87784412346264,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "qwen_prm_72b prm800k answers",
+   "got": 8000.0,
+   "ref": 8000.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_72b prm800k steps",
+   "got": 70698.0,
+   "ref": 70698.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_72b removed problems",
+   "got": 823.0,
+   "ref": 823.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_72b R0 C vs WEIGHTS.csv",
+   "got": 10.0,
+   "ref": 10.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_72b R0 training steps vs WEIGHTS.csv",
+   "got": 50184.0,
+   "ref": 50184.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_72b R0 CV AUROC vs WEIGHTS.csv (info: sklearn fold assignment)",
+   "got": 0.8873548102291421,
+   "ref": 0.8863420919980196,
+   "diff": 0.001012718231122478,
+   "tol": 1e-06,
+   "ok": false,
+   "info": true
+  },
+  {
+   "check": "qwen_prm_72b R0 coefficients vs WEIGHTS.csv (max abs diff)",
+   "got": 6.838263288955204e-11,
+   "ref": 0.0,
+   "diff": 6.838263288955204e-11,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_72b prm800k PRMPROB arm == 1 - bank reward",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "qwen_prm_72b prm800k raw-bank answer-z vs stored N16 (non-constant answers)",
+   "got": 2.3774990776104232e-07,
+   "ref": 0.0,
+   "diff": 2.3774990776104232e-07,
+   "tol": 1e-05,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_72b GSP official vs FIXED.json C4.U",
+   "got": 72.57819995209444,
+   "ref": 72.57819995209444,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_72b GSP within_auc vs FIXED.json C4.U",
+   "got": 0.8526691732536079,
+   "ref": 0.8526691732536079,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_72b GSP TPR vs FIXED.json C4.U",
+   "got": 89.14015550682123,
+   "ref": 89.14015550682123,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_72b GSP FPR vs FIXED.json C4.U",
+   "got": 40.74074074074074,
+   "ref": 40.74074074074074,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench qwen_prm_72b LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 68.0041240003033,
+   "ref": 68.0041240003033,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "socratic qwen_prm_72b GSP official vs FIXED.json C4.U",
+   "got": 67.24849339115974,
+   "ref": 67.24849339115974,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_72b GSP within_auc vs FIXED.json C4.U",
+   "got": 0.8116720416723406,
+   "ref": 0.8116720416723406,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_72b GSP TPR vs FIXED.json C4.U",
+   "got": 92.71909849944532,
+   "ref": 92.71909849944532,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_72b GSP FPR vs FIXED.json C4.U",
+   "got": 60.215053763440864,
+   "ref": 60.215053763440864,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic qwen_prm_72b LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 67.38267823468449,
+   "ref": 67.38267823468449,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "hard2verify qwen_prm_72b GSP official vs FIXED.json C4.U",
+   "got": 34.606576018193756,
+   "ref": 34.606576018193756,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_72b GSP within_auc vs FIXED.json C4.U",
+   "got": 0.5586959261219485,
+   "ref": 0.5586959261219485,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_72b GSP TPR vs FIXED.json C4.U",
+   "got": 85.88235294117646,
+   "ref": 85.88235294117646,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_72b GSP FPR vs FIXED.json C4.U",
+   "got": 78.33089311859443,
+   "ref": 78.33089311859443,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify qwen_prm_72b LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 40.08058624875603,
+   "ref": 40.08058624875603,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "pure_prm prm800k answers",
+   "got": 8000.0,
+   "ref": 8000.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "pure_prm prm800k steps",
+   "got": 70698.0,
+   "ref": 70698.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "pure_prm removed problems",
+   "got": 823.0,
+   "ref": 823.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "pure_prm R0 C vs WEIGHTS.csv",
+   "got": 0.01,
+   "ref": 0.01,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "pure_prm R0 training steps vs WEIGHTS.csv",
+   "got": 50184.0,
+   "ref": 50184.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "pure_prm R0 CV AUROC vs WEIGHTS.csv (info: sklearn fold assignment)",
+   "got": 0.8849471233675953,
+   "ref": 0.8848305002911125,
+   "diff": 0.00011662307648274695,
+   "tol": 1e-06,
+   "ok": false,
+   "info": true
+  },
+  {
+   "check": "pure_prm R0 coefficients vs WEIGHTS.csv (max abs diff)",
+   "got": 3.395547731877002e-13,
+   "ref": 0.0,
+   "diff": 3.395547731877002e-13,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "pure_prm prm800k PRMPROB arm == 1 - bank reward",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "pure_prm prm800k raw-bank answer-z vs stored N16 (non-constant answers)",
+   "got": 2.3803672544175924e-07,
+   "ref": 0.0,
+   "diff": 2.3803672544175924e-07,
+   "tol": 1e-05,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench pure_prm GSP official vs FIXED.json C4.U",
+   "got": 69.9407220331838,
+   "ref": 69.9407220331838,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench pure_prm GSP within_auc vs FIXED.json C4.U",
+   "got": 0.8181087899543332,
+   "ref": 0.8181087899543332,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench pure_prm GSP TPR vs FIXED.json C4.U",
+   "got": 89.52180228418445,
+   "ref": 89.52180228418445,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench pure_prm GSP FPR vs FIXED.json C4.U",
+   "got": 48.39911780363526,
+   "ref": 48.39911780363526,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench pure_prm LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 64.88592296538566,
+   "ref": 64.88592296538567,
+   "diff": 1.4210854715202004e-14,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "socratic pure_prm GSP official vs FIXED.json C4.U",
+   "got": 66.52421569941825,
+   "ref": 66.52421569941825,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic pure_prm GSP within_auc vs FIXED.json C4.U",
+   "got": 0.7333490371495538,
+   "ref": 0.7333490371495538,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic pure_prm GSP TPR vs FIXED.json C4.U",
+   "got": 89.27424534360951,
+   "ref": 89.27424534360951,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic pure_prm GSP FPR vs FIXED.json C4.U",
+   "got": 57.96370967741935,
+   "ref": 57.96370967741935,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic pure_prm LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 66.44127571349784,
+   "ref": 66.44127571349784,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "hard2verify pure_prm GSP official vs FIXED.json C4.U",
+   "got": 35.96009934360319,
+   "ref": 35.96009934360319,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify pure_prm GSP within_auc vs FIXED.json C4.U",
+   "got": 0.5022210872967736,
+   "ref": 0.5022210872967736,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify pure_prm GSP TPR vs FIXED.json C4.U",
+   "got": 82.54901960784314,
+   "ref": 82.54901960784314,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify pure_prm GSP FPR vs FIXED.json C4.U",
+   "got": 77.01317715959004,
+   "ref": 77.01317715959004,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify pure_prm LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 48.29616211932526,
+   "ref": 48.29616211932526,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "rlhflow_prm prm800k answers",
+   "got": 8000.0,
+   "ref": 8000.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "rlhflow_prm prm800k steps",
+   "got": 70698.0,
+   "ref": 70698.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "rlhflow_prm removed problems",
+   "got": 823.0,
+   "ref": 823.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "rlhflow_prm R0 C vs WEIGHTS.csv",
+   "got": 10.0,
+   "ref": 10.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "rlhflow_prm R0 training steps vs WEIGHTS.csv",
+   "got": 50184.0,
+   "ref": 50184.0,
+   "diff": 0.0,
+   "tol": 0,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "rlhflow_prm R0 CV AUROC vs WEIGHTS.csv (info: sklearn fold assignment)",
+   "got": 0.8316023888116815,
+   "ref": 0.831274807387415,
+   "diff": 0.0003275814242664765,
+   "tol": 1e-06,
+   "ok": false,
+   "info": true
+  },
+  {
+   "check": "rlhflow_prm R0 coefficients vs WEIGHTS.csv (max abs diff)",
+   "got": 2.363353956980063e-10,
+   "ref": 0.0,
+   "diff": 2.363353956980063e-10,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "rlhflow_prm prm800k PRMPROB arm == 1 - bank reward",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "rlhflow_prm prm800k raw-bank answer-z vs stored N16 (non-constant answers)",
+   "got": 2.380752750497095e-07,
+   "ref": 0.0,
+   "diff": 2.380752750497095e-07,
+   "tol": 1e-05,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench rlhflow_prm GSP official vs FIXED.json C4.U",
+   "got": 67.88055652544159,
+   "ref": 67.88055652544159,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench rlhflow_prm GSP within_auc vs FIXED.json C4.U",
+   "got": 0.7899881561742078,
+   "ref": 0.7899881561742078,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench rlhflow_prm GSP TPR vs FIXED.json C4.U",
+   "got": 89.99458859047023,
+   "ref": 89.99458859047023,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench rlhflow_prm GSP FPR vs FIXED.json C4.U",
+   "got": 54.36915354779831,
+   "ref": 54.36915354779831,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "prmbench rlhflow_prm LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 56.35367393396881,
+   "ref": 56.35367393396881,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "socratic rlhflow_prm GSP official vs FIXED.json C4.U",
+   "got": 53.8731628167209,
+   "ref": 53.8731628167209,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic rlhflow_prm GSP within_auc vs FIXED.json C4.U",
+   "got": 0.5955239767654278,
+   "ref": 0.5955239767654278,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic rlhflow_prm GSP TPR vs FIXED.json C4.U",
+   "got": 91.16015647807555,
+   "ref": 91.16015647807555,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic rlhflow_prm GSP FPR vs FIXED.json C4.U",
+   "got": 79.82750896057348,
+   "ref": 79.82750896057348,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "socratic rlhflow_prm LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 54.05406160736044,
+   "ref": 54.05406160736044,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  },
+  {
+   "check": "hard2verify rlhflow_prm GSP official vs FIXED.json C4.U",
+   "got": 21.95524273110131,
+   "ref": 21.95524273110131,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify rlhflow_prm GSP within_auc vs FIXED.json C4.U",
+   "got": 0.4779105128208711,
+   "ref": 0.4779105128208711,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify rlhflow_prm GSP TPR vs FIXED.json C4.U",
+   "got": 12.647058823529411,
+   "ref": 12.647058823529411,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify rlhflow_prm GSP FPR vs FIXED.json C4.U",
+   "got": 16.837481698389457,
+   "ref": 16.837481698389457,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true,
+   "info": false
+  },
+  {
+   "check": "hard2verify rlhflow_prm LR-R0 + GAP official vs Oct 28 RESULTS.csv (info: evaluator/population may differ)",
+   "got": 42.302378577573016,
+   "ref": 42.302378577573016,
+   "diff": 0.0,
+   "tol": 0.05,
+   "ok": true,
+   "info": true
+  }
+ ]
+}

@@ -8,30 +8,22 @@ As promised after your question on Oct 29, I tried learning the weights from lab
 
 TL;DR:
 
-a. Labels help only when they come from the benchmark itself. Trained on PRM800K, the supervised weights lose to the Oct 22 label-free fusion on PRMBench; trained on PRMBench's own labels, they need more than 50 labelled answers to pass the new label-free fusion (b.), and the full labelled set adds under a point on average.
+a. Labels from another dataset do not replace the label-free weights. Learned from PRM800K, the weights are below both label-free fusions on PRMBench for all 4 PRMs and let more errors through; outside PRMBench the results are mixed.
 b. The ranking improved, with nothing set by hand. The new fusion, GSP (Grouped Spectral Posterior), keeps the L-SML grouping but replaces its weights with label-free estimates from Parisi et al. [2] and Jaffe et al. [3], and feeds the signals in differently. On PRMBench it ranks slightly better than the Oct 22 fusion and beats PRISM on PRISM's own base PRM without labels. Outside PRMBench it is clearly better than the Oct 22 fusion, but in general no better than the PRM alone.
 c. The count does not work yet.
 
 1. Supervised weights (Bracha's question)
-I fitted the weights with a logistic regression (LR), using two sources of labels.
-
-Another dataset. The PRMs' training data is not public, so I used PRM800K [1], the closest public set with human step labels, minus the problems that also appear in the test benchmarks.
-a. On PRMBench the LR is below the Oct 22 fusion, and even below the PRM alone, on all 4 PRMs (Figures 1-2).
-b. It gives the PRM little weight.
-[To update: PRM800K rerun on the same inputs as GSP, pending data]
+I learned the weights with a logistic regression (LR) on PRM800K [1], the closest public set with human step labels (the PRMs' own training data is not public), after removing every problem that also appears in a test benchmark. The LR gets exactly the same inputs as the new fusion (section 2) and is applied unchanged to each benchmark.
+a. PRMBench: the LR is below both label-free fusions on all 4 PRMs, and at best level with the PRM alone (Figures 1-2).
+b. It passes more errors: its FPR is clearly higher than both label-free fusions on all 4 PRMs, with no comparable gain in TPR, and on Qwen-7B it is also higher than PRISM's. Its own threshold (probability above 0.5) does not fix this (Figure 3).
+c. Outside PRMBench the picture is mixed. On Socratic-PRMBench the LR is far above the Oct 22 fusion for the two Qwen PRMs and splits 2-2 with the new fusion; on Hard2Verify (177 answers) it is above the new fusion on all 4 PRMs, whose count fails there (section 3). Neither is consistently above the PRM alone.
+d. It does give the PRM real weight, about 30% for every PRM; still, on PRMBench this does not help.
 
 [Figure 1: 01_lr_prmscore.png]
 [Figure 2: 02_lr_within_auc.png]
+[Figure 3: 03_lr_tpr_fpr.png]
 
-The benchmark itself. In 20 random splits by problem, the LR learns from labelled answers in one half (same inputs as GSP, same GAP count), and both it and GSP are scored on the other half (Figure 3).
-a. PRMBench: with 50 labelled answers GSP, without labels, is still ahead on the official score on all 4 PRMs; with all ~3,100 the LR is ahead in every split, by 0.4 to 1.2 points.
-b. Socratic-PRMBench, where GSP is weaker: 50 labelled answers already put the LR clearly ahead on 3 of 4 PRMs.
-c. The LR sits near GSP in TPR/FPR; with its own threshold (probability above 0.5) it flags many more steps and scores lower on PRMBench (Figure 3b).
-
-[Figure 3: 03_lr_in_domain.png]
-[Figure 3b: 03b_lr_tpr_fpr.png]
-
-So on PRMBench, labels from another distribution do not help and its own labels add under a point on average: the obstacle is distribution shift more than the lack of labels.
+As a side check, I also trained the LR on PRMBench's own labels (half of the problems, tested on the other half): with 50 labelled answers it is still below the new fusion, and with all ~3,100 it is ahead by only 0.4 to 1.2 points. So on PRMBench, labels from another dataset do not help, and even its own labels add little.
 
 2. A better ranking
 Both fusions use L-SML [4]: it splits the signals into groups of signals that depend on each other, and each step gets a weighted sum inside each group and then across the groups. Two things changed: the weights, and how the signals are fed in.

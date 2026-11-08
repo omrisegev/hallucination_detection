@@ -50,83 +50,71 @@ def save(fig, name):
     fig.savefig(HERE / name, dpi=200, bbox_inches='tight'); plt.close(fig); print('wrote', name)
 
 
-# ---------------------------------------------------------------- section 1: LR trained on PRM800K
-S1 = D['section1_lr_prm800k']
-ARMS1 = [('PRM alone', 'PRM (GAP)', GRAY, None), ('Telemetry only, label-free L-SML', 'TELE16', AQUA, None),
-         ('PRM + telemetry, label-free L-SML (sent Oct 22)', 'OCT22', OCT, None),
-         ('PRM + telemetry, LR trained on PRM800K labels', 'LR (PRM800K)', ORANGE, None)]
-BN = {'prmbench': 'PRMBench (6,211 answers)', 'socratic': 'Socratic-PRMBench'}
-for key, ylab, lo, hi, fmt, fname in (('prmscore', 'PRMScore (official, GAP rule; axis from 50)', 50, 76, '{:.1f}', '01_lr_prmscore.png'),
-                                      ('within_auc', 'Within-answer AUC (axis from 0.5 = chance)', .5, .9, '{:.3f}', '02_lr_within_auc.png')):
-    fig, axs = plt.subplots(1, 2, figsize=(13, 4.6), sharey=True)
-    for ax, b in zip(axs, ('prmbench', 'socratic')):
-        val = lambda arm: oct22(b, 'official' if key == 'prmscore' else 'within') if arm == 'OCT22' else \
-            {p: S1[b][p][arm][key] for p in PRMS}
-        grouped(ax, [(lab, val(arm), c, h) for lab, arm, c, h in ARMS1],
-                ylab if b == 'prmbench' else '', lo, hi, fmt, BN[b])
-    axs[1].tick_params(labelleft=True)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=4, frameon=False, fontsize=9,
-               bbox_to_anchor=(.5, -.06))
-    fig.subplots_adjust(top=.84)
-    fig.suptitle(('Supervised weights (LR on PRM800K) vs label-free weights, all with the GAP count, ' +
-                  ('PRMScore' if key == 'prmscore' else 'within-answer AUC')), x=.07, ha='left', fontsize=12.5, color=INK)
+BENCHES1 = ['prmbench', 'socratic', 'hard2verify']
+# ---------------------------------------------------------------- section 1: Bracha's question, LR trained on PRM800K
+# results/bracha_lr_transfer_r1_v1/RESULTS.json (run.py): LR trained on PRM800K (problems shared with a test set
+# removed) on the same 18 inputs as GSP, applied unchanged; every arm scored on the same answers by row_metrics.
+T1 = json.loads((HERE.parents[1] / 'bracha_lr_transfer_r1_v1' / 'RESULTS.json').read_text())['results']
+_FX1 = json.loads((HERE.parent / 'c4u_external_v1' / 'FIXED.json').read_text())
+def t1(b, arm, m):   # PRM alone = the better of its two score scales, as in every other figure (FIXED.json PRM+GAP)
+    if arm == 'PRM alone + GAP':
+        return {p: _FX1[f'{b}|{p}|R1']['methods']['PRM+GAP'][m] for p in PRMS}
+    return {p: T1[b][p][arm][m] for p in PRMS}
+ARMS1 = [('PRM alone', 'PRM alone + GAP', GRAY, None),
+         ('Oct 22 fusion (label-free)', 'Oct 22 fusion + GAP', OCT, None),
+         ('LR trained on PRM800K labels', 'LR-R1 + GAP', BLUE, None),
+         ('GSP (label-free, new)', 'GSP', ORANGE, None)]
+BN = {'prmbench': ('PRMBench (6,211 answers)', 'PRMScore', 50, 78),
+      'socratic': ('Socratic-PRMBench (2,995 answers)', 'official: ½(F1 valid + F1 error)', 40, 80),
+      'hard2verify': ('Hard2Verify (177 answers)', 'official: harmonic mean of TPR, TNR', 0, 80)}
+for key, fname in (('official', '01_lr_prmscore.png'), ('within_auc', '02_lr_within_auc.png')):
+    fig, axs = plt.subplots(1, 3, figsize=(17, 4.8))
+    for ax, b in zip(axs, BENCHES1):
+        title, ylab, lo, hi = BN[b]
+        if key == 'within_auc':
+            lo = .1 if b == 'hard2verify' else .5
+            ylab, hi = f'Within-answer AUC (axis from {lo})', .9
+        grouped(ax, [(lab, t1(b, arm, key), c, h) for lab, arm, c, h in ARMS1 if all(arm in T1[b][p] for p in PRMS)],
+                ylab, lo, hi, '{:.3f}' if key == 'within_auc' else '{:.1f}', title)
+        ax.tick_params(axis='x', labelsize=8.5)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=4, frameon=False, fontsize=9.5,
+               bbox_to_anchor=(.5, -.07))
+    fig.suptitle('Weights learned from PRM800K labels vs label-free weights' +
+                 (' (official metric)' if key == 'official' else ' (within-answer AUC: ranking only)'),
+                 x=.05, ha='left', fontsize=12.5, color=INK)
+    fig.text(.05, .905, 'All four use the same inputs. The LR is trained once per PRM on PRM800K (problems that also '
+             'appear in a test set removed) and applied unchanged. Every arm except GSP uses the GAP count.',
+             fontsize=8.5, color=INK2)
+    fig.tight_layout(rect=(0, .02, 1, .9))
     save(fig, fname)
 
-# ---------------------------------------------------------------- section 1b: labels from the benchmark itself
-# results/bracha_lr_r1_v1/RESULTS.json (lr_r1.py): LR on the same inputs as GSP, 20 random 50/50 problem splits,
-# means over the 20 test halves. GSP = label-free, its own count; LR arms use the GAP count.
-LR1 = json.loads((HERE.parents[1] / 'bracha_lr_r1_v1' / 'RESULTS.json').read_text())['cells']
-def lr1(b, arm, budget, m):
-    bud = 'reference (budget-independent)' if budget is None else budget
-    return {p: LR1[f'{b}|{p}']['arms'][arm][bud]['mean'][m] for p in PRMS}
-ARMS1b = [('GSP, no labels (its own count)', 'GSP own count', None, ORANGE, None),
-          ('LR, 50 labelled answers (GAP count)', 'LR-R1 GAP', '50', BLUE, '////'),
-          ('LR, all labelled answers of the pool (GAP count)', 'LR-R1 GAP', 'all', BLUE, None)]
-BN1b = {'prmbench': ('PRMBench', 60, 76), 'socratic': ('Socratic-PRMBench', 50, 80)}
-fig, axs = plt.subplots(2, 2, figsize=(13, 8.4))
-for row, b in enumerate(('prmbench', 'socratic')):
-    name, lo, hi = BN1b[b]
-    for ax, (m, ylab, lo_, hi_, fmt) in zip(axs[row], (('official', f'Official metric (axis from {lo})', lo, hi, '{:.1f}'),
-                                                      ('within_auc', 'Within-answer AUC (axis from 0.5)', .5, .9, '{:.3f}'))):
-        grouped(ax, [(lab, lr1(b, arm, bud, m), c, h) for lab, arm, bud, c, h in ARMS1b], ylab, lo_, hi_, fmt,
-                f'{name}: ' + ('official metric' if m == 'official' else 'within-answer AUC'))
-fig.legend(*axs[0, 0].get_legend_handles_labels(), loc='lower center', ncol=3, frameon=False, fontsize=9.5,
-           bbox_to_anchor=(.5, -.02))
-fig.suptitle('Labels from the benchmark itself: LR on the same inputs as GSP, against GSP without labels',
-             x=.05, ha='left', fontsize=12.5, color=INK)
-fig.text(.05, .935, 'Test halves, mean of 20 random splits by problem (half the problems = labelled pool, half = test). '
-         'Labelled pool: ~3,100 answers on PRMBench, ~1,500 on Socratic-PRMBench.', fontsize=8.5, color=INK2)
-fig.tight_layout(rect=(0, .03, 1, .93))
-save(fig, '03_lr_in_domain.png')
-
-# Figure 3b: PRMBench TPR vs FPR (positive = a correct step, as in PRISM), all labelled answers
-PRISM_PUB = (47.13, 87.30)  # PRISM Table 2, Qwen2.5-Math-PRM-7B, full PRMBench (published, not our test halves)
-PTS = [('GSP, no labels (its own count)', lr1('prmbench', 'GSP own count', None, 'FPR'),
-        lr1('prmbench', 'GSP own count', None, 'TPR'), ORANGE, 'o'),
-       ('LR, all labels, GAP count', lr1('prmbench', 'LR-R1 GAP', 'all', 'FPR'),
-        lr1('prmbench', 'LR-R1 GAP', 'all', 'TPR'), BLUE, 's'),
-       ('LR, all labels, its own threshold (p > 0.5)', lr1('prmbench', 'LR-R1 p>.5', 'all', 'FPR'),
-        lr1('prmbench', 'LR-R1 p>.5', 'all', 'TPR'), BLUE, '^')]
-fig, axs = plt.subplots(1, 4, figsize=(15, 4.4), sharex=True, sharey=True)
+# Figure 3: PRMBench TPR vs FPR (positive = a correct step, as in PRISM)
+PRISM_PUB = (47.13, 87.30)  # PRISM Table 2, Qwen2.5-Math-PRM-7B, full PRMBench (published)
+PTS = [('PRM alone (GAP count)', 'PRM alone + GAP', GRAY, 'o', True),
+       ('Oct 22 fusion (GAP count)', 'Oct 22 fusion + GAP', OCT, 'o', True),
+       ('LR on PRM800K (GAP count)', 'LR-R1 + GAP', BLUE, 's', True),
+       ('LR on PRM800K, its own threshold (p > 0.5)', 'LR-R1 p>.5', BLUE, 's', False),
+       ('GSP (its own count)', 'GSP', ORANGE, 'o', True)]
+fig, axs = plt.subplots(1, 4, figsize=(16, 4.6), sharex=True, sharey=True)
 for ax, p in zip(axs, PRMS):
-    for lab, fpr, tpr, col, mk in PTS:
-        ax.scatter([fpr[p]], [tpr[p]], s=70, marker=mk, color=col if mk != '^' else 'white', edgecolor=col,
-                   linewidth=1.5, zorder=3, label=lab)
+    for lab, arm, col, mk, filled in PTS:
+        ax.scatter([t1('prmbench', arm, 'FPR')[p]], [t1('prmbench', arm, 'TPR')[p]], s=75, marker=mk,
+                   color=col if filled else 'white', edgecolor=col, linewidth=1.6, zorder=3, label=lab)
     if p == 'qwen_prm_7b':
-        ax.scatter(*PRISM_PUB, s=80, marker='D', facecolor='white', edgecolor=INK, linewidth=1.5, zorder=3,
-                   label='PRISM, published (full PRMBench)')
-    ax.set_xlim(20, 60); ax.set_ylim(70, 94); ax.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True)
+        ax.scatter(*PRISM_PUB, s=85, marker='D', facecolor='white', edgecolor=INK, linewidth=1.5, zorder=3,
+                   label='PRISM: Qwen-PRM-7B retrained on PRM800K (published)')
+    ax.grid(True, color=GRID, zorder=0); ax.set_axisbelow(True)
     ax.set_title(SHORT[p], loc='left', fontsize=11, color=INK)
     ax.set_xlabel('FPR % (errors passed; lower is better)', fontsize=9)
-axs[0].set_ylabel('TPR % (correct steps kept)')
+axs[0].set_ylabel('TPR % (correct steps kept; higher is better)')
 h, l = axs[0].get_legend_handles_labels()
-fig.legend(h, l, loc='lower center', ncol=4, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.04))
-fig.suptitle('PRMBench TPR vs FPR (positive = a correct step, as in the PRISM paper): '
-             'LR with all labels vs GSP without labels', x=.04, ha='left', fontsize=12.5, color=INK)
-fig.text(.04, .9, 'Our points: test halves, mean of 20 random splits. PRISM: its published point on the full PRMBench, '
-         'Qwen-PRM-7B only.', fontsize=8.5, color=INK2)
-fig.tight_layout(rect=(0, .04, 1, .9))
-save(fig, '03b_lr_tpr_fpr.png')
+fig.legend(h, l, loc='lower center', ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(.5, -.1))
+fig.suptitle('PRMBench TPR vs FPR (positive = a correct step, as in the PRISM paper)', x=.04, ha='left',
+             fontsize=12.5, color=INK)
+fig.text(.04, .9, 'Best corner: top left. Same evaluated answers for all our points; PRISM is its published point.',
+         fontsize=8.5, color=INK2)
+fig.tight_layout(rect=(0, .03, 1, .9))
+save(fig, '03_lr_tpr_fpr.png')
 
 # ---------------------------------------------------------------- section 2: GSP (frozen id C4.U)
 S2 = D['section2_prmbench']
