@@ -1,3 +1,7 @@
+## 2026-11-09: calibrated step probability on PRMBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 527: results/absolute_score_prmbench_v1/TABLES.md. The Step 526 mixture on PRMBench. Above the PRM alone on 3 of 4 PRMs with answer-z telemetry (+1.8 to +3.0), but below frozen C4.U on all 4. RLHFlow fails (-8.8). Un-normalized telemetry is worse than answer-z here (3 of 4), the reverse of ProcessBench. Not adopted; C4.U stays the PRMBench reference. Open: whether the telemetry weight can be bounded so a weak PRM prior is not overridden.
+
 ## 2026-11-09: PRM-anchored calibrated step probability on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 526: results/absolute_score_v1/TABLES.md. Label-free mixture (PRM probability as per-step prior + un-normalized telemetry, EM), read at the first step above .5: "no error" at about the true rate, above the PRM alone on PURE (+2.3, significant), below on Qwen-7B / 72B (-3.7 / -2.1) and RLHFlow (-17.0). Un-normalized telemetry beats per-answer z in 4/4 PRMs. New fusion, not C4.U; development evidence.

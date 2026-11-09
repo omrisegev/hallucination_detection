@@ -25418,3 +25418,17 @@ Negative result recorded: results/rigorous_recipe_v1/c4u_external_v1/NEGATIVE_RE
 **Result**: Development evidence. F1 un-normalized 69.2 / 76.1 / 54.9 / 12.1, per-answer z 68.4 / 75.3 / 48.3 / 5.4, PRM alone 72.9 / 78.2 / 52.6 / 29.2. Un-normalized minus PRM: -3.7 [-5.1, -2.4], -2.1 [-3.1, -1.1], +2.3 [+0.2, +4.6], -17.0 [-19.7, -14.4]; un-normalized minus per-answer z: +0.8, +0.8 (n.s.), +6.6, +6.7. "No error" share 37.8 / 32.8 / 43.9 / 5.0% (true 34.7%). The telemetry log-odds spread (about 3.6 logit units on Qwen) may let telemetry override confident PRM decisions (untested). Files: `results/absolute_score_v1/`.
 
 ---
+
+### Step 527 - PRM-anchored calibrated step probability on PRMBench
+
+**What**: Step 526's label-free mixture was applied unchanged to PRMBench, 4 PRMs, one PRM per cell. The PRM probability is the per-step prior. Telemetry is added by EM with a shared full covariance. Steps with posterior > .5 are flagged. The arms are un-normalized (GLOBAL) and answer-z (ANSWERZ) telemetry. References: PRM native and frozen C4.U, both reproduced against c4u_external_v1/FIXED.json (32/32 gates pass). Paired bootstrap with the same question-grouped draws. Files: `results/absolute_score_prmbench_v1/` (run.py, TABLES.md with a reading, RESULTS.json, run.log).
+**Why**: Omri asked to check on PRMBench the score that gave ProcessBench a realistic "no error" rate.
+**Result**: Development evidence. Official PRMScore, GLOBAL / ANSWERZ / PRM / C4.U:
+- Qwen-7B: 63.7 / 68.0 / 65.5 / 71.4
+- Qwen-72B: 68.8 / 70.0 / 68.2 / 72.6
+- PURE: 67.3 / 68.3 / 65.3 / 69.9
+- RLHFlow: 45.7 / 44.2 / 54.4 / 67.9
+
+Against the PRM alone, ANSWERZ is significantly better on 3 of 4 PRMs (+2.5 / +1.8 / +3.0) and GLOBAL on 2 of 4 (+0.6 / +2.0). Both arms lose on RLHFlow: the telemetry log-odds (sd 7.7 / 13.8) override the PRM prior. Both arms are below frozen C4.U on all 4 PRMs; GLOBAL is 2.6-22.2 points below. Answer-z beats un-normalized on 3 of 4, the reverse of ProcessBench. This fits Step 523: the un-normalized information is answer-level. "No error" is over-used here: GLOBAL leaves 37.6 / 30.4 / 22.9% of answers unflagged, against a true 13.4%. Not adopted. C4.U stays the PRMBench reference.
+
+---
