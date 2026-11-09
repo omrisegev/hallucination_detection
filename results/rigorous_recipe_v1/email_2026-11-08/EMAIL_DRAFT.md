@@ -4,7 +4,9 @@ Hi Ofir, Bracha and Amir,
 
 Bracha, first of all - how are you? I hope that everything is fine now with your young child. Wishing you all good health.
 
-As promised after your question on Oct 29, I tried learning the weights from labelled error data. Below are the results, and what I did since our meeting.
+I wanted to share what I've been working on since we last talked. Mostly, I've been trying to develop a rule for how many steps to mark as errors in each answer, based on the theory behind the unsupervised model we use (SML and its variants). The bottom line is that I haven't found a good rule yet, but along the way I improved the ranking of the steps.
+
+Before that, Bracha, I ran the experiment you asked about on Oct 29: learning the weights from labelled error data instead of without labels. It comes first below.
 
 1. Supervised weights (Bracha's question)
 I trained a logistic regression (LR) on PRM800K [1], the closest public set with human step labels, after removing every problem that also appears in a test benchmark. It gets the same inputs as GSP, the new label-free fusion described in section 2, and is applied unchanged to each benchmark.
