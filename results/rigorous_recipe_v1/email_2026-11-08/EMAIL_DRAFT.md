@@ -19,13 +19,15 @@ I also tried PRMBench's own labels (training on half of the problems and testing
 [Figure 1: 01_official_metric.png]
 [Figure 2: 02_tpr_fpr.png]
 
-2. A better ranking
-Both label-free fusions (Oct 22 and GSP) are built on L-SML [4]: it groups the signals that depend on each other and combines them within and across the groups. In GSP (Grouped Spectral Posterior) I changed how the weights are set:
-a. Inside a group, I use the rank-one fit of Parisi et al. [2] instead of the leading eigenvector.
-b. Across groups, each group votes error / no error, the method of [3] estimates each group's sensitivity and specificity without labels, and I weight the groups by the resulting log-odds.
-I also changed the inputs: each telemetry channel first goes through a fixed rank-to-normal transform, and the PRM also enters as its raw probability. With these inputs the grouping puts the PRM in a group of its own automatically; on Oct 22 I had to do that by hand. Each change alone does little; together they give the gain.
+2. Putting each step of the fusion on a theoretical footing
+To decide how many steps to mark, I want to use the estimates the unsupervised model produces: how accurate each signal is, and how common errors are. Those estimates only mean something if every step of the algorithm follows the model they come from. So I went over the Oct 22 fusion step by step and replaced each heuristic step with the one the theory prescribes. I call the result GSP (Grouped Spectral Posterior). The steps, Oct 22 -> now:
+a. Inputs: every signal was z-scored within its answer -> each telemetry channel first goes through a fixed rank-to-normal transform, and the PRM also enters as its raw probability, so its absolute level is not lost.
+b. Grouping the signals that depend on each other (L-SML [4]): unchanged. With the new inputs the PRM ends up in a group of its own automatically; on Oct 22 I put it there by hand.
+c. Weights inside a group: the leading eigenvector -> the rank-one fit of Parisi et al. [2].
+d. Combining the groups: the L-SML combination of the group scores -> each group votes error / no error, the method of [3] estimates each group's sensitivity and specificity without labels, and the groups are weighted by the resulting log-odds.
+e. How many steps to mark: the GAP heuristic -> the estimated error probabilities (section 3).
 
-On PRMBench GSP is above the Oct 22 fusion on all 4 PRMs. On Qwen2.5-Math-PRM-7B it reaches 71.4 PRMScore without labels, compared to 68.0 for PRISM [5], which retrains the same PRM on PRM800K labels. GSP also has both a higher TPR and a lower FPR there (Figure 2). Outside PRMBench GSP ranks the steps better than the Oct 22 fusion, but its count hurts there (section 3), and overall it's not better than the PRM alone.
+Along the way, this also improved the ranking itself. On PRMBench GSP ranks the steps within each answer better than the Oct 22 fusion on all 4 PRMs (within-answer AUC higher by 0.002 to 0.015), and its PRMScore is higher on all 4 (Figure 1). On Qwen2.5-Math-PRM-7B it reaches 71.4 PRMScore without labels, compared to 68.0 for PRISM [5], which retrains the same PRM on PRM800K labels, with both a higher TPR and a lower FPR (Figure 2). Outside PRMBench GSP also ranks the steps better than the Oct 22 fusion, but its count hurts there (section 3), and overall it's not better than the PRM alone.
 
 3. How many steps to mark
 This is where most of my time went. The method of [3] also estimates the error rate, so each step gets a probability of being wrong, and I set the answer's count to the rounded sum of these probabilities. So far it doesn't work well:
