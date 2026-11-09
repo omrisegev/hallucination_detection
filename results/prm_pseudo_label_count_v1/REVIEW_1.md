@@ -34,7 +34,7 @@ synthetic world, with optional violations added.
 
 ## Resolution (Claude, 2026-11-09, before any real-data score was read)
 
-**Test run:** `python test_estimators.py`: 12/12 pass after the changes. The output is in the commit; each world
+**Test run:** `python test_estimators.py`: 11/11 pass after the changes. The output is in the commit; each world
 prints which rules fired.
 
 | # | resolution | verification |

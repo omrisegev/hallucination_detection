@@ -158,7 +158,7 @@ def run_cell(bench, prm, S0):
     vb = abs(hw['b'] - tr['b']) <= .03 if bench != 'processbench' else True      # ProcessBench: b on labelled steps is not the cell b
     out['validity'] = dict(ok=bool(vb and abs(hw['psi'] - tr['psi']) <= .10), b_err=hw['b'] - tr['b'], psi_err=hw['psi'] - tr['psi'],
                            eta_err=hw['eta'] - tr['eta'], conf_b_err=cf['b'] - tr['b'], conf_psi_err=cf['psi'] - tr['psi'])
-    out.update(rows=res, nc_hw_score_ci=boot_score, true_rates=tr, mixture_fit={k: mix_fit[k] for k in ('iters', 'mean_q', 'llr_sd')},
+    out.update(rows=res, nc_hw_score_ci=boot_score, true_rates=tr, c4u_prevalence=float(c4['prevalence']), mixture_fit={k: mix_fit[k] for k in ('iters', 'mean_q', 'llr_sd')},
                eb=dict(s_hat2=eb['s_hat2'], mean_s_tilde2=float(eb['s_tilde2'].mean()), corr_K_hat_K_tilde=float(np.corrcoef(eb['K_hat'], eb['K_tilde'])[0, 1])),
                mean_k={a: float(K[a].mean()) for a in K}, seconds=time.time() - t0)
     print(key, f"{out['seconds']:.0f}s", s0['status'], {a: round(res[a]['score'], 2) for a in res}, flush=True)

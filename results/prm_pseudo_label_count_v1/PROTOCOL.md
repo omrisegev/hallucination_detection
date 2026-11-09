@@ -151,7 +151,7 @@ It separates the "no error" decision from the location.
 4. **The claim holds** if, at .25, the mean NC-HW score lies inside the 95% bootstrap interval of the full-data NC-HW
    score in at least 3 of 4 PRMs (PRMBench primary; the other benchmarks reported).
 
-## 7. Synthetic validation (`test_estimators.py`, 12 tests; ~75k steps per world, 4 worlds per kind)
+## 7. Synthetic validation (`test_estimators.py`, 11 tests; ~75k steps per world, 4 worlds per kind)
 
 **Valid worlds (assumption A holds).**
 - Every one of the 4 worlds passes the full battery S1-S6 and the truth check.

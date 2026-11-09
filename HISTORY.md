@@ -25439,7 +25439,7 @@ Plan approved by Omri on 2026-11-09. Folder: `results/prm_pseudo_label_count_v1/
 
 #### Stage A - protocol, estimators, synthetic tests, design review
 
-**What**: Wrote PROTOCOL.md, estimators.py, cells.py, stage0.py and stage1.py, and synthetic tests (12 tests, 4 worlds per kind). The PRM's error rates (sensitivity psi, specificity eta) are estimated without labels in two ways: Hui-Walter, with two tests (the PRM vote and a telemetry vote) over position strata; and a mixture fitted on the PRM's confident steps. They are then used to correct the PRM's votes into a count.
+**What**: Wrote PROTOCOL.md, estimators.py, cells.py, stage0.py and stage1.py, and synthetic tests (11 tests, 4 worlds per kind). The PRM's error rates (sensitivity psi, specificity eta) are estimated without labels in two ways: Hui-Walter, with two tests (the PRM vote and a telemetry vote) over position strata; and a mixture fitted on the PRM's confident steps. They are then used to correct the PRM's votes into a count.
 **Why**: Omri asked to use the PRM's votes as pseudo-labels to calibrate how many steps to flag in each answer.
 **Result**: Nothing was run on real data. The synthetic tests found two bugs and the review three more:
 - The CONF estimate of psi was biased by -.37 (vote shares weighted by the posterior). Fixed with a regression identity.
