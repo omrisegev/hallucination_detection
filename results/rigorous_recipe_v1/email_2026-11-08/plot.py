@@ -61,7 +61,7 @@ def t1(b, arm, m):   # PRM alone = the better of its two score scales, as in eve
         return {p: _FX1[f'{b}|{p}|R1']['methods']['PRM+GAP'][m] for p in PRMS}
     return {p: T1[b][p][arm][m] for p in PRMS}
 ARMS1 = [('PRM alone', 'PRM alone + GAP', GRAY, None),
-         ('Oct 22 fusion (label-free)', 'Oct 22 fusion + GAP', OCT, None),
+         ('Simple L-SML, previous version (label-free)', 'Oct 22 fusion + GAP', OCT, None),
          ('LR trained on PRM800K labels', 'LR-R1 + GAP', BLUE, None),
          ('GSP (label-free, new)', 'GSP', ORANGE, None)]
 BN = {'prmbench': ('PRMBench (6,211 answers)', 'PRMScore', 50, 78),
@@ -91,7 +91,7 @@ for key, fname in (('official', '01_official_metric.png'),):
 # Figure 3: PRMBench TPR vs FPR (positive = a correct step, as in PRISM)
 PRISM_PUB = (47.13, 87.30)  # PRISM Table 2, Qwen2.5-Math-PRM-7B, full PRMBench (published)
 PTS = [('PRM alone (GAP count)', 'PRM alone + GAP', GRAY, 'o', True),
-       ('Oct 22 fusion (GAP count)', 'Oct 22 fusion + GAP', OCT, 'o', True),
+       ('Simple L-SML, previous version (GAP count)', 'Oct 22 fusion + GAP', OCT, 'o', True),
        ('LR on PRM800K (GAP count)', 'LR-R1 + GAP', BLUE, 's', True),
        ('LR on PRM800K, its own threshold (p > 0.5)', 'LR-R1 p>.5', BLUE, 's', False),
        ('GSP (its own count)', 'GSP', ORANGE, 'o', True)]
@@ -128,7 +128,7 @@ sp = lambda b, arm: {p: SPLIT[f'{b}|{p}|R1'][arm]['within_auc'] for p in PRMS}
 ROWS = [  # (label, method, rule-key, color, hatch)
     ('PRM alone, its own threshold', 'PRM', 'native', GRAY, '////'),
     ('PRM alone, GAP count', 'PRM', 'GAP', GRAY, None),
-    ('L-SML fusion sent Oct 22, GAP count', 'CHAIN', 'GAP', INK2, None),
+    ('Simple L-SML (previous version), GAP count', 'CHAIN', 'GAP', INK2, None),
     ('GSP (its own count)', 'C4U', 'own_count', ORANGE, None),
     ('GSP ranking + TRUE count from labels (reference)', 'C4U', 'TRUE_COUNT', LIGHT, 'xx'),
 ]
@@ -148,7 +148,7 @@ for ax, p in zip(axs.flat, PRMS):
     ax.set_title(PRM_LABEL[p], loc='left', fontsize=11, color=INK)
     if p not in ('qwen_prm_7b', 'pure_prm'): ax.tick_params(labelleft=False)
 for ax in axs[1]: ax.set_xlabel('PRMScore (official; x axis starts at 50)')
-fig.suptitle('PRMBench PRMScore: GSP against the PRM alone and the fusion sent on Oct 22',
+fig.suptitle('PRMBench PRMScore: GSP against the PRM alone and the previous version (simple L-SML)',
              x=.02, ha='left', fontsize=12.5, color=INK)
 fig.text(.02, .935, '"xx" grey = GSP ranking with the true number of errors per answer (uses the labels): '
          'a reference, not a method.', fontsize=8.5, color=INK2)
@@ -159,10 +159,10 @@ save(fig, '04_prmbench_count.png')
 # Figure 3: which part of the change from Oct 22 to GSP helps the ranking (split_ablation.py -> SPLIT_ABLATION.json).
 # PRMBench, every bar read out with the SAME GAP count, so only steps 1 (inputs) and 3-4 (weights) differ.
 spo = lambda arm, m: {p: SPLIT[f'prmbench|{p}|R1'][arm][m] for p in PRMS}
-ARMS3 = [('Oct 22 fusion as sent (PRM group set by hand)', 'Oct 22 fusion (PRM group by hand)', INK2, None),
-         ('Oct 22 inputs + Oct 22 weights (free grouping)', 'old inputs, old weights', GRAY, None),
-         ('Oct 22 inputs + weights from the papers', 'old inputs, papers weights', BLUE, None),
-         ('New inputs + Oct 22 weights (eigenvectors)', 'new inputs, old weights', AQUA, None),
+ARMS3 = [('Previous version as is (PRM group set by hand)', 'Oct 22 fusion (PRM group by hand)', INK2, None),
+         ('Previous inputs + previous weights (free grouping)', 'old inputs, old weights', GRAY, None),
+         ('Previous inputs + weights from the papers', 'old inputs, papers weights', BLUE, None),
+         ('New inputs + previous weights (eigenvectors)', 'new inputs, old weights', AQUA, None),
          ('GSP: new inputs + weights from the papers', 'new inputs, papers weights (GSP)', ORANGE, None)]
 fig, axs = plt.subplots(1, 2, figsize=(15, 4.8))
 grouped(axs[0], [(l, spo(a, 'official'), c, h) for l, a, c, h in ARMS3], 'PRMScore (official, GAP count for all)',
@@ -171,7 +171,7 @@ grouped(axs[1], [(l, spo(a, 'within_auc'), c, h) for l, a, c, h in ARMS3], 'With
         .74, .87, '{:.3f}', 'Within-answer AUC (ranking only)')
 fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=3, frameon=False, fontsize=9.5,
            bbox_to_anchor=(.5, -.1))
-fig.suptitle('PRMBench: what moved the ranking from Oct 22 to GSP - the inputs (step 1) or the weights (steps 3-4)',
+fig.suptitle('PRMBench: what moved the ranking from the previous version to GSP - the inputs (step 1) or the weights (steps 3-4)',
              x=.04, ha='left', fontsize=12.5, color=INK)
 fig.text(.04, .905, 'Every bar uses the same GAP count, so the count rule (step 5) plays no role here. '
          'The new inputs help with either weights; the weights from the papers help only on top of the new inputs.', fontsize=8.5, color=INK2)

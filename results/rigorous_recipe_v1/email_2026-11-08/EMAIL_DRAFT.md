@@ -20,7 +20,7 @@ I also tried PRMBench's own labels (training on half of the problems and testing
 [Figure 2: 02_tpr_fpr.png]
 
 2. Toward a rule for how many steps to mark
-To decide how many steps to mark, I wanted to use the estimates the unsupervised model already produces: how accurate each signal is, and how common errors are (Jaffe et al. [3]). For these estimates to have a chance of being right, I rebuilt each step of the fusion to follow the papers [2-4]. I call the result GSP (Grouped Spectral Posterior). Table 1 puts each step next to the Oct 22 version, with its equations and source.
+To decide how many steps to mark, I wanted to use the estimates the unsupervised model already produces: how accurate each signal is, and how common errors are (Jaffe et al. [3]). For these estimates to have a chance of being right, I rebuilt each step of the fusion to follow the papers [2-4]. I call the result GSP (Grouped Spectral Posterior). Table 1 puts each step next to the previous version (simple L-SML), with its equations and source.
 
 [Table 1: 00_algorithm_table.png]
 
@@ -29,12 +29,12 @@ Figure 3 keeps the count fixed (GAP for all) and separates the inputs (step 1) f
 [Figure 3: 03_inputs_vs_weights.png]
 
 Here is where things stand:
-Ranking - improved. On PRMBench GSP is above the Oct 22 fusion on all 4 PRMs, both in within-answer AUC and in PRMScore (Figures 1 and 3). On Qwen2.5-Math-PRM-7B it reaches 71.4 without labels, against 68.0 for PRISM [5], which retrains the same PRM on PRM800K labels (Figure 2). Outside PRMBench it also ranks better than Oct 22, but it is not better than the PRM alone.
+Ranking - improved. On PRMBench GSP is above the previous version (simple L-SML) on all 4 PRMs, both in within-answer AUC and in PRMScore (Figures 1 and 3). On Qwen2.5-Math-PRM-7B it reaches 71.4 without labels, against 68.0 for PRISM [5], which retrains the same PRM on PRM800K labels (Figure 2). Outside PRMBench it also ranks better than the previous version, but it is not better than the PRM alone.
 Count - not yet. On PRMBench the count from step 5 adds less than a point over GAP, while the true count would add 4 to 5 points (Figure 4). It almost never says "no error", and outside PRMBench it estimates only about half the true error rate.
 
 [Figure 4: 04_prmbench_count.png]
 
-To sum up - the ranking improved over Oct 22 with nothing set by hand, and without labels it beats PRISM on PRISM's own PRM. I'm still working on the count, and I'm moving the external evaluation to ProcessBench, the standard benchmark in PRM papers.
+To sum up - the ranking improved over the previous version with nothing set by hand, and without labels it beats PRISM on PRISM's own PRM. I'm still working on the count, and I'm moving the external evaluation to ProcessBench, the standard benchmark in PRM papers.
 
 [1] Lightman et al. Let's Verify Step by Step. ICLR 2024, arXiv:2305.20050.
 [2] Parisi, Strino, Nadler, Kluger. Ranking and Combining Multiple Predictors Without Labeled Data. PNAS 2014, arXiv:1303.3257.

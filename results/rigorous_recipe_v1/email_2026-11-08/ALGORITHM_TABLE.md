@@ -1,10 +1,10 @@
-# Table 1. The fusion step by step: Oct 22 vs now (GSP)
+# Table 1. The fusion step by step: previous version (simple L-SML) vs now (GSP)
 
 Verified against the code and the papers 2026-11-09; rendered by render_table.py.
 
 Notation: $t$ = step of answer $a$ ($n_a$ steps); dataset = all $N$ steps of one PRM $\times$ one benchmark; $x_{tj}$ = value of signal $j$; $p_t = 1-\mathrm{reward}_t$ = PRM error probability, $\ell_t = \log\,(p_t/(1-p_t))$ its log-odds; $y_t=+1$ if step $t$ is an error, $\pi = P(y_t=+1)$ the error rate; $z_a(\cdot)$ = z-score within answer $a$ (population SD).
 
-| Step | Oct 22 | Now (GSP) | Why / source |
+| Step | Previous (simple L-SML) | Now (GSP) | Why / source |
 |---|---|---|---|
 | 1. Preprocessing | PRM log-odds and the 16 telemetry channels, each z-scored within its answer:<br>$z_a(x_{tj}) = \frac{x_{tj} - \bar{x}_{a,j}}{\mathrm{sd}_{a,j}}$<br>columns: $z_a(\ell_t),\ z_a(x_{tj})$ | PRM enters twice; each telemetry channel gets one fixed rank-to-normal map over the dataset, then the within-answer z:<br>$\tilde{x}_{tj} = \Phi^{-1}\left(\frac{r_{tj} - 1/2}{N}\right)$ (r = rank of x among the N steps of the dataset)<br>columns: $z_a(\ell_t),\ \ \frac{p_t-\bar{p}}{\mathrm{sd}(p)},\ \ z_a(\tilde{x}_{tj})$ | z-scoring within the answer hides how many errors the answer has; the raw PRM column keeps that level for the error-rate estimate. |
 | 2. Grouping | L-SML [4] on the 16 telemetry channels; the PRM added by hand as a view of its own. | L-SML [4] on all 18 columns, PRM included. The two PRM columns came out as a group of their own in 12 of 12 cells. Model for the covariance C (off the diagonal):<br>$C_{ij} = v^{\mathrm{on}}_i v^{\mathrm{on}}_j$  if  $c(i)=c(j)$<br>$C_{ij} = v^{\mathrm{off}}_i v^{\mathrm{off}}_j$  if  $c(i)\neq c(j)$<br>c: spectral clustering of the Eq. 15 score matrix; K in {2..8} by the smallest Eq. 14 residual. | [4] Lemma 1 (Eq. 10), Section 3, Algorithm 1. L-SML is the paper's model for signals that are not independent, like ours ([4] Section 2). |

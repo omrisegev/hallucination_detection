@@ -23,7 +23,7 @@ NOTATION = [
     r'$p_t = 1-\mathrm{reward}_t$ = PRM error probability, $\ell_t = \log\,(p_t/(1-p_t))$ its log-odds; $y_t=+1$ if step $t$ is an error, $\pi = P(y_t=+1)$ the error rate;',
     r'$z_a(\cdot)$ = z-score within answer $a$ (population SD).',
 ]
-HEAD = ['Step', 'Oct 22', 'Now (GSP)', 'Why / source']
+HEAD = ['Step', 'Previous (simple L-SML)', 'Now (GSP)', 'Why / source']
 ROWS = [
     ['1. Preprocessing',
      ['PRM log-odds and the 16 telemetry channels, each z-scored within its answer:',
@@ -114,7 +114,7 @@ W = sum(COLW); top = 0.55 + 0.24 * len(NOTATION) + 0.15; H = top + sum(heights) 
 
 fig = plt.figure(figsize=(W + 0.3, H))
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(-0.15, W + 0.15); ax.set_ylim(H, 0); ax.axis('off')
-ax.text(0, 0.12, 'Table 1. The fusion step by step: Oct 22 vs now (GSP)', fontsize=13, color=INK, va='top')
+ax.text(0, 0.12, 'Table 1. The fusion step by step: previous version (simple L-SML) vs now (GSP)', fontsize=13, color=INK, va='top')
 for i, ln in enumerate(NOTATION):
     ax.text(0, 0.5 + 0.24 * i, ('Notation: ' if i == 0 else '') + ln, fontsize=FS, color=INK2, va='top')
 y = top
@@ -141,7 +141,7 @@ ax.text(0, y + 0.1, '[2] Parisi, Strino, Nadler, Kluger, PNAS 2014.  [3] Jaffe, 
 fig.savefig(HERE / '00_algorithm_table.png', dpi=200, facecolor='white')
 
 # Markdown copy (LaTeX in $...$), same content.
-md = ['# Table 1. The fusion step by step: Oct 22 vs now (GSP)', '',
+md = ['# Table 1. The fusion step by step: previous version (simple L-SML) vs now (GSP)', '',
       'Verified against the code and the papers 2026-11-09; rendered by render_table.py.', '',
       'Notation: ' + ' '.join(NOTATION), '', '| ' + ' | '.join(HEAD) + ' |', '|' + '---|' * len(HEAD)]
 cellmd = lambda cell: '<br>'.join(l.replace('  # ', ' (') + (')' if '  # ' in l else '') for l in cell)
