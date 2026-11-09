@@ -1,3 +1,51 @@
+## 2026-11-09: PRM votes as pseudo-labels for the count - done, negative (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 528: results/prm_pseudo_label_count_v1/. REPORT.html (Hebrew, 10 figures) and NEGATIVE_RESULT.md; three reviews are in REVIEW_1-3.md.
+- Not adopted. 0 of 12 cells passed the label-free diagnostics: the PRM and the telemetry err together given the true label, so Hui-Walter over-estimates the PRM's sensitivity.
+- Appendix scores:
+  - PRMBench: below frozen C4.U in 4 of 4 (-1.2 to -7.4) and above the PRM alone in 4 of 4.
+  - ProcessBench: below the PRM alone in 3 of 3.
+  - Hard2Verify: not estimable.
+- Open: a second test that errs independently of the PRM, e.g. another model's judgement. That needs new data and a new recipe id.
+
+## 2026-11-09: PRM votes as pseudo-labels for the count, Stage A done (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 528: results/prm_pseudo_label_count_v1/. Protocol, estimators and synthetic tests are done, and the design review is resolved (REVIEW_1.md). Next: Stage B, the label-free diagnostics on 12 cells (figures 01-03), then review 2.
+
+## 2026-11-09: calibrated step probability on PRMBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 527: results/absolute_score_prmbench_v1/TABLES.md. The Step 526 mixture on PRMBench. Above the PRM alone on 3 of 4 PRMs with answer-z telemetry (+1.8 to +3.0), but below frozen C4.U on all 4. RLHFlow fails (-8.8). Un-normalized telemetry is worse than answer-z here (3 of 4), the reverse of ProcessBench. Not adopted; C4.U stays the PRMBench reference. Open: whether the telemetry weight can be bounded so a weak PRM prior is not overridden.
+
+## 2026-11-09: PRM-anchored calibrated step probability on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 526: results/absolute_score_v1/TABLES.md. Label-free mixture (PRM probability as per-step prior + un-normalized telemetry, EM), read at the first step above .5: "no error" at about the true rate, above the PRM alone on PURE (+2.3, significant), below on Qwen-7B / 72B (-3.7 / -2.1) and RLHFlow (-17.0). Un-normalized telemetry beats per-answer z in 4/4 PRMs. New fusion, not C4.U; development evidence.
+- Open (Omri): whether to pursue it (e.g. why telemetry overrides confident PRM decisions on Qwen), and whether to check it on PRMBench.
+
+## 2026-11-09: first-flag votes for GSP on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 525: results/gsp_suffix_votes_v1/TABLES.md. Votes from each column's first GAP flag to the end (or only the first flag), read at the first posterior > .5: F1 0-43 on ProcessBench vs PRM alone 29-78. Negative. GAP's votes stay relative to the answer whatever their shape.
+- Open (Omri): a per-step fused score on an absolute, calibrated scale (anchored on the PRM's probability) with a first-crossing readout; or report GSP on ProcessBench with the PRM's gate and count (69.7 / 75.6 / 42.6 / 29.8) as the hybrid result.
+
+## 2026-11-09: answer-level gate for GSP on ProcessBench (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 524: results/gsp_answer_gate_v1/TABLES.md. Even a perfect gate leaves GSP below the PRM alone on ProcessBench; the PRM's first-crossing location (first reward < .5) beats GSP's rank-based location by ~10 points under the same gate. The label-free mixture gate failed.
+- Open (Omri): a per-step GSP score on an absolute, calibrated scale, so both the "no error" decision and a first-crossing location are possible.
+
+## 2026-11-09: per-feature thresholds on un-normalized data, Qwen-PRM-7B (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 523: results/gsp_rawthr_v1/TABLES.md. Omri's suspicion holds for the data: on ProcessBench the un-normalized features separate errors much better than their per-answer z. Fed to C4.U as per-feature thresholds it does not give a consistent gain (PRMBench loses 3.8-7.0, ProcessBench 65.1 vs PRM 72.9); the prevalence estimate follows where the votes are cut.
+- Open (Omri): use the global information for an answer-level error / no-error decision instead of the step votes; test whether vote dependence explains the prevalence error.
+
+## 2026-11-08: GAP that can flag nothing (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 522: results/gsp_gap0_v1/TABLES.md, NEGATIVE_RESULT.md. Omri's diagnosis holds for "no error": with votes that can flag nothing GSP says "no error" on ProcessBench at about the true rate on the Qwen PRMs, and its own-count F1 rises from ~1 to 63-74. No variant is consistent: all stay below the PRM alone on ProcessBench, the fixed-point variants lose 1-5 points on PRMBench, and the Hard2Verify / Socratic under-count stays. Frozen C4.U unchanged.
+- Open (Omri): keep the absolute "no error" decision only at the answer level (a gate) so the step votes, prevalence and PRMBench stay as frozen; and look for the separate cause of the Hard2Verify / Socratic under-count.
+
+## 2026-11-08: GSP (frozen C4.U) on ProcessBench, first-error rule (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 521: results/c4u_processbench_v1/TABLES.md. Raw banks for all 4 PRMs local and gated (84/84); parity with the stored PRM and Oct 22 numbers exact. GSP's own count never says "no error" on ProcessBench (F1 0.0-1.3). Best label-free GSP rule: PRM gate + count, GSP order, 69.7 / 75.6 / 42.6 / 29.8 vs PRM alone 72.9 / 78.2 / 52.6 / 29.2 (below on 3/4); above the Oct 22 fusion on both Qwen PRMs. Development evidence.
+- Open (Omri): a "no error" decision for GSP needs either the PRM's gate (hybrid, reported as such) or a new count/gate rule (new recipe id, developed on already-inspected ProcessBench).
+
 ## 2026-11-08: advisor email rewritten (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - results/rigorous_recipe_v1/email_2026-11-08/EMAIL_DRAFT.md rewritten around ranking vs count: LR answer, ranking ablation, PRISM (Figures 7-8 from the other computer's report, numbers checked against c4u_external_v1/FIXED.json), and why the posterior count does not work yet. count_ablation.py -> COUNT_ABLATION.json (frozen C4.U ranking with GAP count / own count / true count on PRMBench, Socratic, Hard2Verify, R1; 56 parity checks, max diff 0): out of PRMBench the GSP ranking with GAP beats AUTO+GAP on Socratic 4/4 (+0.7 to +8.3) and is mixed on Hard2Verify; the GSP count hurts in 7/8 external cells. PRMBench has 934 clean answers of 6,969; GSP flags none in only 3-19. Not sent.

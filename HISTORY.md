@@ -25376,5 +25376,123 @@ Negative result recorded: results/rigorous_recipe_v1/c4u_external_v1/NEGATIVE_RE
 **What**: results/rigorous_recipe_v1/gsp_input_variants_v1/run.py calls frozen_c4u/c4u.py unchanged on new input matrices. V1: zp dropped, p = 1 - reward standardized over the cell as anchor column 0, vote p > .5. V2: the 16 channels raw, one global standardization each (digit channels over active steps), PRM columns as R1. V1+V2 both. New recipe ids; C4.U untouched.
 **Why**: Omri asked whether the PRM should enter once without normalization and whether the telemetry should enter as it is, after the email's account of why the inputs were changed.
 **Result**: Parity with c4u_external_v1/FIXED.json in 12/12 cells (180 checks, max diff 1.4e-14). PRMBench PRMScore minus C4.U, paired 95% CI from 2,000 source-group draws with fits held fixed (Qwen-7B / Qwen-72B / PURE / RLHFlow): V1 -1.78 / -53.82 / -1.92 / -0.44; V2 -0.29 / -0.32 / -0.41 / -0.16 (last CI includes 0); V1+V2 -0.22 / -0.99 / -3.36 / -0.82. V1 loses the PRM's own group: p joins 3-6 telemetry channels with Parisi weight .03-.08; on Qwen-72B the anchor group is uninformative and the cross-group fit flips sign (prevalence .774, within-AUC .174), no RecipeFailure (the recipe has no label-switch guard). Socratic: V1 -0.5 to -16.2, V2 -7.0 to +2.5. Hard2Verify: V2 +7.8 to +13.7 Balanced F1, but under the GAP count on the same ranking +2.2 / +1.2 / -6.7 / -1.3, so the gain is the larger estimated error rate. Development data; nothing confirmed.
+### Step 521 [GSP on ProcessBench] - Frozen C4.U (GSP) on ProcessBench, 4 PRMs, and the first-error rule: its own count almost never says "no error" (F1 0.0-1.3); the best label-free rule borrows the PRM's gate and count and uses GSP's order (69.7 / 75.6 / 42.6 / 29.8), still below the PRM alone (72.9 / 78.2 / 52.6 / 29.2) on 3 of 4 PRMs (2026-11-08)
+
+**What**: Downloaded the ProcessBench raw banks of the 3 missing PRMs (Drive `c4u_processbench_inputs_v1`, SHA256SUMS verified; the Qwen-7B upload is byte-identical to the local bank) and placed them as `processbench_raw/<PF>/bank_v3/`. Gated each bank against the stored scores (same uids and steps, score__PRM = log((1-r)/r) to 3e-11, same within-answer order, raw answer-z channels reproduce the stored MEAN_N16 exactly on every answer but one, Qwen-72B `math-700`, where an exactly constant channel gives float-noise z; 84 of 84 gates pass). Built R1 as in `c4u_external_v1/run.py` and ran `FU.c4u` unchanged. Parity: the PRM alone (reward < .5) and the Oct 22 fusion (CHAIN_N16, NC rule) reproduce `bracha_lr_transfer_v1/RESULTS.csv` exactly. Compared first-error rules on GSP, the PRM and the Oct 22 fusion: GSP's own count, NC (PRM gate + count, arm order), posterior > .5, score above the quantile set by GSP's estimated prevalence, GSP's count with another order; and, separately labelled, one global threshold chosen by 5-fold CV grouped by question. Question-clustered, subset-stratified paired bootstrap (1,000 draws).
+**Why**: Omri moved the external evaluation to ProcessBench (2026-11-08), the standard PRM benchmark; GSP had never been run there, and ProcessBench scores only the first error or "no error".
+**Result**: Development evidence (ProcessBench inspected before). GSP's count is 0 in 0.0-0.3% of answers, so correct-answer accuracy is 0.0-0.7% and F1 0.0-1.3 (35% of answers are correct). Best label-free GSP rule = NC: 69.7 / 75.6 / 42.6 / 29.8 vs PRM 72.9 / 78.2 / 52.6 / 29.2 (-3.3, -2.6, -10.0 significant; RLHFlow +0.7 [-0.9, +2.4]); vs the Oct 22 fusion under NC +2.5, +6.8 (significant), +0.5 (n.s.), -3.2 (significant). The gate is the PRM's, so the loss is in locating the first error (error-answer accuracy 57.4 / 67.1 / 28.7 / 19.5 vs 61.9 / 71.2 / 39.0 / 19.1). Label-calibrated CV threshold: GSP 52.3 / 56.9 / 33.7 / 25.8 vs PRM 73.2 / 79.6 / 56.7 / 31.8. Files: `results/c4u_processbench_v1/` (run.py, RESULTS.json, PARITY.json, TABLES.md, run.log).
+
+---
+
+### Step 522 [GSP, GAP that can flag nothing] - Removing GAP's forced flag lets GSP say "no error" on ProcessBench (answers with count 0: 0.0-0.3% -> 31-38% on the Qwen PRMs vs 34.7% true; F1 of its own count 1.3 / 0.9 -> up to 66.1 / 74.0), but no variant is consistent: still below the PRM alone on ProcessBench in 4/4, the fixed-point variants lose 1-5 points on PRMBench, and the Hard2Verify / Socratic under-count stays (2026-11-08)
+
+**What**: Omri (after Step 521): GAP always flags some step in every channel; fix that and through it the flagging and estimation problems. Three variants declared before the run (`results/gsp_gap0_v1/PROTOCOL.md`), keeping C4.U's arithmetic and changing only the +-1 votes: GAP0-median (GAP and above the cell median of the global rank->normal channel; PRM column p > .5), GAP0-fixed (GAP and above the cell (1 - prevalence) quantile, prevalence iterated to a fixed point), ABS-fixed (that quantile, no GAP). The vote hook reproduces frozen C4.U bitwise on all 16 cells (96/96 gates). 16 cells: PRMBench, Socratic, Hard2Verify, ProcessBench x 4 PRMs.
+**Why**: GSP's count was 0 in <= 0.3% of ProcessBench answers (Step 521), and its prevalence is under-estimated on Hard2Verify (.18 vs .40, Step 518).
+**Result**: Development evidence. Partly confirmed: the forced flag is why GSP cannot say "no error". ProcessBench own-count F1 GAP0-median 49.9 / 45.1 / 8.1 / 0.0, GAP0-fixed 63.5 / 65.9 / 44.2 / 0.0, ABS-fixed 66.1 / 74.0 / 33.6 / 6.2; PRM alone 72.9 / 78.2 / 52.6 / 29.2 (every variant below it, CIs exclude 0). PRMBench vs frozen: GAP0-median level (+0.2 / 0.0 / +0.1 / -0.1), GAP0-fixed -2.7 / -1.4 / -2.2 / -2.2, ABS-fixed -3.4 / -3.5 / -1.1 / -5.3; Socratic and Hard2Verify mostly losses for the fixed-point variants (ABS-fixed +25.8 on Hard2Verify RLHFlow). The Hard2Verify under-count stays (.16-.21 vs .40), so it has another cause. The fixed point does not converge in 19 of 32 runs. NEGATIVE_RESULT.md: closes these three implementations, not the absolute-vote mechanism. Files: `results/gsp_gap0_v1/`.
+
+---
+
+### Step 523 [GSP, per-feature thresholds on un-normalized data] - On Qwen-PRM-7B, the global (un-normalized) features carry much more step information than their per-answer z on ProcessBench (PRM .851 -> .954, telemetry +.08 to +.17 step AUC), little on PRMBench / Socratic; but per-feature thresholds fed to C4.U do not give a consistent gain: PRMBench 71.44 -> 67.69 (label-free) / 64.48 (label-calibrated), ProcessBench 1.3 -> 65.1 (PRM alone 72.9); the prevalence estimate follows the vote thresholds (2026-11-09)
+
+**What**: Omri: the real problem may be the per-answer normalization, which drops information in the raw data; try a binarization threshold per feature fed to C4.U, on one model. Qwen-PRM-7B on PRMBench, Socratic, Hard2Verify, ProcessBench. Diagnostic per feature: step AUC of the answer-z vs the global value (labels used, descriptive). Arms (C4.U arithmetic from Step 522, frozen recipe reproduced bitwise): answer-z or global continuous inputs x votes from frozen GAP, label-free per-feature thresholds (each feature flags the PRM's share of steps, C4 orientation), or label-calibrated per-feature thresholds (best balanced accuracy, 5-fold CV grouped by question).
+**Why**: Steps 521-522 left GSP without a reliable "no error" decision and with a biased prevalence estimate outside PRMBench.
+**Result**: Development evidence, one PRM. The information is there mainly on ProcessBench (global step AUC much higher). C4.U official / F1, frozen -> label-free -> label-calibrated: PRMBench 71.44 / 67.69 / 64.48; Socratic 72.49 / 73.09 / 72.22; Hard2Verify 37.79 / 14.61 / 59.35 (thresholds set on Hard2Verify's own labels); ProcessBench 1.3 / 65.1 / 52.2 (PRM alone 72.9). Global vs answer-z continuous inputs change little. The prevalence estimate follows the thresholds (PRMBench .110 label-free, .334 calibrated, true .158), which points to dependence between the votes, not normalization, as the estimation problem. Files: `results/gsp_rawthr_v1/`.
+
+---
+
+### Step 524 [GSP on ProcessBench, answer-level gate] - A perfect (oracle) gate does not lift GSP above the PRM alone on ProcessBench (72.2 / 76.4 / 50.9 / 28.7 vs 72.9 / 78.2 / 52.6 / 29.2), while the same gate with the PRM's first-crossing location gives 81.8 / 84.9 / 64.0 / 41.6: GSP's location is the second weak link. The label-free answer-level mixture gate failed (opens on 93-98% of answers) (2026-11-09)
+
+**What**: Omri agreed (2026-11-09) to first bound the gain from a gate and then build a label-free answer-level gate from un-normalized features. ProcessBench, 4 PRMs. Oracle gate (labels, upper bound) x location rules (GSP count, GSP top-1, PRM first step with reward < .5); label-free gate = 2-component full-covariance Gaussian mixture on rank->normal answer features (max and mean of the un-normalized PRM risk and 16 C4-oriented channels, log length), error component = higher PRM max risk. Frozen C4.U unchanged.
+**Why**: Steps 521-523 pointed to the count / "no error" decision as GSP's weak part on ProcessBench.
+**Result**: Development evidence. Oracle gate + GSP count 72.2 / 76.4 / 50.9 / 28.7, below the PRM alone on 3 PRMs; oracle gate + PRM location 81.8 / 84.9 / 64.0 / 41.6. GSP's rank orders steps by how erroneous they look, not which is first: with the oracle gate its top-1 is late in 48% / 47% of erroneous answers (Qwen-7B / 72B), the PRM's first crossing is exact in 67% / 72% vs GSP count 54% / 60%. The mixture split off a 2-7% cluster of short answers instead of erroneous vs correct (F1 7-17). Files: `results/gsp_answer_gate_v1/`.
+
+---
+
+### Step 525 [GSP on ProcessBench, first-flag votes] - Omri's idea (votes from each column's first GAP flag to the end of the answer, or only the first flag, read out at the first step with posterior > .5) does not work on ProcessBench: F1 0.0 (suffix), 1.2-24.7 (first only), 10.9-42.7 (suffix + absolute floor) vs the PRM alone 72.9 / 78.2 / 52.6 / 29.2 (2026-11-09)
+
+**What**: Omri (2026-11-09): replace step 3's GAP votes by "first GAP flag to the end" (as errors persist) or "only the first flag". Checked first that more than step 3 changes: the PRM column must vote the same way (one shared latent label for the spectral fit), the posterior becomes P(an error has already occurred), and the readout becomes the first step with posterior > .5 instead of the count. Three arms fixed before the run (`results/gsp_suffix_votes_v1/run.py`): SUFFIX, FIRST, SUFFIX+FLOOR (Step 522 median floor so a column can have no flag). ProcessBench, 4 PRMs; frozen C4.U reproduced bitwise (56/56 gates).
+**Why**: Step 524 showed GSP's location (most erroneous-looking step) misses the FIRST error that ProcessBench scores.
+**Result**: Development evidence. F1 SUFFIX 0.0 x4 (the last step of every answer is flagged by every GAP column, so never "no error"; exact location 41 / 57 / 37 / 29% vs the PRM's 60 / 69 / 36 / 15%); FIRST 7.7 / 24.7 / 19.9 / 1.2 (columns flag different steps, group votes rarely agree, mostly too early); SUFFIX+FLOOR 42.7 / 39.0 / 13.6 / 10.9 ("no error" 3-14% vs 34.7% true). The shape of GAP's votes does not give a first-crossing location or a "no error" decision; both need a per-step score on an absolute, calibrated scale. Files: `results/gsp_suffix_votes_v1/`.
+
+---
+
+### Step 526 [ProcessBench, PRM-anchored calibrated step probability] - A label-free mixture that adds un-normalized telemetry to the PRM's own error probability in logit space, read at the first step above .5, says "no error" at about the true rate (33-44% vs 34.7%) and beats the PRM alone on PURE (+2.3 [+0.2, +4.6]), but loses on Qwen-7B (-3.7), Qwen-72B (-2.1) and RLHFlow (-17.0); un-normalized telemetry beats per-answer z in 4/4 (2026-11-09)
+
+**What**: Omri chose (2026-11-09) an absolute, calibrated per-step score after Steps 521-525. Design fixed before the run (`results/absolute_score_v1/run.py`): latent step error y with prior P(y=1) = the PRM's p = 1 - reward; telemetry | y Gaussian with a shared full covariance; EM from responsibilities = p; posterior q = sigmoid(logit p + w.x + b); readout = first step with q > .5. Telemetry either un-normalized (global rank->normal, standardized) or per-answer z. ProcessBench, 4 PRMs. A new fusion, not C4.U.
+**Why**: Steps 524-525 showed ProcessBench needs a "no error" decision and a first-crossing location, both on an absolute scale that GSP's answer-relative votes lack.
+**Result**: Development evidence. F1 un-normalized 69.2 / 76.1 / 54.9 / 12.1, per-answer z 68.4 / 75.3 / 48.3 / 5.4, PRM alone 72.9 / 78.2 / 52.6 / 29.2. Un-normalized minus PRM: -3.7 [-5.1, -2.4], -2.1 [-3.1, -1.1], +2.3 [+0.2, +4.6], -17.0 [-19.7, -14.4]; un-normalized minus per-answer z: +0.8, +0.8 (n.s.), +6.6, +6.7. "No error" share 37.8 / 32.8 / 43.9 / 5.0% (true 34.7%). The telemetry log-odds spread (about 3.6 logit units on Qwen) may let telemetry override confident PRM decisions (untested). Files: `results/absolute_score_v1/`.
+
+---
+
+### Step 527 - PRM-anchored calibrated step probability on PRMBench
+
+**What**: Step 526's label-free mixture was applied unchanged to PRMBench, 4 PRMs, one PRM per cell. The PRM probability is the per-step prior. Telemetry is added by EM with a shared full covariance. Steps with posterior > .5 are flagged. The arms are un-normalized (GLOBAL) and answer-z (ANSWERZ) telemetry. References: PRM native and frozen C4.U, both reproduced against c4u_external_v1/FIXED.json (32/32 gates pass). Paired bootstrap with the same question-grouped draws. Files: `results/absolute_score_prmbench_v1/` (run.py, TABLES.md with a reading, RESULTS.json, run.log).
+**Why**: Omri asked to check on PRMBench the score that gave ProcessBench a realistic "no error" rate.
+**Result**: Development evidence. Official PRMScore, GLOBAL / ANSWERZ / PRM / C4.U:
+- Qwen-7B: 63.7 / 68.0 / 65.5 / 71.4
+- Qwen-72B: 68.8 / 70.0 / 68.2 / 72.6
+- PURE: 67.3 / 68.3 / 65.3 / 69.9
+- RLHFlow: 45.7 / 44.2 / 54.4 / 67.9
+
+Against the PRM alone, ANSWERZ is significantly better on 3 of 4 PRMs (+2.5 / +1.8 / +3.0) and GLOBAL on 2 of 4 (+0.6 / +2.0). Both arms lose on RLHFlow: the telemetry log-odds (sd 7.7 / 13.8) override the PRM prior. Both arms are below frozen C4.U on all 4 PRMs; GLOBAL is 2.6-22.2 points below. Answer-z beats un-normalized on 3 of 4, the reverse of ProcessBench. This fits Step 523: the un-normalized information is answer-level. "No error" is over-used here: GLOBAL leaves 37.6 / 30.4 / 22.9% of answers unflagged, against a true 13.4%. Not adopted. C4.U stays the PRMBench reference.
+
+---
+
+### Step 528 - PRM votes as pseudo-labels for the per-answer count (C4U-rank+PRMnoise-count-v1)
+
+Plan approved by Omri on 2026-11-09. Folder: `results/prm_pseudo_label_count_v1/`. A new recipe id on top of frozen C4.U: the C4.U rank is kept, and only the count changes. 12 cells: PRMBench, ProcessBench and Hard2Verify, each with 4 PRMs. One reviewer subagent checks the work at three points.
+
+#### Stage A - protocol, estimators, synthetic tests, design review
+
+**What**: Wrote PROTOCOL.md, estimators.py, cells.py, stage0.py and stage1.py, and synthetic tests (11 tests, 4 worlds per kind). The PRM's error rates (sensitivity psi, specificity eta) are estimated without labels in two ways: Hui-Walter, with two tests (the PRM vote and a telemetry vote) over position strata; and a mixture fitted on the PRM's confident steps. They are then used to correct the PRM's votes into a count.
+**Why**: Omri asked to use the PRM's votes as pseudo-labels to calibrate how many steps to flag in each answer.
+**Result**: Nothing was run on real data. The synthetic tests found two bugs and the review three more:
+- The CONF estimate of psi was biased by -.37 (vote shares weighted by the posterior). Fixed with a regression identity.
+- The answer-level count variance double-counted Var(Y).
+- The stop rules failed in valid worlds. Fixed with adaptive bins and a noise-scaled tolerance.
+- The bootstrap did not refit psi and eta. Fixed with a refit bootstrap.
+- A blind spot: error types that the PRM and the telemetry see differently. Covered by a truth check after Stage C that can only veto a cell.
+
+After the fixes, 4 of 4 valid worlds pass every rule, and every violated world (shared mistakes, position-dependent sensitivity, error types) fails Stage B. HW shows no detectable bias over 16 seeds, but its spread limits a single cell's count to about +-10-15%. Hard2Verify-size cells are expected to fail Stage B (too few confident steps). REVIEW_1.md lists all 17 findings and their resolution.
+
+#### Stage B - label-free diagnostics (no labels or scores used)
+
+**What**: stage0.py ran on 12 cells (`RESULTS_stage0.json`, figures 01-03).
+**Result**: 0 of 12 cells pass the stop rules.
+- 5 cells are not estimable under the frozen confidence cutoff: Hard2Verify x 4 and ProcessBench RLHFlow (too few confident PRM steps).
+- The other 7 fail S2 (the estimate moves with arbitrary settings) and most fail S5 or S1.
+- REVIEW_2 confirmed every verdict by an independent recompute (4 decimals).
+
+#### Stage C - scores (appendix: no cell eligible for adoption)
+
+**What**: stage1.py (`RESULTS_stage1.json`, figures 04-09); 80/80 parity and bootstrap gates pass. REVIEW_3 (red team) checked every claim below; its corrections are already in this text.
+**Result**: Development evidence, appendix only.
+
+**Why the diagnostics failed: the assumption fails in every cell.**
+- Within the true label, the PRM's vote rate rises steeply with the telemetry score.
+  - PRMBench Qwen-7B erroneous steps: .09 -> .56 across telemetry quintiles.
+  - ProcessBench Qwen-72B: .56 -> .99.
+- The PRM and the telemetry therefore err together, against the independence assumption.
+- The sign test declared in advance (psi_HW vs psi_true) was not diagnostic, and it pointed the wrong way on ProcessBench Qwen.
+- HW over-estimates the PRM's sensitivity on PRMBench: psi +.14 / +.13 / +.21; at RLHFlow the fit sits on the boundary (psi = 1). The true psi is only .18-.39.
+- The b check fails in 3 of 4 cells.
+
+**PRMBench.**
+- NC-HW is below frozen C4.U in 4 of 4, significant with the refit bootstrap: -1.55 / -1.17 / -1.47 / -7.42.
+- NC-HW is above the PRM alone in 4 of 4: +4.4 / +3.2 / +3.2 / +6.0. Of the +4.4 at Qwen-7B, +3.8 comes from the count correction. At RLHFlow, NC-HW equals the uncorrected PRM count (boundary fit).
+- The same k for every answer (CONST: k = 2 at the Qwen PRMs, the existing K2 rule) ties C4.U at the two Qwen PRMs and has the lowest count MAE there. It is significantly below C4.U at PURE and RLHFlow.
+- On answers with a scored step, NC-HW's count tracks the true count better than C4.U's (Qwen-7B corr .25 vs .14). It still scores lower: it leaves 10.8% of those answers unflagged against a true 2.8%, and PRMScore rewards a tight count near the benchmark's built-in k = 2.
+- The categories where NC-HW beats C4.U are multiple solutions (MS, +4 to +8) and, at PURE only, ES (+0.6). MS is a win by construction: it has no errors, so flagging less scores better.
+
+**ProcessBench.**
+- NC-HW is below the PRM alone by -5.8 / -6.2 / -8.1 F1 (frozen bootstrap).
+- Its "no error" share (36.3 / 31.4 / 42.7% vs 34.7%) is close to the truth only in total. It says "no error" almost only where the PRM already does, and it is less accurate on correct answers than the PRM (82.5 / 81.4 / 81.0% vs 89.0 / 86.7 / 84.5%).
+- Location is also weaker: with the PRM's own gate and C4.U's order (PRM-raw), F1 falls by -3.3 / -2.6 / -10.0.
+
+#### Stage D - limited data (appendix)
+
+**Result**: Fitting on 25% of the question groups gives the same NC-HW score as 100% in 3 of 3 estimable PRMBench PRMs. REVIEW_3 showed this criterion is nearly empty: changing psi by +-.10 moves the score by less than 0.5. So it shows that PRMScore is flat in psi, not that a small part of the cell recovers the estimator.
+
+**Verdict**: not adopted. The PRM pseudo-label idea fails on its own assumption: the PRM and the telemetry make the same mistakes, so their disagreement cannot reveal the PRM's error rates. NEGATIVE_RESULT.md and REPORT.html are in the folder.
 
 ---

@@ -1,0 +1,25 @@
+PASS prmbench column 1 of R1 == standardized PRM error probability 
+PASS prmbench frozen C4.U reproduced bitwise 
+prmbench 14s {'Z+GAP': 71.44, 'Z+LF': 67.69, 'GL+LF': 67.77, 'Z+CV': 64.48, 'GL+CV': 64.63}
+PASS socratic column 1 of R1 == standardized PRM error probability 
+PASS socratic frozen C4.U reproduced bitwise 
+socratic 5s {'Z+GAP': 72.49, 'Z+LF': 73.09, 'GL+LF': 66.79, 'Z+CV': 72.22, 'GL+CV': 70.24}
+PASS hard2verify column 1 of R1 == standardized PRM error probability 
+PASS hard2verify frozen C4.U reproduced bitwise 
+hard2verify 1s {'Z+GAP': 37.79, 'Z+LF': 14.61, 'GL+LF': 14.61, 'Z+CV': 59.35, 'GL+CV': 59.66}
+PASS qwen_prm_7b manifest labels_read false, 3400 records, 0 failed, features sha 
+PASS qwen_prm_7b layout: uids/nonempty/lengths equal in bank, rewards, SCORES, SCORES_CHAIN 
+PASS qwen_prm_7b every step non-empty, offsets = cumsum(lengths) 
+PASS qwen_prm_7b step counts == gold n_steps 
+PASS qwen_prm_7b native_valid equal in SCORES and SCORES_CHAIN 
+PASS qwen_prm_7b score__PRM identical in SCORES and SCORES_CHAIN 
+PASS qwen_prm_7b score__PRM == log((1-r)/r) of the bank rewards 2.8755664516211255e-11 0.0
+PASS qwen_prm_7b 1-reward has the same within-answer order as score__PRM 
+PASS qwen_prm_7b all 16 N16 channels present 
+PASS qwen_prm_7b stored MEAN_N16 regressed on raw answer-z (non-constant answers): max |16*|coef| - 1| 4.6629367034256575e-15 0.0
+PASS qwen_prm_7b stored MEAN_N16 == mean of sign-oriented raw answer-z, non-constant answers (max abs diff) 4.440892098500626e-16 0.0
+PASS qwen_prm_7b R1 finite, 18 columns (25697, 18)
+PASS processbench column 1 of R1 == standardized PRM error probability 
+PASS processbench frozen C4.U reproduced bitwise 
+processbench 6s {'Z+GAP': 1.32, 'Z+LF': 65.07, 'GL+LF': 51.45, 'Z+CV': 52.24, 'GL+CV': 55.24, 'PRM native': 72.94, 'GSP, PRM gate + count': 69.68}
+DONE 8 of 8
