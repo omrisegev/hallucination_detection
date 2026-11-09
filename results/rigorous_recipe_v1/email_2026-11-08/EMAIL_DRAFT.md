@@ -9,7 +9,7 @@ I wanted to share what I've been working on since we last talked. Mostly, I've b
 Before that, Bracha, I ran the experiment you asked about on Oct 29: learning the weights from labelled error data instead of without labels. It comes first below.
 
 1. Learning the weights from labels (Bracha's question)
-I trained a logistic regression (LR) on PRM800K [1]. It's the closest public dataset with human step labels, and I removed every problem that also appears in one of the test benchmarks. The LR gets the same inputs as GSP, the new label-free fusion I describe in section 2, and I applied it unchanged to each benchmark. What I found:
+I trained a logistic regression (LR) on PRM800K [1]. It's the closest public dataset with human step labels, and I removed every problem that also appears in one of the test benchmarks. The LR gets the same inputs as GSP, the new label-free fusion in section 2 (Table 1, step 1), and I applied it unchanged to each benchmark. What I found:
 a. On PRMBench the LR is below both label-free fusions on all 4 PRMs, and at best level with the PRM alone (Figure 1).
 b. It also lets more errors through: its FPR is higher than both label-free fusions on all 4 PRMs (Figure 2).
 c. Outside PRMBench (Socratic-PRMBench, Hard2Verify) the picture is mixed.
@@ -20,17 +20,17 @@ I also tried PRMBench's own labels (training on half of the problems and testing
 [Figure 2: 02_tpr_fpr.png]
 
 2. Toward a rule for how many steps to mark
-To decide how many steps to mark, I wanted to use the estimates the unsupervised model already produces: how accurate each signal is, and how common errors are (Jaffe et al. [3], Sections 3 and 4.1). For these estimates to have a chance of being right, I brought the fusion closer to the papers' own steps and assumptions. I call the result GSP (Grouped Spectral Posterior). Step by step:
+To decide how many steps to mark, I wanted to use the estimates the unsupervised model already produces: how accurate each signal is, and how common errors are (Jaffe et al. [3]). For these estimates to have a chance of being right, I rebuilt each step of the fusion to follow the papers [2-4]. I call the result GSP (Grouped Spectral Posterior). Table 1 puts each step next to the Oct 22 version, with its equations and source.
 
 [Table 1: 00_algorithm_table.png]
 
-Figure 3 keeps step 5 fixed (GAP for all) and separates step 1 from steps 3-4: the new inputs help with either weights, and the weights from the papers help only on top of the new inputs.
+Figure 3 keeps the count fixed (GAP for all) and separates the inputs (step 1) from the weights (steps 3-4): the new inputs help with either weights, and the weights from the papers help only on top of the new inputs.
 
 [Figure 3: 03_inputs_vs_weights.png]
 
 Here is where things stand:
 Ranking - improved. On PRMBench GSP is above the Oct 22 fusion on all 4 PRMs, both in within-answer AUC and in PRMScore (Figures 1 and 3). On Qwen2.5-Math-PRM-7B it reaches 71.4 without labels, against 68.0 for PRISM [5], which retrains the same PRM on PRM800K labels (Figure 2). Outside PRMBench it also ranks better than Oct 22, but it is not better than the PRM alone.
-Count - not yet. Each step gets an estimated probability of error, and the count is their rounded sum. On PRMBench this adds less than a point over GAP, while the true count would add 4 to 5 points (Figure 4). It almost never says "no error", and outside PRMBench it estimates only about half the true error rate.
+Count - not yet. On PRMBench the count from step 5 adds less than a point over GAP, while the true count would add 4 to 5 points (Figure 4). It almost never says "no error", and outside PRMBench it estimates only about half the true error rate.
 
 [Figure 4: 04_prmbench_count.png]
 
