@@ -19,35 +19,43 @@ def get(S1, b, p):
 
 
 def fig04(S0, S1):
-    """Difference from frozen C4.U (and NC-HW vs the PRM alone), paired bootstrap 95% CI, per cell."""
-    arms = ['NC-HW', 'NC-CONF', 'A-EB', 'PRM-raw', 'CONST']
-    fig, axes = plt.subplots(3, 1, figsize=(13, 12.5))
-    for ax, b in zip(axes, BENCHES):
+    """PRMBench: arm minus frozen C4.U. ProcessBench: arm minus the PRM alone (C4.U cannot say "no error" there, F1 ~1).
+    Paired bootstrap 95% CI. Hard2Verify: not estimable in Stage B (note only)."""
+    panels = [('prmbench', 'C4.U (frozen)', ['NC-HW', 'NC-CONF', 'A-EB', 'PRM-raw', 'CONST'], 'frozen C4.U'),
+              ('processbench', 'PRM native', ['NC-HW', 'A-EB', 'NC-HW gate + C4.U count', 'Step 527 mixture'], 'the PRM alone')]
+    col = dict(ARM_COL, **{'NC-HW gate + C4.U count': YELLOW, 'Step 527 mixture': INK2})
+    fig, axes = plt.subplots(2, 1, figsize=(13, 9.6))
+    for ax, (b, ref, arms, refname) in zip(axes, panels):
         for i, p in enumerate(PRMS):
             c = get(S1, b, p)
-            if 'bootstrap' not in c:
-                ax.text(i, 0, 'not estimable\n(Stage B: few confident steps)', ha='center', va='center', fontsize=8, color=INK2)
-                continue
-            bt = {x['contrast']: x for x in c['bootstrap']}
+            bt = {x['contrast']: x for x in c.get('bootstrap', [])}
+            if 'NC-HW' not in c.get('rows', {}):
+                ax.text(i, 0, 'not estimable\n(few confident PRM steps)', ha='center', va='bottom', fontsize=8, color=INK2)
             for j, a in enumerate(arms):
-                x = bt.get(f'{a} - C4.U (frozen)')
+                x = bt.get(f'{a} - {ref}')
                 if not x:
                     continue
-                dx = (j - 2) * .13
-                ax.plot([i + dx] * 2, [x['ci_low'], x['ci_high']], color=ARM_COL[a], lw=2, solid_capstyle='round')
-                ax.plot(i + dx, x['delta'], 'o', ms=6, color=ARM_COL[a], mec=SURF, mew=1.2, label=a if i == 0 or (b == 'processbench' and i == 0) else None)
-            x = bt.get('NC-HW - PRM native')
-            if x:
-                ax.plot(i + .42, x['delta'], 'D', ms=5, color=INK2, label='NC-HW minus PRM alone' if i == 0 else None)
-                ax.plot([i + .42] * 2, [x['ci_low'], x['ci_high']], color=INK2, lw=1.2)
-        ax.axhline(0, color=INK, lw=1)
+                dx = (j - (len(arms) - 1) / 2) * .14
+                ax.plot([i + dx] * 2, [x['ci_low'], x['ci_high']], color=col[a], lw=2, solid_capstyle='round')
+                ax.plot(i + dx, x['delta'], 'o', ms=6.5, color=col[a], mec=SURF, mew=1.2)
+            if b == 'prmbench':
+                x = bt.get('NC-HW - PRM native')
+                ax.plot([i + .45] * 2, [x['ci_low'], x['ci_high']], color=INK2, lw=1.2)
+                ax.plot(i + .45, x['delta'], 'D', ms=5.5, color=INK2)
+        from matplotlib.lines import Line2D
+        h = [Line2D([], [], marker='o', ls='', color=col[a], label=a) for a in arms]
+        if b == 'prmbench':
+            h.append(Line2D([], [], marker='D', ls='', color=INK2, label='NC-HW minus the PRM alone'))
+        ax.legend(handles=h, loc='lower left', fontsize=8, ncol=6)
+        ax.axhline(0, color=INK, lw=1); ax.set_xlim(-.6, 3.7)
         ax.set_xticks(range(4)); ax.set_xticklabels([PN[p] for p in PRMS]); ax.tick_params(length=0)
         ax.grid(axis='y', color=GRID); ax.set_axisbelow(True); ax.set_ylabel(f'{UNIT[b]} difference')
-        ax.set_title(f'{BN[b]}: arm minus frozen C4.U ({UNIT[b]}), 95% paired bootstrap')
-        ax.legend(loc='lower left', fontsize=8, ncol=6)
-    fig.subplots_adjust(hspace=.38)
-    fig.suptitle('04  Does the PRM-noise-corrected count beat frozen C4.U?\n' + APPX, x=.01, ha='left', fontsize=12, fontweight='bold', color=INK)
-    save(fig, '04_difference_vs_c4u.png')
+        ax.set_title(f'{BN[b]}: arm minus {refname} ({UNIT[b]}), 95% paired bootstrap')
+    axes[1].text(.0, -.2, 'Hard2Verify: no cell estimable (too few confident PRM steps for the student); reference rows only, in RESULTS_stage1.json.',
+                 transform=axes[1].transAxes, fontsize=8.5, color=INK2)
+    fig.subplots_adjust(hspace=.35)
+    fig.suptitle('04  Does the PRM-noise-corrected count beat the references?\n' + APPX, x=.01, ha='left', fontsize=12, fontweight='bold', color=INK)
+    save(fig, '04_difference_vs_reference.png')
 
 
 def fig05(S1):
@@ -101,8 +109,8 @@ def fig07(S1):
     fig, axes = plt.subplots(1, 4, figsize=(15, 4.8), sharey=True)
     for ax, p in zip(axes, PRMS):
         c = get(S1, 'processbench', p)
-        if 'rows' not in c:
-            ax.text(.5, .5, 'not estimable', ha='center', transform=ax.transAxes, color=INK2); ax.set_title(f'ProcessBench {PN[p]}', fontsize=10); continue
+        if 'NC-HW' not in c.get('rows', {}):
+            ax.text(.5, .5, 'not estimable\n(few confident PRM steps)', ha='center', transform=ax.transAxes, color=INK2); ax.set_title(f'ProcessBench {PN[p]}', fontsize=10); ax.axis('off'); continue
         for i, a in enumerate(arms):
             r = c['rows'][a]; left = 0
             for k, col in parts:
@@ -150,7 +158,7 @@ def fig09(S0, S1):
             tr = c1['true_rates']['all'][par]
             for est, col in (('HW', BLUE), ('CONF', ORANGE)):
                 ax.plot(tr, c0[est][par], marks[b], ms=8, color=col, mec=SURF, mew=1.2)
-            ax.annotate(f'{BN[b][:5]} {PN[p]}', (tr, c0['HW'][par]), fontsize=7, color=INK2, xytext=(4, 3), textcoords='offset points')
+            ax.annotate(f"{ {'prmbench': 'PRMB', 'processbench': 'PB', 'hard2verify': 'H2V'}[b]} {PN[p]}", (tr, c0['HW'][par]), fontsize=7, color=INK2, xytext=(4, 3), textcoords='offset points')
             if par == 'b':
                 ax.plot(tr, c0['r_V'], marks[b], ms=7, color=MUTED, mfc='none', mew=1.5)
         ax.plot(lim, lim, ':', color=INK2); ax.set_xlim(lim); ax.set_ylim(lim)
@@ -169,9 +177,9 @@ def fig09(S0, S1):
 
 
 def fig10(S2):
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.6))
     fr = S2['fractions']
-    for ax, b in zip(axes, BENCHES):
+    for ax, b in zip(axes, BENCHES[:2]):   # Hard2Verify: no cell estimable
         for p, col in zip(PRMS, (BLUE, ORANGE, AQUA, YELLOW)):
             c = S2['cells'].get(f'{b}|{p}')
             if not c or 'curve' not in c:

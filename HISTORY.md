@@ -25450,4 +25450,30 @@ Plan approved by Omri on 2026-11-09. Folder: `results/prm_pseudo_label_count_v1/
 
 After the fixes, 4 of 4 valid worlds pass every rule, and every violated world (shared mistakes, position-dependent sensitivity, error types) fails Stage B. HW shows no detectable bias over 16 seeds, but its spread limits a single cell's count to about +-10-15%. Hard2Verify-size cells are expected to fail Stage B (too few confident steps). REVIEW_1.md lists all 17 findings and their resolution.
 
+#### Stage B - label-free diagnostics (no labels or scores used)
+
+**What**: stage0.py ran on 12 cells (`RESULTS_stage0.json`, figures 01-03).
+**Result**: 0 of 12 cells pass the stop rules.
+- 5 cells are not estimable: Hard2Verify x 4 and ProcessBench RLHFlow, with too few confident PRM steps for the student.
+- The other 7 fail S2 (the estimate moves with arbitrary settings) and most fail S5 (outside the identified interval) or S1 (the two estimators disagree).
+- In every estimable cell, HW's error rate falls as the telemetry vote gets stricter (PRMBench Qwen-7B .245 / .213 / .173).
+- REVIEW_2 confirmed every verdict by an independent recompute (4 decimals). It rejected my first reading ("PRM/telemetry dependence"): a position effect in the telemetry, with no dependence, produces the same signatures. The supported statement is only that the HW model is rejected.
+
+#### Stage C - scores (appendix: no cell eligible for adoption)
+
+**What**: stage1.py (`RESULTS_stage1.json`, figures 04-09); 80/80 parity and bootstrap gates pass.
+**Result**: Development evidence, appendix only.
+- **PRMBench, noise-corrected count (NC-HW) vs the references:**
+  - Above the PRM alone in 4 of 4: +4.4 / +3.2 / +3.2 / +6.0.
+  - Below frozen C4.U in 4 of 4, all significant with the refit bootstrap: -1.55 / -1.17 / -1.47 / -7.42.
+  - The same k for every answer (CONST) nearly ties C4.U (-0.19 / +0.13 / -0.68 / -2.53) and has the lowest count MAE (.77-1.09), PRMBench's construction prior again.
+  - Correcting the PRM's under-flagging beats the uncorrected PRM count (PRM-raw) by +3.8 / +2.3 / +2.1 / 0, but not by enough.
+- **Truth check:** HW over-estimates the PRM's sensitivity on PRMBench (psi +.13 / +.13 / +.21 / +.82; the true psi is only .18-.39). By the discriminator declared in advance, that points to dependence on PRMBench. On ProcessBench Qwen it points the other way (a position effect).
+- **ProcessBench:** NC-HW says "no error" near the true rate (36.3 / 31.4 / 42.7% vs 34.7%; C4.U 0.1-0.3%). Its F1 is 67.2 / 72.0 / 44.5, still below the PRM alone (-5.8 / -6.2 / -8.1).
+- **PRMBench categories:** the only category where NC-HW beats C4.U is multiple solutions (+4 to +8), which has no errors.
+
+#### Stage D - limited data (appendix)
+
+**Result**: Fitting on 25% of the question groups gives the same NC-HW score as 100%, inside the full-data interval in 3 of 3 estimable PRMBench PRMs. Omri's "a limited part of the cell suffices" holds for this estimator, but the estimator itself does not beat C4.U. PRMBench RLHFlow cannot be fitted on any subset (too few confident PRM steps).
+
 ---

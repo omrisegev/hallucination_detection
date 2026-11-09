@@ -36,7 +36,7 @@ def refit_boot(c, ans_eval, off, V, g, s, h, hw, eb, rank, C_c4u, Wa, n):
     off_c = lambda F: E.counts_by_answer(c, F, False) * ans_eval[:, None]
     d = {'NC-HW': [], 'A-EB': []}
     for j in range(0, REFIT_DRAWS + 1):                                   # row 0 = unit weights = the point estimate
-        wa = Wa[j]; x = ES.hui_walter(V, D, h, w=np.repeat(wa, n), init=hw)
+        wa = Wa[j]; x = hw if j == 0 else ES.hui_walter(V, D, h, w=np.repeat(wa, n), init=hw)   # row 0 = the stored point fit
         pi, q = ES.step_posterior(g, V, x['psi'], x['eta'])
         J = x['psi'] + x['eta'] - 1; m = np.add.reduceat(V.astype(float), off[:-1])
         Kt = (m - (1 - x['eta']) * n) / J

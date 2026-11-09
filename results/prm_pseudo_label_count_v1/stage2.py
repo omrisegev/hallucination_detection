@@ -27,11 +27,11 @@ def score(bench, C, F):
 def run_cell(bench, prm, S1):
     t0 = time.time(); C = CL.load(bench, prm); off, p, V, X, groups, rank = C['off'], C['p'], C['V'], C['X'], C['groups'], C['rank']
     s1 = S1['cells'].get(f'{bench}|{prm}', {})
-    if 'rows' not in s1:
+    if 'NC-HW' not in s1.get('rows', {}):
         return dict(skipped='not estimable in Stage B')
     fold = ES.group_folds(groups, 5, 0); h = ES.strata_position(off); a = ES.answer_of_step(off)
     full = s1['rows']['NC-HW']['score']
-    curve = {}
+    curve, fails = {}, {}
     for f in FRACTIONS:
         vals = []
         for sd in SEEDS:
@@ -40,7 +40,7 @@ def run_cell(bench, prm, S1):
             try:
                 s, _ = ES.student_oof(X, p, fold, off, train_ans=tr)
             except ES.Failure:
-                continue
+                fails[str(f)] = fails.get(str(f), 0) + 1; continue
             g = ES.isotonic_oof(s, V, fold, off, train_ans=tr); use = tr[a]
             r_V = V[use].mean()
             hw = ES.hui_walter(V[use], (s > np.quantile(s[use], 1 - r_V))[use], h[use])
@@ -48,7 +48,7 @@ def run_cell(bench, prm, S1):
             vals.append(score(bench, C, ES.topk_flags(rank, off, ES.count_from_q(q, off))))
         curve[str(f)] = vals
     curve['1.0'] = [full]
-    out = dict(curve=curve, full=full, full_ci=s1.get('nc_hw_score_ci'), seconds=time.time() - t0)
+    out = dict(curve=curve, student_failures=fails, full=full, full_ci=s1.get('nc_hw_score_ci'), seconds=time.time() - t0)
     print(bench, prm, {k: (round(float(np.mean(v)), 2) if v else None, len(v)) for k, v in curve.items()}, f"{out['seconds']:.0f}s", flush=True)
     return out
 
