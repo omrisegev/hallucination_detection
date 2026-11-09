@@ -1,3 +1,9 @@
+## 2026-11-09: branch consolidated - GSP and the count work merged (Claude, branch claude/rigorous-recipe-2026-11-04)
+
+- Side branch claude/gsp-processbench-rule-558372 (Steps 521-528) merged into this line; the line fast-forwarded into claude/raw-null-gate-2026-10-30.
+- Handoff: docs/HANDOFF_GSP_AND_COUNT_2026-11-09.md (method of record GSP = frozen C4.U, reported numbers, every count / no-error attempt and its lesson, constraints).
+- Advisor email sent by Omri 2026-11-09 (draft: results/rigorous_recipe_v1/email_2026-11-08/). Next work continues on a new branch: count calibration with PRM + telemetry, focus on the answer-level "no error" decision.
+
 ## 2026-11-09: PRM votes as pseudo-labels for the count - done, negative (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 528: results/prm_pseudo_label_count_v1/. REPORT.html (Hebrew, 10 figures) and NEGATIVE_RESULT.md; three reviews are in REVIEW_1-3.md.
