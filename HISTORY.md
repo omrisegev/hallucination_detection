@@ -25432,3 +25432,22 @@ Negative result recorded: results/rigorous_recipe_v1/c4u_external_v1/NEGATIVE_RE
 Against the PRM alone, ANSWERZ is significantly better on 3 of 4 PRMs (+2.5 / +1.8 / +3.0) and GLOBAL on 2 of 4 (+0.6 / +2.0). Both arms lose on RLHFlow: the telemetry log-odds (sd 7.7 / 13.8) override the PRM prior. Both arms are below frozen C4.U on all 4 PRMs; GLOBAL is 2.6-22.2 points below. Answer-z beats un-normalized on 3 of 4, the reverse of ProcessBench. This fits Step 523: the un-normalized information is answer-level. "No error" is over-used here: GLOBAL leaves 37.6 / 30.4 / 22.9% of answers unflagged, against a true 13.4%. Not adopted. C4.U stays the PRMBench reference.
 
 ---
+
+### Step 528 - PRM votes as pseudo-labels for the per-answer count (C4U-rank+PRMnoise-count-v1)
+
+Plan approved by Omri on 2026-11-09. Folder: `results/prm_pseudo_label_count_v1/`. A new recipe id on top of frozen C4.U: the C4.U rank is kept, and only the count changes. 12 cells: PRMBench, ProcessBench and Hard2Verify, each with 4 PRMs. One reviewer subagent checks the work at three points.
+
+#### Stage A - protocol, estimators, synthetic tests, design review
+
+**What**: Wrote PROTOCOL.md, estimators.py, cells.py, stage0.py and stage1.py, and synthetic tests (12 tests, 4 worlds per kind). The PRM's error rates (sensitivity psi, specificity eta) are estimated without labels in two ways: Hui-Walter, with two tests (the PRM vote and a telemetry vote) over position strata; and a mixture fitted on the PRM's confident steps. They are then used to correct the PRM's votes into a count.
+**Why**: Omri asked to use the PRM's votes as pseudo-labels to calibrate how many steps to flag in each answer.
+**Result**: Nothing was run on real data. The synthetic tests found two bugs and the review three more:
+- The CONF estimate of psi was biased by -.37 (vote shares weighted by the posterior). Fixed with a regression identity.
+- The answer-level count variance double-counted Var(Y).
+- The stop rules failed in valid worlds. Fixed with adaptive bins and a noise-scaled tolerance.
+- The bootstrap did not refit psi and eta. Fixed with a refit bootstrap.
+- A blind spot: error types that the PRM and the telemetry see differently. Covered by a truth check after Stage C that can only veto a cell.
+
+After the fixes, 4 of 4 valid worlds pass every rule, and every violated world (shared mistakes, position-dependent sensitivity, error types) fails Stage B. HW shows no detectable bias over 16 seeds, but its spread limits a single cell's count to about +-10-15%. Hard2Verify-size cells are expected to fail Stage B (too few confident steps). REVIEW_1.md lists all 17 findings and their resolution.
+
+---

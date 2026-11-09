@@ -1,0 +1,42 @@
+test_group_folds_keep_groups_together
+PASS test_group_folds_keep_groups_together
+test_topk_and_round
+PASS test_topk_and_round
+test_strata_differ_in_prevalence
+PASS test_strata_differ_in_prevalence
+test_valid_world_passes_every_rule
+  ci       HW d(psi,eta,b) +0.040 +0.005 -0.004 | CONF d(psi,b) +0.018 -0.009 | status PASS fails [] | truth-check ok
+  ci       HW d(psi,eta,b) +0.068 -0.003 -0.020 | CONF d(psi,b) -0.005 -0.005 | status PASS fails [] | truth-check ok
+  ci       HW d(psi,eta,b) -0.017 +0.005 +0.012 | CONF d(psi,b) +0.016 -0.006 | status PASS fails [] | truth-check ok
+  ci       HW d(psi,eta,b) +0.074 -0.003 -0.022 | CONF d(psi,b) -0.016 +0.023 | status PASS fails [] | truth-check ok
+PASS test_valid_world_passes_every_rule
+test_hw_conf_unbiased_ci
+  mean bias HW psi/eta/b 0.0411 0.0011 -0.0086 | CONF 0.0031 0.0012 0.0008
+PASS test_hw_conf_unbiased_ci
+test_count_calibrated_ci
+  sum q vs true errors, relative error per world [-0.0227 -0.111   0.0633 -0.1219]
+PASS test_count_calibrated_ci
+test_k_tilde_unbiased_and_its_variance
+  K~ - K mean 0.0 | var 1.704 vs formula 1.662
+PASS test_k_tilde_unbiased_and_its_variance
+test_dependence_is_flagged
+  dep      HW d(psi,eta,b) +0.337 +0.019 -0.044 | CONF d(psi,b) -0.187 +0.026 | status FAIL fails ['S1', 'S2', 'S5'] | truth-check BLOCKS
+  dep      HW d(psi,eta,b) +0.340 +0.019 -0.044 | CONF d(psi,b) -0.137 -0.004 | status FAIL fails ['S1', 'S5'] | truth-check BLOCKS
+  dep      HW d(psi,eta,b) +0.337 +0.019 -0.045 | CONF d(psi,b) -0.169 +0.016 | status FAIL fails ['S1', 'S5'] | truth-check BLOCKS
+  dep      HW d(psi,eta,b) +0.337 +0.019 -0.044 | CONF d(psi,b) -0.212 +0.051 | status FAIL fails ['S1', 'S5'] | truth-check BLOCKS
+PASS test_dependence_is_flagged
+test_position_dependent_sensitivity_is_flagged
+  possens  HW d(psi,eta,b) +0.291 +0.001 -0.052 | CONF d(psi,b) +0.013 -0.001 | status FAIL fails ['S1', 'S3', 'S5'] | truth-check BLOCKS
+  possens  HW d(psi,eta,b) +0.292 +0.002 -0.051 | CONF d(psi,b) +0.005 -0.006 | status FAIL fails ['S1', 'S3', 'S5'] | truth-check BLOCKS
+  possens  HW d(psi,eta,b) +0.293 +0.004 -0.050 | CONF d(psi,b) +0.022 -0.003 | status FAIL fails ['S1', 'S3'] | truth-check BLOCKS
+  possens  HW d(psi,eta,b) +0.291 -0.002 -0.054 | CONF d(psi,b) -0.011 +0.007 | status FAIL fails ['S1', 'S3', 'S5'] | truth-check BLOCKS
+PASS test_position_dependent_sensitivity_is_flagged
+test_subtype_blind_spot_is_documented
+  subtype  HW d(psi,eta,b) -0.352 -0.004 +0.392 | CONF d(psi,b) -0.042 +0.009 | status FAIL fails ['S1', 'S2', 'S4', 'S6'] | truth-check BLOCKS
+  subtype  HW d(psi,eta,b) -0.366 +0.006 +0.440 | CONF d(psi,b) +0.047 -0.035 | status FAIL fails ['S1', 'S4', 'S6'] | truth-check BLOCKS
+  subtype  HW d(psi,eta,b) -0.353 -0.013 +0.377 | CONF d(psi,b) -0.074 +0.032 | status FAIL fails ['S1', 'S2', 'S4', 'S6'] | truth-check BLOCKS
+  subtype  HW d(psi,eta,b) -0.362 +0.004 +0.438 | CONF d(psi,b) +0.102 -0.051 | status FAIL fails ['S1', 'S2', 'S4', 'S6'] | truth-check BLOCKS
+PASS test_subtype_blind_spot_is_documented
+test_hard2verify_size_fails_stage_b
+  small worlds: ['FAIL (student)', 'FAIL (student)', 'FAIL (student)']
+PASS test_hard2verify_size_fails_stage_b

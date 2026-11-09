@@ -1,3 +1,7 @@
+## 2026-11-09: PRM votes as pseudo-labels for the count, Stage A done (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 528: results/prm_pseudo_label_count_v1/. Protocol, estimators and synthetic tests are done, and the design review is resolved (REVIEW_1.md). Next: Stage B, the label-free diagnostics on 12 cells (figures 01-03), then review 2.
+
 ## 2026-11-09: calibrated step probability on PRMBench (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 527: results/absolute_score_prmbench_v1/TABLES.md. The Step 526 mixture on PRMBench. Above the PRM alone on 3 of 4 PRMs with answer-z telemetry (+1.8 to +3.0), but below frozen C4.U on all 4. RLHFlow fails (-8.8). Un-normalized telemetry is worse than answer-z here (3 of 4), the reverse of ProcessBench. Not adopted; C4.U stays the PRMBench reference. Open: whether the telemetry weight can be bounded so a weak PRM prior is not overridden.
