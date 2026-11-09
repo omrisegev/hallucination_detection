@@ -160,7 +160,7 @@ save(fig, '04_prmbench_count.png')
 # PRMBench, every bar read out with the SAME GAP count, so only steps 1 (inputs) and 3-4 (weights) differ.
 spo = lambda arm, m: {p: SPLIT[f'prmbench|{p}|R1'][arm][m] for p in PRMS}
 ARMS3 = [('Oct 22 fusion as sent (PRM group set by hand)', 'Oct 22 fusion (PRM group by hand)', INK2, None),
-         ('Oct 22 inputs + Oct 22 weights (eigenvectors)', 'old inputs, old weights', GRAY, None),
+         ('Oct 22 inputs + Oct 22 weights (free grouping)', 'old inputs, old weights', GRAY, None),
          ('Oct 22 inputs + weights from the papers', 'old inputs, papers weights', BLUE, None),
          ('New inputs + Oct 22 weights (eigenvectors)', 'new inputs, old weights', AQUA, None),
          ('GSP: new inputs + weights from the papers', 'new inputs, papers weights (GSP)', ORANGE, None)]
