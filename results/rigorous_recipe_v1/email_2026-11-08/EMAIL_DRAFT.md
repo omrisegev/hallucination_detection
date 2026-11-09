@@ -2,15 +2,9 @@ Subject: LLM Hallucinations - prm boosting: supervised weights, better ranking, 
 
 Hi Ofir, Bracha and Amir,
 
-Bracha, first of all - how is the little one doing? I hope the fever is long gone, that everything is fine now, and that you got some rest after a hard week. Wishing you all good health.
+Bracha, first of all - how are you? I hope that everything is fine now with your young child. Wishing you all good health.
 
 As promised after your question on Oct 29, I tried learning the weights from labelled error data. Below are the results, and what I did since our meeting.
-
-TL;DR:
-
-a. Weights learned from another dataset's labels (PRM800K) do not beat the label-free fusion on PRMBench.
-b. The ranking improved, with nothing set by hand. A new label-free fusion, GSP, beats the Oct 22 fusion on PRMBench and, without labels, beats PRISM on PRISM's own base PRM.
-c. Deciding how many steps to flag does not work yet.
 
 1. Supervised weights (Bracha's question)
 I trained a logistic regression (LR) on PRM800K [1], the closest public set with human step labels, after removing every problem that also appears in a test benchmark. It gets the same inputs as GSP and is applied unchanged to each benchmark.
