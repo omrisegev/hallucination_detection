@@ -7,7 +7,7 @@ Bracha, first of all - how are you? I hope that everything is fine now with your
 As promised after your question on Oct 29, I tried learning the weights from labelled error data. Below are the results, and what I did since our meeting.
 
 1. Supervised weights (Bracha's question)
-I trained a logistic regression (LR) on PRM800K [1], the closest public set with human step labels, after removing every problem that also appears in a test benchmark. It gets the same inputs as GSP and is applied unchanged to each benchmark.
+I trained a logistic regression (LR) on PRM800K [1], the closest public set with human step labels, after removing every problem that also appears in a test benchmark. It gets the same inputs as GSP, the new label-free fusion described in section 2, and is applied unchanged to each benchmark.
 a. PRMBench: the LR is below both label-free fusions on all 4 PRMs, and at best level with the PRM alone (Figure 1).
 b. It also lets more errors through: its FPR is higher than both label-free fusions on all 4 PRMs (Figure 2).
 c. Outside PRMBench (Socratic-PRMBench, Hard2Verify) the results are mixed.
@@ -18,7 +18,7 @@ With PRMBench's own labels instead (learned on half of the problems, tested on t
 [Figure 2: 02_tpr_fpr.png]
 
 2. A better ranking
-Both fusions use L-SML [4], which groups the signals that depend on each other and sums them within and across the groups. GSP (Grouped Spectral Posterior) changes the weights:
+Both label-free fusions (Oct 22 and GSP) use L-SML [4], which groups the signals that depend on each other and sums them within and across the groups. GSP (Grouped Spectral Posterior) changes the weights:
 a. Inside a group: the rank-one fit of Parisi et al. [2] instead of the leading eigenvector.
 b. Across groups: each group votes error / no error, the method of [3] estimates each group's sensitivity and specificity without labels, and the groups are weighted by the resulting log-odds.
 It also changes the inputs: each telemetry channel first goes through a fixed rank-to-normal transform, and the PRM also enters as its raw probability. The grouping now puts the PRM in a group of its own, which I did by hand on Oct 22. Each change alone does little; together they give the gain.
