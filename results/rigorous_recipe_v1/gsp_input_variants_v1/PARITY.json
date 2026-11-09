@@ -1,0 +1,1447 @@
+{
+ "n_checks": 180,
+ "all_ok": true,
+ "max_diff": 1.3877787807814457e-14,
+ "checks": [
+  {
+   "check": "prmbench|qwen_prm_7b R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 9.43689570931383e-15,
+   "ref": 0.0,
+   "diff": 9.43689570931383e-15,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 R1 official vs FIXED C4.U",
+   "got": 71.43530743776877,
+   "ref": 71.43530743776877,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.8398301640154042,
+   "ref": 0.8398301640154042,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.18081117224989268,
+   "ref": 0.18081117224989268,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 PRM+GAP official vs FIXED",
+   "got": 68.00788095877274,
+   "ref": 68.00788095877274,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V1.own",
+   "got": -1.7758547795526738,
+   "ref": -1.7758547795526738,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V1.gap",
+   "got": -1.5076153003565622,
+   "ref": -1.5076153003565622,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V2.own",
+   "got": -0.2919568749398991,
+   "ref": -0.2919568749398991,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V2.gap",
+   "got": -0.47619825954909345,
+   "ref": -0.47619825954909345,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V1V2.own",
+   "got": -0.21817202260315582,
+   "ref": -0.21817202260315582,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V1V2.gap",
+   "got": -0.2938589182803639,
+   "ref": -0.2938589182803639,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V1g.own",
+   "got": -1.7758547795526738,
+   "ref": -1.7758547795526738,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_7b|R1 boot point V1g.gap",
+   "got": -1.5076153003565622,
+   "ref": -1.5076153003565622,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 5.440092820663267e-15,
+   "ref": 0.0,
+   "diff": 5.440092820663267e-15,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 R1 official vs FIXED C4.U",
+   "got": 72.57819995209444,
+   "ref": 72.57819995209444,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.8526691732536079,
+   "ref": 0.8526691732536079,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.1805036049984961,
+   "ref": 0.1805036049984961,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 PRM+GAP official vs FIXED",
+   "got": 69.49450901556327,
+   "ref": 69.49450901556327,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V1.own",
+   "got": -53.819726302772835,
+   "ref": -53.819726302772835,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V1.gap",
+   "got": -30.19549571903528,
+   "ref": -30.19549571903528,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V2.own",
+   "got": -0.31988482355173176,
+   "ref": -0.31988482355173176,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V2.gap",
+   "got": -0.31658175041425807,
+   "ref": -0.31658175041425807,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V1V2.own",
+   "got": -0.9930775573522794,
+   "ref": -0.9930775573522794,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V1V2.gap",
+   "got": -0.6621031395237225,
+   "ref": -0.6621031395237225,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V1g.own",
+   "got": -3.5354871626681046,
+   "ref": -3.5354871626681046,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|qwen_prm_72b|R1 boot point V1g.gap",
+   "got": -2.2138102697456645,
+   "ref": -2.2138102697456645,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 1.3877787807814457e-14,
+   "ref": 0.0,
+   "diff": 1.3877787807814457e-14,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 R1 official vs FIXED C4.U",
+   "got": 69.9407220331838,
+   "ref": 69.9407220331838,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.8181087899543332,
+   "ref": 0.8181087899543332,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.16663391232799218,
+   "ref": 0.16663391232799218,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 PRM+GAP official vs FIXED",
+   "got": 66.23546598732828,
+   "ref": 66.23546598732828,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V1.own",
+   "got": -1.9217228090800944,
+   "ref": -1.9217228090800944,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V1.gap",
+   "got": -1.4235711234824322,
+   "ref": -1.4235711234824322,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V2.own",
+   "got": -0.40547805342195886,
+   "ref": -0.40547805342195886,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V2.gap",
+   "got": -0.09609056583100539,
+   "ref": -0.09609056583100539,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V1V2.own",
+   "got": -3.35903430708737,
+   "ref": -3.35903430708737,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V1V2.gap",
+   "got": -1.279457679024091,
+   "ref": -1.279457679024091,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V1g.own",
+   "got": -1.9204473171038074,
+   "ref": -1.9204473171038074,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|pure_prm|R1 boot point V1g.gap",
+   "got": -1.4206971338764873,
+   "ref": -1.4206971338764873,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 1.1657341758564144e-14,
+   "ref": 0.0,
+   "diff": 1.1657341758564144e-14,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 R1 official vs FIXED C4.U",
+   "got": 67.88055652544159,
+   "ref": 67.88055652544159,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.7899881561742078,
+   "ref": 0.7899881561742078,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.152270765581275,
+   "ref": 0.152270765581275,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 PRM+GAP official vs FIXED",
+   "got": 59.38995351991002,
+   "ref": 59.38995351991002,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V1.own",
+   "got": -0.4414225990647225,
+   "ref": -0.4414225990647225,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V1.gap",
+   "got": -0.5511682472113364,
+   "ref": -0.5511682472113364,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V2.own",
+   "got": -0.15842240975837285,
+   "ref": -0.15842240975837285,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V2.gap",
+   "got": -0.2103843089917632,
+   "ref": -0.2103843089917632,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V1V2.own",
+   "got": -0.8239118847721585,
+   "ref": -0.8239118847721585,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V1V2.gap",
+   "got": -0.45506729728444384,
+   "ref": -0.45506729728444384,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V1g.own",
+   "got": -0.3410422844075498,
+   "ref": -0.3410422844075498,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "prmbench|rlhflow_prm|R1 boot point V1g.gap",
+   "got": -0.5446698995978068,
+   "ref": -0.5446698995978068,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 R1 official vs FIXED C4.U",
+   "got": 72.48766749023434,
+   "ref": 72.48766749023434,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.8257931268358597,
+   "ref": 0.8257931268358597,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.31639052203615187,
+   "ref": 0.31639052203615187,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 PRM+GAP official vs FIXED",
+   "got": 70.09754055174817,
+   "ref": 70.09754055174817,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V1.own",
+   "got": -5.638824214321389,
+   "ref": -5.638824214321389,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V1.gap",
+   "got": -3.3704456864547865,
+   "ref": -3.3704456864547865,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V2.own",
+   "got": -2.593905047241435,
+   "ref": -2.593905047241435,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V2.gap",
+   "got": -1.8747559547721835,
+   "ref": -1.8747559547721835,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V1V2.own",
+   "got": -10.591846320829056,
+   "ref": -10.591846320829056,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V1V2.gap",
+   "got": -8.059797150832871,
+   "ref": -8.059797150832871,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V1g.own",
+   "got": -5.631836288340793,
+   "ref": -5.631836288340793,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_7b|R1 boot point V1g.gap",
+   "got": -3.3471352845004105,
+   "ref": -3.3471352845004105,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 R1 official vs FIXED C4.U",
+   "got": 67.24849339115974,
+   "ref": 67.24849339115974,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.8116720416723406,
+   "ref": 0.8116720416723406,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.186166499139019,
+   "ref": 0.186166499139019,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 PRM+GAP official vs FIXED",
+   "got": 71.72433051225886,
+   "ref": 71.72433051225886,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V1.own",
+   "got": -16.179893080429615,
+   "ref": -16.179893080429615,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V1.gap",
+   "got": -16.025419080558017,
+   "ref": -16.025419080558017,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V2.own",
+   "got": -7.0424194035458,
+   "ref": -7.0424194035458,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V2.gap",
+   "got": -8.587051563907167,
+   "ref": -8.587051563907167,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V1V2.own",
+   "got": -11.666909614622085,
+   "ref": -11.666909614622085,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V1V2.gap",
+   "got": -11.237198831759464,
+   "ref": -11.237198831759464,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V1g.own",
+   "got": -16.168530525436047,
+   "ref": -16.168530525436047,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|qwen_prm_72b|R1 boot point V1g.gap",
+   "got": -16.025419080558017,
+   "ref": -16.025419080558017,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 R1 official vs FIXED C4.U",
+   "got": 66.52421569941825,
+   "ref": 66.52421569941825,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.7333490371495538,
+   "ref": 0.7333490371495538,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.2181923540223661,
+   "ref": 0.2181923540223661,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 PRM+GAP official vs FIXED",
+   "got": 70.58644475948822,
+   "ref": 70.58644475948822,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V1.own",
+   "got": -3.52708850548715,
+   "ref": -3.52708850548715,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V1.gap",
+   "got": -4.008709564027775,
+   "ref": -4.008709564027775,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V2.own",
+   "got": -0.7231883876618781,
+   "ref": -0.7231883876618781,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V2.gap",
+   "got": -0.9003602278790481,
+   "ref": -0.9003602278790481,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V1V2.own",
+   "got": -0.9107614635436079,
+   "ref": -0.9107614635436079,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V1V2.gap",
+   "got": -0.5976755399543663,
+   "ref": -0.5976755399543663,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V1g.own",
+   "got": -3.52708850548715,
+   "ref": -3.52708850548715,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|pure_prm|R1 boot point V1g.gap",
+   "got": -4.008709564027775,
+   "ref": -4.008709564027775,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 R1 official vs FIXED C4.U",
+   "got": 53.8731628167209,
+   "ref": 53.8731628167209,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.5955239767654278,
+   "ref": 0.5955239767654278,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.12335801556723452,
+   "ref": 0.12335801556723452,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 PRM+GAP official vs FIXED",
+   "got": 50.38250194448077,
+   "ref": 50.38250194448077,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V1.own",
+   "got": -0.5143754997558077,
+   "ref": -0.5143754997558077,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V1.gap",
+   "got": 0.13688122559769766,
+   "ref": 0.13688122559769766,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V2.own",
+   "got": 2.502588167666488,
+   "ref": 2.502588167666488,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V2.gap",
+   "got": -2.063026353175779,
+   "ref": -2.063026353175779,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V1V2.own",
+   "got": 2.437880329352815,
+   "ref": 2.437880329352815,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V1V2.gap",
+   "got": -2.2527624018350636,
+   "ref": -2.2527624018350636,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V1g.own",
+   "got": -0.5143754997558077,
+   "ref": -0.5143754997558077,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "socratic|rlhflow_prm|R1 boot point V1g.gap",
+   "got": 0.13688122559769766,
+   "ref": 0.13688122559769766,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 R1 official vs FIXED C4.U",
+   "got": 37.79334976803773,
+   "ref": 37.79334976803773,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.6099371245953611,
+   "ref": 0.6099371245953611,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.17611840894758396,
+   "ref": 0.17611840894758396,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 PRM+GAP official vs FIXED",
+   "got": 45.81994303729991,
+   "ref": 45.81994303729991,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V1.own",
+   "got": -3.810218183561531,
+   "ref": -3.810218183561531,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V1.gap",
+   "got": -0.4406936675617814,
+   "ref": -0.4406936675617814,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V2.own",
+   "got": 13.728207677515591,
+   "ref": 13.728207677515591,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V2.gap",
+   "got": 2.151447992107407,
+   "ref": 2.151447992107407,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V1V2.own",
+   "got": 10.64529559188017,
+   "ref": 10.64529559188017,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V1V2.gap",
+   "got": 4.495069774278058,
+   "ref": 4.495069774278058,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V1g.own",
+   "got": -3.810218183561531,
+   "ref": -3.810218183561531,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_7b|R1 boot point V1g.gap",
+   "got": -0.4406936675617814,
+   "ref": -0.4406936675617814,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 R1 official vs FIXED C4.U",
+   "got": 34.606576018193756,
+   "ref": 34.606576018193756,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.5586959261219485,
+   "ref": 0.5586959261219485,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.17655149994091868,
+   "ref": 0.17655149994091868,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 PRM+GAP official vs FIXED",
+   "got": 35.51592684475347,
+   "ref": 35.51592684475347,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V1.own",
+   "got": 5.06550293336408,
+   "ref": 5.06550293336408,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V1.gap",
+   "got": 3.088249309779158,
+   "ref": 3.088249309779158,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V2.own",
+   "got": 9.980163203172353,
+   "ref": 9.980163203172353,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V2.gap",
+   "got": 1.183467525954768,
+   "ref": 1.183467525954768,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V1V2.own",
+   "got": 8.758748949109979,
+   "ref": 8.758748949109979,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V1V2.gap",
+   "got": 1.4860917335892623,
+   "ref": 1.4860917335892623,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V1g.own",
+   "got": 4.862269095096742,
+   "ref": 4.862269095096742,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|qwen_prm_72b|R1 boot point V1g.gap",
+   "got": 3.107622130640493,
+   "ref": 3.107622130640493,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 R1 official vs FIXED C4.U",
+   "got": 35.96009934360319,
+   "ref": 35.96009934360319,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.5022210872967736,
+   "ref": 0.5022210872967736,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.20133183719055803,
+   "ref": 0.20133183719055803,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 PRM+GAP official vs FIXED",
+   "got": 50.755229497514286,
+   "ref": 50.755229497514286,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V1.own",
+   "got": -1.7501854501891856,
+   "ref": -1.7501854501891856,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V1.gap",
+   "got": -2.313759274559068,
+   "ref": -2.313759274559068,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V2.own",
+   "got": 7.783542568909525,
+   "ref": 7.783542568909525,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V2.gap",
+   "got": -6.646029491182993,
+   "ref": -6.646029491182993,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V1V2.own",
+   "got": 7.589712587258489,
+   "ref": 7.589712587258489,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V1V2.gap",
+   "got": -7.1159832131161735,
+   "ref": -7.1159832131161735,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V1g.own",
+   "got": -1.766738543519807,
+   "ref": -1.766738543519807,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|pure_prm|R1 boot point V1g.gap",
+   "got": -2.313759274559068,
+   "ref": -2.313759274559068,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm R1 col1 == p_std",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-12,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm R1 cols 2-17 == answer-z(rank->normal(raw16))",
+   "got": 0.0,
+   "ref": 0.0,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 R1 official vs FIXED C4.U",
+   "got": 21.95524273110131,
+   "ref": 21.95524273110131,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 R1 within-AUC vs FIXED C4.U",
+   "got": 0.4779105128208711,
+   "ref": 0.4779105128208711,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 R1 flags sha vs FIXED C4.U",
+   "got": 1.0,
+   "ref": 1.0,
+   "diff": 0.0,
+   "tol": 0.5,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 R1 prevalence vs FIXED C4.U",
+   "got": 0.8502310995361005,
+   "ref": 0.8502310995361005,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 PRM+GAP official vs FIXED",
+   "got": 5.10983278393368,
+   "ref": 5.10983278393368,
+   "diff": 0.0,
+   "tol": 1e-09,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V1.own",
+   "got": 5.623126432645254,
+   "ref": 5.623126432645254,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V1.gap",
+   "got": 2.0701221015506306,
+   "ref": 2.0701221015506306,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V2.own",
+   "got": 7.7004631236653935,
+   "ref": 7.7004631236653935,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V2.gap",
+   "got": -1.332689109796739,
+   "ref": -1.332689109796739,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V1V2.own",
+   "got": 13.521699783112208,
+   "ref": 13.521699783112208,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V1V2.gap",
+   "got": 1.3846090771764565,
+   "ref": 1.3846090771764565,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V1g.own",
+   "got": 5.623126432645254,
+   "ref": 5.623126432645254,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  },
+  {
+   "check": "hard2verify|rlhflow_prm|R1 boot point V1g.gap",
+   "got": 2.0701221015506306,
+   "ref": 2.0701221015506306,
+   "diff": 0.0,
+   "tol": 1e-06,
+   "ok": true
+  }
+ ]
+}
