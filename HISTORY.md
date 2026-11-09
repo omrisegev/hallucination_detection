@@ -25454,26 +25454,40 @@ After the fixes, 4 of 4 valid worlds pass every rule, and every violated world (
 
 **What**: stage0.py ran on 12 cells (`RESULTS_stage0.json`, figures 01-03).
 **Result**: 0 of 12 cells pass the stop rules.
-- 5 cells are not estimable: Hard2Verify x 4 and ProcessBench RLHFlow, with too few confident PRM steps for the student.
-- The other 7 fail S2 (the estimate moves with arbitrary settings) and most fail S5 (outside the identified interval) or S1 (the two estimators disagree).
-- In every estimable cell, HW's error rate falls as the telemetry vote gets stricter (PRMBench Qwen-7B .245 / .213 / .173).
-- REVIEW_2 confirmed every verdict by an independent recompute (4 decimals). It rejected my first reading ("PRM/telemetry dependence"): a position effect in the telemetry, with no dependence, produces the same signatures. The supported statement is only that the HW model is rejected.
+- 5 cells are not estimable under the frozen confidence cutoff: Hard2Verify x 4 and ProcessBench RLHFlow (too few confident PRM steps).
+- The other 7 fail S2 (the estimate moves with arbitrary settings) and most fail S5 or S1.
+- REVIEW_2 confirmed every verdict by an independent recompute (4 decimals).
 
 #### Stage C - scores (appendix: no cell eligible for adoption)
 
-**What**: stage1.py (`RESULTS_stage1.json`, figures 04-09); 80/80 parity and bootstrap gates pass.
+**What**: stage1.py (`RESULTS_stage1.json`, figures 04-09); 80/80 parity and bootstrap gates pass. REVIEW_3 (red team) checked every claim below; its corrections are already in this text.
 **Result**: Development evidence, appendix only.
-- **PRMBench, noise-corrected count (NC-HW) vs the references:**
-  - Above the PRM alone in 4 of 4: +4.4 / +3.2 / +3.2 / +6.0.
-  - Below frozen C4.U in 4 of 4, all significant with the refit bootstrap: -1.55 / -1.17 / -1.47 / -7.42.
-  - The same k for every answer (CONST) nearly ties C4.U (-0.19 / +0.13 / -0.68 / -2.53) and has the lowest count MAE (.77-1.09), PRMBench's construction prior again.
-  - Correcting the PRM's under-flagging beats the uncorrected PRM count (PRM-raw) by +3.8 / +2.3 / +2.1 / 0, but not by enough.
-- **Truth check:** HW over-estimates the PRM's sensitivity on PRMBench (psi +.13 / +.13 / +.21 / +.82; the true psi is only .18-.39). By the discriminator declared in advance, that points to dependence on PRMBench. On ProcessBench Qwen it points the other way (a position effect).
-- **ProcessBench:** NC-HW says "no error" near the true rate (36.3 / 31.4 / 42.7% vs 34.7%; C4.U 0.1-0.3%). Its F1 is 67.2 / 72.0 / 44.5, still below the PRM alone (-5.8 / -6.2 / -8.1).
-- **PRMBench categories:** the only category where NC-HW beats C4.U is multiple solutions (+4 to +8), which has no errors.
+
+**Why the diagnostics failed: the assumption fails in every cell.**
+- Within the true label, the PRM's vote rate rises steeply with the telemetry score.
+  - PRMBench Qwen-7B erroneous steps: .09 -> .56 across telemetry quintiles.
+  - ProcessBench Qwen-72B: .56 -> .99.
+- The PRM and the telemetry therefore err together, against the independence assumption.
+- The sign test declared in advance (psi_HW vs psi_true) was not diagnostic, and it pointed the wrong way on ProcessBench Qwen.
+- HW over-estimates the PRM's sensitivity on PRMBench: psi +.14 / +.13 / +.21; at RLHFlow the fit sits on the boundary (psi = 1). The true psi is only .18-.39.
+- The b check fails in 3 of 4 cells.
+
+**PRMBench.**
+- NC-HW is below frozen C4.U in 4 of 4, significant with the refit bootstrap: -1.55 / -1.17 / -1.47 / -7.42.
+- NC-HW is above the PRM alone in 4 of 4: +4.4 / +3.2 / +3.2 / +6.0. Of the +4.4 at Qwen-7B, +3.8 comes from the count correction. At RLHFlow, NC-HW equals the uncorrected PRM count (boundary fit).
+- The same k for every answer (CONST: k = 2 at the Qwen PRMs, the existing K2 rule) ties C4.U at the two Qwen PRMs and has the lowest count MAE there. It is significantly below C4.U at PURE and RLHFlow.
+- On answers with a scored step, NC-HW's count tracks the true count better than C4.U's (Qwen-7B corr .25 vs .14). It still scores lower: it leaves 10.8% of those answers unflagged against a true 2.8%, and PRMScore rewards a tight count near the benchmark's built-in k = 2.
+- The categories where NC-HW beats C4.U are multiple solutions (MS, +4 to +8) and, at PURE only, ES (+0.6). MS is a win by construction: it has no errors, so flagging less scores better.
+
+**ProcessBench.**
+- NC-HW is below the PRM alone by -5.8 / -6.2 / -8.1 F1 (frozen bootstrap).
+- Its "no error" share (36.3 / 31.4 / 42.7% vs 34.7%) is close to the truth only in total. It says "no error" almost only where the PRM already does, and it is less accurate on correct answers than the PRM (82.5 / 81.4 / 81.0% vs 89.0 / 86.7 / 84.5%).
+- Location is also weaker: with the PRM's own gate and C4.U's order (PRM-raw), F1 falls by -3.3 / -2.6 / -10.0.
 
 #### Stage D - limited data (appendix)
 
-**Result**: Fitting on 25% of the question groups gives the same NC-HW score as 100%, inside the full-data interval in 3 of 3 estimable PRMBench PRMs. Omri's "a limited part of the cell suffices" holds for this estimator, but the estimator itself does not beat C4.U. PRMBench RLHFlow cannot be fitted on any subset (too few confident PRM steps).
+**Result**: Fitting on 25% of the question groups gives the same NC-HW score as 100% in 3 of 3 estimable PRMBench PRMs. REVIEW_3 showed this criterion is nearly empty: changing psi by +-.10 moves the score by less than 0.5. So it shows that PRMScore is flat in psi, not that a small part of the cell recovers the estimator.
+
+**Verdict**: not adopted. The PRM pseudo-label idea fails on its own assumption: the PRM and the telemetry make the same mistakes, so their disagreement cannot reveal the PRM's error rates. NEGATIVE_RESULT.md and REPORT.html are in the folder.
 
 ---

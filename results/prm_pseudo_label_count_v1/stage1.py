@@ -168,7 +168,7 @@ def run_cell(bench, prm, S0):
             sc = (1. if bench == 'prmbench' else 100.) * E.official_from_counts(Wa @ stt['NC-HW'][1], c.bench)
             boot_score = dict(lo=float(np.quantile(sc[1:], .025)), hi=float(np.quantile(sc[1:], .975)))
         out['truth'] = dict(no_flag_share=float(100 * np.mean(tc[0][ans_eval] == 0)), mean_errors=float(tc[0][ans_eval].mean()))
-        arrays = {f'k__{a}': K[a] for a in K} | {f'fe__{a}': v for a, v in FE.items()} | {'true_count': tc[0], 'ans_eval': ans_eval}
+        arrays = {f'k__{a}': K[a] for a in K} | {f'fe__{a}': v for a, v in FE.items()} | {'true_count': tc[0], 'ans_eval': ans_eval, 'n_scored': np.add.reduceat(tc[1].astype(int), off[:-1])}
     np.savez_compressed(CACHE / f'{bench}__{prm}__stage1.npz', **arrays)
     tr = true_rates(bench, C); out.update(rows=res, true_rates=tr, c4u_prevalence=float(c4['prevalence']),
                                           mixture_fit={k: mix_fit[k] for k in ('iters', 'mean_q', 'llr_sd')})

@@ -50,7 +50,7 @@ def fig04(S0, S1):
         ax.axhline(0, color=INK, lw=1); ax.set_xlim(-.6, 3.7)
         ax.set_xticks(range(4)); ax.set_xticklabels([PN[p] for p in PRMS]); ax.tick_params(length=0)
         ax.grid(axis='y', color=GRID); ax.set_axisbelow(True); ax.set_ylabel(f'{UNIT[b]} difference')
-        ax.set_title(f'{BN[b]}: arm minus {refname} ({UNIT[b]}), 95% paired bootstrap')
+        ax.set_title(f'{BN[b]}: arm minus {refname} ({UNIT[b]}), 95% paired bootstrap (psi, eta held fixed; the refit intervals for NC-HW / A-EB are in the JSON)', fontsize=10)
     axes[1].text(.0, -.2, 'Hard2Verify: no cell estimable (too few confident PRM steps for the student); reference rows only, in RESULTS_stage1.json.',
                  transform=axes[1].transAxes, fontsize=8.5, color=INK2)
     fig.subplots_adjust(hspace=.35)
@@ -60,13 +60,13 @@ def fig04(S0, S1):
 
 def fig05(S1):
     """Count calibration: mean true count per predicted count (scored steps of evaluated answers), PRMBench."""
-    arms = [('NC-HW', BLUE), ('A-EB', AQUA), ('C4.U (frozen)', INK2), ('PRM native', YELLOW)]
+    arms = [('NC-HW', BLUE), ('A-EB', AQUA), ('C4.U (frozen)', INK2), ('PRM native', YELLOW), ('CONST', MAGENTA)]
     fig, axes = plt.subplots(1, 4, figsize=(15, 4.6), sharey=True)
     for ax, p in zip(axes, PRMS):
         f = HERE / 'cache' / f'prmbench__{p}__stage1.npz'
         if not f.exists():
             continue
-        z = np.load(f); ev = z['ans_eval'].astype(bool); tc = z['true_count'][ev]
+        z = np.load(f); ev = z['ans_eval'].astype(bool) & scored_answers('prmbench', p); tc = z['true_count'][ev]
         for a, col in arms:
             k = z[f'fe__{a}'][ev]; xs = np.arange(0, 7)
             ys = [tc[np.minimum(k, 6) == v].mean() if (np.minimum(k, 6) == v).sum() >= 30 else np.nan for v in xs]
@@ -76,27 +76,38 @@ def fig05(S1):
         ax.set_title(f'PRMBench {PN[p]}', fontsize=10); ax.set_xlabel('flags in the answer (6 = 6+)')
         ax.grid(color=GRID); ax.set_axisbelow(True); ax.tick_params(length=0); ax.legend(fontsize=7.5, loc='upper left')
     axes[0].set_ylabel('mean true number of errors')
-    fig.suptitle('05  Count calibration: for answers given k flags, how many errors do they really have? (dotted = perfect)\n' + APPX,
+    fig.suptitle('05  Count calibration: for answers given k flags, how many errors do they really have? (dotted = perfect;\n'
+                 '     the 758 control answers with no scored step are excluded)  ' + APPX,
                  x=.01, ha='left', fontsize=11.5, fontweight='bold', color=INK, y=1.04)
     save(fig, '05_count_calibration.png')
 
 
+def scored_answers(bench, prm):
+    """Answers with at least one scored step (PRMBench's 758 error-free control answers have none; REVIEW_3 #8)."""
+    z = np.load(HERE / 'cache' / f'{bench}__{prm}__stage1.npz')
+    return np.asarray(z['n_scored']) > 0 if 'n_scored' in z else np.ones(len(z['ans_eval']), bool)
+
+
 def fig06(S1):
-    """Share of answers given no flag vs the truth."""
+    """Share of answers given no flag vs the truth. PRMBench / Hard2Verify: evaluated answers with >= 1 scored step."""
     arms = [('NC-HW', BLUE), ('A-EB', AQUA), ('C4.U (frozen)', INK2), ('PRM native', YELLOW)]
     keys = cells(); fig, ax = plt.subplots(figsize=(13, 5.4))
     for i, (b, p) in enumerate(keys):
         c = get(S1, b, p)
         if 'rows' not in c:
             continue
-        key = 'no_error_share' if b == 'processbench' else 'no_flag_share'
-        tr = c['truth']['no_error_share' if b == 'processbench' else 'no_flag_share']
+        if b == 'processbench':
+            tr = c['truth']['no_error_share']; val = {a: c['rows'][a]['no_error_share'] for a, _ in arms if a in c['rows']}
+        else:
+            z = np.load(HERE / 'cache' / f'{b}__{p}__stage1.npz'); m = z['ans_eval'].astype(bool) & scored_answers(b, p)
+            tr = 100 * np.mean(z['true_count'][m] == 0)
+            val = {a: 100 * np.mean(z[f'fe__{a}'][m] == 0) for a, _ in arms if f'fe__{a}' in z}
         ax.plot([i - .4, i + .4], [tr, tr], color=INK, lw=2.2, label='truth' if i == 0 else None)
         for j, (a, col) in enumerate(arms):
-            if a in c['rows']:
-                ax.plot(i + (j - 1.5) * .17, c['rows'][a][key], 'o', ms=7, color=col, mec=SURF, mew=1.3, label=a if i == 0 else None)
+            if a in val:
+                ax.plot(i + (j - 1.5) * .17, val[a], 'o', ms=7, color=col, mec=SURF, mew=1.3, label=a if i == 0 else None)
     xaxis(ax, keys); ax.set_ylabel('% of answers with no flag')
-    ax.set_title('Share of answers the method calls error-free (ProcessBench: "no error"; others: no flag on scored steps)')
+    ax.set_title('Share of answers called error-free (ProcessBench: "no error"; others: no flag, answers with a scored step)', fontsize=10.5)
     ax.legend(loc='upper center', bbox_to_anchor=(.5, -.2), ncol=5, fontsize=8.5)
     fig.suptitle('06  Can the count say "no error" at the right rate?\n' + APPX, x=.01, ha='left', fontsize=12, fontweight='bold', color=INK, y=1.04)
     save(fig, '06_no_error_share.png')
@@ -165,7 +176,7 @@ def fig09(S0, S1):
         band = .10 if par == 'psi' else .03
         ax.fill_between(lim, [lim[0] - band, lim[1] - band], [lim[0] + band, lim[1] + band], color=GRID, alpha=.6, lw=0)
         ax.set_xlabel(f'true {par} (labels)'); ax.set_ylabel(f'estimated {par} (no labels)'); ax.grid(color=GRID); ax.set_axisbelow(True)
-        ax.set_title({'psi': 'PRM sensitivity psi', 'b': 'cell error rate b (ProcessBench omitted: not defined)'}[par], fontsize=10)
+        ax.set_title({'psi': 'PRM sensitivity psi (ProcessBench squares: first-error steps only)', 'b': 'cell error rate b (ProcessBench omitted: not defined)'}[par], fontsize=10)
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker='o', ls='', color=BLUE, label='HW'), Line2D([], [], marker='o', ls='', color=ORANGE, label='CONF'),
          Line2D([], [], marker='o', ls='', color=MUTED, mfc='none', label='PRM raw vote rate (b only)'),

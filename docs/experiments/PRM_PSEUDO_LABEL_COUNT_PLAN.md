@@ -1,5 +1,7 @@
 # PRM votes as pseudo-labels for the per-answer count: plan (2026-11-09)
 
+> **Outcome (Step 528, same day): negative.** The experiment was run under `results/prm_pseudo_label_count_v1/PROTOCOL.md`; the equations with their learned terms are in that protocol's section 2. The independence assumption fails in every cell. See `NEGATIVE_RESULT.md` and `REPORT.html` there.
+
 Omri's idea: use the PRM's own votes as pseudo-labels, self-supervised and fitted on the whole cell or part of it, to
 calibrate the step probability so that each answer gets the right number of flags. This is a plan only. No experiment
 has been run for it.

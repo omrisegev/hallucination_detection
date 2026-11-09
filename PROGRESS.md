@@ -1,3 +1,13 @@
+## 2026-11-09: PRM votes as pseudo-labels for the count - done, negative (Claude, branch claude/gsp-processbench-rule-558372)
+
+- Step 528: results/prm_pseudo_label_count_v1/. REPORT.html (Hebrew, 10 figures) and NEGATIVE_RESULT.md; three reviews are in REVIEW_1-3.md.
+- Not adopted. 0 of 12 cells passed the label-free diagnostics: the PRM and the telemetry err together given the true label, so Hui-Walter over-estimates the PRM's sensitivity.
+- Appendix scores:
+  - PRMBench: below frozen C4.U in 4 of 4 (-1.2 to -7.4) and above the PRM alone in 4 of 4.
+  - ProcessBench: below the PRM alone in 3 of 3.
+  - Hard2Verify: not estimable.
+- Open: a second test that errs independently of the PRM, e.g. another model's judgement. That needs new data and a new recipe id.
+
 ## 2026-11-09: PRM votes as pseudo-labels for the count, Stage A done (Claude, branch claude/gsp-processbench-rule-558372)
 
 - Step 528: results/prm_pseudo_label_count_v1/. Protocol, estimators and synthetic tests are done, and the design review is resolved (REVIEW_1.md). Next: Stage B, the label-free diagnostics on 12 cells (figures 01-03), then review 2.
