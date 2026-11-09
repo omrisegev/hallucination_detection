@@ -35,7 +35,7 @@ def refit_boot(c, ans_eval, off, V, g, s, h, hw, eb, rank, C_c4u, Wa, n):
     scale = 1. if c.bench == 'prmbench' else 100.; r_V = V.mean(); D = s > np.quantile(s, 1 - r_V)
     off_c = lambda F: E.counts_by_answer(c, F, False) * ans_eval[:, None]
     d = {'NC-HW': [], 'A-EB': []}
-    for j in range(1, REFIT_DRAWS + 1):
+    for j in range(0, REFIT_DRAWS + 1):                                   # row 0 = unit weights = the point estimate
         wa = Wa[j]; x = ES.hui_walter(V, D, h, w=np.repeat(wa, n), init=hw)
         pi, q = ES.step_posterior(g, V, x['psi'], x['eta'])
         J = x['psi'] + x['eta'] - 1; m = np.add.reduceat(V.astype(float), off[:-1])
@@ -46,8 +46,24 @@ def refit_boot(c, ans_eval, off, V, g, s, h, hw, eb, rank, C_c4u, Wa, n):
         base = scale * E.official_from_counts(wa @ C_c4u, c.bench)
         for arm, k in (('NC-HW', ES.count_from_q(q, off)), ('A-EB', ES.round_count(Ks, off))):
             d[arm].append(scale * E.official_from_counts(wa @ off_c(ES.topk_flags(rank, off, k)), c.bench) - base)
-    return {f'{a} - C4.U (frozen)': dict(ci_low=float(np.quantile(v, .025)), ci_high=float(np.quantile(v, .975)), draws=len(v))
-            for a, v in d.items()}
+    return {f'{a} - C4.U (frozen)': dict(point=float(v[0]), ci_low=float(np.quantile(v[1:], .025)), ci_high=float(np.quantile(v[1:], .975)),
+                                         draws=len(v) - 1) for a, v in d.items()}
+
+
+def count_arms(bench, C, s0):
+    """The count arms that need Stage B estimates (PROTOCOL section 3)."""
+    off, V = C['off'], C['V']; n = np.diff(off)
+    z = np.load(CACHE / f"{bench}__{C['prm']}.npz"); g, fold = z['g'], z['fold']
+    hw, cf = s0['HW'], s0['CONF']
+    pi_hw, q_hw = ES.step_posterior(g, V, hw['psi'], hw['eta'])
+    _, q_cf = ES.step_posterior(g, V, cf['psi'], cf['eta'])
+    Z = ES.answer_features(C['X'], off)
+    eb = ES.eb_count(V, off, pi_hw, hw['psi'], hw['eta'], Z, fold)
+    ebs = ES.eb_count(V, off, pi_hw, hw['psi'], hw['eta'], Z, fold, shuffle_seed=0)
+    K = {'NC-HW': ES.count_from_q(q_hw, off), 'NC-CONF': ES.count_from_q(q_cf, off), 'A-EB': eb['k'],
+         'PRM-raw': np.add.reduceat(V.astype(int), off[:-1]), 'A-SHUF': ebs['k'],
+         'CONST': ES.round_count(np.full(len(n), hw['b'] * n.mean()), off)}
+    return K, g, z, hw, cf, eb
 
 
 def true_counts(bench, ev, off):
@@ -60,48 +76,42 @@ def true_counts(bench, ev, off):
 
 
 def true_rates(bench, C):
-    """True psi, eta, b of the PRM vote (validity check only, figure 09). ProcessBench: labelled steps only
-    (steps before the first error are correct, the first error is erroneous, later steps are unlabelled)."""
+    """True psi, eta, b of the PRM vote (truth check, figure 09).
+    'all' (used by the check, REVIEW_2 #2): every step with a label, the same step set HW is fitted on.
+    'registered' (PROTOCOL as first written): scored (keep) steps of evaluated answers.
+    ProcessBench: labelled steps only (before the first error = correct, the first error = erroneous, later steps
+    unlabelled); its psi is the first-error psi, so the ProcessBench check is indicative only (REVIEW_2 #6)."""
     off, V, ev = C['off'], C['V'], C['ev']
+    rate = lambda Y, Vm: dict(psi=float(Vm[Y].mean()), eta=float((~Vm[~Y]).mean()), b=float(Y.mean()), n_labelled=int(len(Y)))
     if bench == 'processbench':
         lab = ev['D']['labels']; a = ES.answer_of_step(off); pos = np.arange(off[-1]) - off[a]
         L = np.where(lab[a] == -1, 0, np.where(pos < lab[a], 0, np.where(pos == lab[a], 1, -1)))
-        m = L >= 0; Y = L[m] == 1; Vm = V[m]
-    else:
-        c = ev['c']; m = np.asarray(c.keep, bool); Y = np.asarray(c.err, bool)[m]; Vm = V[m]
-        if ev.get('ans_eval') is not None:
-            em = np.repeat(np.asarray(ev['ans_eval'], bool), np.diff(off))[np.asarray(c.keep, bool)]
-            Y, Vm = Y[em], Vm[em]
-    return dict(psi=float(Vm[Y].mean()), eta=float((~Vm[~Y]).mean()), b=float(Y.mean()), n_labelled=int(len(Y)))
+        m = L >= 0; r = rate(L[m] == 1, V[m]); return dict(all=r, registered=r)
+    c = ev['c']; err = np.asarray(c.err, bool); keep = np.asarray(c.keep, bool)
+    em = keep & np.repeat(np.asarray(ev['ans_eval'], bool), np.diff(off))
+    return dict(all=rate(err, V), registered=rate(err[em], V[em]))
 
 
 def run_cell(bench, prm, S0):
     t0 = time.time(); key = f'{bench}|{prm}'
     C = CL.load(bench, prm); ev, off, p, V, rank = C['ev'], C['off'], C['p'], C['V'], C['rank']
-    s0 = S0['cells'][key]; out = dict(stage0_status=s0['status'])
-    if 'HW' not in s0:
-        out['skipped'] = s0.get('reason'); print(key, 'no Stage B estimates:', out['skipped']); return out, None
-    z = np.load(CACHE / f'{bench}__{prm}.npz'); g, fold = z['g'], z['fold']
-    hw, cf = s0['HW'], s0['CONF']; n = np.diff(off)
-    pi_hw, q_hw = ES.step_posterior(g, V, hw['psi'], hw['eta'])
-    _, q_cf = ES.step_posterior(g, V, cf['psi'], cf['eta'])
-    Z = ES.answer_features(C['X'], off)
-    eb = ES.eb_count(V, off, pi_hw, hw['psi'], hw['eta'], Z, fold)
-    ebs = ES.eb_count(V, off, pi_hw, hw['psi'], hw['eta'], Z, fold, shuffle_seed=0)
-    K = {'NC-HW': ES.count_from_q(q_hw, off), 'NC-CONF': ES.count_from_q(q_cf, off), 'A-EB': eb['k'],
-         'PRM-raw': np.add.reduceat(V.astype(int), off[:-1]), 'A-SHUF': ebs['k'],
-         'CONST': ES.round_count(np.full(len(n), hw['b'] * n.mean()), off)}
+    s0 = S0['cells'][key]; out = dict(stage0_status=s0['status']); n = np.diff(off)
+    est = 'HW' in s0                                         # REVIEW_2 #7: reference rows and parity run for every cell
+    if not est:
+        out['not_estimable'] = 'not estimable under the frozen confidence cutoff: ' + s0.get('reason', '')
+    K, c4 = {}, C['c4u']
+    if est:
+        K, g, z, hw, cf, eb = count_arms(bench, C, s0)
     tc = true_counts(bench, ev, off)
-    c4 = C['c4u']
-    if bench == 'processbench':
-        D = ev['D']; truth_err = D['labels'] != -1
-        kc = np.maximum(1, np.add.reduceat(c4['flags'].astype(int), off[:-1]))
-        K['ORACLE'] = np.where(truth_err, kc, 0)
-    else:
+    if est and bench == 'processbench':
+        D = ev['D']; kc = np.maximum(1, np.add.reduceat(c4['flags'].astype(int), off[:-1]))
+        K['ORACLE'] = np.where(D['labels'] != -1, kc, 0)
+        K['NC-HW gate + C4.U count'] = np.where(K['NC-HW'] == 0, 0, kc)
+    elif est:
         K['ORACLE'] = tc[0]
-    if bench == 'processbench':
-        K['NC-HW gate + C4.U count'] = np.where(K['NC-HW'] == 0, 0, np.maximum(1, np.add.reduceat(c4['flags'].astype(int), off[:-1])))
     F = {a: ES.topk_flags(rank, off, K[a]) for a in K}
+    arms_here = [a for a in COUNT_ARMS if a in K]
+    pairs = [(a, b) for a, b in CONTRASTS if a in K and (b in K or b in REFS)]
     mix_q, mix_fit = AB.em(p, ev['X'][:, 2:])
     res, boot_score = {}, {}
     if bench == 'processbench':
@@ -119,24 +129,26 @@ def run_cell(bench, prm, S0):
                      no_error_share=float(100 * np.mean(pr == -1)))
             m['score'] = m['avg_f1']; res[a] = m
         groups = PB.clusters(D['uids'])
-        out['bootstrap'] = PB.boot(D, groups, P, CONTRASTS + [('NC-HW gate + C4.U count', 'PRM native'), ('NC-HW gate + C4.U count', 'C4.U (frozen)')])
-        rng = np.random.default_rng(PB.SEED); W = PB.PM.clustered_counts(D['subsets'], groups, rng, PB.DRAWS)
-        f = PB.EP.avg_f1_counts(W, lab, P['NC-HW'], D['subsets']); boot_score = dict(lo=float(np.quantile(f, .025)), hi=float(np.quantile(f, .975)))
+        extra = [('NC-HW gate + C4.U count', 'PRM native'), ('NC-HW gate + C4.U count', 'C4.U (frozen)')] if est else []
+        out['bootstrap'] = PB.boot(D, groups, P, pairs + extra + [('Step 527 mixture', 'PRM native')])
+        if est:
+            rng = np.random.default_rng(PB.SEED); W = PB.PM.clustered_counts(D['subsets'], groups, rng, PB.DRAWS)
+            f = PB.EP.avg_f1_counts(W, lab, P['NC-HW'], D['subsets']); boot_score = dict(lo=float(np.quantile(f, .025)), hi=float(np.quantile(f, .975)))
         out['truth'] = dict(no_error_share=float(100 * np.mean(~e)))
-        arrays = {f'k__{a}': K[a] for a in K}
+        arrays = {f'k__{a}': K[a] for a in K} | {f'pred__{a}': v for a, v in P.items()} | {'labels': D['labels']}
     else:
         c, ans_eval, wk = ev['c'], np.asarray(ev['ans_eval'], bool), ev['wk']
-        d = {a: dict(score=rank, F=F[a], native=False) for a in COUNT_ARMS}
+        d = {a: dict(score=rank, F=F[a], native=False) for a in arms_here}
         d['PRM native'] = dict(score=p, F=np.asarray(c.native_flag, bool), native=True)
         d['C4.U (frozen)'] = dict(score=rank, F=c4['flags'].astype(bool), native=False)
         d['Step 527 mixture'] = dict(score=mix_q, F=mix_q > .5, native=False)
         stt = {a: RX.stats(c, ans_eval, wk, x) for a, x in d.items()}
-        fx = G0.FIXED[f'{key}|R1']['methods']
+        fx = G0.FIXED[f'{key}|R1']['methods']; FE = {}
         for a, x in d.items():
             m = RX.row_metrics(c, ans_eval, x, stt[a])
             if bench == 'prmbench':
                 m['cat'], _ = RX.categories(c, x['F'], stt[a][1], x['native'], f'{key}|R1', a)
-            keep = tc[1]; fe = np.add.reduceat((x['F'] & keep).astype(int), off[:-1])
+            keep = tc[1]; fe = np.add.reduceat((x['F'] & keep).astype(int), off[:-1]); FE[a] = fe
             m.update(count_mae=float(np.abs(fe - tc[0])[ans_eval].mean()), mean_flags_scored=float(fe[ans_eval].mean()),
                      no_flag_share=float(100 * np.mean(fe[ans_eval] == 0)), score=m['official'])
             res[a] = m
@@ -144,24 +156,37 @@ def run_cell(bench, prm, S0):
         gate(f'{key} PRM native official == FIXED.json', abs(res['PRM native']['official'] - fx['PRM native']['official']) < 1e-9)
         Wb, inv, _ = E.boot_weights(c); Wa = Wb[:, inv]
         out['bootstrap'] = []
-        for a, b in CONTRASTS:
+        for a, b in pairs + [('Step 527 mixture', 'PRM native')]:
             o = RX.S8.boot(c, stt[a], stt[b], Wa)
             gate(f'{key} boot point {a} - {b}', abs(o['official']['delta'] - (res[a]['official'] - res[b]['official'])) < 1e-6)
             out['bootstrap'].append(dict(contrast=f'{a} - {b}', delta=o['official']['delta'], ci_low=o['official']['ci'][0], ci_high=o['official']['ci'][1]))
-        out['refit_bootstrap'] = refit_boot(c, ans_eval, off, V, g, z['s'], z['h'], hw, eb, rank, stt['C4.U (frozen)'][1], Wa, n)
-        sc = (1. if bench == 'prmbench' else 100.) * E.official_from_counts(Wa @ stt['NC-HW'][1], c.bench)
-        boot_score = dict(lo=float(np.quantile(sc[1:], .025)), hi=float(np.quantile(sc[1:], .975)))
+        if est:
+            rb = refit_boot(c, ans_eval, off, V, g, z['s'], z['h'], hw, eb, rank, stt['C4.U (frozen)'][1], Wa, n)
+            for a in ('NC-HW', 'A-EB'):                          # REVIEW_2 minor: unit weights reproduce the point contrast
+                gate(f'{key} refit boot row 0 == point {a} - C4.U', abs(rb[f'{a} - C4.U (frozen)']['point'] - (res[a]['official'] - res['C4.U (frozen)']['official'])) < 1e-6)
+            out['refit_bootstrap'] = rb
+            sc = (1. if bench == 'prmbench' else 100.) * E.official_from_counts(Wa @ stt['NC-HW'][1], c.bench)
+            boot_score = dict(lo=float(np.quantile(sc[1:], .025)), hi=float(np.quantile(sc[1:], .975)))
         out['truth'] = dict(no_flag_share=float(100 * np.mean(tc[0][ans_eval] == 0)), mean_errors=float(tc[0][ans_eval].mean()))
-        arrays = {f'k__{a}': K[a] for a in K} | {'true_count': tc[0], 'ans_eval': ans_eval}
+        arrays = {f'k__{a}': K[a] for a in K} | {f'fe__{a}': v for a, v in FE.items()} | {'true_count': tc[0], 'ans_eval': ans_eval}
     np.savez_compressed(CACHE / f'{bench}__{prm}__stage1.npz', **arrays)
-    tr = true_rates(bench, C)
-    vb = abs(hw['b'] - tr['b']) <= .03 if bench != 'processbench' else True      # ProcessBench: b on labelled steps is not the cell b
-    out['validity'] = dict(ok=bool(vb and abs(hw['psi'] - tr['psi']) <= .10), b_err=hw['b'] - tr['b'], psi_err=hw['psi'] - tr['psi'],
-                           eta_err=hw['eta'] - tr['eta'], conf_b_err=cf['b'] - tr['b'], conf_psi_err=cf['psi'] - tr['psi'])
-    out.update(rows=res, nc_hw_score_ci=boot_score, true_rates=tr, c4u_prevalence=float(c4['prevalence']), mixture_fit={k: mix_fit[k] for k in ('iters', 'mean_q', 'llr_sd')},
-               eb=dict(s_hat2=eb['s_hat2'], mean_s_tilde2=float(eb['s_tilde2'].mean()), corr_K_hat_K_tilde=float(np.corrcoef(eb['K_hat'], eb['K_tilde'])[0, 1])),
-               mean_k={a: float(K[a].mean()) for a in K}, seconds=time.time() - t0)
-    print(key, f"{out['seconds']:.0f}s", s0['status'], {a: round(res[a]['score'], 2) for a in res}, flush=True)
+    tr = true_rates(bench, C); out.update(rows=res, true_rates=tr, c4u_prevalence=float(c4['prevalence']),
+                                          mixture_fit={k: mix_fit[k] for k in ('iters', 'mean_q', 'llr_sd')})
+    if est:
+        ta = tr['all']
+        vb = abs(hw['b'] - ta['b']) <= .03 if bench != 'processbench' else True    # ProcessBench: labelled-step b is not the cell b
+        out['validity'] = dict(ok=bool(vb and abs(hw['psi'] - ta['psi']) <= .10), b_err=hw['b'] - ta['b'], psi_err=hw['psi'] - ta['psi'],
+                               eta_err=hw['eta'] - ta['eta'], conf_b_err=cf['b'] - ta['b'], conf_psi_err=cf['psi'] - ta['psi'],
+                               b_err_registered=hw['b'] - tr['registered']['b'], psi_err_registered=hw['psi'] - tr['registered']['psi'],
+                               # REVIEW_2 #1 discriminator, declared before this run: psi_HW < psi_true points to a position
+                               # effect in the telemetry vote; psi_HW > psi_true points to PRM / telemetry dependence
+                               discriminator='psi_HW below truth: position effect' if hw['psi'] < ta['psi'] else 'psi_HW above truth: dependence',
+                               hw_boundary=bool(min(hw['psi'], hw['eta'], hw['psi_T'], hw['eta_T']) < 1e-4 or max(hw['psi'], hw['eta'], hw['psi_T'], hw['eta_T']) > 1 - 1e-4))
+        out.update(nc_hw_score_ci=boot_score, eb=dict(s_hat2=eb['s_hat2'], mean_s_tilde2=float(eb['s_tilde2'].mean()),
+                                                         corr_K_hat_K_tilde=float(np.corrcoef(eb['K_hat'], eb['K_tilde'])[0, 1])),
+                   mean_k={a: float(K[a].mean()) for a in K})
+    out['seconds'] = time.time() - t0
+    print(key, f"{out['seconds']:.0f}s", s0['status'], {a: round(res[a]['score'], 2) for a in res}, out.get('validity', {}).get('discriminator'), flush=True)
     return out, arrays
 
 

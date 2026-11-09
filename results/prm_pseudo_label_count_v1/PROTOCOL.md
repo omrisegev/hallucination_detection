@@ -190,3 +190,16 @@ It separates the "no error" decision from the location.
   expectation and per-world tests. See `REVIEW_1.md` "Resolution".
 - **Frozen from here.** After `RESULTS_stage0.json` exists, any change to the rules, the estimators or the adoption
   rule gets a new recipe id and is reported as such (REVIEW_1 #8).
+- **REVIEW_2 (execution review, after Stage B, before any score).**
+  - **Truth check step set.** The check compares HW with the truth over **all labelled steps**, the same set HW is
+    fitted on. The first-written version (scored steps of evaluated answers) leaves out PRMBench's error-free control
+    answers. It is still reported beside the main check.
+  - **Discriminator, declared now.** If psi_HW < psi_true, the HW failure points to a position effect in the telemetry
+    vote. If psi_HW > psi_true, it points to dependence between the PRM and the telemetry. The Stage B signatures alone
+    cannot tell these apart (REVIEW_2 #1).
+  - **Reference rows and parity gates** now run for every cell, including those not estimable in Stage B. Those cells
+    are reported as "not estimable under the frozen confidence cutoff".
+  - **The refit bootstrap's unit-weight row** must reproduce the point contrast (a gate).
+  - **The ProcessBench truth check is indicative only.** Its psi is the psi of the first error, not of all erroneous
+    steps.
+  - None of these changes alters an adoption outcome, because no cell passed Stage B.

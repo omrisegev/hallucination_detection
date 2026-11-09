@@ -73,7 +73,7 @@ def fig01(S0, S1=None):
                 for i, k in enumerate(keys):
                     tr = S1['cells'].get(f'{k[0]}|{k[1]}', {}).get('true_rates')
                     if tr:
-                        ax.plot(i, tr[par], '_', ms=16, mew=2.2, color=INK, label='truth (labels; read after Stage C)' if i == 0 and j == 0 else None)
+                        ax.plot(i, tr['all'][par], '_', ms=16, mew=2.2, color=INK, label='truth (labels; read after Stage C)' if i == 0 and j == 0 else None)
         ax.set_title(title); xaxis(ax, keys)
         ax.set_ylim(0, 1.05) if par == 'psi' else ax.set_ylim(.85, 1.01)
         status_marks(ax, S0, keys)
@@ -91,7 +91,7 @@ def fig02(S0):
             c = S0['cells'][f'{k[0]}|{k[1]}']
             if byk not in c:
                 continue
-            vals = list(c[byk].values()); sd = c[f'{est}_boot']['b']['sd']; tol = max(.03, 4 * sd); mid = np.mean(vals)
+            vals = list(c[byk].values()); sd = c[f'{est}_boot']['b']['sd']; tol = max(.03, 4 * sd); mid = (max(vals) + min(vals)) / 2
             ax.add_patch(plt.Rectangle((i - .3, mid - tol / 2), .6, tol, color=GRID, lw=0))
             ax.plot([i] * 3, vals, '-', color=col, lw=1.5)
             ax.plot([i - .12, i, i + .12], vals, 'o', ms=5, color=col, mec=SURF, mew=1.2)
@@ -111,7 +111,7 @@ def fig03(S0, S1=None):
         if 'ANCHOR' not in c:
             continue
         an = c['ANCHOR']; hi = min(an['hi'], 1.)
-        ax.add_patch(plt.Rectangle((i - .38, an['lo']), .76, hi - an['lo'], color=GRID, lw=0, label='identified interval (anchor)' if i == 0 else None))
+        ax.add_patch(plt.Rectangle((i - .38, an['lo']), .76, hi - an['lo'], color=GRID, lw=0, label='identified interval (anchor; valid only under assumption A)' if i == 0 else None))
         bt = c['HW_boot']['b']
         ax.plot([i - .09] * 2, [bt['lo'], bt['hi']], color=BLUE, lw=2)
         ax.plot(i - .09, c['HW']['b'], 'o', ms=6.5, color=BLUE, mec=SURF, mew=1.5, label='HW corrected (95% bootstrap)' if i == 0 else None)
@@ -123,7 +123,7 @@ def fig03(S0, S1=None):
             if 'c4u_prevalence' in x:
                 ax.plot(i + .27, x['c4u_prevalence'], 'D', ms=5.5, color=AQUA, label='C4.U prevalence' if i == 0 else None)
             if 'true_rates' in x and k[0] != 'processbench':
-                ax.plot(i, x['true_rates']['b'], '_', ms=22, mew=2.4, color=INK, label='truth (labels; read after Stage C)' if i == 0 else None)
+                ax.plot(i, x['true_rates']['all']['b'], '_', ms=22, mew=2.4, color=INK, label='truth (labels; read after Stage C)' if i == 0 else None)
     ax.set_title('Share of erroneous steps in the cell, b: the PRM\'s raw vote rate and its noise-corrected versions')
     xaxis(ax, keys); ax.set_ylabel('share of steps'); ax.set_ylim(0, None); status_marks(ax, S0, keys)
     ax.legend(loc='upper center', bbox_to_anchor=(.5, -.25), fontsize=8.5, ncol=3)

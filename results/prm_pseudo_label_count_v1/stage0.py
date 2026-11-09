@@ -41,7 +41,7 @@ def run_cell(bench, prm):
 
 
 def main():
-    R = {'note': 'Stage B, label-free diagnostics: no labels, no scores read.', 'cells': {}}
+    R = {'note': 'Stage B, label-free diagnostics: uses no labels or scores (the loaders hold them in memory; REVIEW_2).', 'cells': {}}
     for b in CL.BENCHES:
         for p in CL.PRMS:
             R['cells'][f'{b}|{p}'] = run_cell(b, p)
