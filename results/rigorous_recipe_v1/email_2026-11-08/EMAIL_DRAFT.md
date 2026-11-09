@@ -20,27 +20,17 @@ I also tried PRMBench's own labels (training on half of the problems and testing
 [Figure 2: 02_tpr_fpr.png]
 
 2. Toward a rule for how many steps to mark
-To decide how many steps to mark, I wanted to use the estimates the unsupervised model produces: how accurate each signal is, and how common errors are, as published in Jaffe, Nadler and Kluger [3], Section 4.1 (the error rate, from third-order moments) and Section 3 (each signal's sensitivity and specificity, given that rate). For these estimates to have a good chance of being right, I wanted the fusion to come closer to the papers' own steps and assumptions. I made two kinds of changes, and I call the result GSP (Grouped Spectral Posterior).
+To decide how many steps to mark, I wanted to use the estimates the unsupervised model already produces: how accurate each signal is, and how common errors are (Jaffe et al. [3], Sections 3 and 4.1). For these estimates to have a chance of being right, I brought the fusion closer to the papers' own steps and assumptions. I call the result GSP (Grouped Spectral Posterior). There were two kinds of changes:
+a. Keeping the amount of errors in the inputs. On Oct 22 every signal was normalized within its answer, so every answer looked as if it had about the same share of errors. Now the PRM also enters as its raw probability, and each telemetry channel first goes through one fixed transform over the whole dataset (it is still normalized within its answer after that; dropping that did not help).
+b. Following L-SML [4] as written. L-SML is the paper's answer to signals that are not independent, like ours (Section 2), and it splits the estimation into two stages: inside each group and across the groups (Section 4, Algorithm 2). On Oct 22 I used a linear shortcut at both stages. Now, inside a group I use the rank-one fit of Parisi et al. [2], and across groups the method of [3] estimates each group's accuracy and the groups are combined by maximum likelihood ([4], Eq. 19). As a bonus, the PRM now gets a group of its own automatically; on Oct 22 I did that by hand.
 
-a. So that the signals carry the actual amount of errors. On Oct 22 every signal was z-scored within its answer, which hides how many errors an answer has: every answer then looks as if it has about the same share of suspicious steps, so the estimated error rate cannot be right.
-- The PRM now also enters as its raw probability, standardized over the whole dataset rather than within each answer, and it votes "error" when that probability is above 0.5.
-- Each telemetry channel first goes through one fixed rank-to-normal transform over the whole dataset. A single monotone transform for all steps keeps the model's assumptions, and it made the grouping more stable. The telemetry is still normalized within each answer after that: removing that normalization did not help, and this is still open.
-
-b. So that the fusion follows L-SML [4] as written. L-SML is the paper's answer to our situation, where the signals are not conditionally independent: [4], Section 2, shows that treating dependent signals as independent gives badly wrong accuracy estimates. It groups the dependent signals and, in Section 4 (Algorithm 2), splits the estimation into two standard conditionally-independent problems, inside each group and across the groups. On Oct 22 I kept everything continuous and used the leading eigenvector at both levels, a linear shortcut that [4] notes may be suboptimal. Now:
-- Inside a group: the rank-one fit of the off-diagonal covariance, as in Parisi et al. [2]. Under the model only the off-diagonal entries are rank one, so including the diagonal biases the weights.
-- Across groups: each group votes error / no error, [3] estimates each group's sensitivity and specificity and the error rate, and the steps are scored by maximum likelihood ([4], Eq. 19), which weights each group by its log-odds.
-- The grouping itself is unchanged. With the new inputs it puts the PRM in a group of its own automatically; on Oct 22 I had to do that by hand.
-
-What this bought us - the ranking. On PRMBench GSP ranks the steps within each answer better than the Oct 22 fusion on all 4 PRMs (within-answer AUC higher by 0.002 to 0.015), and its PRMScore is higher on all 4 (Figure 1). On Qwen2.5-Math-PRM-7B it reaches 71.4 PRMScore without labels, compared to 68.0 for PRISM [5], which retrains the same PRM on PRM800K labels, with both a higher TPR and a lower FPR (Figure 2). Outside PRMBench GSP also ranks the steps better than the Oct 22 fusion, but overall it's not better than the PRM alone.
-
-What it did not buy yet - the count. Each step now gets an estimated probability of being wrong, and I set the answer's count to the rounded sum of these probabilities. So far it doesn't work well:
-a. On PRMBench it adds less than a point over the GAP heuristic, while knowing the true number of errors per answer would add 4 to 5 points (Figure 3).
-b. It almost never says "no error".
-c. Outside PRMBench it estimates only about half the true error rate, and loses to GAP in 7 of 8 cases.
+Here is where things stand:
+Ranking - improved. On PRMBench GSP is above the Oct 22 fusion on all 4 PRMs, both in within-answer AUC and in PRMScore (Figure 1). On Qwen2.5-Math-PRM-7B it reaches 71.4 without labels, against 68.0 for PRISM [5], which retrains the same PRM on PRM800K labels (Figure 2). Outside PRMBench it also ranks better than Oct 22, but it is not better than the PRM alone.
+Count - not yet. Each step gets an estimated probability of error, and the count is their rounded sum. On PRMBench this adds less than a point over GAP, while the true count would add 4 to 5 points (Figure 3). It almost never says "no error", and outside PRMBench it estimates only about half the true error rate.
 
 [Figure 3: 03_prmbench_count.png]
 
-To sum up - the ranking improved over Oct 22 with nothing set by hand, and without labels it beats PRISM on PRISM's own PRM. I'm still working on the count. I'm also moving the external evaluation to ProcessBench, since it's the standard benchmark in PRM papers.
+To sum up - the ranking improved over Oct 22 with nothing set by hand, and without labels it beats PRISM on PRISM's own PRM. I'm still working on the count, and I'm moving the external evaluation to ProcessBench, the standard benchmark in PRM papers.
 
 [1] Lightman et al. Let's Verify Step by Step. ICLR 2024, arXiv:2305.20050.
 [2] Parisi, Strino, Nadler, Kluger. Ranking and Combining Multiple Predictors Without Labeled Data. PNAS 2014, arXiv:1303.3257.
