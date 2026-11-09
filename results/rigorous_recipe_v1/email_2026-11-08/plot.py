@@ -153,5 +153,27 @@ fig.suptitle('PRMBench PRMScore: GSP against the PRM alone and the fusion sent o
 fig.text(.02, .935, '"xx" grey = GSP ranking with the true number of errors per answer (uses the labels): '
          'a reference, not a method.', fontsize=8.5, color=INK2)
 fig.tight_layout(rect=(0, 0, 1, .93))
-save(fig, '03_prmbench_count.png')
+save(fig, '04_prmbench_count.png')
 
+
+# Figure 3: which part of the change from Oct 22 to GSP helps the ranking (split_ablation.py -> SPLIT_ABLATION.json).
+# PRMBench, every bar read out with the SAME GAP count, so only steps 1 (inputs) and 3-4 (weights) differ.
+spo = lambda arm, m: {p: SPLIT[f'prmbench|{p}|R1'][arm][m] for p in PRMS}
+ARMS3 = [('Oct 22 fusion as sent (PRM group set by hand)', 'Oct 22 fusion (PRM group by hand)', INK2, None),
+         ('Oct 22 inputs + Oct 22 weights (eigenvectors)', 'old inputs, old weights', GRAY, None),
+         ('Oct 22 inputs + weights from the papers', 'old inputs, papers weights', BLUE, None),
+         ('New inputs + Oct 22 weights (eigenvectors)', 'new inputs, old weights', AQUA, None),
+         ('GSP: new inputs + weights from the papers', 'new inputs, papers weights (GSP)', ORANGE, None)]
+fig, axs = plt.subplots(1, 2, figsize=(15, 4.8))
+grouped(axs[0], [(l, spo(a, 'official'), c, h) for l, a, c, h in ARMS3], 'PRMScore (official, GAP count for all)',
+        64, 74.5, '{:.1f}', 'PRMScore')
+grouped(axs[1], [(l, spo(a, 'within_auc'), c, h) for l, a, c, h in ARMS3], 'Within-answer AUC (axis from 0.74)',
+        .74, .87, '{:.3f}', 'Within-answer AUC (ranking only)')
+fig.legend(*axs[0].get_legend_handles_labels(), loc='lower center', ncol=3, frameon=False, fontsize=9.5,
+           bbox_to_anchor=(.5, -.1))
+fig.suptitle('PRMBench: what moved the ranking from Oct 22 to GSP - the inputs (step 1) or the weights (steps 3-4)',
+             x=.04, ha='left', fontsize=12.5, color=INK)
+fig.text(.04, .905, 'Every bar uses the same GAP count, so the count rule (step 5) plays no role here. '
+         'The new inputs help with either weights; the weights from the papers help only on top of the new inputs.', fontsize=8.5, color=INK2)
+fig.tight_layout(rect=(0, .02, 1, .9))
+save(fig, '03_inputs_vs_weights.png')
