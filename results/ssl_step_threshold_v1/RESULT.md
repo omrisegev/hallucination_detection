@@ -40,5 +40,36 @@ Paired differences for C:
   Using the method on a new dataset needs synthetic corruptions of that dataset and one teacher-forced pass over them.
 - **Selection:** rule C was the best of 15 dev rules (5 agents × 3 variants). This test is the protection against
   that selection, and it was run once.
-- **PRMBench was not tested here.** On dev the rule gave +0.58 [+0.13, +1.03] over no gate. The PRMBench test side
-  was already scored once in earlier work, so a test there would be weaker confirmation.
+- **PRMBench:** tested afterwards in a separate frozen run; see the section below.
+
+# Rule C on the PRMBench test side (2026-11-19, `PROTOCOL_PRMBENCH.md`)
+
+**The rule passed, but only by the narrowest margin.** On the PRMBench test side (3,470 answers, 353 question
+groups), rule C reaches PRMScore 68.56, against 68.17 with no gate. The difference is +0.39, 95% CI [+0.0004, +0.79].
+- Exactly 2.5% of the bootstrap draws are at or below 0, so the lower bound passes the pre-declared criterion
+  (above 0) by a hair.
+- This test side was already scored once in earlier work, for other methods. The confirmation is weaker than on
+  ProcessBench.
+
+Results (`out/PRMB_PHASE2_TEST_RESULT.json`):
+
+| arm | PRMScore [95% CI] | TPR on erroneous steps | FPR on erroneous steps | flag rate | 0-flag share |
+|---|---|---|---|---|---|
+| **rule C** | **68.56 [67.61, 69.46]** | 42.1 | 7.6 | 12.3 | .18 |
+| no gate | 68.17 [67.32, 69.01] | 50.0 | 11.9 | 18.1 | 0 |
+| answer-score gate at pi-hat .696 | 65.62 | 39.0 | 9.3 | 13.5 | .30 |
+| context (uses labels): gate at the true pi .867 | 67.75 | 46.7 | 10.8 | 16.0 | .13 |
+
+Paired differences for C:
+
+| comparison | full test | half A (1,705) | half B (1,765) |
+|---|---|---|---|
+| vs no gate (primary) | +0.39 [+0.0004, +0.79] | +0.66 [+0.09, +1.28] | +0.14 [−0.39, +0.69] |
+| vs the pi-hat gate | +2.94 [+2.36, +3.50] | +2.45 [+1.77, +3.23] | +3.43 [+2.65, +4.31] |
+| vs the true-pi gate (context) | +0.81 [+0.43, +1.19] | +0.91 [+0.42, +1.48] | +0.72 [+0.21, +1.26] |
+
+- **It replicates dev:** +0.58 there, +0.39 here.
+- **The gain comes from fewer false flags:** the false-flag rate on correct steps drops from 11.9 to 7.6. The price
+  is a lower detection rate of erroneous steps (50.0 to 42.1).
+- **Robust against the gates:** the rule beats both the label-free gate and the gate that knows the true pi, on both
+  halves. Against no gate the gain is small, and on half B it is not separable from 0.
