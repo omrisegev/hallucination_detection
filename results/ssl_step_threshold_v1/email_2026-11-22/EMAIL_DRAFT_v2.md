@@ -9,6 +9,7 @@ b. Its threshold is calibrated self-supervised (SynCal), on corrupted copies of 
 c. Telemetry only, without the PRM.
 d. On the ProcessBench test set it beats a label-free answer-level gate; on PRMBench it keeps PRMScore slightly above L-SML + GAP.
 e. A few hundred corrupted answers are enough for the calibration.
+f. Calibrating on synthetic data does as well as CROP's labelled calibration on the same score. On PRMBench we match PRISM, a PRM retrained with human labels.
 
 **The problem**
 
@@ -55,6 +56,27 @@ a. **Test set.** On ProcessBench, L-SML + GAP + SynCal beats the label-free answ
 b. **How many corrupted answers are needed.** We learned τ on half of the questions and evaluated on the other half, at different numbers of corrupted answers. On ProcessBench, from about 400 corrupted answers the gain is positive in almost every split; on PRMBench the typical gain levels off at about 200.
 
 [Figure 2: fig2_calibration_budget.png]
+
+**Comparison with other methods**
+
+a. **CROP.** CROP sets one global threshold with a labelled calibration split (conformal). We applied CROP's calibration to our own step score, so the only difference is how the threshold is chosen. On ProcessBench, CROP with labels reaches 43.7 F1 and SynCal without labels 43.3. On PRMBench, at the same prefix risk (about 30%), both keep the same share of each answer (55%). The synthetic calibration does as well as a labelled one.
+b. **uPRM** (unsupervised, a trained 14B PRM) is higher on ProcessBench. The difference is in the "no error" decision on correct answers. On erroneous answers, both locate the first error about equally well.
+c. **PRISM** (Qwen2.5-Math-PRM-7B retrained with human step labels) reaches 68.0 PRMScore on PRMBench. We reach 68.6 with telemetry only, no labels and no training.
+
+[Figure 4: fig4_competitors.png]
+
+**TPR, FPR and PRMScore** (Bracha's question)
+
+a. PRMScore is the mean of two F1 scores over all steps: one with correct steps as the positive class, one with erroneous steps as the positive class (×100).
+b. Given the share of erroneous steps p, both F1 scores depend only on TPR (correct steps kept) and FPR (erroneous steps passed as correct):
+   TP = (1−p)·TPR, FN = (1−p)·(1−TPR), FP = p·FPR, TN = p·(1−FPR)
+   PRMScore = 50 · [ 2TP/(2TP+FP+FN) + 2TN/(2TN+FP+FN) ]
+   So every point in the TPR–FPR plane has a PRMScore, and the lines of equal PRMScore can be drawn on the plane.
+c. On PRMBench p = 16%. Near our operating point, one point of TPR is worth about 0.9 PRMScore and one point of FPR costs about 0.5. Keeping correct steps counts about twice as much as catching errors, because 84% of the steps are correct.
+
+[Figure 3: fig3_tpr_fpr_iso_prmscore.png]
+
+At our test set's error rate, PRISM's published TPR/FPR point gives 68.6, on the same line as ours. Its published 68.0 is on the full benchmark.
 
 **What is happening now**
 
