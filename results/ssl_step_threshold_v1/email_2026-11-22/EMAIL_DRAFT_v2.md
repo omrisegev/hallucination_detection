@@ -48,7 +48,7 @@ The synthetic pairs play the role of a labelled set: we know where the error is 
 
 **Results**
 
-a. **Test set.** On ProcessBench, L-SML + GAP + SynCal beats the label-free answer-level gate. It also beats a gate that is given the true error rate. On PRMBench it keeps PRMScore slightly above L-SML + GAP.
+a. **Test set.** On ProcessBench, L-SML + GAP + SynCal beats the label-free answer-level gate. On PRMBench it keeps PRMScore slightly above L-SML + GAP.
 
 [Figure 1: fig1_test_results.png]
 
