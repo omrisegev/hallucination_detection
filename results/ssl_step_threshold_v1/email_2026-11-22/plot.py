@@ -38,9 +38,11 @@ for ax, b, ttl, yl in ((axes[0], 'processbench', 'ProcessBench', 'F1 gain vs lab
     ax.fill_between(x, [a[0] for a in q], [a[2] for a in q], color=C2, alpha=.18, lw=0, label='5-95% of 200 random splits')
     ax.plot(x, [a[1] for a in q], color=C2, marker='o', lw=2, label='median')
     ax.axhline(0, color='black', lw=.8)
-    ax.axvline(400, color=C1, lw=1, ls='--'); ax.text(420, ax.get_ylim()[0] + .45 * (ax.get_ylim()[1] - ax.get_ylim()[0]), '400', color=C1, fontsize=9)
+    if b == 'processbench':
+        ax.axvline(400, color=C1, lw=1, ls='--')
+        ax.text(420, ax.get_ylim()[0] + .45 * (ax.get_ylim()[1] - ax.get_ylim()[0]), '400', color=C1, fontsize=9)
     ax.set_xscale('log'); ax.minorticks_off(); ax.set_xticks(x); ax.set_xticklabels([str(int(v)) for v in x], fontsize=8)
-    ax.set_xlabel('synthetic answers used to calibrate'); ax.set_ylabel(yl, fontsize=9); ax.set_title(ttl, fontsize=10)
+    ax.set_xlabel('corrupted answers used to calibrate'); ax.set_ylabel(yl, fontsize=9); ax.set_title(ttl, fontsize=10)
     ax.spines[['top', 'right']].set_visible(False)
 axes[0].legend(fontsize=8, loc='lower right', frameon=False)
 fig.tight_layout(); fig.savefig(H / 'fig2_calibration_budget.png', dpi=180)
