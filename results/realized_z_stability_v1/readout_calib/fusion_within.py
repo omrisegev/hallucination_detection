@@ -10,6 +10,7 @@ import ssl_data as SD, ssl_lib as L, ssl_stages as S, run_analysis as RA  # noqa
 from calib import W, GOLD, CANDS, first_wrong  # noqa: E402
 from calib_within import within_auc  # noqa: E402
 SEL = json.load(open(HERE / 'WITHIN_SELECTION.json'))
+OUT = 'FUSION_WITHIN.json'
 ARMS = {'top10': ['top10'] * 11, 'A_per_channel': SEL['A']['choice'], 'B_joint_fused': SEL['B']['choice']}
 
 
@@ -39,7 +40,7 @@ def main():
                 row[f'{arm}/fused_within_auc'] = wa[arm]
             out[f'{bench}/{side}'] = row
             print(bench, side, {k: (round(v['point'], 2), round(v['delta'], 2), [round(x, 2) for x in v['ci']]) if isinstance(v, dict) else round(v, 4) for k, v in row.items()}, flush=True)
-    json.dump(out, open(HERE / 'FUSION_WITHIN.json', 'w'), indent=1)
+    json.dump(out, open(HERE / OUT, 'w'), indent=1)
 
 
 if __name__ == '__main__':
