@@ -1,0 +1,12 @@
+{
+ "declared_utc": "2026-11-30, before any test-side run",
+ "candidates": ["a_pos", "a_pos_despike", "b_skip16", "c_b_skip16"],
+ "each_scored": "alone and +T1, vs base and vs T1",
+ "rule": {
+  "a": "a_pos = brief's design (pool expectation per token cell: within-step bin x within-answer bin; despike dropped). a_pos_despike kept as the one declared ablation (best stacked fused point on dev on both benches). a_tf (token-frequency cells) dropped: PRMB dev fused -0.34 vs T1 when stacked.",
+  "b": "pick the realized_drv token rule with the best mean of rd (a)-R0 stratified AUC and (b) within-AUC over PB dev and PRMB dev: b_skip16 .7185 > b_rpos .7143 > b_med .7048 > b_med_step .6955.",
+  "c": "a_pos + b_skip16 applied to the a-corrected chosen_surprisal token series."
+ },
+ "tables": "fit on the scored side's unlabeled tokens (as T1); test also re-run with all tables fit on DEV tokens ('/devtab').",
+ "labels": "never used to fit; dev labels used only to pick the frozen set above"
+}
