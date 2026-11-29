@@ -17,3 +17,15 @@
 - chosen_surprisal: synthetic keeps Top10 (PB test .709, PRMB .842). realized_z/realized_drv are step-level, not in the 8-readout family.
 - Synthetic vs real readout ranking: median per-channel Spearman .79 (PB test), .81 (PRMB test). V6 alone ~0.
 - Gains come from weak channels (energy_innovation, top50_js, bocpd_p0). Single-channel AUC only; fusion (L-SML + GAP) not run.
+
+## Fusion check (`fusion.py`, `FUSION.json`, Omri OK 2026-11-29)
+Method of record (R0, L-SML fit on the pool, GAP) with the frozen readouts. Paired clustered bootstrap, 2000 draws.
+
+| arm | PRMB test PRMScore | delta [95% CI] | PB test macro SLA | delta [95% CI] |
+|---|---|---|---|---|
+| Top10 (method of record) | 68.05 (parity OK) | - | 38.69 | - |
+| global (mean) | 63.65 | -4.40 [-5.16, -3.60] | 34.07 | -4.62 [-8.35, -0.86] |
+| per channel | 67.45 | -0.60 [-1.26, +0.03] | 37.75 | -0.95 [-4.24, +2.45] |
+
+- Dev: per channel PRMB -1.40 [-2.05, -0.78], PB SLA +2.04 [-1.21, +5.31]. PB avg F1 = 0 in every arm (no gate).
+- Verdict: the single-channel stratified-AUC gain does not reach the fused score. Keep Top10.
