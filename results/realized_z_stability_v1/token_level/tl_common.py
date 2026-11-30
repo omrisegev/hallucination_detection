@@ -10,7 +10,12 @@ from common import SD, L, S, RA, GOLD, first_wrong, strata, sauc, within_auc, CS
 import transforms as TR  # noqa
 import tl_lib as TL  # noqa
 
-W = Path(r'C:/Users/omris/TAU/hd_collection_data/ssl_one_experiment_v1')
+# Data root: env RZ_W, else the PC path, else the cloud upload layout used by agent_feature_fix (calib.W).
+# Under W: steps/STEPS_*_C.npz, inputs/{SPLIT.json, prmbench_C_labels.json}, tokens/TOK_*_C.npz (see DATA.md).
+import os  # noqa: E402
+_CANDS = [os.environ.get('RZ_W'), r'C:/Users/omris/TAU/hd_collection_data/ssl_one_experiment_v1',
+          '/mnt/user-data/uploads/hd_collection_data/ssl_one_experiment_v1']
+W = next(Path(p) for p in _CANDS if p and Path(p).exists()) if any(p and Path(p).exists() for p in _CANDS) else Path(_CANDS[1])
 TOKDIR = W / 'tokens'
 FEAT = ('cs', 'rz', 'rd'); COL = {'cs': CS, 'rz': RZ, 'rd': RD}
 
