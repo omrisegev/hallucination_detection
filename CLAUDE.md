@@ -503,6 +503,11 @@ Full reference: [cluster/README.md](cluster/README.md). Rules that must never be
   176044 and 177759 all died this way before the pattern was written down.
 - Code reaches the cluster via `bash cluster/sync_code.sh` (tar-over-ssh) — never rely on
   Claude pushing to GitHub (credentials are not available in-session).
+- **A run is not done until its raw data is on Drive (Omri, 2026-11-30, standing rule).** Every AIRCC run ends by
+  pulling the raw outputs (raw telemetry pkls, inputs, logs, manifest/run_identity) and uploading them to
+  `gdrive:hallucination_detection/cluster_results/<exp>/...`, then `rclone check` (md5) must pass. Never overwrite an
+  existing Drive file (suffix on a name clash). cycle4 has no rclone: scp to the PC and use the local rclone. Why: the
+  ssl_one V3/V4 raw telemetry lived only on cycle2 (deleted 2026-11-21) and had to be re-run.
 - **Results reach Google Drive via `rclone` ON THE CLUSTER — never via the Drive MCP tools and
   never through a local hop.** rclone lives at
   `/shared/cycle2_tau_averbuch_prj/omrisegev1/bin/rclone` (not on `$PATH`, so always use the full

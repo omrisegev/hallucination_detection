@@ -755,3 +755,11 @@ What happened: FRAMING_THEORY.md P5(g) lists "anchored covariance C_0k <= 0" as 
 Why: the theory note and the code were written in the same session and not cross-checked line by line before the pre-registration commit.
 Rule: before committing a pre-registration, check every rule the prose states against the function the pre-registration names, and add a unit test for each abstain branch.
 Enforced by: prose (results/prm_boost_math_rigor_v1/NEGATIVE_RESULT.md, implementation note).
+
+
+## 2026-11-30 — Raw AIRCC outputs left only on the cluster were lost
+
+What happened: the ssl_one_experiment_v1 V3/V4 runs (2026-11-18) uploaded step tables and manifests to Drive, but the raw per-token telemetry stayed on cycle2, which was deleted on 2026-11-21. Token-level work on the corrupted answers needed a GPU re-run.
+Why: the upload step copied derived outputs and treated the raw pkls as reproducible.
+Rule: every AIRCC run ends with pulling the raw data (pkls, inputs, logs, manifest/run_identity) to Drive and an md5 `rclone check`; the run is not done before that (Omri, standing rule).
+Enforced by: prose (CLAUDE.md AIRCC section).
