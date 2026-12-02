@@ -25757,3 +25757,63 @@ them together against the pre-declared rules.
 - advisor_review/, scratchpad_archive/ and ARCHIVE_SHA256.txt.
 
 ---
+
+### Step 539 [SynCal frozen candidate] - SynCal-corrected-global-cp-v1 frozen as the confirmation candidate: a standalone recipe reproduces Step 534's arm bitwise on both halves of both benchmarks and reads no labels (2026-12-03)
+
+**What:** Omri answered "Yes, freeze it" to the question: freeze corrected global + change point under a new id as the
+confirmation candidate. The id is `SynCal-corrected-global-cp-v1`, and the folder is
+`results/syncal_cgcp_frozen_v1_2026-12-03/`.
+- **Recipe.** `recipe.py` is standalone: 272 lines of numpy and scipy. It copies the semantics of the code Step 534 ran:
+  - the 16-channel readout;
+  - SynCal's two heads and GAP;
+  - the position correction of the trio;
+  - the count transfer and the change point.
+- **Parameters.** `build_params.py` fitted them once on the dev half, through Step 534's own code. They are SynCal's tau
+  and weights, the RankGauss references, the trio's position tables and the L-SML weights of the corrected score. It
+  asserted, per benchmark:
+  - the readout equals the replay's raw matrix;
+  - the parameters reproduce SynCal's frozen GAP and final dev flags;
+  - the position table equals `TABLES.json` to 1e-10;
+  - the corrected L-SML dev score is bitwise equal to Step 534's frozen one.
+- **Freeze.** `freeze.py --write` applied the recipe to both halves of both benchmarks and wrote `FROZEN_CGCP.json`.
+  Without `--write` it is the drift check.
+- **Documents.** `RECIPE.md`, and `CONFIRMATION_PROTOCOL_DRAFT.md`, which is a proposal and not approved.
+- **Corrections to Step 538.** The Step 538 text above is unchanged. Its README and page are corrected, with a date.
+  - The recipes of Steps 534-537 load files from nine folders with no tracked file, plus the gitignored bundle, not
+    seven. The source is Step 534's Stage-0 open-file trace.
+  - The PRMB dev lower bound against SynCal + change point is -0.45 (saved: -0.4549), not -0.46.
+
+**Why:** Step 538 found that the day's recipes do not rebuild from a clean checkout. A confirmation test needs one
+recipe, fixed before any new data are opened.
+
+**Result:**
+- **Parity holds in all 4 cells.**
+  - The GAP, SynCal, corrected-only and candidate flags are bitwise equal to Step 534's frozen predictions.
+  - The largest score difference is 2.7e-15.
+  - k and tau_c equal Step 534's `FREEZE.json`.
+  - PB opens 1,143 answers on dev and 1,183 on test. PRMB flags 5,680 steps on dev and 5,927 on test.
+- **No labels read.** An audit hook recorded every file opened and every npz key read, during both the build and the
+  freeze. No correctness field and no label file was read. `SPLIT.json` holds only source groups and sides.
+- **Not standalone, not confirmed.** The operating point is SynCal's count on the same data. The numbers stay
+  development evidence:
+  - PB test: +2.22 [+0.33, +4.21] vs SynCal;
+  - PRMB test: +0.01 [-0.22, +0.23] vs SynCal;
+  - PRMB test vs SynCal + change point: -0.12 [-0.32, +0.09].
+- **A departure from Step 534's protocol, by Omri's decision.** That protocol said the change point would join a
+  recipe only after untouched data. The untouched test now decides the whole candidate.
+- **Power of a future test (approximate).** At about 1,700 answers, Omri's one-sided rule has about 44% power for a
+  true gain of +1.5 F1, and about 71% for +2.2. This is a normal approximation from the bootstrap SEs.
+- **Inputs outside git.** The two STEPS npz inputs (97 MB and 39 MB) and `SPLIT.json` are hashed but untracked. They
+  are in `ssl_feature_diagnostics_v1_2026-11-26`.
+- **Scope.** No new experiment, and no label was read. The halves were re-read only as telemetry and as frozen
+  predictions.
+
+**Files changed:**
+- `results/syncal_cgcp_frozen_v1_2026-12-03/` (new): `recipe.py`, `audit.py`, `build_params.py`, `freeze.py`,
+  `PARAMS_processbench.npz`, `PARAMS_prmbench.npz`, `PARAMS.json`, `FROZEN_CGCP.json`, `RECIPE.md`,
+  `CONFIRMATION_PROTOCOL_DRAFT.md`;
+- `results/syncal_day_review_2026-12-02/README.md` and `REVIEW_HE.html`: dated corrections, and the Artifact
+  republished;
+- `CLAUDE.md`: the frozen-candidate section.
+
+---

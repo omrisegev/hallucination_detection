@@ -1,3 +1,22 @@
+## Frozen candidate SynCal-corrected-global-cp-v1 - Omri, 2026-12-03
+
+Omri froze `SynCal-corrected-global-cp-v1` as the confirmation candidate (Step 539). It is Step 534's
+`corrected_global_change_point` arm: SynCal, with a position-corrected global score at SynCal's count, plus the change point.
+- **Spec:** `results/syncal_cgcp_frozen_v1_2026-12-03/RECIPE.md`.
+- **Code:** `recipe.py` there (numpy and scipy only), with parameters in `PARAMS_<bench>.npz`.
+- **Drift check:** `.venv/bin/python -B results/syncal_cgcp_frozen_v1_2026-12-03/freeze.py`. It exits 1 on any change to
+  code, parameters, inputs or outputs.
+
+Do not change its readout, SynCal's heads or tau, the trio's position tables, the corrected references or weights,
+the count transfer or the change-point rule. Any change gets a new recipe id.
+
+Its numbers are development evidence, so never report them as confirmed:
+- ProcessBench test: +2.22 [+0.33, +4.21] vs SynCal. PRMBench: +0.01.
+- Both halves were read many times, and it is the top of at least 35 variants.
+
+The confirmation protocol is a draft (`CONFIRMATION_PROTOCOL_DRAFT.md`). It waits for Omri's approval and his choice of
+untouched data.
+
 ## Frozen recipe C4.U - Omri, 2026-11-07
 
 Omri froze `C4U-parisi-within-jaffe-cross-v1` (Step 514); it replaces the C10 carry of the rigorous-recipe line.

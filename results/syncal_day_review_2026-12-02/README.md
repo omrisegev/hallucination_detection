@@ -21,7 +21,7 @@ Its status is **descriptive and unconfirmed**:
 - Its contrast against SynCal was computed post hoc, in this review.
 - The change point had already been scored on this test half on 2026-11-30.
 - It is the top of at least 35 variants scored on that half.
-- On PRMB it is below SynCal + change point alone: -0.25 [-0.46, -0.05] on dev and -0.12 [-0.32, +0.09] on test. It
+- On PRMB it is below SynCal + change point alone: -0.25 [-0.45, -0.05] on dev and -0.12 [-0.32, +0.09] on test. It
   also flags more PRMB steps than SynCal: 5,927 vs 5,718 on test.
 
 The Step 534 candidate (corrected global score only) passes Omri's one-sided bar on test: +1.49 [-0.13, +3.18], with
@@ -80,8 +80,23 @@ sessions, so committing them waits for Omri:
 - `results/ssl_pb_change_point_anchor_dev_v1_2026-11-30`: the change-point code;
 - `results/ssl_synthetic_readout_dev_v1_2026-11-27`: `phase1.py`;
 - `results/ssl_drop_energy_js_dev_v1_2026-11-26`: used by Step 535's clean-host code;
-- `results/pb_f1_search_v1`: Step 530, the change point's frozen description;
+- `results/ssl_direction_flip_dev_v1_2026-11-26`: `run.py` (added 2026-12-03);
+- `results/ssl_position_correction_fixed_gate_dev_v1_2026-11-30`: `run.py` (added 2026-12-03);
+- `results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28`: `FREEZE.json` (added 2026-12-03);
+- `results/pb_f1_search_v1`: Step 530, the change point's frozen description (cited; the trace shows no open);
 - `local_cache/rz_bundle_a424b15d`: the gitignored telemetry bundle.
+
+**Corrected 2026-12-03.** The first version of this list gave six folders and a seventh for Step 530. The page and
+HISTORY Step 538 also say seven. Step 534's Stage-0 open-file trace (`advisor_review/trace_stage0_534.json`) shows
+more:
+- Nine folders with no tracked file were opened, plus the bundle. The three marked "added 2026-12-03" were missing.
+- Untracked npz files inside tracked folders were opened too:
+  - `claude_review_codex_integration_2026-12-01/*_arm_scores.npz`;
+  - `ssl_step_threshold_v1/dev_rule_agentS2/out/RULES_*.npz` and `ssl_step_threshold_v1/out/*PHASE1_TEST_FLAGS.npz`;
+  - Step 534's own `FROZEN_*.npz`, since `results/**/*.npz` is gitignored.
+
+The candidate frozen on 2026-12-03 (`results/syncal_cgcp_frozen_v1_2026-12-03`) needs none of this code. It needs two
+hashed input files from `ssl_feature_diagnostics_v1_2026-11-26`.
 
 ## Audit summary
 

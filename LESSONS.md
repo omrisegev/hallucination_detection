@@ -790,3 +790,10 @@ What happened: a review found that the PB/PRMB test halves had been read by at l
 Why: each look was declared locally ("a declared second look"), but nothing added them up.
 Rule: keep one ledger per test half, with the date, the script, what was computed and which decision it informed. Report the count with every test-side number. Once a half has informed a choice, call it development data.
 Enforced by: prose (this entry).
+
+## 2026-12-03 — Take dependency lists and CI bounds from saved records, not from memory
+
+What happened: the Step 538 README, page and HISTORY said the day's recipes load code from seven untracked folders. Step 534's own open-file trace shows nine, plus the bundle and untracked npz files inside tracked folders. The same documents gave a PRMB lower bound of -0.46 where the saved value is -0.4549. Both errors were caught while writing the Step 539 freeze.
+Why: the folder list was assembled by hand from reading the code, and the bound was typed instead of formatted from the JSON.
+Rule: generate every dependency list from a recorded open-file trace (an audit hook), and format every number in a document from its saved file with a script. Name the source file next to the list or number.
+Enforced by: results/syncal_cgcp_frozen_v1_2026-12-03/audit.py records every repository file opened (in PARAMS.json and FROZEN_CGCP.json); prose for documents.

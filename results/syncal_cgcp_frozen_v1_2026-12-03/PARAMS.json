@@ -1,0 +1,525 @@
+{
+ "recipe_id": "SynCal-corrected-global-cp-v1",
+ "scope": "dev half only; no correctness field read",
+ "benchmarks": {
+  "processbench": {
+   "params": "PARAMS_processbench.npz",
+   "params_sha256": "357dfc62d22f2c8433474a5d5213a110bd5fd1e15209fc136ab86b2f1238737f",
+   "dev_answers": 1695,
+   "dev_steps": 12703,
+   "tau": 1.4023637527655426,
+   "weights1": {
+    "q15_H1": 0.30658,
+    "q15_VE1": 0.307992,
+    "chosen_surprisal": 0.291129,
+    "logprob_margin": 0.273223,
+    "true_tail50": 0.278143,
+    "energy_level": 0.259027,
+    "energy_innovation": 0.199995,
+    "top15_turnover": 0.207376,
+    "top50_js": 0.228453,
+    "dominant_freq16": 0.140935,
+    "bocpd_p0": 0.138909,
+    "realized_z": 0.236508,
+    "realized_drv": 0.307245,
+    "digit_alternative": 0.250187,
+    "digit_spread": 0.23985,
+    "digit_alternative_innovation": 0.249948
+   },
+   "weights2": {
+    "q15_H1": 0.387889,
+    "q15_VE1": 0.328988,
+    "chosen_surprisal": 0.262839,
+    "logprob_margin": 0.387889,
+    "true_tail50": 0.332825,
+    "energy_level": 0.320086,
+    "energy_innovation": 0.036743,
+    "top15_turnover": 0.028368,
+    "top50_js": 0.037845,
+    "dominant_freq16": 0.18376,
+    "bocpd_p0": 0.022956,
+    "realized_z": 0.16896,
+    "realized_drv": 0.274909,
+    "digit_alternative": 0.238364,
+    "digit_spread": 0.232768,
+    "digit_alternative_innovation": 0.23566
+   },
+   "weights_corrected": {
+    "q15_H1": 0.310591,
+    "q15_VE1": 0.315907,
+    "chosen_surprisal": 0.232559,
+    "logprob_margin": 0.293331,
+    "true_tail50": 0.304164,
+    "energy_level": 0.283438,
+    "energy_innovation": 0.065303,
+    "top15_turnover": 0.052805,
+    "top50_js": 0.066972,
+    "dominant_freq16": 0.035435,
+    "bocpd_p0": 0.044437,
+    "realized_z": 0.187646,
+    "realized_drv": 0.245022,
+    "digit_alternative": 0.360417,
+    "digit_spread": 0.351954,
+    "digit_alternative_innovation": 0.356327
+   },
+   "lsml_corrected": {
+    "K": 4,
+    "groups": [
+     [
+      "q15_H1",
+      "q15_VE1",
+      "logprob_margin",
+      "true_tail50",
+      "energy_level"
+     ],
+     [
+      "chosen_surprisal",
+      "realized_z",
+      "realized_drv"
+     ],
+     [
+      "digit_alternative",
+      "digit_spread",
+      "digit_alternative_innovation"
+     ],
+     [
+      "energy_innovation",
+      "top15_turnover",
+      "top50_js",
+      "dominant_freq16",
+      "bocpd_p0"
+     ]
+    ],
+    "dropped": []
+   },
+   "position_table": {
+    "chosen_surprisal": {
+     "0": 0.993693,
+     "1": 0.168627,
+     "2": -0.195604,
+     "3": -0.294313,
+     "4": -0.404915,
+     "5": -0.44011,
+     "6": -0.390169,
+     "7": -0.436524,
+     "8": -0.518714,
+     "9": -0.400005
+    },
+    "realized_z": {
+     "0": 0.0,
+     "1": 1.076671,
+     "2": 0.14813,
+     "3": -0.199576,
+     "4": -0.323822,
+     "5": -0.435233,
+     "6": -0.482543,
+     "7": -0.455388,
+     "8": -0.490759,
+     "9": -0.439035
+    },
+    "realized_drv": {
+     "0": 0.969138,
+     "1": 0.371672,
+     "2": -0.089612,
+     "3": -0.228689,
+     "4": -0.366362,
+     "5": -0.389042,
+     "6": -0.389756,
+     "7": -0.443046,
+     "8": -0.524919,
+     "9": -0.403768
+    }
+   },
+   "reference_sizes": {
+    "original": [
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703,
+     12703
+    ],
+    "corrected_trio": [
+     12703,
+     12703,
+     12703
+    ]
+   },
+   "checks": [
+    "full STEPS dev readout equals the replay raw matrix",
+    "SynCal GAP and final dev flags reproduced from weights1, weights2, tau",
+    "RankGauss of the dev raw matrix equals the replay head-2 input (1e-12)",
+    "position table equals TABLES.json T1_pos_median (1e-10)",
+    "corrected L-SML score bitwise equal to Step 534's frozen dev score_corrected",
+    "linear map reproduces the L-SML score (max relative error 2.32e-16)"
+   ]
+  },
+  "prmbench": {
+   "params": "PARAMS_prmbench.npz",
+   "params_sha256": "82ec27c4200456149d15aa8f3c3b67901f7bbb44548337702d7d0fe78eb0e737",
+   "dev_answers": 3499,
+   "dev_steps": 47593,
+   "tau": 2.035306788637433,
+   "weights1": {
+    "q15_H1": 0.354025,
+    "q15_VE1": 0.381984,
+    "chosen_surprisal": 0.244108,
+    "logprob_margin": 0.320846,
+    "true_tail50": 0.313047,
+    "energy_level": 0.381984,
+    "energy_innovation": 0.029533,
+    "top15_turnover": 0.033872,
+    "top50_js": 0.036014,
+    "dominant_freq16": 0.191965,
+    "bocpd_p0": 0.244858,
+    "realized_z": 0.22685,
+    "realized_drv": 0.256296,
+    "digit_alternative": 0.190499,
+    "digit_spread": 0.18051,
+    "digit_alternative_innovation": 0.190179
+   },
+   "weights2": {
+    "q15_H1": 0.318694,
+    "q15_VE1": 0.387931,
+    "chosen_surprisal": 0.294863,
+    "logprob_margin": 0.299998,
+    "true_tail50": 0.280693,
+    "energy_level": 0.386471,
+    "energy_innovation": 0.025787,
+    "top15_turnover": 0.026256,
+    "top50_js": 0.029982,
+    "dominant_freq16": 0.220726,
+    "bocpd_p0": 0.269425,
+    "realized_z": 0.240645,
+    "realized_drv": 0.240645,
+    "digit_alternative": 0.187482,
+    "digit_spread": 0.183011,
+    "digit_alternative_innovation": 0.186619
+   },
+   "weights_corrected": {
+    "q15_H1": 0.351491,
+    "q15_VE1": 0.376987,
+    "chosen_surprisal": 0.234813,
+    "logprob_margin": 0.331445,
+    "true_tail50": 0.317673,
+    "energy_level": 0.375567,
+    "energy_innovation": 0.013373,
+    "top15_turnover": 0.013616,
+    "top50_js": 0.015548,
+    "dominant_freq16": 0.208773,
+    "bocpd_p0": 0.261824,
+    "realized_z": 0.216226,
+    "realized_drv": 0.244747,
+    "digit_alternative": 0.191522,
+    "digit_spread": 0.186955,
+    "digit_alternative_innovation": 0.190641
+   },
+   "lsml_corrected": {
+    "K": 6,
+    "groups": [
+     [
+      "q15_H1",
+      "logprob_margin",
+      "true_tail50"
+     ],
+     [
+      "q15_VE1",
+      "energy_level",
+      "bocpd_p0"
+     ],
+     [
+      "chosen_surprisal",
+      "realized_z",
+      "realized_drv"
+     ],
+     [
+      "digit_alternative",
+      "digit_spread",
+      "digit_alternative_innovation"
+     ],
+     [
+      "energy_innovation",
+      "top15_turnover",
+      "top50_js"
+     ],
+     [
+      "dominant_freq16"
+     ]
+    ],
+    "dropped": []
+   },
+   "position_table": {
+    "chosen_surprisal": {
+     "0": 0.321297,
+     "1": 0.051474,
+     "2": -0.262931,
+     "3": -0.359873,
+     "4": -0.364833,
+     "5": -0.374237,
+     "6": -0.31288,
+     "7": -0.31691,
+     "8": -0.238852,
+     "9": -0.256719
+    },
+    "realized_z": {
+     "0": 0.0,
+     "1": 0.763913,
+     "2": 0.178568,
+     "3": -0.073008,
+     "4": -0.12943,
+     "5": -0.270802,
+     "6": -0.275526,
+     "7": -0.368478,
+     "8": -0.315307,
+     "9": -0.37685
+    },
+    "realized_drv": {
+     "0": 0.14067,
+     "1": 0.271213,
+     "2": 0.030047,
+     "3": -0.059695,
+     "4": -0.051434,
+     "5": -0.17057,
+     "6": -0.153474,
+     "7": -0.198323,
+     "8": -0.145979,
+     "9": -0.211039
+    }
+   },
+   "reference_sizes": {
+    "original": [
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593,
+     47593
+    ],
+    "corrected_trio": [
+     47593,
+     47593,
+     47593
+    ]
+   },
+   "checks": [
+    "full STEPS dev readout equals the replay raw matrix",
+    "SynCal GAP and final dev flags reproduced from weights1, weights2, tau",
+    "RankGauss of the dev raw matrix equals the replay head-2 input (1e-12)",
+    "position table equals TABLES.json T1_pos_median (1e-10)",
+    "corrected L-SML score bitwise equal to Step 534's frozen dev score_corrected",
+    "linear map reproduces the L-SML score (max relative error 3.39e-16)"
+   ]
+  }
+ },
+ "audit": {
+  "label_files_opened": [],
+  "label_keys_read": [],
+  "npz_keys_read": {
+   "results/ssl_corrected_global_score_v1_2026-12-01/FROZEN_prmbench_dev.npz": [
+    "score_corrected"
+   ],
+   "results/ssl_corrected_global_score_v1_2026-12-01/FROZEN_processbench_dev.npz": [
+    "score_corrected"
+   ],
+   "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz": [
+    "digit_active",
+    "nonempty",
+    "offsets",
+    "stats",
+    "step5",
+    "uids"
+   ],
+   "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz": [
+    "digit_active",
+    "nonempty",
+    "offsets",
+    "stats",
+    "step5",
+    "uids"
+   ],
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz": [
+    "act",
+    "flags_final",
+    "flags_gap",
+    "group",
+    "head1_input",
+    "head2_input",
+    "names",
+    "off",
+    "raw",
+    "score1",
+    "score2",
+    "sub",
+    "uids",
+    "weights1",
+    "weights2"
+   ],
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz": [
+    "act",
+    "flags_final",
+    "flags_gap",
+    "group",
+    "head1_input",
+    "head2_input",
+    "names",
+    "off",
+    "raw",
+    "score1",
+    "score2",
+    "sub",
+    "uids",
+    "weights1",
+    "weights2"
+   ],
+   "results/syncal_cgcp_frozen_v1_2026-12-03/PARAMS_prmbench.npz": [
+    "bench",
+    "ref_corrected_11",
+    "ref_corrected_12",
+    "ref_corrected_2",
+    "ref_original_0",
+    "ref_original_1",
+    "ref_original_10",
+    "ref_original_11",
+    "ref_original_12",
+    "ref_original_13",
+    "ref_original_14",
+    "ref_original_15",
+    "ref_original_2",
+    "ref_original_3",
+    "ref_original_4",
+    "ref_original_5",
+    "ref_original_6",
+    "ref_original_7",
+    "ref_original_8",
+    "ref_original_9",
+    "table_chosen_surprisal",
+    "table_chosen_surprisal_present",
+    "table_realized_drv",
+    "table_realized_drv_present",
+    "table_realized_z",
+    "table_realized_z_present",
+    "tau",
+    "weights1",
+    "weights2",
+    "weights_corrected"
+   ],
+   "results/syncal_cgcp_frozen_v1_2026-12-03/PARAMS_processbench.npz": [
+    "bench",
+    "ref_corrected_11",
+    "ref_corrected_12",
+    "ref_corrected_2",
+    "ref_original_0",
+    "ref_original_1",
+    "ref_original_10",
+    "ref_original_11",
+    "ref_original_12",
+    "ref_original_13",
+    "ref_original_14",
+    "ref_original_15",
+    "ref_original_2",
+    "ref_original_3",
+    "ref_original_4",
+    "ref_original_5",
+    "ref_original_6",
+    "ref_original_7",
+    "ref_original_8",
+    "ref_original_9",
+    "table_chosen_surprisal",
+    "table_chosen_surprisal_present",
+    "table_realized_drv",
+    "table_realized_drv_present",
+    "table_realized_z",
+    "table_realized_z_present",
+    "tau",
+    "weights1",
+    "weights2",
+    "weights_corrected"
+   ]
+  },
+  "repo_files_opened": [
+   "local_cache/rz_bundle_a424b15d/frozen/token_level/TABLES.json",
+   "results/ssl_corrected_global_score_v1_2026-12-01/FROZEN_prmbench_dev.npz",
+   "results/ssl_corrected_global_score_v1_2026-12-01/FROZEN_processbench_dev.npz",
+   "results/ssl_corrected_global_score_v1_2026-12-01/__pycache__/run.cpython-311.pyc",
+   "results/ssl_corrected_global_score_v1_2026-12-01/run.py",
+   "results/ssl_direction_flip_dev_v1_2026-11-26/__pycache__/run.cpython-311.pyc",
+   "results/ssl_direction_flip_dev_v1_2026-11-26/run.py",
+   "results/ssl_drop_energy_js_dev_v1_2026-11-26/__pycache__/run.cpython-311.pyc",
+   "results/ssl_drop_energy_js_dev_v1_2026-11-26/run.py",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/SPLIT.json",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/__pycache__/run_analysis.cpython-311.pyc",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/__pycache__/ssl_data.cpython-311.pyc",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/__pycache__/ssl_lib.cpython-311.pyc",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/__pycache__/ssl_stages.cpython-311.pyc",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/run_analysis.py",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_data.py",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_lib.py",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_stages.py",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/spectral_utils/__pycache__/fusion_utils.cpython-311.pyc",
+   "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/spectral_utils/fusion_utils.py",
+   "results/ssl_pb_change_point_anchor_dev_v1_2026-11-30/__pycache__/run.cpython-311.pyc",
+   "results/ssl_pb_change_point_anchor_dev_v1_2026-11-30/run.py",
+   "results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28/FREEZE.json",
+   "results/ssl_position_correction_fixed_gate_dev_v1_2026-11-30/__pycache__/run.cpython-311.pyc",
+   "results/ssl_position_correction_fixed_gate_dev_v1_2026-11-30/run.py",
+   "results/ssl_position_recalibration_dev_v1_2026-12-01/__pycache__/run.cpython-311.pyc",
+   "results/ssl_position_recalibration_dev_v1_2026-12-01/run.py",
+   "results/ssl_synthetic_readout_dev_v1_2026-11-27/__pycache__/phase1.cpython-311.pyc",
+   "results/ssl_synthetic_readout_dev_v1_2026-11-27/phase1.py",
+   "results/syncal_cgcp_frozen_v1_2026-12-03/PARAMS_prmbench.npz",
+   "results/syncal_cgcp_frozen_v1_2026-12-03/PARAMS_processbench.npz",
+   "results/syncal_cgcp_frozen_v1_2026-12-03/__pycache__/recipe.cpython-311.pyc",
+   "results/syncal_cgcp_frozen_v1_2026-12-03/recipe.py"
+  ]
+ },
+ "inputs_sha256": {
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/SPLIT.json": "7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89",
+  "local_cache/rz_bundle_a424b15d/frozen/token_level/TABLES.json": "3a591f2ace2596c6968ee846f7777481b60fd8cfd5fc04a5cb5c2107e906d52d",
+  "results/ssl_corrected_global_score_v1_2026-12-01/run.py": "2f7744d3fa4d9c690ae58a2ed66a12e3309ff30fe32d0d1b83cb3546ebc19201",
+  "results/ssl_corrected_global_score_v1_2026-12-01/FREEZE.json": "40b595b8f57cd5d9f4ab36b9ca18c589e830677b34266cb1509f667d18fa465f",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz": "9f40fe904ab080fa1647f5a2ee0191c51e40c1b4a387ff1029b629dfff88f6a8",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz": "3519f6713b6737539c5606c8a7a47e7f2b4ca0c31f2bab550656eed8f7e62514",
+  "results/ssl_corrected_global_score_v1_2026-12-01/FROZEN_processbench_dev.npz": "8d38988cbc520d0d9d907b5bf84bcf08d2e1d7d194c0ca00c53780b476ce92c0",
+  "results/ssl_corrected_global_score_v1_2026-12-01/FROZEN_prmbench_dev.npz": "a8cd7fda6847a876d315ba93ad1119cfbf909adfc50b636ca668bc7d8a5daf8e",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz": "518d6e911f25c0405f0ca3ae5a2671287ec02b6010c55d7a78f0a0d0f0435945"
+ },
+ "code_sha256_lf": {
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/run_analysis.py": "d22338701dc23b1481da38ac98d81d8ddef890c9de07bf58fc4d99c935d99ac6",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_data.py": "0ff1efe7a8984cc3a68a4e688e13c8c5ee68a6d6d88584521ea4a5527fc9659b",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_lib.py": "46038c92a62b3ba7c5e984cfaa3c0bf18b46210c2d284b18d992d000329bb44b",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_stages.py": "99e21fc7eb6110faa1799d8b79809223f5d07cfb89f99e7e21d355a15106d3ce",
+  "results/syncal_cgcp_frozen_v1_2026-12-03/audit.py": "8c08b0f75686d34031a214e71b45d38e2409d929d7783f4c1bb6cc124256bd41",
+  "results/syncal_cgcp_frozen_v1_2026-12-03/build_params.py": "7f0658babe0458d9e9ddcbff268524935fa26e643428555ff09321a8ad6cc2cc",
+  "results/syncal_cgcp_frozen_v1_2026-12-03/recipe.py": "d4ce79a4a60147f0958ef1d1da7fc961c7777d8fbf00aa5fdacbccf10ccb2128"
+ },
+ "environment": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1"
+ }
+}

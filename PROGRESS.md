@@ -1,3 +1,24 @@
+## 2026-12-03: SynCal-corrected-global-cp-v1 frozen (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- **What:** Omri froze corrected global + change point (Step 534's descriptive arm) as the confirmation candidate.
+  - Folder: `results/syncal_cgcp_frozen_v1_2026-12-03/`.
+  - Spec: `RECIPE.md`. Drift check: `freeze.py`.
+- **Parity:** the standalone `recipe.py`, with dev-fitted parameters, reproduces Step 534's flags bitwise on both halves
+  of both benchmarks. The largest score difference is 2.7e-15. No label was read (audited).
+- **Status:** a development candidate, not confirmed.
+  - PB test: +2.22 [+0.33, +4.21] vs SynCal. PRMB: +0.01.
+  - Its operating point is SynCal's count.
+- **Corrections:**
+  - Step 538 said seven untracked dependency folders. The trace shows nine, plus the bundle.
+  - One PRMB bound is -0.45, not -0.46.
+  - The README and the page are corrected, and the page is republished.
+- **Open (Omri):**
+  - approve or change `CONFIRMATION_PROTOCOL_DRAFT.md`, and choose untouched data. At about 1,700 answers the power
+    for a true +1.5 gain is about 44%;
+  - whether to back up the two frozen STEPS inputs (136 MB, untracked);
+  - whether to commit the dependency folders' code (other sessions' material);
+  - whether to close the full-answer calibration line (Step 536).
+
 ## 2026-12-02: review of the SynCal experiment day (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 - **Where:** `results/syncal_day_review_2026-12-02/README.md`, and the Hebrew page `REVIEW_HE.html` (also a private
