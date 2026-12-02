@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "/Users/osegev/Desktop/hallucination_detection/results/ssl_corrected_global_score_v1_2026-12-01/run.py", line 372, in <module>
+    predict() if args.command == 'predict' else evaluate(args.side)
+    ^^^^^^^^^
+  File "/Users/osegev/Desktop/hallucination_detection/results/ssl_corrected_global_score_v1_2026-12-01/run.py", line 165, in predict
+    bundle_hashes = ensure_bundle()
+                    ^^^^^^^^^^^^^^^
+  File "/Users/osegev/Desktop/hallucination_detection/results/ssl_corrected_global_score_v1_2026-12-01/run.py", line 78, in ensure_bundle
+    assert sha(BUNDLE / relative) == value, relative
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/osegev/Desktop/hallucination_detection/results/ssl_corrected_global_score_v1_2026-12-01/run.py", line 60, in sha
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1050, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted: '/Users/osegev/Desktop/hallucination_detection/local_cache/rz_bundle_a424b15d/code.zip'
+exit=1

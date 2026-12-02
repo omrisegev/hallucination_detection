@@ -1,0 +1,230 @@
+{
+ "scope": "Stage 0: predictions frozen before any correctness field was read",
+ "protocol_sha256": "d65af40b311e72bed2cbfd2fa5cc03fb734bd6318d00302524468e7b00dc0dc6",
+ "stage0_commit": "02febd87d4603791f9940ff4713a21495a0f882d",
+ "script_sha256": "2f7744d3fa4d9c690ae58a2ed66a12e3309ff30fe32d0d1b83cb3546ebc19201",
+ "dev_labels_read": false,
+ "test_labels_read": false,
+ "bundle": {
+  "code.zip": "75b1a7af0eda2b7e7682c30987f392ec6acddecf8743ae0d321536fce8812e2f",
+  "frozen/token_level/TABLES.json": "3a591f2ace2596c6968ee846f7777481b60fd8cfd5fc04a5cb5c2107e906d52d",
+  "tok_v3v4/MANIFEST.md": "474110af88433d30935149f1e8ad2aba83db06c7634aac4617669c7c5bc30503",
+  "tok_v3v4/TOK_prmbench_V3.npz": "17f1afee69927d38929c81b0d1f0bb954012eddf70fb82e09735604b05562f00",
+  "tok_v3v4/TOK_prmbench_V4.npz": "2c69b613d9dd0c0c9fb12a89a1614199718f52b1b6714274deb5e114d383fe77",
+  "tok_v3v4/TOK_processbench_V3.npz": "d0b33e7e22a6310674794f699d3b0660799600f5400c6e7d31eba2198eb6c1a6",
+  "tok_v3v4/TOK_processbench_V4.npz": "0be5d28b667e69fe2e1c5016d56b6b6094c001cbe42e17baa7b8c2b7e3180606",
+  "tok_v3v4/parity/STEPS_PARITY_prmbench_V3.json": "70f13535d4986a7c4aa4c502029f6b5d32065b212c0eee706d00b401e564cbad",
+  "tok_v3v4/parity/STEPS_PARITY_prmbench_V4.json": "bf0e3df2352f3cc897ffcf3cfe4db01b1a4d312bfdcde27ca0ff18ff2f011354",
+  "tok_v3v4/parity/STEPS_PARITY_processbench_V3.json": "0c09288e58166814ac66ffc8003c9de947202612cc840c6761c4b57920987f54",
+  "tok_v3v4/parity/STEPS_PARITY_processbench_V4.json": "ea6f48f8e0c3314e00c35a804aa1703d1f902aa377c3d388931081bf16d5129c",
+  "tok_v3v4/parity/TOK_CHECK.json": "5d4a6bdbfe92cb3fb67a083648280a6eaa442a463ea29f1436ad6b25c9a2d81d",
+  "tok_v3v4/run_identity/manifest_prmbench_V3.json": "f5264f3e097f72bb3aff7d172eb2e14b9b82cf54ef61b7ba41763b1229f5675c",
+  "tok_v3v4/run_identity/manifest_prmbench_V4.json": "db1c144b4114436c270bd9e95fb8270da075819b94ea7d30cb2a0a2dd6586b85",
+  "tok_v3v4/run_identity/manifest_processbench_V3.json": "313f7f28f8fca39920abe5e8913e5e20cd7772ca975d982871bb5857555872be",
+  "tok_v3v4/run_identity/manifest_processbench_V4.json": "a310c39c5c4a68558e56488f2b5873360091c6e7769b62fb43578f7741bfaac9",
+  "tok_v3v4/run_identity/run_identity_prmbench_V3.json": "ce0c2dc40026aa3a1d749231f80a90dccd61b620f7a4cb9a09392ff20de84866",
+  "tok_v3v4/run_identity/run_identity_prmbench_V4.json": "fc5087599780c5cf27037b6b6a783b1283220ef9949c6d3c7ded23a0072d7a9e",
+  "tok_v3v4/run_identity/run_identity_processbench_V3.json": "d0d1f1e9823251c064879b4f48d4741c2df01d0597d9f070f0838a56238b0f60",
+  "tok_v3v4/run_identity/run_identity_processbench_V4.json": "8c09d038cb42d66c4003a27f57a800097614983ce18fdaafcb53a45563712510",
+  "tokens/TOK_prmbench_C.npz": "3b812c34fd5261372a2fe13803cde27cdc39eeb17777fb6c2079a0629f199b7d",
+  "tokens/TOK_processbench_C.npz": "7fe89bdf9f2fc0b8d1678603088dab812a5c3bd35e8be384e8c1f1e5b59b1c5f"
+ },
+ "benchmarks": {
+  "processbench": {
+   "checks": [
+    "SynCal dev flags reproduced (replay_baseline)",
+    "position and token tables equal the transferred TABLES.json",
+    "historical SynCal tau reproduced from the synthetic pairs",
+    "dev corrected global scores equal the review replay (sealed Dec 1 parity)",
+    "corrected pseudo global scores equal the Dec 1 sealed arrays",
+    "full STEPS file sliced to dev reproduces the dev raw matrix",
+    "dev-fitted maps reproduce the archived SynCal test scores and flags",
+    "syncal_change_point reproduces the Nov 30 PB test predictions"
+   ],
+   "recalibration": {
+    "tau": 1.1048307857604516,
+    "draws": 200,
+    "seed": 20261118,
+    "p05": 0.873093024996716,
+    "p95": 1.530049131963152
+   },
+   "sides": {
+    "dev": {
+     "k": 1143,
+     "thresholds": {
+      "syncal_frozen": 1.4023637527655426,
+      "corrected_global": 1.542772640617621,
+      "corrected_global_change_point": 1.542772640617621,
+      "syncal_change_point": 1.4023637527655426,
+      "corrected_global_mean": 0.4336401506144131,
+      "token_corrected_global": 1.422460430221961,
+      "corrected_global_recalibrated": 1.1048307857604516
+     },
+     "transfer": {
+      "corrected_global": {
+       "k": 1143,
+       "achieved": 1143,
+       "tie": false
+      },
+      "corrected_global_mean": {
+       "k": 1143,
+       "achieved": 1143,
+       "tie": false
+      },
+      "token_corrected_global": {
+       "k": 1143,
+       "achieved": 1143,
+       "tie": false
+      }
+     },
+     "units": {
+      "syncal_frozen": 1143,
+      "corrected_global": 1143,
+      "corrected_global_change_point": 1143,
+      "syncal_change_point": 1143,
+      "corrected_global_mean": 1143,
+      "token_corrected_global": 1143,
+      "corrected_global_recalibrated": 1266
+     },
+     "sha256": "8d38988cbc520d0d9d907b5bf84bcf08d2e1d7d194c0ca00c53780b476ce92c0"
+    },
+    "test": {
+     "k": 1183,
+     "thresholds": {
+      "syncal_frozen": 1.4023637527655426,
+      "corrected_global": 1.4949480910176165,
+      "corrected_global_change_point": 1.4949480910176165,
+      "syncal_change_point": 1.4023637527655426,
+      "corrected_global_mean": 0.42119544715500407
+     },
+     "transfer": {
+      "corrected_global": {
+       "k": 1183,
+       "achieved": 1183,
+       "tie": false
+      },
+      "corrected_global_mean": {
+       "k": 1183,
+       "achieved": 1183,
+       "tie": false
+      }
+     },
+     "units": {
+      "syncal_frozen": 1183,
+      "corrected_global": 1183,
+      "corrected_global_change_point": 1183,
+      "syncal_change_point": 1183,
+      "corrected_global_mean": 1183
+     },
+     "sha256": "a024b5c6d865cca3b708ea7e8edc973d4f12250eb08ed55c2ab8262a7c95e36a"
+    }
+   }
+  },
+  "prmbench": {
+   "checks": [
+    "SynCal dev flags reproduced (replay_baseline)",
+    "position and token tables equal the transferred TABLES.json",
+    "historical SynCal tau reproduced from the synthetic pairs",
+    "dev corrected global scores equal the review replay (sealed Dec 1 parity)",
+    "corrected pseudo global scores equal the Dec 1 sealed arrays",
+    "full STEPS file sliced to dev reproduces the dev raw matrix",
+    "dev-fitted maps reproduce the archived SynCal test scores and flags"
+   ],
+   "recalibration": {
+    "tau": 1.8091975308112014,
+    "draws": 200,
+    "seed": 20261118,
+    "p05": 1.5753797406173704,
+    "p95": 2.139820585882142
+   },
+   "sides": {
+    "dev": {
+     "k": 5444,
+     "thresholds": {
+      "syncal_frozen": 2.035306788637433,
+      "corrected_global": 2.090701406823033,
+      "corrected_global_change_point": 2.090701406823033,
+      "syncal_change_point": 2.035306788637433,
+      "corrected_global_mean": 0.46111936631327277,
+      "token_corrected_global": 2.1075962700108564,
+      "corrected_global_recalibrated": 1.8091975308112014
+     },
+     "transfer": {
+      "corrected_global": {
+       "k": 5444,
+       "achieved": 5444,
+       "tie": false
+      },
+      "corrected_global_mean": {
+       "k": 5444,
+       "achieved": 5444,
+       "tie": false
+      },
+      "token_corrected_global": {
+       "k": 5444,
+       "achieved": 5444,
+       "tie": false
+      }
+     },
+     "units": {
+      "syncal_frozen": 5444,
+      "corrected_global": 5444,
+      "corrected_global_change_point": 5680,
+      "syncal_change_point": 5729,
+      "corrected_global_mean": 5444,
+      "token_corrected_global": 5444,
+      "corrected_global_recalibrated": 5899
+     },
+     "sha256": "a8cd7fda6847a876d315ba93ad1119cfbf909adfc50b636ca668bc7d8a5daf8e"
+    },
+    "test": {
+     "k": 5718,
+     "thresholds": {
+      "syncal_frozen": 2.035306788637433,
+      "corrected_global": 2.0396351096683967,
+      "corrected_global_change_point": 2.0396351096683967,
+      "syncal_change_point": 2.035306788637433,
+      "corrected_global_mean": 0.44488757715659283
+     },
+     "transfer": {
+      "corrected_global": {
+       "k": 5718,
+       "achieved": 5718,
+       "tie": false
+      },
+      "corrected_global_mean": {
+       "k": 5718,
+       "achieved": 5718,
+       "tie": false
+      }
+     },
+     "units": {
+      "syncal_frozen": 5718,
+      "corrected_global": 5718,
+      "corrected_global_change_point": 5927,
+      "syncal_change_point": 5972,
+      "corrected_global_mean": 5718
+     },
+     "sha256": "d0d80a4e830ad4e113fa9049d044d7f2204e13bc2a372751c5c5cd56674c72e9"
+    }
+   }
+  }
+ },
+ "inputs_sha256": {
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/SPLIT.json": "7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89",
+  "results/ssl_position_recalibration_dev_v1_2026-12-01/run.py": "0b76f3d64573efa4fa9d3373e4878600e6631fc90f5d8707b58eda4913de187c",
+  "results/ssl_position_recalibration_dev_v1_2026-12-01/FREEZE.json": "e6a491f112fca9926624b0ca459322676db991088192c353351b2807815a0ec7",
+  "results/ssl_pb_change_point_anchor_dev_v1_2026-11-30/run.py": "f8006acd3756c98e19d32faae404bdeb428e98233a5d9da69fcf04e3ed27932a",
+  "results/ssl_pb_change_point_fallback_holdout_2026-11-30/FROZEN_FLAGS.npz": "90c565073215b71ec8a609131a08dc11cc47a053c5f40f94f63d2701f87b49eb",
+  "results/claude_review_codex_integration_2026-12-01/processbench_arm_scores.npz": "d647e8ff3f95d33304afb8b082d735762643665470ec93791661c22e2df1d959",
+  "results/claude_review_codex_integration_2026-12-01/prmbench_arm_scores.npz": "67ae83c71892fe0e22b9d00cc49dc078055727a0e8cfa1144a56c6950a85f039",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz": "9f40fe904ab080fa1647f5a2ee0191c51e40c1b4a387ff1029b629dfff88f6a8",
+  "results/ssl_step_threshold_v1/out/PHASE1_TEST_FLAGS.npz": "f01482615b506c0ae450d463d4008c5328ba41cea4cbafff9b07f79c8645b67c",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+  "results/ssl_position_recalibration_dev_v1_2026-12-01/processbench_PREDICTIONS.npz": "4fbcccd5d06781de36fb71d1bb51fe49ece5d7af875e16ff4d05032f00789f03",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz": "3519f6713b6737539c5606c8a7a47e7f2b4ca0c31f2bab550656eed8f7e62514",
+  "results/ssl_step_threshold_v1/out/PRMB_PHASE1_TEST_FLAGS.npz": "7b40a9374404b35b039d431026352c35c041411a05051a88fb098b242714ff75",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz": "518d6e911f25c0405f0ca3ae5a2671287ec02b6010c55d7a78f0a0d0f0435945",
+  "results/ssl_position_recalibration_dev_v1_2026-12-01/prmbench_PREDICTIONS.npz": "8d1445a799a7dc91e19c1d2332f72699dba9432ae45576b57345fb766216ec0e"
+ }
+}
