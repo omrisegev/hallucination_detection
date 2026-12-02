@@ -157,6 +157,30 @@ a first feasibility look, not a candidate.
 - Stage B ran once, with code, seeds and arms fixed beforehand. `report.py` was written and tested on the synthetic dry
   run before I saw any real number.
 
+## Independent checks (Claude, own scripts)
+
+These were recomputed outside the agent's code. The inputs were the frozen real dev arrays, `out/PAIRS_<bench>.npz` and
+the dev replay labels, dev only. The scripts are in the session scratchpad: `verify/check_full_answer.py` (Stage A, no
+labels) and `verify/check_full_answer_stageB.py`. They use their own folds, rule-C beta search with pair multiplicity,
+parent-bootstrap median, PB F1 and PRMScore. Everything below matches the agent:
+
+- **Stage A taus (no labels).** PB original 1.81046, opening 58.9% of answers. PRMB original 3.02746 (convention a)
+  and 2.72216 (convention b).
+- **Original score.** All 12 metrics and their taus match: `full_all`, `full_clean` and the prefix incumbent, in both
+  modes. Cross-fitted, for example: PB 42.15 / 43.63 / 43.85, PRMB 65.32 / 66.85 / 69.04.
+- **Corrected score (median of 200 parent-bootstrap calibrations).** `full_all` and `full_clean` match in both modes:
+  - PB: 43.46 / 43.62 cross-fitted, 45.74 / 43.11 in-sample;
+  - PRMB: 65.97 / 66.92 cross-fitted, 65.88 / 66.69 in-sample.
+- **Criterion (b) in the passing cell.** My 50 random draws equal the agent's to 5e-4, which is print rounding. Their
+  median is 65.46, the 95th percentile 66.71, and 1 of 50 reaches 66.92.
+
+**Not rechecked:**
+- building the pairs from the child pools (the agent's gates 3 and 4 cover it);
+- the two matched controls;
+- convention b;
+- B2;
+- the paired CIs.
+
 ---
 
 # Full tables (`report.py` output from `RESULT.json`)

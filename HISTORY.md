@@ -25572,3 +25572,113 @@ Claude rechecked the key numbers of all four with separate scripts.
 - `results/ssl_clean_host_calibration_v1_2026-12-02/`: PROTOCOL.md, README.md, run.py, lib.py, tables.py, GATES.json, RESULT.json, logs/.
 
 ---
+
+### Step 536 [SynCal full-answer clean-host calibration] - Calibrating SynCal's tau on full-answer pairs with label-chosen clean hosts passes the pre-declared value test in 1 of 4 cells, and every full-answer arm stays below the prefix calibration (2026-12-02)
+
+**What:** This tests Bracha's idea in a design that covers the later steps.
+- The pairs are rule C's 2,111 PB / 6,907 PRMB pairs.
+  - Pseudo-clean: the parent's full answer.
+  - Pseudo-wrong: the child's full answer, with its first error at k.
+- The arms:
+  - clean hosts chosen with labels (the oracle; 748 / 928 pairs) against all hosts;
+  - 50 random same-size draws;
+  - two matched controls, one on answer length and one on error step;
+  - the prefix incumbent and the label-optimal ceiling.
+- The cross-fit is the primary mode. The protocol, with Amendment 1, was committed before scoring:
+  - tags `fullanswer-cleanhost-stageA`, `-stageA2` and `-stageB`;
+  - Amendment 1 added the control matched on error step.
+- A fork agent ran the study and Claude orchestrated it.
+- Claude's own scripts reproduce every main number: both scores, both modes, and the 50 random draws of the passing
+  cell.
+
+**Why:** Step 535 found two things:
+- clean prefix hosts lower PB F1;
+- the prefix design's bigger problem is that prefixes stop at step k.
+
+Full-answer pairs remove that bias.
+
+**Result:**
+- **Value test, cross-fitted.** The strict and one-sided verdicts agree in every cell.
+  - **The one pass: PRMB, corrected score.** The oracle scores 66.92 against 65.97 for all hosts: +0.95
+    [+0.70, +1.25]. 1 of 50 random draws reaches it.
+  - **The three fails:**
+    - PB original: +1.47 [-0.60, +3.45]; 5 of 50 draws reach it.
+    - PB corrected: +0.16 [-2.43, +2.61]; 14 of 50 draws.
+    - PRMB original: +1.53 [+1.20, +1.88], but 6 of 50 draws reach it.
+  - **The pass is borderline.** In-sample, the two PRMB cells swap.
+- **Every full-answer arm stays below the prefix incumbent, even with oracle hosts.**
+  - Oracle minus prefix, cross-fitted: PB -0.22 and -1.19; PRMB -2.19 and -2.02.
+  - On PRMB the full-answer tau sits far above the label optimum (in-sample +1.21 / +1.26). It opens 64-65% of
+    answers, against 85-87% at the optimum.
+- **Contamination.**
+  - 64.6% of PB parents and 86.6% of PRMB parents have a real error.
+  - 37.8% / 38.3% of children carry a wrong pseudo label: the parent's earlier real error comes before k.
+- **The label-free host rule (B2, PRMB corrected only).** It doubles the clean share (27% vs 13%) and adds +0.17. No
+  CI was declared.
+- **A caveat on the paired contrasts.** They hold tau fixed. In a dry run with random labels, 11 of 24 still excluded
+  0, so the random-draw criterion is the guard.
+- **One secondary lead.** With the corrected score, all hosts in-sample (label-free) give 45.74 PB against 43.77 for
+  the prefix: +1.97 [-0.16, +4.08], share 0.034. Cross-fitted it gives -1.35. Fold calibrations differ.
+- **Scope.** Dev only; development evidence.
+
+**Files changed:** `results/ssl_full_answer_clean_host_v1_2026-12-02/`:
+- PROTOCOL.md (with Amendment 1) and AMENDMENT_1.json;
+- GATES.json and STAGE_A_NOTES.md;
+- lib_full.py, gates.py, study.py and report.py;
+- RESULT.json, README.md and logs/.
+
+---
+
+### Step 537 [SynCal step-0 term and stable partition] - A global head with a consensus partition and a trio-only step-0 centering gains +0.46 PB F1 [-0.86, +1.69] over frozen SynCal, not significant; PRMBench is non-inferior (2026-12-02)
+
+**What:** A new candidate id, `SynCal-step0-stable-v1`, under a pre-declared dev protocol: tags `step0-stable-stageA`,
+`-stageB1` and `-stageB2`.
+- **Head 2** has two changes:
+  - **a consensus L-SML partition:** 200 question-group bootstrap resamples, with co-assignment > 0.5;
+  - **a step-0 centering of channels 2, 11 and 12.**
+    - In the head-2 input, delta_c = median at position 0 - median at positions >= 1.
+    - It is applied before the weight fit.
+    - The rule was chosen after Step 535's label-using diagnostics. This is disclosed.
+- **Placebos:**
+  - the same centering at the last step, and at step 1;
+  - 20 random partitions of the same sizes;
+  - the trio replaced by noise.
+- **Procedure.** Every arm was frozen without labels, then scored once.
+- **Checks.** A fork agent ran it. Claude's own scripts reproduce:
+  - the freeze: all arms, and the 16 file hashes;
+  - every scored contrast.
+
+**Why:** Step 535 found two things:
+- half of the corrected score's PB gain comes from fewer step-0 first flags;
+- head 2's partition sits on a near-tie.
+
+**Result:**
+- **Primary, at 1,143 opened answers.**
+  - PB F1 44.10 vs 43.64: +0.46 [-0.86, +1.69], share <= 0 = 22.9%. It fails both verdicts.
+  - PRMScore +0.04 [-0.01, +0.09], non-inferior at -0.50.
+- **The step-0 term.**
+  - Under the consensus partition: +0.92 [-0.27, +2.10], share 5.7%.
+  - At SynCal's weights: +0.36 [-0.77, +1.43].
+  - At the last step instead, it costs: C vs P1-last is +1.78 [+0.46, +3.05].
+  - Step 0 and step 1 cannot be told apart: +0.57 [-0.87, +1.90].
+  - Step-0 first flags fall from 225 to 159.
+- **The partition.** The consensus costs -0.46 (disclosed in advance), and 19 of 20 random partitions of the same
+  sizes score higher on PB. It is a stability fix:
+  - it is kept in 82% of 200 refits, against 17.5%;
+  - the PB refit sd is 0.18 against 0.31;
+  - the refit medians are 44.04 against 43.26.
+- **Trio noise** beats C on PB by 1.6-1.9 and loses by 0.8 on PRMBench, the Step 535 trade-off.
+- **The Step 534 recipe** stays higher on PB (C - R2 -1.78 [-3.25, -0.32]) and lower on PRMBench (+0.29
+  [+0.11, +0.48]).
+- **Cross-fit:** PB +0.93 [-0.21, +2.06], share 6.0%; PRMB +0.08 [+0.03, +0.14].
+- **Prefix recalibration (secondary, counts not matched):** PB +1.35 [-0.17, +2.84], share 4.2%, opening 75 fewer
+  answers; PRMB +0.26 [+0.13, +0.40].
+- **Scope.** Dev only; development evidence on already-inspected data.
+
+**Files changed:** `results/ssl_step0_stable_partition_v1_2026-12-02/`:
+- PROTOCOL.md, STAGE_A.md and STAGE_B1.md;
+- lib.py, plus the stage scripts and logs;
+- B1_ARMS_*.json, B1_STABILITY_*.json and FREEZE.json;
+- B2_SCORES.json and README.md.
+
+---

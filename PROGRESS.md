@@ -1,3 +1,30 @@
+## 2026-12-02: step-0 term with a stable partition, and full-answer clean-host calibration (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+Two experiments ran in parallel, each under a pre-declared protocol, dev only. Claude orchestrated both and rechecked
+the numbers with separate scripts.
+
+- **Step 536: full-answer clean hosts.**
+  - `results/ssl_full_answer_clean_host_v1_2026-12-02/README.md`
+  - Clean hosts chosen with labels pass the value test only on PRMB with the corrected score (+0.95).
+  - Every full-answer arm stays below the prefix calibration (PRMB -2.0 to -2.2).
+  - Even perfect hosts do not make full-answer calibration beat rule C's prefix calibration.
+- **Step 537: step-0 term with a stable partition.**
+  - `results/ssl_step0_stable_partition_v1_2026-12-02/README.md`
+  - `SynCal-step0-stable-v1` gains +0.46 PB F1 [-0.86, +1.69] over frozen SynCal. It fails both verdicts; PRMB is
+    non-inferior.
+  - The step-0 term adds +0.4 to +0.9.
+  - The stable partition costs -0.46 and does not help PB: 19 of 20 random partitions score higher. It does make the
+    fit stable: 82% vs 17.5% of refits.
+- **Reading.** What remains of the corrected score's PB gain is removing the trio's original content, and that costs
+  PRMBench. No recipe tested so far gets both.
+- **Open (Omri):**
+  - Close the full-answer calibration line?
+  - `SynCal-corrected-global-v1` stays the current candidate.
+  - Two development leads, neither a candidate:
+    - the step-0 head at its own prefix recalibration: PB +1.35, share 4.2%, counts not matched;
+    - the corrected score calibrated label-free on full-answer pairs in-sample: PB +1.97, share 0.034, but -1.35
+      cross-fitted.
+
 ## 2026-12-02: why the placebo works, and clean-host calibration (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 - Step 535: `results/ssl_placebo_mechanism_v1_2026-12-02/README.md` and `results/ssl_clean_host_calibration_v1_2026-12-02/README.md`. Dev only.
