@@ -1,0 +1,49 @@
+{
+ "scope": "Stage 2 gate on dev: archived loader and test scoring path reproduce Stage 1; no test metric",
+ "script_sha256": "c664148340b9d9d0205bedb3c21943ad8e06d6d9a0e97ad33dfd54ec27185213",
+ "result_dev_sha256": "5f61447b65f0b95c5a01cdbeddcaf47b3ffebe2a7a7af2ed5aefbc1d83fee852",
+ "commits": {
+  "corrected-global-stage0": "02febd87d4603791f9940ff4713a21495a0f882d",
+  "corrected-global-stage1": "0b5d41d2fbd1df7f1f2550a63ccd9ff83771ce2f"
+ },
+ "inputs_sha256": {
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/SPLIT.json": "7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/prmbench_C_labels.json": "0db963a7b96e04ff2b4ba03497bb0d4a2ad4884454224981516180c8a12b24a4",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz": "9f40fe904ab080fa1647f5a2ee0191c51e40c1b4a387ff1029b629dfff88f6a8",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz": "3519f6713b6737539c5606c8a7a47e7f2b4ca0c31f2bab550656eed8f7e62514",
+  "results/prm_boost_processbench_v1/local/processbench_gold.json": "54d9d0c661f48ad497658042f39c1acc9c521e230c042d14f76165c2c53406ac"
+ },
+ "compared": {
+  "processbench": {
+   "label_arrays": [
+    "uids",
+    "off",
+    "lab",
+    "sub",
+    "err",
+    "keep",
+    "group"
+   ],
+   "arm_values": 45,
+   "contrasts": 5,
+   "rescue_tables": 5,
+   "answer_level_auc": 3
+  },
+  "prmbench": {
+   "label_arrays": [
+    "uids",
+    "off",
+    "lab",
+    "sub",
+    "err",
+    "keep",
+    "group"
+   ],
+   "arm_values": 35,
+   "contrasts": 5,
+   "rescue_tables": 0,
+   "answer_level_auc": 3
+  }
+ },
+ "status": "PASS"
+}
