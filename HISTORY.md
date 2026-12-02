@@ -25516,3 +25516,59 @@ After the fixes, 4 of 4 valid worlds pass every rule, and every violated world (
 - `LESSONS.md` - two entries: compare at a matched operating point; run a placebo of an input correction before attributing a gain to it.
 
 ---
+
+### Step 535 [SynCal placebo cause and clean-host calibration] - The corrected score's ProcessBench gain comes from fewer step-0 first flags and from removing the surprise trio's original content, not from the position table; calibrating on clean hosts only lowers ProcessBench F1 (2026-12-02)
+
+**What:** Omri asked two things:
+- why placebos of the step-position correction raise ProcessBench F1 about as much as the correction itself (Step 534 red team);
+- whether calibrating on truly clean answers has value. Bracha suggested this: the hosts that synthetic errors are planted into may already contain errors.
+
+Four agents worked in parallel on dev only, each without reading the others:
+- a factorial of column content against re-fitted weights;
+- a stability study of the L-SML partition;
+- a per-answer decomposition of the decisions;
+- a clean-host calibration study: history, an oracle measurement with a random same-size control, and label-free host rules.
+
+Claude rechecked the key numbers of all four with separate scripts.
+
+**Why:** In Step 534, zero, permuted and noise versions of the three corrected columns also raised PB F1, so the recipe's mechanism was unknown.
+
+**Result:**
+- Placebo cause (PB dev, 1,695 answers, count matched to SynCal's 1,143 opened answers):
+  - The +2.24 has two equal halves:
+    - which answers are opened: +1.12, mostly 17 more clean answers left unflagged;
+    - first flags that leave steps 0-1 in answers opened by both arms: +1.12.
+  - SynCal places 225 first flags on step 0, of which 49 are hits. Only 129 of the 1,095 erroneous answers start there. The surprise trio scores step 0 high, and the table's step-0 entry removes that. A single step-0 penalty, with no table, reproduces the second half.
+  - Removing the trio's original content gives the first half.
+    - Setting the trio's weights to 0 in SynCal's head gives +1.10.
+    - Under SynCal's partition, the corrected columns give +1.32, and so does noise.
+    - Noise plus the step-0 penalty matches the real table: -0.19 to +0.39, and every CI includes 0.
+  - Head 2's L-SML partition sits on a near-tie.
+    - Six groups beat four by 0.0039 out of 25.88 (relative 1.5e-4).
+    - Four groups win in 76% of bootstrap refits.
+    - A flip moves F1 by up to about 1 point, but none of 400 refits of the original head reaches 44.9.
+  - On PRMBench the trio carries information:
+    - the corrected columns beat noise by +0.53 to +0.64, and noise costs -0.42 to -1.46;
+    - the partition is stable;
+    - the step-0 penalty is neutral (+0.03).
+- Clean-host calibration:
+  - History:
+    - Oracle-clean hosts were never tried before.
+    - The label-free variant-B filter was tried for rule C's tau once, in Step 530, and lost (PB 39.31).
+    - Bracha's email is not in the repo.
+  - Oracle clean prefixes lower PB F1:
+    - original score, in-sample: 43.64 -> 40.12, -3.52 [-5.37, -1.96];
+    - corrected score, in-sample: -5.02;
+    - cross-fitted: -1.54 (original) and -7.62 (corrected).
+    - Random same-size subsets do at least as well in 49-50 of 50 draws.
+  - PRMBench gains at most +0.19, and random subsets matched on prefix length, subset and family reproduce it. There is no value under either reading of the CI.
+  - Why: contaminated prefixes score high (median max 2.70 vs 0.63 for clean ones) and push tau up, toward the label optimum. Cleaning removes that push and exposes the bias of the prefix design. Prefixes stop at step k, so 63% of their GAP flags fall at steps 0-1, against 48% in real clean answers. From step 2 on, the corrected score exceeds tau about twice as often. Clean hosts make the corrected score's over-opening worse: 74.7% -> 81.6%.
+  - Label-free host rules do find cleaner hosts: 67-81% truly clean on PB, against 52% for all pairs. With the prefix design, though, even perfect cleaning loses.
+  - Not tested: full-answer pairs combined with clean hosts.
+- All results are dev-only, label-using diagnostics on already-inspected data, designed after seeing outcomes. None is a candidate.
+
+**Files changed:**
+- `results/ssl_placebo_mechanism_v1_2026-12-02/`: README.md (the synthesis), plus the agent folders factorial/, partition_stability/ and decisions/.
+- `results/ssl_clean_host_calibration_v1_2026-12-02/`: PROTOCOL.md, README.md, run.py, lib.py, tables.py, GATES.json, RESULT.json, logs/.
+
+---

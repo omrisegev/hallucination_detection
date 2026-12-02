@@ -1,0 +1,77 @@
+====================================================================================================
+processbench bootstrap draws 400 SynCal 43.636 0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15
+K distribution {4: 305, 6: 95} share SynCal partition 0.177 distinct partitions 3
+metric quantiles {'0': 42.773, '0.025': 42.843, '0.05': 42.899, '0.25': 43.117, '0.5': 43.254, '0.75': 43.466, '0.95': 43.882, '0.975': 43.971, '1': 44.106} sd 0.29
+metric (full-pool RankGauss ref) quantiles {'0': 42.779, '0.025': 42.897, '0.05': 42.948, '0.25': 43.132, '0.5': 43.301, '0.75': 43.45, '0.95': 43.921, '0.975': 43.959, '1': 44.139}
+eta2 partition 0.733 eta2 K 0.71 eta2 col9 singleton 0.71 share col9 singleton 0.237
+corr metric vs w9/w10/digits {'w9': 0.81, 'w10': 0.274, 'digit_mean': -0.767}
+w9 q05/50/95 [0.036 0.048 0.187] w10 [0.021 0.055 0.242] digits [0.233 0.29  0.297]
+rel gap quantiles ['8.9e-05', '4.2e-04', '8.6e-04', '1.9e-03', '8.8e-03'] share < 1e-3 0.545
+  K4 n=305 med 43.191 [43.086, 43.303] min 42.773 max 43.595 w9 0.045 w10 0.056 dig 0.291  0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15
+  K6 n= 71 med 43.684 [43.612, 43.784] min 43.466 max 43.987 w9 0.184 w10 0.025 dig 0.236  0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15
+  K6 n= 24 med 43.927 [43.810, 44.007] min 43.661 max 44.106 w9 0.183 w10 0.245 dig 0.241  0,3,10|1,4,5|2,11,12|6,7,8|9|13,14,15
+  named SynCal (full-dev fit) 43.636 share of refits >= it 0.18
+  named real_table 45.874 share of refits >= it 0.0
+  named zero_table 44.401 share of refits >= it 0.0
+  named permuted tables (median of 20) 44.318 share of refits >= it 0.0
+  named noise arms (min of 10) 44.901 share of refits >= it 0.0
+  named noise arms (max of 10) 45.95 share of refits >= it 0.0
+  noise noise0_zero_table 45.95 share >= 0.0
+  noise noise0_real_table 45.729 share >= 0.0
+  noise noise1_zero_table 45.884 share >= 0.0
+  noise noise1_real_table 45.536 share >= 0.0
+  noise noise2_zero_table 44.901 share >= 0.0
+  noise noise2_real_table 45.571 share >= 0.0
+  noise noise3_zero_table 45.855 share >= 0.0
+  noise noise3_real_table 45.302 share >= 0.0
+  noise noise4_zero_table 44.947 share >= 0.0
+  noise noise4_real_table 45.557 share >= 0.0
+share >= 45.87 0.0 n 0 | share >= 44.9 0.0 n 0 | share <= SynCal 0.823
+  perturb x2 0.0001 all16 changed 0/50 metric 43.636/43.636/43.636   [('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 50)]
+  perturb x2 0.0001 three_non_trio changed 0/50 metric 43.636/43.636/43.636   [('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 50)]
+  perturb x2 0.001 all16 changed 12/50 metric 43.180/43.636/43.636   [('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 38), ('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 12)]
+  perturb x2 0.001 three_non_trio changed 0/50 metric 43.636/43.636/43.636   [('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 50)]
+  perturb x2 0.01 all16 changed 21/50 metric 43.180/43.636/43.708   [('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 29), ('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 21)]
+  perturb x2 0.01 three_non_trio changed 23/50 metric 43.180/43.636/43.708   [('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 27), ('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 23)]
+  perturb x2 0.03 all16 changed 27/50 metric 43.180/43.180/43.755   [('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 27), ('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 23)]
+  perturb x2 0.03 three_non_trio changed 22/50 metric 43.180/43.636/43.708   [('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 28), ('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 22)]
+  perturb raw 0.001 all16 changed 25/25 metric 43.132/43.163/43.313 min corr 0.7865817329528609 [('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 25)]
+  perturb raw 0.001 three_non_trio changed 16/25 metric 43.115/43.403/43.708 min corr 0.7865817329528607 [('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 16), ('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 9)]
+  perturb raw 0.01 all16 changed 25/25 metric 43.033/43.064/43.172 min corr 0.6109603697067546 [('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 25)]
+  perturb raw 0.01 three_non_trio changed 17/25 metric 42.938/43.180/43.708 min corr 0.6208521446367088 [('0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15', 17), ('0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15', 8)]
+====================================================================================================
+prmbench bootstrap draws 200 SynCal 68.91 0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15
+K distribution {5: 5, 6: 188, 7: 7} share SynCal partition 0.94 distinct partitions 3
+metric quantiles {'0': 68.774, '0.025': 68.803, '0.05': 68.833, '0.25': 68.877, '0.5': 68.913, '0.75': 68.941, '0.95': 68.998, '0.975': 69.018, '1': 69.025} sd 0.05
+metric (full-pool RankGauss ref) quantiles {'0': 68.774, '0.025': 68.813, '0.05': 68.83, '0.25': 68.879, '0.5': 68.913, '0.75': 68.941, '0.95': 69.011, '0.975': 69.028, '1': 69.045}
+eta2 partition 0.082 eta2 K 0.082 eta2 col9 singleton 0.03 share col9 singleton 0.975
+corr metric vs w9/w10/digits {'w9': -0.606, 'w10': -0.371, 'digit_mean': -0.07}
+w9 q05/50/95 [0.205 0.219 0.234] w10 [0.262 0.269 0.277] digits [0.172 0.186 0.198]
+rel gap quantiles ['4.3e-03', '5.9e-03', '6.4e-03', '6.9e-03', '7.5e-03'] share < 1e-3 0.0
+  K6 n=188 med 68.914 [68.879, 68.941] min 68.774 max 69.025 w9 0.220 w10 0.269 dig 0.186  0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15
+  K7 n=  7 med 68.859 [68.849, 68.867] min 68.784 max 68.870 w9 0.214 w10 0.312 dig 0.177  0,2,3,4|1,5|6,7,8|9|10|11,12|13,14,15
+  K5 n=  5 med 68.955 [68.945, 68.978] min 68.940 max 69.004 w9 0.201 w10 0.269 dig 0.188  0,2,3,4|1,5,9,10|6,7,8|11,12|13,14,15
+  named SynCal (full-dev fit) 68.91 share of refits >= it 0.54
+  named real_table 68.661 share of refits >= it 1.0
+  named zero_table 68.632 share of refits >= it 1.0
+  named permuted tables (median of 20) 68.599 share of refits >= it 1.0
+  named noise arms (min of 10) 67.454 share of refits >= it 1.0
+  named noise arms (max of 10) 68.493 share of refits >= it 1.0
+  noise noise0_zero_table 68.247 share >= 1.0
+  noise noise0_real_table 68.146 share >= 1.0
+  noise noise1_zero_table 68.493 share >= 1.0
+  noise noise1_real_table 68.158 share >= 1.0
+  noise noise2_zero_table 68.101 share >= 1.0
+  noise noise2_real_table 68.151 share >= 1.0
+  noise noise3_zero_table 68.476 share >= 1.0
+  noise noise3_real_table 67.527 share >= 1.0
+  noise noise4_zero_table 67.484 share >= 1.0
+  noise noise4_real_table 67.454 share >= 1.0
+  perturb x2 0.001 all16 changed 0/25 metric 68.910/68.910/68.910   [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 25)]
+  perturb x2 0.001 three_non_trio changed 0/25 metric 68.910/68.910/68.910   [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 25)]
+  perturb x2 0.01 all16 changed 0/25 metric 68.910/68.910/68.910   [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 25)]
+  perturb x2 0.01 three_non_trio changed 0/25 metric 68.910/68.910/68.910   [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 25)]
+  perturb raw 0.001 all16 changed 0/15 metric 68.840/68.850/68.870 min corr 0.9021165741090083 [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 15)]
+  perturb raw 0.001 three_non_trio changed 0/15 metric 68.893/68.910/68.923 min corr 0.9021165741090079 [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 15)]
+  perturb raw 0.01 all16 changed 0/15 metric 68.913/68.927/68.934 min corr 0.9021135687754005 [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 15)]
+  perturb raw 0.01 three_non_trio changed 0/15 metric 68.848/68.917/68.934 min corr 0.9021148640822813 [('0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15', 15)]

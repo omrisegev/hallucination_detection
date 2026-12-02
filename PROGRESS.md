@@ -1,3 +1,16 @@
+## 2026-12-02: why the placebo works, and clean-host calibration (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- Step 535: `results/ssl_placebo_mechanism_v1_2026-12-02/README.md` and `results/ssl_clean_host_calibration_v1_2026-12-02/README.md`. Dev only.
+- The corrected score's PB dev gain (+2.24) has two parts:
+  - fewer step-0 first flags, which a single step-0 penalty reproduces;
+  - removing the surprise trio's original content, which noise also does.
+  The 10-bucket table adds nothing detectable on PB. On PRMBench the trio carries information.
+- Head 2's L-SML partition sits on a near-tie, with a relative margin of 1.5e-4 on PB dev. Any comparison that refits head 2 carries up to about 1 F1 point of partition luck.
+- Calibrating SynCal's tau on clean hosts only (Bracha's idea, measured with oracle labels) lowers PB F1: -3.5 for the original score, -5.0 for the corrected one. Contamination currently pushes tau toward the label optimum. The calibration's bigger problem is that the prefixes stop at step k.
+- Open (Omri):
+  - Keep SynCal-corrected-global-v1 as the candidate given this mechanism, or define a new candidate id under a new pre-declared protocol with placebo arms. A new candidate could have an explicit step-0 term and a stable head-2 partition.
+  - Bracha's idea in a design that covers later steps: full-answer pairs with clean hosts (oracle first, with a random same-size control). Untested. In Step 530, full-answer pairs without cleaning were worse.
+
 ## 2026-12-02: corrected global score at SynCal's operating point - test result, Omri's decision, red team (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 - Step 534: `results/ssl_corrected_global_score_v1_2026-12-01/` (PROTOCOL.md, RESULT_TEST.json, OMRI_DECISION_2026-12-02.md, RED_TEAM.md). The review of Steps 532-533 is `results/claude_review_codex_integration_2026-12-01/README.md`.

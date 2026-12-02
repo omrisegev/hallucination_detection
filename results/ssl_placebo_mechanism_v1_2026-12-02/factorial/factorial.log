@@ -1,0 +1,17 @@
+processbench done 12.1 s
+  PASS SynCal dev F1 43.6362 = RESULT_DEV.json and independent metric
+  PASS real position table equals the transferred TABLES.json (T1_pos_median)
+  PASS free refit on the original dev matrix reproduces SynCal w2, score2 and head2_input
+  PASS real-table refit equals G.fit_maps and the frozen score_corrected (<1e-9)
+  PASS corrected arm dev F1 45.8736, delta +2.2374 CI [0.6063401472810511, 3.874345008584294] = RESULT_DEV.json; flags = frozen corrected_global
+  PASS zero, 10 noise and 20 permuted arms reproduce part2_placebo.json dev deltas and w2 (<1e-9)
+  PASS fixed-partition fit with a fit's own partition reproduces its free w2 (orig, real, zero, noise0_zero, noise1_zero; <1e-9)
+prmbench done 24.0 s
+  PASS SynCal dev PRMScore 68.9099 = RESULT_DEV.json and independent metric
+  PASS real position table equals the transferred TABLES.json (T1_pos_median)
+  PASS free refit on the original dev matrix reproduces SynCal w2, score2 and head2_input
+  PASS real-table refit equals G.fit_maps and the frozen score_corrected (<1e-9)
+  PASS corrected arm dev PRMScore 68.6612, delta -0.2488 CI [-0.4320937610200488, -0.07596207046540354] = RESULT_DEV.json; flags = frozen corrected_global
+  PASS zero, 10 noise and 20 permuted arms reproduce part2_placebo.json dev deltas and w2 (<1e-9)
+  PASS fixed-partition fit with a fit's own partition reproduces its free w2 (orig, real, zero, noise0_zero, noise1_zero; <1e-9)
+wrote /Users/osegev/Desktop/hallucination_detection/results/ssl_placebo_mechanism_v1_2026-12-02/factorial/FACTORIAL_RESULT.json 36.2 s
