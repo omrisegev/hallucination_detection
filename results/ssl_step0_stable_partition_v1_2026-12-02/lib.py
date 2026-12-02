@@ -127,8 +127,23 @@ def fit_mean(x2, s1):
 
 
 def step0_delta(s, pos):
-    """Label-free size of the step-0 term: median score at position 0 minus median score at positions >= 1."""
+    """Retired in Stage B1 (score-level rule, kept for the Stage A record): median score at position 0 minus median
+    score at positions >= 1."""
     return float(np.median(s[pos == 0]) - np.median(s[pos >= 1]))
+
+
+def trio_deltas(x2, pos):
+    """PROTOCOL.md section 2: for c in (2, 11, 12), median(x2 at position 0) - median(x2 at positions >= 1), over all
+    the given steps, with no labels."""
+    return np.array([np.median(x2[pos == 0, c]) - np.median(x2[pos >= 1, c]) for c in TRIO])
+
+
+def center_trio(x2, where, deltas):
+    """Subtract each trio delta from its channel at the rows `where` (a boolean mask or row indices) only."""
+    out = np.array(x2, float, copy=True)
+    for c, d in zip(TRIO, deltas):
+        out[where, c] -= d
+    return out
 
 
 def shift(s, where, delta):
