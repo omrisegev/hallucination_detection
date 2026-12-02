@@ -1,3 +1,13 @@
+## 2026-12-02: corrected global score at SynCal's operating point - test result, Omri's decision, red team (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- Step 534: `results/ssl_corrected_global_score_v1_2026-12-01/` (PROTOCOL.md, RESULT_TEST.json, OMRI_DECISION_2026-12-02.md, RED_TEAM.md). The review of Steps 532-533 is `results/claude_review_codex_integration_2026-12-01/README.md`.
+- Test, a single declared look on retrospective data: PB F1 43.34 -> 44.83, +1.49 [-0.13, +3.18] (1,705 answers); PRMBench -0.10 [-0.28, +0.07] (3,470 answers). Pre-declared verdict: promising, unconfirmed. Omri: confirmed; candidate recipe SynCal-corrected-global-v1.
+- Red team: weakened. The numbers reproduce, and the gain is tied to the labels. But two-sided p = 0.076, and placebos of the same three columns (zero table, permuted tables, noise) also raise PB F1, up to +1.87. The large gains coincide with L-SML moving weight from dominant_freq16 to the digit channels.
+- Open (Omri):
+  - untouched confirmation data for the recipe;
+  - whether the next step studies the global head's channel weighting directly. The L-SML grouping changes discretely; choose any variant on dev, never from the red-team test diagnostics;
+  - the recipe borrows SynCal's operating point. A standalone calibration is still open: the dev synthetic recalibration flagged 74.7% of answers and lost the gain.
+
 ## 2026-11-09: branch consolidated - GSP and the count work merged (Claude, branch claude/rigorous-recipe-2026-11-04)
 
 - Side branch claude/gsp-processbench-rule-558372 (Steps 521-528) merged into this line; the line fast-forwarded into claude/raw-null-gate-2026-10-30.

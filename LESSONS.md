@@ -755,3 +755,17 @@ What happened: FRAMING_THEORY.md P5(g) lists "anchored covariance C_0k <= 0" as 
 Why: the theory note and the code were written in the same session and not cross-checked line by line before the pre-registration commit.
 Rule: before committing a pre-registration, check every rule the prose states against the function the pre-registration names, and add a unit test for each abstain branch.
 Enforced by: prose (results/prm_boost_math_rigor_v1/NEGATIVE_RESULT.md, implementation note).
+
+## 2026-12-02 — Compare a changed representation at a matched operating point, not only at its own recalibrated threshold
+
+What happened: the Dec 1 recalibration compared each representation at its own synthetic threshold. The reported PRMBench gain over the matched control (+0.99) came from the control's threshold alone. The ProcessBench gain of the position-corrected global score (+2.24 F1 at SynCal's flagged-answer count) was hidden, because recalibration flagged 59-78% of answers.
+Why: threshold selection on synthetic pairs is unstable across representations (8-9 points of flagged-answer share under pair resampling), so it moved the operating point more than the representation moved the score.
+Rule: when the representation changes, first compare at a matched label-free operating point (same number of flagged answers or steps) or across the full threshold curve. Report recalibration separately, as a calibration question.
+Enforced by: code (results/claude_review_codex_integration_2026-12-01/matched_open.py; operating-point transfer in results/ssl_corrected_global_score_v1_2026-12-01/run.py).
+
+## 2026-12-02 — Run a placebo of an input correction before attributing a fused gain to it
+
+What happened: the corrected-global-score protocol (`results/ssl_corrected_global_score_v1_2026-12-01/`) credited a ProcessBench test gain (+1.49 F1) to the step-position correction of three global-head columns. It had no placebo arm. The red team (`RED_TEAM.md` there) found that a zero table gives +0.66, permuted tables a median of +0.57, and pure noise in the same three columns up to +1.87. The large gains coincide with L-SML re-weighting the other channels (dominant_freq16 0.18 -> 0.03, digit channels 0.23 -> 0.36-0.41).
+Why: L-SML's group detection is discrete, so changing 3 of 16 columns can re-partition and re-weight the rest. The comparison measured "a change to these columns", not the content of the correction.
+Rule: when a change to fused inputs moves a result, run the same pipeline with placebo versions of the change (zeroed, permuted and noise versions of the same columns), and report the fitted partition and weights, before naming the change as the cause.
+Enforced by: prose (this entry).

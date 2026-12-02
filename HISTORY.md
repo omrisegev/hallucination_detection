@@ -25496,3 +25496,23 @@ After the fixes, 4 of 4 valid worlds pass every rule, and every violated world (
 **Verdict**: not adopted. The PRM pseudo-label idea fails on its own assumption: the PRM and the telemetry make the same mistakes, so their disagreement cannot reveal the PRM's error rates. NEGATIVE_RESULT.md and REPORT.html are in the folder.
 
 ---
+
+### Step 534 [SynCal corrected global score, pre-declared test] - ProcessBench test F1 +1.49 [-0.13, +3.18] with no PRMBench loss; Omri treats it as confirmed; the red team finds that placebos of the same columns raise it too (2026-12-02)
+
+**What:** Reviewed the Codex integration line (Steps 532-533). The Dec 1 ProcessBench gain was in the global head, and the synthetic recalibration hid it. A pre-declared protocol then tested one change: SynCal with its global score replaced by the step-position-corrected version, at SynCal's own number of flagged answers (ProcessBench) or steps (PRMBench). Stage 0 froze every arm on dev and test before any label was read. Stage 1 scored dev, Stage 2 scored test once, and Stage 3 ran a three-agent red team.
+
+**Why:** On dev at a matched opening rate, the corrected global score raised PB F1 by +2.24, while the corrected within-answer score did nothing (+0.01). The question was whether this transfers to test without a PRMBench loss.
+
+**Result:**
+- Dev (1,695 PB answers, 3,499 PRMBench answers): PB F1 43.64 -> 45.87, +2.24 [+0.61, +3.87]; PRMScore -0.25 [-0.43, -0.08].
+- Test (1,705 PB answers in 1,419 groups; 3,470 PRMBench answers in 353 groups): PB F1 43.34 -> 44.83, +1.49 [-0.13, +3.18]. Exact first errors 360 -> 378; clean answers left unflagged 335 -> 346. PRMScore 68.56 -> 68.45, -0.10 [-0.28, +0.07], inside the -0.50 margin.
+- Secondary (test): the change point on top adds +0.73 [-0.26, +1.81] (45.56). L-SML over the simple mean: +2.42 [+0.63, +4.27] PB, +0.90 [+0.57, +1.24] PRMBench.
+- Pre-declared verdict: promising, unconfirmed. Omri's decision (2026-12-02): confirmed; candidate recipe SynCal-corrected-global-v1. The evidence is retrospective, because both test sides were used before.
+- Red team: weakened. Three agents reproduce every number, and the gain is tied to the labels (label shuffle p = 0.005). It is not significant two-sided (arm-swap p = 0.076, one-sided 0.037). It is also not specific to the position table. On PB test, a zero table gives +0.66, permuted tables a median of +0.57, and the same three columns as noise up to +1.87. The large gains coincide with L-SML moving weight from dominant_freq16 (0.18 -> 0.03) to the digit channels (0.23 -> 0.36-0.41). On PRMBench the correction does carry information (noise -0.53 to -1.67). gsm8k carries 57% of the PB gain; math is -0.76.
+
+**Files changed:**
+- `results/claude_review_codex_integration_2026-12-01/` - review of Steps 532-533 (README.md, scripts, logs).
+- `results/ssl_corrected_global_score_v1_2026-12-01/` - PROTOCOL.md, run.py, stage2.py, FREEZE.json, RESULT_DEV.json, RESULT_TEST.json, STAGE2_DEV_CHECK.json, OMRI_DECISION_2026-12-02.md, RED_TEAM.md.
+- `LESSONS.md` - two entries: compare at a matched operating point; run a placebo of an input correction before attributing a gain to it.
+
+---
