@@ -205,3 +205,40 @@ The rule can only open more answers than `full_all`.
 Stage A computes labelled numbers only for existing arms (gates 5 and 7). Before Stage B is approved, nothing is
 computed from labels for any new arm: no oracle selection, no oracle tau and no oracle metric. The label-free taus and
 opened shares of `full_all` may be computed and reported in Stage A.
+
+## Amendment 1 (2026-12-02)
+
+**When it was written.** After Stage A: all gates had passed, and Stage A was committed as 7bfac86e, tag
+`fullanswer-cleanhost-stageA`. When this amendment was written, no labelled number of a new arm had been computed.
+Stage A computed labelled numbers only for existing arms (gates 5 and 7) and ran dry runs with synthetic labels. These
+are the orchestrator's decisions on the Stage A design questions.
+
+1. **PRMB pseudo-metric.** Convention a stays primary, and convention b stays the declared sensitivity.
+   - Convention a continues rule C and Step 530.
+   - It also mirrors PRMBench's own step labels: only the listed error steps are negative, so a flag on any other step
+     is a false alarm.
+   - It is not switched because of the expected direction of tau.
+2. **Mode.** The cross-fit is the primary mode, as declared. Every contrast compares arms within one mode.
+3. **New secondary control, `random_matched_k`.**
+   - 50 draws with `full_clean`'s count in each stratum.
+   - The strata are family x PB subset x quintile of k over the pairs: `np.quantile(k, [.2, .4, .6, .8])`, with
+     duplicate edges merged (`np.unique`), then `searchsorted 'left'`.
+   - The seeds are the `random` arm's: `20261202 + d` in-sample, and `20261202 + 1000 + d` cross-fitted, drawn within
+     the fold.
+   - It is reported like `random_matched`: the arm at the median tau, plus a paired contrast against `full_clean`.
+   - Why: Step 535 found that steps 0-1 drive much of the F1 change, so the error position is a plausible confounder.
+4. **Descriptive composition (label-using, Stage B).** In both modes, for `full_clean`, `full_all` and every control arm
+   (`random`, `random_matched`, `random_matched_k`), report three numbers:
+   - the share of selected pairs whose parent is truly clean;
+   - the share of selected pairs with k <= 1;
+   - the median k/n, where n is the number of answer steps.
+
+   For the control arms, each number is the median over draws, with the 5-95% range. In the cross-fit, a draw's
+   selection is the union of its two fold selections.
+5. **Unchanged.** The procedures, every other arm and the value criterion.
+
+**File integrity.**
+- GATES.json is unchanged and still records the pre-amendment protocol sha256.
+- AMENDMENT_1.json records the old and new protocol sha256, the old length and the sha256 of `study.py`. The amendment
+  is appended, so the first `old_length` bytes of this file still hash to the old sha256.
+- `study.py` checks this chain before it runs.

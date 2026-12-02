@@ -1,6 +1,7 @@
 """Stage B (PROTOCOL.md): oracle full-answer clean hosts vs all pairs, random same-size controls, the prefix incumbent
 and the label-optimal ceiling, cross-fitted (primary) and in-sample; descriptive questions; Stage B2 only where the
-oracle passes. Dev only. Requires GATES.json PASS with unchanged code.
+oracle passes. Dev only. Requires GATES.json PASS with unchanged code, and the AMENDMENT_1.json chain (PROTOCOL.md
+Amendment 1: the secondary control random_matched_k and the composition descriptives).
 
   .venv/bin/python -B results/ssl_full_answer_clean_host_v1_2026-12-02/study.py --dry
       Every code path with SYNTHETIC labels (seeded random, never the real ones), few draws. Tests the
@@ -9,6 +10,7 @@ oracle passes. Dev only. Requires GATES.json PASS with unchanged code.
       Stage B with the real dev labels. Only after the orchestrator approves Stage B. Writes RESULT.json.
 """
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -22,6 +24,17 @@ import lib_full as F  # noqa: E402
 from lib_full import L, RA, X  # noqa: E402
 
 N_RANDOM = 50
+CONTROLS = ('random', 'random_matched', 'random_matched_k')
+COMP_KEYS = ('truly_clean_share', 'k_le1_share', 'median_k_over_n')
+
+
+def k_strata(pairs):
+    """Amendment 1 strata (label-free): family | PB subset | quintile of the child's first-error step k over the pairs.
+    Edges np.quantile(k, [.2, .4, .6, .8]), duplicate edges merged (np.unique), searchsorted 'left'."""
+    edges = np.unique(np.quantile(pairs.k, [.2, .4, .6, .8]))
+    q = np.searchsorted(edges, pairs.k, side='left')
+    sub = pairs.sub if pairs.sub[0] != 'prmbench' else np.full(pairs.n, '')
+    return np.array([f'{f}|{s}|{int(b)}' for f, s, b in zip(pairs.fam, sub, q)]), edges
 
 
 def synthetic_labels(real, seed=12345):
@@ -73,7 +86,9 @@ class Bench:
         self.boot = F.Pos.Boot(self.real.group, draws=F.BOOT_DRAWS, seed=F.BOOT_SEED)
         self.fold = F.folds(self.real)
         self.pfold = self.fold[pr.pj]
-        self.strata, self.edges = F.length_strata(pr)
+        self.strata_len, self.edges = F.length_strata(pr)
+        self.strata_k, self.kedges = k_strata(pr)
+        self.strata = dict(random_matched=self.strata_len, random_matched_k=self.strata_k)
         self.cal = {(sc, cv): F.FullCal(bench, self.real, pr, sc, cv) for sc in F.SCORES
                     for cv in (('a', 'b') if bench == 'prmbench' else ('a',))}
         self.pp = F.prefix_pseudo(bench, self.real)
@@ -126,13 +141,23 @@ class Bench:
     def draw(self, rng, pool, kind, target_mask):
         if kind == 'random':
             return np.sort(rng.choice(pool, size=int(target_mask.sum()), replace=False))
+        strata = self.strata[kind]
         out = []
-        for st in np.unique(self.strata[target_mask]):
-            c = int((self.strata[target_mask] == st).sum())
-            cand = pool[self.strata[pool] == st]
+        for st in np.unique(strata[target_mask]):
+            c = int((strata[target_mask] == st).sum())
+            cand = pool[strata[pool] == st]
             assert len(cand) >= c
             out.append(rng.choice(cand, size=c, replace=False))
-        return np.sort(np.concatenate(out))
+        ids = np.sort(np.concatenate(out))
+        assert len(ids) == int(target_mask.sum()) and len(np.unique(ids)) == len(ids)
+        return ids
+
+    # ------------------------------------------------------------------ composition (Amendment 1, label-using)
+    def composition(self, ids):
+        ids = np.asarray(ids)
+        pr = self.pairs
+        return dict(truly_clean_share=float(self.sel['clean'][ids].mean()), k_le1_share=float((pr.k[ids] <= 1).mean()),
+                    median_k_over_n=float(np.median(pr.k[ids] / pr.n_steps[ids])), n_pairs=int(len(ids)))
 
 
 def run_score(B, sc, n_random):
@@ -151,22 +176,28 @@ def run_score(B, sc, n_random):
     cb = [X.RealEval(B.real, B.real.score[sc], answers=B.fold == f).best() for f in (0, 1)]
     summ, C['_sc_ceiling'] = B.score(B.flags_cross(sc, [c['tau_mid'] for c in cb]))
     C['ceiling'] = dict(fold_best=cb, **summ)
-    for kind in ('random', 'random_matched'):
+    C['composition'] = {f'full_{arm}': B.composition(np.concatenate([np.flatnonzero(B.sel[arm] & (B.pfold == f))
+                                                                     for f in (0, 1)])) for arm in ('clean', 'all')}
+    for kind in CONTROLS:
         draws = []
         for d in range(n_random):
             rng = np.random.default_rng(F.STUDY_SEED + 1000 + d)
-            tf = []
+            tf, sel = [], []
             for f in (0, 1):
                 pool = np.flatnonzero(B.pfold == f)
-                tf.append(B.proc(sc, B.draw(rng, pool, kind, B.sel['clean'] & (B.pfold == f)))['tau'])
+                ids = B.draw(rng, pool, kind, B.sel['clean'] & (B.pfold == f))
+                sel.append(ids)
+                tf.append(B.proc(sc, ids)['tau'])
             v, op = B.fast_cross(sc, tf)
-            draws.append(dict(tau=tf, metric=v, opened_share=op))
+            draws.append(dict(tau=tf, metric=v, opened_share=op, composition=B.composition(np.concatenate(sel))))
         tmed = [float(np.median([x['tau'][f] for x in draws])) for f in (0, 1)]
         summ, C[f'_sc_{kind}'] = B.score(B.flags_cross(sc, tmed))
+        comp = {key: spread([x['composition'][key] for x in draws]) for key in COMP_KEYS}
+        C['composition'][kind] = comp
         C[kind] = dict(metric=spread([x['metric'] for x in draws]), opened_share=spread([x['opened_share'] for x in draws]),
                        tau_fold0=spread([x['tau'][0] for x in draws]), tau_fold1=spread([x['tau'][1] for x in draws]),
                        share_of_draws_ge_clean=float(np.mean([x['metric'] >= C['full_clean'][metric] for x in draws])),
-                       at_median_tau=dict(tau=tmed, **summ), draws=draws)
+                       composition=comp, at_median_tau=dict(tau=tmed, **summ), draws=draws)
     # =========================================================== in-sample (secondary)
     I = {}
     for arm in ('all', 'clean'):
@@ -187,25 +218,29 @@ def run_score(B, sc, n_random):
     gt, _ = B.cal[sc, 'a'].taus(np.ones(n, np.int64)); gv = B.ev[sc].metric(gt); ib = int(np.argmax(gv))
     I['ceiling'] = dict(exact_search=best, beta_grid_full_all=dict(beta=float(F.GRID[ib]), tau=float(gt[ib]), value=float(gv[ib])),
                         **summ)
-    for kind in ('random', 'random_matched'):
+    I['composition'] = {f'full_{arm}': B.composition(np.flatnonzero(B.sel[arm])) for arm in ('clean', 'all')}
+    for kind in CONTROLS:
         draws = []
         for d in range(n_random):
             rng = np.random.default_rng(F.STUDY_SEED + d)
             ids = B.draw(rng, np.arange(n), kind, B.sel['clean'])
             c = B.proc(sc, ids); v, op = B.fast(sc, c['tau'])
-            draws.append(dict(tau=c['tau'], metric=v, opened_share=op))
+            draws.append(dict(tau=c['tau'], metric=v, opened_share=op, composition=B.composition(ids)))
         tmed = float(np.median([x['tau'] for x in draws]))
         summ, I[f'_sc_{kind}'] = B.score(B.flags(sc, tmed))
+        comp = {key: spread([x['composition'][key] for x in draws]) for key in COMP_KEYS}
+        I['composition'][kind] = comp
         I[kind] = dict(tau=spread([x['tau'] for x in draws]), metric=spread([x['metric'] for x in draws]),
                        opened_share=spread([x['opened_share'] for x in draws]),
                        share_of_draws_ge_clean=float(np.mean([x['metric'] >= I['full_clean'][metric] for x in draws])),
-                       at_median_tau=dict(tau=tmed, **summ), draws=draws)
+                       composition=comp, at_median_tau=dict(tau=tmed, **summ), draws=draws)
     # =========================================================== contrasts and the value criterion (per mode)
     for M in (C, I):
         M['contrasts'] = {
             'a_full_clean_minus_full_all': contrast(M['_sc_clean'], M['_sc_all'], metric),
             'c_full_clean_minus_median_random': contrast(M['_sc_clean'], M['_sc_random'], metric),
             'full_clean_minus_median_random_matched': contrast(M['_sc_clean'], M['_sc_random_matched'], metric),
+            'full_clean_minus_median_random_matched_k': contrast(M['_sc_clean'], M['_sc_random_matched_k'], metric),
             'full_all_minus_prefix_incumbent': contrast(M['_sc_all'], M['_sc_prefix'], metric),
             'full_clean_minus_prefix_incumbent': contrast(M['_sc_clean'], M['_sc_prefix'], metric),
             'ceiling_minus_full_all': contrast(M['_sc_ceiling'], M['_sc_all'], metric),
@@ -308,19 +343,28 @@ def main():
     assert gates['status'] == 'PASS'
     for f in ('lib_full.py', 'gates.py'):
         assert gates['code_sha256'][f] == F.sha(F.HERE / f), f'{f} changed after the gates'
-    assert gates['protocol_sha256'] == F.sha(F.HERE / 'PROTOCOL.md'), 'PROTOCOL.md changed after the gates'
+    # Amendment 1 chain: GATES.json (unchanged) -> pre-amendment prefix of PROTOCOL.md -> amended PROTOCOL.md -> this file
+    am = json.loads((F.HERE / 'AMENDMENT_1.json').read_text())
+    proto = (F.HERE / 'PROTOCOL.md').read_bytes()
+    assert am['old_protocol_sha256'] == gates['protocol_sha256'], 'AMENDMENT_1.json does not start from the gated protocol'
+    assert hashlib.sha256(proto[:am['old_length']]).hexdigest() == am['old_protocol_sha256'], 'pre-amendment text changed'
+    assert am['new_protocol_sha256'] == hashlib.sha256(proto).hexdigest(), 'PROTOCOL.md changed after Amendment 1'
+    assert am['study_sha256'] == F.sha(Path(__file__)), 'study.py changed after Amendment 1'
     for bench in F.BENCHES:
         assert gates['benchmarks'][bench]['g4']['pairs_sha256'] == F.sha(F.OUT / f'PAIRS_{bench}.npz')
     t0 = time.time()
     n_random, recal = (3, 20) if args.dry else (N_RANDOM, F.RECAL_DRAWS)
     RES = dict(scope=('DRY RUN WITH SYNTHETIC LABELS: numbers are meaningless' if args.dry else
                       'Stage B: dev only, label-using oracle diagnostics; development evidence on already-inspected data'),
-               protocol_sha256=F.sha(F.HERE / 'PROTOCOL.md'), study_sha256=F.sha(Path(__file__)),
+               protocol_sha256=F.sha(F.HERE / 'PROTOCOL.md'), gated_protocol_sha256=gates['protocol_sha256'],
+               amendment_1_sha256=F.sha(F.HERE / 'AMENDMENT_1.json'), study_sha256=F.sha(Path(__file__)),
                n_random=n_random, recal_draws=recal, benchmarks={})
     for bench in F.BENCHES:
         B = Bench(bench, args.dry, recal)
         R = dict(metric=B.metric, n_pairs=B.n, n_answers=int(B.real.n), n_groups=int(len(B.boot.u)),
-                 fold_answers=[int((B.fold == f).sum()) for f in (0, 1)], scores={})
+                 fold_answers=[int((B.fold == f).sum()) for f in (0, 1)],
+                 strata=dict(length_edges=B.edges, n_length_strata=int(len(np.unique(B.strata_len))),
+                             k_edges=B.kedges, n_k_strata=int(len(np.unique(B.strata_k)))), scores={})
         for sc in F.SCORES:
             print(f'--- {bench} {sc}', round(time.time() - t0, 1), flush=True)
             R['scores'][sc] = run_score(B, sc, n_random)

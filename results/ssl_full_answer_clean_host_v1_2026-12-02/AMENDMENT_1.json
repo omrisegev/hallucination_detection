@@ -1,0 +1,25 @@
+{
+ "amendment": 1,
+ "date": "2026-12-02",
+ "written_after": "Stage A: commit 7bfac86e, tag fullanswer-cleanhost-stageA",
+ "no_labelled_number_of_a_new_arm_computed": true,
+ "note": "Written before Stage B. Stage A computed labelled numbers only for existing arms (gates 5 and 7) and ran dry runs with synthetic labels. No labelled number of any new arm (full_all, full_clean, random, random_matched, random_matched_k, ceiling, Stage B2) had been computed.",
+ "decisions": [
+  "PRMB pseudo-metric: convention a primary, convention b the declared sensitivity (unchanged)",
+  "cross-fit is the primary mode; every contrast compares arms within one mode (unchanged)",
+  "new secondary control random_matched_k: family x PB subset x quintile of k, duplicate edges merged, searchsorted left; the random arm seeds; reported at the median tau with a paired contrast vs full_clean",
+  "composition descriptives (truly clean parent share, share with k <= 1, median k/n) for full_clean, full_all and every control arm, both modes; controls: median over draws with 5-95%; cross-fit: union of the two fold selections",
+  "procedures, every other arm and the value criterion unchanged"
+ ],
+ "old_protocol_sha256": "537443c23396d6fb60e337b368d92c75cfb56da297b94f91a7fc8aec4113c706",
+ "old_length": 13179,
+ "new_protocol_sha256": "065a0864ecbe76e5332734330f1a661ed6c390da5ee16107691111ad862f2c77",
+ "new_length": 15701,
+ "gates_json_sha256": "4a664d2576192eb5b51e837a210832af59995864105daca49845b1c448ea91d2",
+ "gates_json_unchanged": true,
+ "frozen_code_sha256": {
+  "lib_full.py": "38f102ce63f62d4516bbfbdc091aef2b794e62e3020169543d1d2a6382a1e1ef",
+  "gates.py": "3b22ea46c179bdb7c6aaf244616d946f3276722c1db28476fefd78147cf181ea"
+ },
+ "study_sha256": "03a3a53884ee5f24b23117092afc3e55401aa0a6aa06fcf1f9002ba069e30c41"
+}
