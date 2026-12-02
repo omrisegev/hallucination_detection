@@ -1,0 +1,135 @@
+gold rows 3400 answers rows 3400 prmb label rows 6969
+============================== processbench
+split sides Counter({'test': 1705, 'dev': 1695})
+frozen test answers 1705 unique 1705 split test 1705 missing from frozen 0 extra in frozen 0 dev uids in frozen test 0
+frozen dev answers 1695 unique 1695 == split dev True dev/test frozen uid overlap 0
+test groups 1419 dev groups 1423 group overlap dev/test 0
+group_side consistent with answer side (test): True (dev): True
+steps: frozen 12994 STEPS total for test uids 12994 nonempty 12994 empty 0 answers with an empty step 0
+STEPS file: answers 3400 steps 25697 empty steps overall 0
+frozen per-answer length == STEPS kept length for all test answers: True min length 2
+gold present 1705 / 1705
+gold n_steps == STEPS total length 1705 / 1705 ; gold n_steps sum 12994
+subset from uid prefix agrees 1705 / 1705
+label range ok (−1 <= lab < n_steps) 1705 / 1705
+gold on empty step 0 ; gold index shifted by empty-step removal 0
+  gsm8k: error 103, clean 96
+  math: error 300, clean 199
+  olympiadbench: error 337, clean 171
+  omnimath: error 386, clean 113
+  total error 1126 clean 579 enter F1 1705 / 1705
+question texts: test unique 1419 dev unique 1423 overlapping texts 0 test answers with a dev text 0
+test texts mapped to >1 group 0
+opened answers {'syncal_frozen': 1183, 'corrected_global': 1183, 'corrected_global_mean': 1183, 'corrected_global_change_point': 1183, 'syncal_change_point': 1183}
+  syncal_frozen: F1 43.3392 exact 360 clean 335 | gsm8k:56.13(EA 45.63 CA 72.92) math:43.21(EA 32.67 CA 63.82) olympiadbench:37.59(EA 31.16 CA 47.37) omnimath:36.42(EA 28.50 CA 50.44)
+  corrected_global: F1 44.8287 exact 378 clean 346 | gsm8k:59.51(EA 46.60 CA 82.29) math:42.45(EA 31.00 CA 67.34) olympiadbench:38.65(EA 33.53 CA 45.61) omnimath:38.70(EA 32.12 CA 48.67)
+  corrected_global_mean: F1 42.4084 exact 366 clean 330 | gsm8k:54.97(EA 42.72 CA 77.08) math:39.80(EA 28.33 CA 66.83) olympiadbench:37.33(EA 33.53 CA 42.11) omnimath:37.53(EA 32.12 CA 45.13)
+  corrected_global_change_point: F1 45.5600 exact 391 clean 346 | gsm8k:59.51(EA 46.60 CA 82.29) math:43.69(EA 32.33 CA 67.34) olympiadbench:39.24(EA 34.42 CA 45.61) omnimath:39.81(EA 33.68 CA 48.67)
+  syncal_change_point: F1 44.1303 exact 374 clean 335 | gsm8k:56.13(EA 45.63 CA 72.92) math:44.08(EA 33.67 CA 63.82) olympiadbench:38.44(EA 32.34 CA 47.37) omnimath:37.87(EA 30.31 CA 50.44)
+  DELTA corrected_global - syncal_frozen: overall +1.4895; per subset gsm8k:+3.37 math:-0.76 olympiadbench:+1.06 omnimath:+2.28 ; mean of per-subset deltas 1.4895
+    exact rescued 46 lost 28; clean gained 45 lost 34
+    gsm8k: rescued 4 lost 3 clean+ 10 clean- 1
+    math: rescued 9 lost 14 clean+ 19 clean- 12
+    olympiadbench: rescued 13 lost 5 clean+ 10 clean- 13
+    omnimath: rescued 20 lost 6 clean+ 6 clean- 8
+    delta if gsm8k contributed 0: +0.647
+    delta if math contributed 0: +1.679
+    delta if olympiadbench contributed 0: +1.224
+    delta if omnimath contributed 0: +0.918
+  DELTA corrected_global - corrected_global_mean: overall +2.4203; per subset gsm8k:+4.53 math:+2.66 olympiadbench:+1.32 omnimath:+1.17 ; mean of per-subset deltas 2.4203
+    exact rescued 41 lost 29; clean gained 45 lost 29
+    gsm8k: rescued 7 lost 3 clean+ 9 clean- 4
+    math: rescued 15 lost 7 clean+ 8 clean- 7
+    olympiadbench: rescued 9 lost 9 clean+ 16 clean- 10
+    omnimath: rescued 10 lost 10 clean+ 12 clean- 8
+    delta if gsm8k contributed 0: +1.287
+    delta if math contributed 0: +1.756
+    delta if olympiadbench contributed 0: +2.091
+    delta if omnimath contributed 0: +2.128
+bootstrap groups 1419
+  BOOT corrected_global - syncal_frozen: point +1.4895 CI [-0.13, 3.176] share>0 0.965
+  BOOT corrected_global - corrected_global_mean: point +2.4203 CI [0.632, 4.268] share>0 0.994
+half uids == frozen order True ; half sizes 853 852
+groups split across halves 0
+  half=True n=853 groups=710 corrected_global-syncal_frozen: +1.238 gsm8k:+2.54 math:+0.83 olympiadbench:+0.56 omnimath:+1.02
+  half=True n=853 groups=710 corrected_global-corrected_global_mean: +3.196 gsm8k:+3.73 math:+4.50 olympiadbench:+2.94 omnimath:+1.62
+  half=False n=852 groups=709 corrected_global-syncal_frozen: +1.519 gsm8k:+3.19 math:-2.16 olympiadbench:+1.63 omnimath:+3.41
+  half=False n=852 groups=709 corrected_global-corrected_global_mean: +1.405 gsm8k:+4.27 math:+1.01 olympiadbench:-0.34 omnimath:+0.68
+============================== prmbench
+split sides Counter({'dev': 3499, 'test': 3470})
+frozen test answers 3470 unique 3470 split test 3470 missing from frozen 0 extra in frozen 0 dev uids in frozen test 0
+frozen dev answers 3499 unique 3499 == split dev True dev/test frozen uid overlap 0
+test groups 353 dev groups 354 group overlap dev/test 0
+group_side consistent with answer side (test): True (dev): True
+steps: frozen 46610 STEPS total for test uids 46610 nonempty 46610 empty 0 answers with an empty step 0
+STEPS file: answers 6969 steps 94203 empty steps overall 0
+frozen per-answer length == STEPS kept length for all test answers: True min length 1
+labels present 3470 / 3470
+labels n_steps == STEPS total length 3470 / 3470 ; sum 46610
+error_steps out of range 81
+classification counts {np.str_('circular'): 378, np.str_('confidence'): 377, np.str_('correct'): 378, np.str_('counterfactual'): 377, np.str_('deception'): 374, np.str_('domain_inconsistency'): 377, np.str_('missing_condition'): 377, np.str_('multi_solutions'): 76, np.str_('redundency'): 378, np.str_('step_contradiction'): 378}
+controls 'correct': answers 378 steps 5378 ; error steps inside controls 0
+PRMScore pool: answers 3092 steps 41232 of 46610 ; error steps in pool 6601 ; non-correct answers with no error step 83
+empty steps kept in pool 0 empty steps total 0 error steps that are empty 0
+  syncal_frozen: flagged steps all 5718, in PRMScore pool 5399, in controls 319
+  corrected_global: flagged steps all 5718, in PRMScore pool 5376, in controls 342
+  corrected_global_mean: flagged steps all 5718, in PRMScore pool 5297, in controls 421
+  corrected_global_change_point: flagged steps all 5927, in PRMScore pool 5576, in controls 351
+  syncal_change_point: flagged steps all 5972, in PRMScore pool 5643, in controls 329
+  syncal_frozen: PRMScore 68.5579 tp/fp/tn/fn (32008, 3825, 2776, 2623)
+  corrected_global: PRMScore 68.4541 tp/fp/tn/fn (32014, 3842, 2759, 2617)
+  corrected_global_mean: PRMScore 67.5583 tp/fp/tn/fn (31980, 3955, 2646, 2651)
+  corrected_global_change_point: PRMScore 68.5660 tp/fp/tn/fn (31881, 3775, 2826, 2750)
+  syncal_change_point: PRMScore 68.6842 tp/fp/tn/fn (31845, 3744, 2857, 2786)
+  DELTA corrected_global - syncal_frozen: -0.1038
+    steps changed in pool: 343; err steps newly flagged 47, err unflagged 64, valid newly flagged 113, valid unflagged 119
+    circular                 answers  378 steps   3862: 70.88 -> 70.44 (-0.437); changed steps 50
+    confidence               answers  377 steps   5320: 71.31 -> 71.38 (+0.065); changed steps 37
+    counterfactual           answers  377 steps   5199: 64.86 -> 64.87 (+0.005); changed steps 49
+    deception                answers  374 steps   5055: 59.94 -> 60.29 (+0.346); changed steps 39
+    domain_inconsistency     answers  377 steps   4957: 71.72 -> 71.44 (-0.284); changed steps 30
+    missing_condition        answers  377 steps   4712: 62.55 -> 62.17 (-0.379); changed steps 48
+    multi_solutions          answers   76 steps   1000: 46.03 -> 46.38 (+0.347); changed steps 18
+    redundency               answers  378 steps   5750: 74.76 -> 74.79 (+0.035); changed steps 39
+    step_contradiction       answers  378 steps   5377: 72.63 -> 72.51 (-0.117); changed steps 33
+    category sensitivity    steps  10767: 60.79 -> 60.83 (+0.042)
+    category simplicity     steps   9612: 73.35 -> 73.12 (-0.237)
+    category soundness      steps  20853: 69.93 -> 69.84 (-0.091)
+  DELTA corrected_global - corrected_global_mean: +0.8958
+    steps changed in pool: 923; err steps newly flagged 224, err unflagged 111, valid newly flagged 277, valid unflagged 311
+    circular                 answers  378 steps   3862: 69.74 -> 70.44 (+0.700); changed steps 114
+    confidence               answers  377 steps   5320: 71.34 -> 71.38 (+0.037); changed steps 93
+    counterfactual           answers  377 steps   5199: 63.12 -> 64.87 (+1.747); changed steps 143
+    deception                answers  374 steps   5055: 60.06 -> 60.29 (+0.229); changed steps 116
+    domain_inconsistency     answers  377 steps   4957: 71.22 -> 71.44 (+0.224); changed steps 98
+    missing_condition        answers  377 steps   4712: 61.31 -> 62.17 (+0.856); changed steps 103
+    multi_solutions          answers   76 steps   1000: 45.05 -> 46.38 (+1.326); changed steps 53
+    redundency               answers  378 steps   5750: 73.90 -> 74.79 (+0.891); changed steps 97
+    step_contradiction       answers  378 steps   5377: 71.63 -> 72.51 (+0.878); changed steps 106
+    category sensitivity    steps  10767: 59.93 -> 60.83 (+0.902)
+    category simplicity     steps   9612: 72.30 -> 73.12 (+0.812)
+    category soundness      steps  20853: 69.05 -> 69.84 (+0.791)
+bootstrap groups 353
+  BOOT corrected_global - syncal_frozen: point -0.1038 CI [-0.28, 0.069] share>0 0.136
+  BOOT corrected_global - corrected_global_mean: point +0.8958 CI [0.568, 1.236] share>0 1.000
+half uids == frozen order True ; half sizes 1705 1765
+groups split across halves 0
+  half=True answers=1705 groups=177 pool steps=20951 corrected_global-syncal_frozen: -0.189
+  half=True answers=1705 groups=177 pool steps=20951 corrected_global-corrected_global_mean: +0.826
+  half=False answers=1765 groups=176 pool steps=20281 corrected_global-syncal_frozen: -0.020
+  half=False answers=1765 groups=176 pool steps=20281 corrected_global-corrected_global_mean: +0.960
+PRMB source_idx: test 3092 dev 3119 overlap 0
+{
+ "pb_test": "a024b5c6d865cca3b708ea7e8edc973d4f12250eb08ed55c2ab8262a7c95e36a",
+ "prmb_test": "d0d80a4e830ad4e113fa9049d044d7f2204e13bc2a372751c5c5cd56674c72e9",
+ "pb_dev": "8d38988cbc520d0d9d907b5bf84bcf08d2e1d7d194c0ca00c53780b476ce92c0",
+ "prmb_dev": "a8cd7fda6847a876d315ba93ad1119cfbf909adfc50b636ca668bc7d8a5daf8e",
+ "gold": "54d9d0c661f48ad497658042f39c1acc9c521e230c042d14f76165c2c53406ac",
+ "answers": "1f0acbb36f73444e6f6fcf0b2ad573eea223df1c80be6e03e67ad1668c9f85fe",
+ "prmb_labels": "0db963a7b96e04ff2b4ba03497bb0d4a2ad4884454224981516180c8a12b24a4",
+ "split": "7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89",
+ "steps_pb": "9f40fe904ab080fa1647f5a2ee0191c51e40c1b4a387ff1029b629dfff88f6a8",
+ "steps_prmb": "3519f6713b6737539c5606c8a7a47e7f2b4ca0c31f2bab550656eed8f7e62514",
+ "half_pb": "f01482615b506c0ae450d463d4008c5328ba41cea4cbafff9b07f79c8645b67c",
+ "half_prmb": "7b40a9374404b35b039d431026352c35c041411a05051a88fb098b242714ff75"
+}

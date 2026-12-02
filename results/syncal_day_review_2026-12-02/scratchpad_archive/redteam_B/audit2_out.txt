@@ -1,0 +1,37 @@
+==================== processbench
+gap == archived f0 True | syncal_frozen == archived flagsC True | max|score_original - sgT| 0.0
+syncal_frozen == gap & (score_original > tau) True
+answers with no GAP candidate 0
+corrected_global: flags == gap & (score > frozen tau) True; recomputed midpoint np.float64(1.4949480910176165) vs frozen 1.4949480910176165; k-th 1.495807 (k+1)-th 1.494089 gap 1.72e-03; units >tau 1183
+   flags outside GAP 0
+corrected_global_mean: flags == gap & (score > frozen tau) True; recomputed midpoint np.float64(0.42119544715500407) vs frozen 0.42119544715500407; k-th 0.421205 (k+1)-th 0.421185 gap 2.00e-05; units >tau 1183
+   flags outside GAP 0
+syncal_frozen opened per subset: {'gsm8k': 107, 'math': 329, 'olympiadbench': 358, 'omnimath': 389}  opened error / clean: 939 244
+corrected_global opened per subset: {'gsm8k': 94, 'math': 309, 'olympiadbench': 380, 'omnimath': 400}  opened error / clean: 950 233
+corrected_global_mean opened per subset: {'gsm8k': 93, 'math': 297, 'olympiadbench': 389, 'omnimath': 404}  opened error / clean: 934 249
+  corrected_global-syncal_frozen gsm8k: +3.372 CI [-0.93, +7.71]  groups in subset 187
+  corrected_global-syncal_frozen math: -0.759 CI [-3.83, +2.27]  groups in subset 477
+  corrected_global-syncal_frozen olympiadbench: +1.061 CI [-1.52, +3.60]  groups in subset 280
+  corrected_global-syncal_frozen omnimath: +2.284 CI [-0.47, +5.07]  groups in subset 475
+  corrected_global-corrected_global_mean gsm8k: +4.534 CI [-0.81, +10.04]  groups in subset 187
+  corrected_global-corrected_global_mean math: +2.659 CI [-0.31, +5.75]  groups in subset 477
+  corrected_global-corrected_global_mean olympiadbench: +1.318 CI [-1.40, +4.14]  groups in subset 280
+  corrected_global-corrected_global_mean omnimath: +1.170 CI [-1.92, +4.17]  groups in subset 475
+  headline recomputed 1.4895 CI [-0.13, 3.176]
+  mean over math/olympiad/omnimath only 0.862 CI [-0.713, 2.513]
+==================== prmbench
+gap == archived f0 True | syncal_frozen == archived flagsC True | max|score_original - sgT| 0.0
+syncal_frozen == gap & (score_original > tau) True
+answers with no GAP candidate 0
+corrected_global: flags == gap & (score > frozen tau) True; recomputed midpoint np.float64(2.0396351096683967) vs frozen 2.0396351096683967; k-th 2.039660 (k+1)-th 2.039610 gap 4.97e-05; units >tau 5718
+   flags outside GAP 0
+corrected_global_mean: flags == gap & (score > frozen tau) True; recomputed midpoint np.float64(0.44488757715659283) vs frozen 0.44488757715659283; k-th 0.444946 (k+1)-th 0.444830 gap 1.16e-04; units >tau 5718
+   flags outside GAP 0
+out-of-range error_steps by class {np.str_('circular'): 5, np.str_('confidence'): 9, np.str_('counterfactual'): 16, np.str_('deception'): 17, np.str_('domain_inconsistency'): 1, np.str_('missing_condition'): 26, np.str_('redundency'): 7} answers {np.str_('circular'): 1, np.str_('confidence'): 9, np.str_('counterfactual'): 12, np.str_('deception'): 11, np.str_('domain_inconsistency'): 1, np.str_('missing_condition'): 15, np.str_('redundency'): 4} sum 81 53
+answers left with no in-range error step because of it {np.str_('confidence'): 2, np.str_('counterfactual'): 1, np.str_('deception'): 1, np.str_('missing_condition'): 3}
+non-correct answers with empty error_steps {np.str_('multi_solutions'): 76} | 'correct' with empty list 378
+syncal flagged pool steps 5399
+  corrected_global at pool-matched count (5399): PRMScore 68.4507 (frozen 68.4541; syncal 68.5579)
+  corrected_global_mean at pool-matched count (5399): PRMScore 67.6510 (frozen 67.5583; syncal 68.5579)
+  syncal_frozen: TPR_err 42.054 FPR_valid 7.574
+  corrected_global: TPR_err 41.797 FPR_valid 7.557

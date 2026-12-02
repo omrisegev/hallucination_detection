@@ -25682,3 +25682,78 @@ Full-answer pairs remove that bias.
 - B2_SCORES.json and README.md.
 
 ---
+
+### Step 538 [SynCal day review] - A rigor review of Steps 532-537 reproduces every checked number but finds the day's headline wording too strong; the highest-PB version (corrected global score + change point) is descriptive and unconfirmed (2026-12-02)
+
+**What:** Omri asked for three things:
+- a re-evaluation of the day's experiments for rigor;
+- the story of the day;
+- a focus on the version with the best ProcessBench F1 that stays competitive on PRMBench, shown against SynCal +
+  L-SML + GAP and the earlier versions.
+
+The work had four parts:
+- **Re-scoring.** `versions.py` re-scores five arms from Step 534's frozen predictions through Step 534's own
+  `stage2.Side`, on both halves.
+  - It asserts parity with every reported metric and delta.
+  - Two contrasts are new and descriptive: the combination vs SynCal, and the plain-mean control vs SynCal. They read
+    the test labels again.
+- **Figures.** `plot_versions.py` redraws the advisor-email figures with the new version:
+  - the published-context charts for PB and PRMB;
+  - the PRMB TPR/FPR iso-PRMScore chart;
+  - a new forest plot of each change minus SynCal.
+- **Independent audit.** A reviewer agent on the Fable model audited the day against raw files, code and git. It was
+  run because `/advisor` is not an available command. Its report is `advisor_review/ADVISOR_REPORT.md`.
+- **Archive.** The scratchpad code that Steps 535 and 537 import, and the red-team scripts, are now in
+  `scratchpad_archive/`.
+  - The imported helper is `redteam_C/rt_common.py`.
+  - Its sha256 is bf109acb..., which matches the hash recorded in both FREEZE files.
+
+**Why:** the day's conclusions ("confirmed", "the best version") were written one step at a time. Nobody had checked
+them together against the pre-declared rules.
+
+**Result:**
+- **The highest-PB version is SynCal + corrected global score + change point.**
+  - PB test: 45.56 vs 43.34, +2.22 [+0.33, +4.21], share <= 0 of 1.3%.
+  - PB dev: 47.14 vs 43.64, +3.51 [+1.55, +5.49].
+  - PRMB test: 68.57 vs 68.56, +0.01 [-0.22, +0.23]. PRMB dev: +0.01 [-0.23, +0.24].
+- **Its status is descriptive and unconfirmed.**
+  - Step 534 declared it a descriptive arm. Its protocol says the change point enters the recipe only after untouched
+    data.
+  - The change point was scored on this test half on 2026-11-30.
+  - It is the top of at least 35 variants scored on that half.
+  - Against SynCal + change point:
+    - PB: +1.43 [-0.31, +3.23];
+    - PRMB: -0.25 [-0.46, -0.05] on dev and -0.12 [-0.32, +0.09] on test.
+  - It flags 5,927 PRMB test steps against 5,718 for SynCal, so its PRMB comparison is not at a matched step count.
+- **The reviewer's verdict.** About 75 numbers from Steps 534, 536 and 537 reproduce exactly. The problems are wording
+  and selection:
+  - **"Confirmed."** The pre-declared verdict was "promising, unconfirmed". Under Omri's one-sided rule the Step 534
+    candidate passes: 3.55% of draws <= 0.
+  - **Test-side looks.** Test labels were read by at least 16 computations on 11 occasions since 2026-11-19, and
+    later choices depended on those looks.
+  - **The borrowed opening count.** The corrected score's gain exists only at SynCal's borrowed opening count.
+    - At its own calibration it gives +0.13 [-1.55, +1.85] on dev and opens 1,266 answers.
+    - With each score at its best threshold, the dev gain is +1.65.
+  - **Selection.** The +2.24 dev gain is the best of 6 head swaps (the runner-up is +1.98), after more than 100 PB-dev
+    configurations.
+  - **The mechanism split.** The step-0 / answer-choice split holds on dev (+1.10 / +1.14). It does not hold on test
+    (+0.65 / +0.84), where both CIs include 0.
+  - **The position table.** "Not the position table" is absence of evidence: the CIs are about +/-1.7.
+  - **gsm8k.** Its 57% share of the test gain is noise: [-0.66, 2.34].
+  - **Step 536.** Its +1.97 secondary lead reverses to -1.35 cross-fitted.
+  - **Order of operations.**
+    - Step 534's protocol was tagged before any labelled number.
+    - Its `run.py` is missing from the Stage-0 commit.
+    - Step 535's clean-host protocol was committed together with its results.
+  - **Rebuilds.** The frozen recipes do not rebuild from a clean checkout. They load a scratchpad helper, and code
+    from seven folders with no tracked files.
+- **Scope.** No new experiment. Dev and test predictions were re-read from frozen files; the new test contrasts are
+  one more look.
+
+**Files changed:** `results/syncal_day_review_2026-12-02/`:
+- README.md and REVIEW_HE.html;
+- versions.py and VERSIONS.json;
+- plot_versions.py and figures/;
+- advisor_review/, scratchpad_archive/ and ARCHIVE_SHA256.txt.
+
+---

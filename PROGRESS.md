@@ -1,3 +1,25 @@
+## 2026-12-02: review of the SynCal experiment day (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- **Where:** `results/syncal_day_review_2026-12-02/README.md`, and the Hebrew page `REVIEW_HE.html` (also a private
+  Artifact).
+- **Highest-PB version: corrected global score + change point.**
+  - PB test: 45.56 vs 43.34 for SynCal (+2.22 [+0.33, +4.21]).
+  - PRMB test: 68.57 vs 68.56.
+  - It is descriptive and unconfirmed. It was chosen partly on the reused test half.
+  - On PRMB it is below SynCal + change point: -0.12 on test, -0.25 on dev.
+- **Reviewer finding.** An independent reviewer reproduced about 75 numbers exactly but found the wording too strong.
+  - The Step 534 gain exists only at SynCal's borrowed opening count. At its own calibration it is +0.13.
+  - The test half has been read at least 16 times.
+- **Open (Omri):**
+  - untouched confirmation data, with a protocol declared in advance:
+    - one arm, one endpoint, one margin, and the one-sided rule;
+    - placebos;
+    - a report at the score's own calibration;
+    - PRMB at matched step counts.
+  - whether to freeze corrected global score + change point under a new id, as the first candidate there;
+  - whether to commit the code of the seven untracked dependency folders (other sessions' material);
+  - whether to close the full-answer calibration line (Step 536).
+
 ## 2026-12-02: step-0 term with a stable partition, and full-answer clean-host calibration (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 Two experiments ran in parallel, each under a pre-declared protocol, dev only. Claude orchestrated both and rechecked

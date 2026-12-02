@@ -1,0 +1,345 @@
+<title>יום הניסויים של SynCal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@500;700&display=swap">
+<style>
+/* Layout: one right-to-left reading column (~46rem); figures sit on white paper cards across the column */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #1c2230;
+  --muted: #586174;
+  --line: #d9dee7;
+  --accent: #c2560c;
+  --accent-soft: #fbeee4;
+  --slate: #3d5a8f;
+  --slate-soft: #e8eef8;
+  --good: #23784a;
+  --good-soft: #e3f3ea;
+  --warn: #8f5d00;
+  --warn-soft: #fbf1dc;
+  --bad: #b3261e;
+  --bad-soft: #fbe6e4;
+  --paper: #ffffff;
+  --font-display: 'Rubik', 'Heebo', 'Arial Hebrew', system-ui, sans-serif;
+  --font-body: 'Heebo', 'Arial Hebrew', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161d; --surface: #1a1f28; --ink: #e5e9f0; --muted: #a2abbb; --line: #2c3340;
+    --accent: #f0904f; --accent-soft: #33221a; --slate: #92aee3; --slate-soft: #1f2a3d;
+    --good: #74d19c; --good-soft: #17301f; --warn: #e5b85a; --warn-soft: #33290f;
+    --bad: #f2948c; --bad-soft: #3a1c1a; --paper: #f7f8fa; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161d; --surface: #1a1f28; --ink: #e5e9f0; --muted: #a2abbb; --line: #2c3340;
+  --accent: #f0904f; --accent-soft: #33221a; --slate: #92aee3; --slate-soft: #1f2a3d;
+  --good: #74d19c; --good-soft: #17301f; --warn: #e5b85a; --warn-soft: #33290f;
+  --bad: #f2948c; --bad-soft: #3a1c1a; --paper: #f7f8fa; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16.5px; line-height: 1.7; }
+.page { direction: rtl; max-width: 48rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 2.75rem; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.45rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.eyebrow { font-size: .8rem; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+.lede { color: var(--muted); font-size: 1.05rem; max-width: 40rem; }
+.n { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; white-space: nowrap; }
+code, .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: .86em; direction: ltr; unicode-bidi: isolate; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.tile .big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.tile .was { color: var(--muted); font-size: .92rem; }
+.summary { display: flex; flex-direction: column; gap: .7rem; padding: 0; margin: 0; list-style: none; }
+.summary li { padding-inline-start: 1rem; border-inline-start: 3px solid var(--slate); }
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem; counter-reset: t; }
+.timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: .4rem 1.2rem; align-items: start; }
+.timeline time { color: var(--muted); font-size: .88rem; font-weight: 500; padding-top: .15rem; }
+.timeline .body { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.chip { display: inline-block; font-size: .78rem; font-weight: 500; border-radius: 999px; padding: .05rem .65rem; width: fit-content; }
+.chip.good { background: var(--good-soft); color: var(--good); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--slate-soft); color: var(--slate); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { padding: .55rem .8rem; text-align: start; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th { font-family: var(--font-display); font-weight: 500; color: var(--muted); font-size: .84rem; background: var(--bg); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: center; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+tr.new td { background: var(--accent-soft); font-weight: 700; }
+tr.new td:first-child { color: var(--accent); }
+tr.muted td { color: var(--muted); }
+figure { margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+figure .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .6rem; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { color: var(--muted); font-size: .9rem; }
+.quote { background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); border-radius: 8px; padding: 1rem 1.2rem; direction: ltr; text-align: left; font-size: .97rem; }
+.note { color: var(--muted); font-size: .9rem; }
+ul.plain { margin: 0; padding-inline-start: 1.2rem; display: flex; flex-direction: column; gap: .45rem; }
+.decisions { margin: 0; padding-inline-start: 1.4rem; display: flex; flex-direction: column; gap: .6rem; }
+a { color: var(--slate); }
+a:focus-visible { outline: 2px solid var(--slate); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .timeline li { grid-template-columns: 1fr; }
+  h1 { font-size: 1.7rem; }
+  .tile .big { font-size: 1.9rem; }
+  /* the rigor table becomes one card per claim: claim, status, then what was checked */
+  #rigor thead { display: none; }
+  #rigor table, #rigor tbody { display: block; }
+  #rigor tr { display: flex; flex-direction: column; gap: .3rem; padding: .7rem .9rem; border-bottom: 1px solid var(--line); }
+  #rigor tbody tr:last-child { border-bottom: 0; }
+  #rigor td { display: block; border: 0; padding: 0; }
+  #rigor td:first-child { font-weight: 700; }
+  #rigor td:nth-child(3) { order: 2; }
+  #rigor td:nth-child(2) { order: 3; }
+}
+</style>
+
+<div class="page" lang="he">
+
+<header style="display:flex;flex-direction:column;gap:.6rem">
+  <span class="eyebrow">סקירה · 1–2 בדצמבר 2026 · ענף claude/ssl-step-threshold-2026-11-19</span>
+  <h1>יום הניסויים של SynCal</h1>
+  <p class="lede">מה נבדק בשיחה הזו, מה נשאר ממנו אחרי בדיקה חוזרת, ואיזו גרסה משיגה את ה-F1 הגבוה ביותר ב-ProcessBench ונשארת תחרותית ב-PRMBench.</p>
+</header>
+
+<section>
+  <div class="tiles">
+    <div class="tile">
+      <span class="eyebrow">ProcessBench test, ‏1,705 תשובות</span>
+      <span class="big n">45.56</span>
+      <span class="was">F1 של הגרסה החדשה. SynCal: <span class="n">43.34</span>. הפרש <span class="n">+2.22 [+0.33, +4.21]</span>; ב-<span class="n">1.3%</span> מהדגימות ההפרש ≤ 0</span>
+    </div>
+    <div class="tile">
+      <span class="eyebrow">PRMBench test, ‏3,470 תשובות</span>
+      <span class="big n">68.57</span>
+      <span class="was">PRMScore של הגרסה החדשה. SynCal: <span class="n">68.56</span>. הפרש <span class="n">+0.01 [−0.22, +0.23]</span></span>
+    </div>
+  </div>
+  <ul class="summary">
+    <li><strong>מה קרה.</strong> מבין השינויים שנבדקו היום, אחד החזיק גם במחצית ה-test: ציון גלובלי שמחושב על עמודות שתוקנו לפי מיקום הצעד. כשהוא פותח בדיוק את מספר התשובות ש-SynCal פותח, ProcessBench עולה ב-<span class="n">1.49</span> נקודות F1 ‏(<span class="n">[−0.13, +3.18]</span>), בלי פגיעה ב-PRMBench. ב-<span class="n">3.55%</span> מהדגימות ההפרש ≤ 0, כלומר הוא עובר את הרף החד-צדדי שלך. שני ניסויי ההמשך, כיול על מארחים נקיים ואיבר מפורש לשלב 0, לא הוסיפו עליו.</li>
+    <li><strong>הגרסה הטובה ביותר.</strong> אותו ציון, ועוד דיווח המיקום בנקודת השינוי של הציון. היא הגבוהה ביותר ב-ProcessBench מבין חמש הגרסאות של שלב 534, גם ב-dev וגם ב-test ‏(<span class="n">45.56</span> מול <span class="n">43.34</span>). ב-PRMBench היא שווה ל-SynCal, ונמוכה במעט מ-SynCal עם נקודת שינוי בלבד.</li>
+    <li><strong>מה הבדיקה החוזרת מצאה.</strong> כל מספר שנבדק שוחזר בדיוק. הבעיה היא בפרשנות. הרווח קיים רק בנקודת העבודה שנלקחה מ-SynCal, ובכיול משלו הוא נעלם. גרסאות פלצבו של אותן עמודות עושות כמעט אותו דבר, ולכן לא הוכח שתיקון המיקום הוא הסיבה. ומחצית ה-test כבר נקראה לפחות 16 פעמים בקו הזה. זו ראיית פיתוח, לא אישור. כדי לאשר צריך נתונים שאף אחד לא נגע בהם.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>הסיפור של היום</h2>
+  <ol class="timeline">
+    <li><time>1.12, ערב</time><div class="body">
+      <h3>סקירת הקו של Codex</h3>
+      <p>ביקשת לבדוק את המסקנות של Codex משלבים 532–533. המספרים שוחזרו, אבל המסקנה העיקרית לא החזיקה. השיפור ב-ProcessBench ישב בראש הגלובלי, לא בראש שמאתר את השגיאה בתוך התשובה. הכיול הסינתטי מחדש הסתיר אותו, כי לפי הייצוג הוא פתח בין <span class="n">59%</span> ל-<span class="n">78%</span> מהתשובות, כשהשיעור האמיתי הוא <span class="n">64.6%</span>. כשפותחים בדיוק כמו SynCal, הציון הגלובלי המתוקן נתן <span class="n">+2.24</span> F1 ב-dev, והציון המתוקן בתוך התשובה נתן <span class="n">+0.01</span>. זו הייתה הטובה מבין שש החלפות ראש, והשנייה נתנה <span class="n">+1.98</span>.</p>
+      <span class="chip warn">התצורה נבחרה אחרי שראינו את ה-dev</span>
+    </div></li>
+    <li><time>2.12, 09:39–11:09</time><div class="body">
+      <h3>שלב 534: מבחן אחד שנקבע מראש</h3>
+      <p>הפרוטוקול תויג ב-git ב-09:39, לפני כל מספר עם תוויות. הקוד של כל הזרועות הוקפא בלי לקרוא תוויות, נבדק על dev, ואז פעם אחת על test. הזרוע עצמה נבחרה קודם לכן על תוויות dev. ב-ProcessBench ה-F1 עלה מ-<span class="n">43.34</span> ל-<span class="n">44.83</span>, הפרש <span class="n">+1.49 [−0.13, +3.18]</span>, וב-<span class="n">3.55%</span> מהדגימות ההפרש ≤ 0. ב-PRMBench ההפרש <span class="n">−0.10 [−0.28, +0.07]</span>, בתוך מרווח האי-נחיתות של <span class="n">−0.50</span>. הפסיקה שנקבעה מראש הייתה "מבטיח, לא מאושר", כי הגבול התחתון מתחת ל-0. לפי הרף החד-צדדי שלך זה עובר, וכך נוצר המועמד <span class="mono">SynCal-corrected-global-v1</span>. זרוע משנית תיאורית באותה הרצה, מתוקן + נקודת שינוי, קיבלה <span class="n">45.56</span>.</p>
+      <span class="chip good">מחזיק, כראיית פיתוח</span>
+    </div></li>
+    <li><time>2.12, צהריים</time><div class="body">
+      <h3>Red team: המספרים נכונים, ההסבר לא הוכח</h3>
+      <p>שלושה סוכנים שחזרו כל מספר מקבצים גולמיים. הרווח קשור לתוויות: ערבוב התוויות נותן <span class="n">p = 0.005</span>. אבל גרסאות פלצבו של אותן שלוש עמודות העלו את ProcessBench כמעט באותה מידה: טבלה של אפסים, טבלאות מעורבבות, ואפילו רעש. ב-PRMBench התיקון כן נושא מידע: רעש במקומו עולה <span class="n">0.5</span> עד <span class="n">1.7</span> נקודות.</p>
+      <span class="chip bad">ב-ProcessBench לא הוכח שהטבלה היא הסיבה</span>
+    </div></li>
+    <li><time>2.12, אחר הצהריים</time><div class="body">
+      <h3>שלב 535: למה הפלצבו עובד, וכיול על מארחים נקיים</h3>
+      <p>ארבעה סוכנים עבדו על dev בלבד. על dev, הרווח של <span class="n">+2.24</span> מתחלק לשני חצאים שווים. ב-test אותו פירוק נותן <span class="n">+0.65</span> ו-<span class="n">+0.84</span>, ושני רווחי הסמך כוללים 0.</p>
+      <ul class="plain">
+        <li><strong>פחות דגלים ראשונים בשלב 0.</strong> שלישיית ההפתעה גבוהה בתחילת כל תשובה. SynCal שם 225 דגלים ראשונים בשלב 0, ורק 49 מהם פוגעים בשגיאה.</li>
+        <li><strong>אילו תשובות נפתחות.</strong> כשמסירים את התוכן המקורי של השלישייה, משתנה גם הבחירה של התשובות. 17 תשובות נקיות נוספות נשארות בלי דגל.</li>
+      </ul>
+      <p>הרעיון של ברכה, לכייל רק על מארחים שבאמת נקיים, הוריד את ProcessBench (<span class="n">−3.52</span>) כשהזוגות הם קידומות.</p>
+      <span class="chip info">אבחון על dev, לא מועמד</span>
+    </div></li>
+    <li><time>2.12, ערב</time><div class="body">
+      <h3>שלבים 536–537: שני ניסויים במקביל</h3>
+      <p><strong>מארחים נקיים בתשובות מלאות:</strong> עברו את מבחן הערך רק באחד מארבעה תאים, וכל הזרועות נשארו מתחת לכיול הקידומות.</p>
+      <p><strong>מועמד עם איבר לשלב 0 ומחיצה יציבה:</strong> <span class="n">+0.46 [−0.86, +1.69]</span> ב-ProcessBench. האיבר לשלב 0 שווה <span class="n">+0.4</span> עד <span class="n">+0.9</span>. המחיצה היציבה נשמרת ב-82% מההתאמות החוזרות מול 17.5%, אבל עולה <span class="n">0.46</span>.</p>
+      <span class="chip warn">לא עקף את המועמד</span>
+    </div></li>
+    <li><time>2.12, לילה</time><div class="body">
+      <h3>הסקירה הזו</h3>
+      <p>חישבתי מחדש את כל הגרסאות מאותן תחזיות קפואות, דרך אותו קוד ניקוד של שלב 534, והוספתי את ההשוואה שחסרה: מתוקן + נקודת שינוי מול SynCal. ב-test: <span class="n">+2.22 [+0.33, +4.21]</span>. סוכן נפרד על מודל Fable בדק את כל היום מול קבצים גולמיים, קוד והיסטוריית git. הפסיקה שלו: כל מספר שבדק שוחזר בדיוק, אבל שתי המסקנות הראשיות לא מחזיקות כפי שנוסחו. הראשונה: "מאושר". השנייה: "הגרסה הטובה ביותר ב-ProcessBench שנשארת תחרותית ב-PRMBench".</p>
+      <span class="chip warn">המספרים מחזיקים; הניסוח צריך תיקון</span>
+    </div></li>
+  </ol>
+</section>
+
+<section id="rigor">
+  <h2>מה מחזיק אחרי הבדיקה</h2>
+  <p>כל טענה מרכזית של היום, מה נבדק ומה נשאר ממנה. הבודק העיקרי היה סוכן נפרד על מודל Fable, שעבד מול קבצים גולמיים, קוד והיסטוריית git. את שלבים 536–537 בדקו גם הסקריפטים שלי.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>טענה</th><th>מה נבדק</th><th>מצב</th></tr></thead>
+      <tbody>
+        <tr><td>המספרים נכונים</td><td>כ-75 מספרים משלבים 534, 536 ו-537 חושבו מחדש מהתחזיות הקפואות ומהתוויות, וכולם יצאו זהים. גם כל ערך בטבלת הגרסאות כאן משוחזר בדיוק מהקבצים של שלב 534.</td><td><span class="chip good">מחזיק</span></td></tr>
+        <tr><td>הפרוטוקולים נקבעו לפני שראינו תוצאות</td><td>
+          <ul class="plain">
+            <li><strong>שלב 534.</strong> הפרוטוקול תויג ב-09:39:20, לפני כל מספר עם תוויות, וכל הגיבובים תואמים. הרצה חוזרת של ההקפאה מייצרת את ארבעת קובצי התחזיות זהים. אבל <span class="mono">run.py</span> חסר ב-commit של ההקפאה. ההקפאה והניקוד על dev באותו commit, ולכן הסדר ביניהם נשען רק על זמני הקבצים.</li>
+            <li><strong>שלב 535.</strong> פרוטוקול המארחים הנקיים נכנס ל-git רק יחד עם התוצאות.</li>
+            <li><strong>שלב 536.</strong> תקין.</li>
+            <li><strong>שלב 537.</strong> הרישום המחייב הוא הגרסה המתוקנת של B1. היא שינתה את כלל שלב 0 אחרי שלב 535, וזה גלוי.</li>
+          </ul></td><td><span class="chip warn">ברובו, עם פערים</span></td></tr>
+        <tr><td>ההקפאה לא קראה תוויות</td><td>מעקב חי אחרי כל קובץ ומערך שנקראו. בשלב 534 אף תווית לא נקראה. בשלב 537 כל 81 המערכים הקפואים יוצאים זהים, בלי קריאת תוויות. שלב 536 קורא תוויות dev לשני שערים, כפי שכתוב בפרוטוקול שלו.</td><td><span class="chip good">מחזיק</span></td></tr>
+        <tr><td>ה-test של שלב 534 הוא בדיקה בלתי תלויה</td><td>מאז 19.11, לפחות 16 חישובים ב-11 הזדמנויות קראו את תוויות ה-test. ה-red team לבד הריץ עליו יותר מ-30 גרסאות. בחירות מאוחרות נשענו על המבטים האלה:
+          <ul class="plain">
+            <li>נקודת השינוי נכנסה לשלב 534 אחרי שנבדקה על ה-test ב-30.11 (<span class="n">+0.79</span>).</li>
+            <li>הנושאים של שלבים 535 ו-537 באו מהפלצבו של ה-red team על ה-test.</li>
+            <li>"מאושר" נקבע אחרי המבט.</li>
+          </ul>
+          גם הסקירה הזו הוסיפה מבט: ההשוואה של השילוב מול SynCal חושבה היום על ה-test, מאותן תחזיות קפואות.</td><td><span class="chip bad">לא מחזיק</span></td></tr>
+        <tr><td><span class="n">+2.24</span> ב-dev הוא אומדן הוגן</td><td>יותר מ-100 תצורות נבדקו על ProcessBench dev בקו הזה. המועמד הוא הטוב מבין שש החלפות ראש (השני: <span class="n">+1.98</span>). בחירת המקסימום מוסיפה בערך <span class="n">+0.18</span> עד <span class="n">+0.64</span>, והירידה ל-<span class="n">+1.49</span> ב-test מתאימה לכך.</td><td><span class="chip warn">מנופח מבחירה</span></td></tr>
+        <tr><td>הרווח לא תלוי בנקודת העבודה</td><td>בכיול הסינתטי של עצמו, הציון המתוקן פותח ב-dev ‏1,266 תשובות ונותן <span class="n">+0.13 [−1.55, +1.85]</span>. העברת הספירה של SynCal נבחרה אחרי התוצאה הזו. אם כל ציון מקבל את הסף הטוב ביותר שלו, הרווח ב-dev הוא <span class="n">+1.65</span>: הספירה של SynCal נמוכה ב-<span class="n">0.64</span> מהשיא של SynCal, וב-<span class="n">0.05</span> בלבד מהשיא של הציון המתוקן.</td><td><span class="chip bad">לא מחזיק</span></td></tr>
+        <tr><td>תיקון המיקום הוא שמעלה את ProcessBench</td><td>פלצבו על test (red team) ופירוק על dev (שלב 535): טבלת אפסים, טבלאות מעורבבות ורעש עושים כמעט אותו דבר. גם ההפך לא הוכח: רווחי הסמך של ההבדלים שנבדקו הם בערך <span class="n">±1.7</span>.</td><td><span class="chip bad">לא נתמך</span></td></tr>
+        <tr><td>הרווח מתחלק בין שלב 0 לבחירת התשובות</td><td>ב-dev, בשני סדרי הפירוק, בחירת התשובות נותנת <span class="n">+1.10</span> ומיקום הדגל הראשון <span class="n">+1.14</span>. ב-test אלה <span class="n">+0.65</span> ו-<span class="n">+0.84</span>, ושני רווחי הסמך כוללים 0. כלל שלב 0 של שלב 537 משחזר רק <span class="n">+0.36</span> עד <span class="n">+0.46</span>.</td><td><span class="chip warn">ב-dev בלבד</span></td></tr>
+        <tr><td>אין פגיעה ב-PRMBench</td><td>
+          <ul class="plain">
+            <li><strong>מול SynCal: אי-נחיתות במרווח <span class="n">−0.50</span>.</strong> המתוקן <span class="n">−0.10</span>, השילוב <span class="n">+0.01</span>, ואף דגימה לא מגיעה ל-<span class="n">−0.50</span>.</li>
+            <li><strong>מול SynCal עם נקודת שינוי בלבד: ירידה קטנה.</strong> <span class="n">−0.25 [−0.46, −0.05]</span> ב-dev, ו-<span class="n">−0.12 [−0.32, +0.09]</span> ב-test.</li>
+            <li><strong>מספר הצעדים המסומנים שונה.</strong> נקודת השינוי מוסיפה דגלים: 5,927 צעדים מול 5,718 ב-test.</li>
+          </ul></td><td><span class="chip warn">מול SynCal כן; מול הטובה ב-PRMBench, ירידה קטנה</span></td></tr>
+        <tr><td>מתוקן + נקודת שינוי היא הגרסה הטובה ביותר ב-ProcessBench</td><td>היא הגבוהה מבין חמש הגרסאות של שלב 534, ב-dev וב-test, ומבין לפחות 35 גרסאות שנוקדו על אותה מחצית test. הפרוטוקול הגדיר אותה כזרוע תיאורית. הוא גם קבע שנקודת השינוי תיכנס למתכון רק אחרי בדיקה על נתונים שלא נגעו בהם. היתרון שלה על SynCal עם נקודת שינוי בלבד הוא <span class="n">+1.43 [−0.31, +3.23]</span>.</td><td><span class="chip warn">תיאורי בלבד</span></td></tr>
+        <tr><td>הרווח מרוכז ב-gsm8k</td><td>מבחן ההבדלים בין ארבע תת-הקבוצות לא מוצא הבדל, בשתי המחציות. החלק של gsm8k ברווח של המתוקן ב-test הוא 57%, אבל בדגימה החוזרת הוא נע בין <span class="n">−66%</span> ל-<span class="n">234%</span>.</td><td><span class="chip bad">רעש</span></td></tr>
+        <tr><td>היתרון המשני של שלב 536 (<span class="n">+1.97</span>)</td><td>בהתאמה צולבת הוא מתהפך ל-<span class="n">−1.35</span>. הוא גם נמוך מהמתכון הנוכחי על אותן תשובות: <span class="n">45.74</span> מול <span class="n">45.87</span>.</td><td><span class="chip bad">לא מחזיק</span></td></tr>
+        <tr><td>אפשר לבנות את המתכונים מחדש מ-git</td><td>
+          <ul class="plain">
+            <li>הזרועות הקפואות של שלבים 535 ו-537 מייבאות קובץ עזר מתיקיית הטיוטה של השיחה הזו.</li>
+            <li>הקוד של היום טוען קוד ונתונים משש תיקיות שאין בהן אף קובץ ב-git, ומחבילת נתונים שמוחרגת מ-git. המקור של נקודת השינוי (שלב 530) נמצא בתיקייה שביעית כזו.</li>
+            <li>היום העתקתי את קוד הטיוטה לתיקיית הסקירה. הגיבוב שלו תואם לזה ששלבים 535 ו-537 רשמו (<span class="mono">bf109acb…</span>).</li>
+          </ul></td><td><span class="chip bad">עדיין לא</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><span class="mono">/advisor</span> לא קיימת כאן כפקודה, ולכן הרצתי את הסקירה כסוכן נפרד על מודל Fable. ההודעה המלאה שלו נמצאת ב-<span class="mono">advisor_review/ADVISOR_REPORT.md</span>, והסקריפטים והפלטים שלו לידה. ספירת המבטים ב-test ו"לפחות 35 גרסאות" הן הספירה שלו, מ-git ומהיומנים.</p>
+</section>
+
+<section>
+  <h2>הגרסה החדשה מול SynCal + L-SML + GAP</h2>
+  <p>שלושה שינויים. כל השאר זהה לגרסה מהמייל ב-22.11: אותה טלמטריה של מודל 7B, אותן 16 עמודות, אותו ראש שמאתר בתוך התשובה, ואותו כיול סינתטי בלי תוויות.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>רכיב</th><th>SynCal (המייל מ-22.11)</th><th>הגרסה החדשה</th></tr></thead>
+      <tbody>
+        <tr><td>ראש 1: מיקום</td><td>L-SML על z בתוך התשובה; GAP בוחר את הצעדים המועמדים</td><td>ללא שינוי</td></tr>
+        <tr><td>ראש 2: קלט</td><td>16 עמודות, כל אחת מדורגת מול כל הצעדים בדאטה ומומרת לנורמלית (RankGauss)</td><td><strong>שינוי 1.</strong> לפני הדירוג, שלוש עמודות ההפתעה (<span class="mono">chosen_surprisal</span>, <span class="mono">realized_z</span>, <span class="mono">realized_drv</span>) עוברות z בתוך התשובה, ומופחת מהן החציון של אותו מיקום צעד ב-dev (מיקומים מעל 9 מאוחדים)</td></tr>
+        <tr><td>ראש 2: איחוד</td><td>L-SML</td><td>L-SML שהותאם מחדש, בלי תוויות, על המטריצה החדשה</td></tr>
+        <tr><td>הסף</td><td>τ שנבחר בכיול על השחתות סינתטיות</td><td><strong>שינוי 2.</strong> אותו כיול, כספירה: פותחים בדיוק את מספר התשובות (ProcessBench) או הצעדים (PRMBench) ש-SynCal פותח, לפי הציון החדש</td></tr>
+        <tr><td>המיקום המדווח</td><td>הדגל המוקדם ביותר שנשאר</td><td><strong>שינוי 3.</strong> אם לציון הגלובלי יש נקודת שינוי לפני הדגל הזה, והציון שם עובר את הסף, מדווחים את נקודת השינוי</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>למה הלכנו לכל שינוי</h3>
+  <ul class="plain">
+    <li><strong>שינוי 1, העמודות המתוקנות.</strong> לשלישיית ההפתעה יש השפעת מיקום חזקה: בשלב 0 המודל "מופתע" רק כי זו תחילת התשובה. ב-dev רק 129 מתוך 1,095 התשובות השגויות מתחילות בשגיאה בשלב 0, אבל SynCal שם שם 225 דגלים ראשונים. Codex פיתח את התיקון לראש 1 (שלבים 532–533), ושם הוא לא עזר. בסקירה שלו מצאנו שהרווח נמצא בראש 2.</li>
+    <li><strong>שינוי 2, הספירה במקום סף חדש.</strong> כיול סינתטי מחדש לא יציב בין ייצוגים: הוא פותח בין <span class="n">59%</span> ל-<span class="n">78%</span> מהתשובות, ותחת דגימה חוזרת של הזוגות הסינתטיים הטווח הוא 8–9 נקודות. העברת נקודת העבודה של SynCal מפרידה בין ההשפעה של הציון להשפעה של בחירת הסף.</li>
+    <li><strong>שינוי 3, נקודת השינוי.</strong> החיפוש של חמשת הסוכנים בשלב 530 מצא שהדגל מגיע לעיתים קרובות מאוחר מדי: הדגל המוקדם ביותר שנשאר אחרי GAP בא אחרי השגיאה הראשונה האמיתית. נקודת השינוי היא המקום שבו ממוצע הציון הגלובלי קופץ הכי הרבה, והיא תופסת את תחילת העלייה. היא רק מקדימה דגל בתשובה שכבר נפתחה. היא לא פותחת ולא סוגרת תשובות.</li>
+  </ul>
+
+  <h3>מול הגרסאות הקודמות</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>גרסה</th><th class="num">PB test</th><th class="num">PRMB test</th><th class="num">PB dev</th><th class="num">PRMB dev</th></tr></thead>
+      <tbody>
+        <tr class="muted"><td>L-SML + GAP (לפני SynCal; תמיד מסמן צעד)</td><td class="num">0.00</td><td class="num">68.17</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr class="muted"><td>L-SML + GAP + שער תשובה בלי תוויות</td><td class="num">38.97</td><td class="num">65.62</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td>+ SynCal (המייל מ-22.11)</td><td class="num">43.34</td><td class="num">68.56</td><td class="num">43.64</td><td class="num">68.91</td></tr>
+        <tr><td>+ נקודת שינוי</td><td class="num">44.13</td><td class="num">68.68</td><td class="num">44.40</td><td class="num">69.17</td></tr>
+        <tr><td>+ ציון גלובלי מתוקן (המועמד של שלב 534)</td><td class="num">44.83</td><td class="num">68.45</td><td class="num">45.87</td><td class="num">68.66</td></tr>
+        <tr class="muted"><td>אותו ציון, בכיול הסינתטי של עצמו (בלי הספירה של SynCal)</td><td class="num">—</td><td class="num">—</td><td class="num">43.77</td><td class="num">69.09</td></tr>
+        <tr class="new"><td>+ שניהם (הגרסה החדשה)</td><td class="num">45.56</td><td class="num">68.57</td><td class="num">47.14</td><td class="num">68.92</td></tr>
+        <tr class="muted"><td>בקרה: אותן עמודות, ממוצע פשוט במקום L-SML</td><td class="num">42.41</td><td class="num">67.56</td><td class="num">41.50</td><td class="num">67.77</td></tr>
+        <tr class="muted"><td>שלב 537: איבר לשלב 0 + מחיצה יציבה</td><td class="num">—</td><td class="num">—</td><td class="num">44.10</td><td class="num">68.95</td></tr>
+        <tr class="muted"><td>שלב 537: אותו מועמד, כיול קידומות משלו</td><td class="num">—</td><td class="num">—</td><td class="num">44.99</td><td class="num">69.17</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Test: ‏1,705 תשובות ב-ProcessBench (1,419 קבוצות שאלות), ‏3,470 ב-PRMBench (353 קבוצות; 3,092 נספרות במדד הרשמי). Dev: ‏1,695 ו-3,499. שתי השורות הראשונות מהרצת ה-test של 19.11. השורה של הכיול העצמי חושבה על ידי סוכן הסקירה, ב-dev בלבד. היא פותחת 1,266 תשובות ב-ProcessBench ומסמנת 5,899 צעדים ב-PRMBench (<span class="mono">advisor_review/recal_check.log</span>).</p>
+
+  <figure>
+    <div class="paper"><img src="figures/fig4_versions.png" alt="תרשים: ההפרש מול SynCal של כל שינוי, ב-ProcessBench וב-PRMBench, עם רווחי סמך, ב-test וב-dev"></div>
+    <figcaption>איור 1. מה כל שינוי מוסיף מעל SynCal, על אותן תשובות ובאותו מספר תשובות או צעדים מסומנים. מלא: test; ריק: dev.</figcaption>
+  </figure>
+  <figure>
+    <div class="paper"><img src="figures/fig1_processbench_context.png" alt="תרשים: ProcessBench F1 שלנו בהקשר של תוצאות שפורסמו"></div>
+    <figcaption>איור 2. ProcessBench: הגרסה החדשה והגרסה מהמייל, מול תוצאות שפורסמו. אוכלוסיות ותקציבי הסקה שונים, כמו באיור מהמייל.</figcaption>
+  </figure>
+  <figure>
+    <div class="paper"><img src="figures/fig2_prmbench_context.png" alt="תרשים: PRMBench PRMScore שלנו בהקשר של תוצאות שפורסמו"></div>
+    <figcaption>איור 3. PRMBench: שתי הגרסאות שלנו כמעט באותה נקודה, <span class="n">68.6</span>.</figcaption>
+  </figure>
+  <figure>
+    <div class="paper"><img src="figures/fig3_tpr_fpr_iso_prmscore.png" alt="תרשים: TPR מול FPR ב-PRMBench עם קווי PRMScore שווה"></div>
+    <figcaption>איור 4. PRMBench: הגרסה החדשה תופסת יותר שגיאות (FPR יורד מ-<span class="n">57.95%</span> ל-<span class="n">57.19%</span>) ומאבדת קצת צעדים נכונים (TPR יורד מ-<span class="n">92.43%</span> ל-<span class="n">92.06%</span>). היא נשארת על אותו קו של PRMScore.</figcaption>
+  </figure>
+  <p class="note">את איור תקציב הכיול מהמייל לא הרצתי מחדש. הגרסה החדשה לוקחת את נקודת העבודה מאותו כיול של SynCal, אבל הרווח שלה בכל גודל כיול לא נמדד.</p>
+
+  <h3>מאיפה בא הרווח ב-ProcessBench</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Test, ‏1,183 תשובות נפתחות בכל גרסה</th><th class="num">SynCal</th><th class="num">+ נקודת שינוי</th><th class="num">+ מתוקן</th><th class="num">+ שניהם</th></tr></thead>
+      <tbody>
+        <tr><td>שגיאה ראשונה נמצאה בדיוק (מתוך 1,126 תשובות שגויות)</td><td class="num">360</td><td class="num">374</td><td class="num">378</td><td class="num">391</td></tr>
+        <tr><td>תשובה נקייה נשארה בלי דגל (מתוך 579)</td><td class="num">335</td><td class="num">335</td><td class="num">346</td><td class="num">346</td></tr>
+        <tr><td>דגלים ראשונים בשלב 0</td><td class="num">244</td><td class="num">244</td><td class="num">158</td><td class="num">158</td></tr>
+        <tr><td>מהם פגיעה בשגיאה</td><td class="num">66</td><td class="num">66</td><td class="num">58</td><td class="num">58</td></tr>
+        <tr><td>F1 ב-gsm8k / math</td><td class="num">56.1 / 43.2</td><td class="num">56.1 / 44.1</td><td class="num">59.5 / 42.5</td><td class="num">59.5 / 43.7</td></tr>
+        <tr><td>F1 ב-olympiadbench / omnimath</td><td class="num">37.6 / 36.4</td><td class="num">38.4 / 37.9</td><td class="num">38.7 / 38.7</td><td class="num">39.2 / 39.8</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="plain">
+    <li><strong>הציון המתוקן מוריד 86 דגלים ראשונים משלב 0, ומאבד שם רק 8 פגיעות.</strong> מול SynCal הוא מציל 46 תשובות ומאבד 28, ו-18 מה-28 הן שגיאות בשלבים 0–1. ב-dev, השינוי בשלב 0 הסביר כמחצית מרווח ה-F1 (שלב 535). ב-test החלק הזה הוא <span class="n">+0.84</span>, ורווח הסמך שלו כולל 0.</li>
+    <li><strong>הוא פותח תשובות אחרות באותו מספר.</strong> 11 תשובות נקיות נוספות נשארות בלי דגל. ב-dev זה היה החצי השני של הרווח, וב-test <span class="n">+0.65</span>, גם כן עם 0 בתוך רווח הסמך. L-SML מזיז משקל מ-<span class="mono">dominant_freq16</span> (<span class="n">0.18 → 0.03</span>) לערוצי הספרות (<span class="n">0.23 → 0.36–0.41</span>). אבל ההזזה לבדה לא מספיקה. בראש עם המחיצה היציבה של שלב 537 המשקל של <span class="mono">dominant_freq16</span> נמוך גם כן (<span class="n">0.05</span>), וראש זה לבדו נמוך מ-SynCal ב-<span class="n">0.46</span>.</li>
+    <li><strong>נקודת השינוי מוסיפה עוד 13 פגיעות מדויקות</strong>, בלי לשנות אילו תשובות נפתחות. היא מתקנת בעיקר דגלים שהגיעו מאוחר. ב-PRMBench היא מוסיפה צעדים מסומנים: 5,927 מול 5,718.</li>
+    <li><strong>המשקלות של L-SML חשובים.</strong> על אותן עמודות מתוקנות, L-SML עדיף על ממוצע פשוט ב-test: <span class="n">+2.42 [+0.63, +4.27]</span> ב-ProcessBench ו-<span class="n">+0.90 [+0.57, +1.24]</span> ב-PRMBench. הממוצע הפשוט יורד גם מתחת ל-SynCal.</li>
+    <li><strong>אורך התשובה משפיע מעט.</strong> כ-80% משיפור ההפרדה בין תשובות שגויות לנקיות נשאר גם בתוך שכבות של תת-קבוצה ואורך, בשתי המחציות.</li>
+    <li><strong>אף תת-קבוצה לא בולטת.</strong> השילוב חיובי בכל ארבע תת-הקבוצות. במתוקן לבד math נמוך יותר, אבל מבחן ההבדלים בין תת-הקבוצות לא מוצא הבדל.</li>
+  </ul>
+
+  <h3>מה אפשר לומר עכשיו</h3>
+  <div class="quote">At SynCal's opening count, the corrected global score raised ProcessBench F1 by +2.24 on dev and by +1.49 [-0.13, +3.18] on a previously used test half (1,705 answers), with no PRMBench loss (-0.10 [-0.28, +0.07]). Adding a change-point location rule gave the highest ProcessBench F1 of the arms compared: 45.56 vs 43.34 for SynCal (+2.22 [+0.33, +4.21]), with PRMScore unchanged (68.57 vs 68.56); this was a pre-declared descriptive arm, and it scores 0.12 below SynCal with the change point alone on PRMBench. At its own calibration the corrected score's gain disappears, and placebos of the same channels do nearly as well. The test half had been used repeatedly in this line of work, so this is development evidence, not confirmation.</div>
+  <ul class="plain">
+    <li><strong>לא עצמאית.</strong> נקודת העבודה נלקחת מהציון המקורי של SynCal. כשהציון המתוקן כויל סינתטית בעצמו ב-dev, הרווח נעלם: <span class="n">43.77</span> מול <span class="n">43.64</span>, כלומר <span class="n">+0.13 [−1.55, +1.85]</span>, והוא פותח 1,266 תשובות במקום 1,143. זה עדיין מתכון בלי תוויות, אבל הוא צריך את שני הציונים.</li>
+    <li><strong>נקודת השינוי נבחרה על ProcessBench dev</strong> מתוך 15 גרסאות בשלב 530. היא נבדקה על אותה מחצית test ב-30.11 (<span class="n">+0.79 [−0.24, +1.83]</span>), והתוצאה הזו מופיעה כרקע בפרוטוקול של שלב 534.</li>
+    <li><strong>PRMBench לא נבדק באותו מספר צעדים.</strong> נקודת השינוי מוסיפה צעדים מסומנים, ולכן ההשוואה ההוגנת היא מול SynCal עם נקודת שינוי, כשמספר הצעדים המסומנים זהה. זה עוד לא חושב.</li>
+    <li><strong>שמות.</strong> "מתוקן" מתאר את מה שהקוד עושה, לא את הסיבה שזה עוזר ב-ProcessBench.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>מה צריך ממך</h2>
+  <ol class="decisions">
+    <li><strong>נתוני אישור שלא נגעו בהם.</strong> בלי זה, אף אחת מהגרסאות של היום לא תצא מסטטוס של ראיית פיתוח. אפשרויות: שאלות חדשות מאותם בנצ'מרקים, או אותו מתכון על טלמטריה של מודל אחר. הפרוטוקול צריך להיקבע לפני המבט, עם:
+      <ul class="plain">
+        <li>זרוע אחת, מדד אחד, מרווח אחד וכלל החלטה אחד. ההצעה לכלל: הרף החד-צדדי שלך, פחות מ-5% מהדגימות ≤ 0.</li>
+        <li>פלצבו שהוגדרו מראש.</li>
+        <li>דיווח גם על הציון בכיול של עצמו, ליד הספירה של SynCal.</li>
+        <li>השוואה ב-PRMBench מול SynCal עם נקודת שינוי, באותו מספר צעדים מסומנים.</li>
+        <li>ספירה של כל מה שנבדק.</li>
+      </ul></li>
+    <li><strong>האם להקפיא את השילוב כמועמד לאישור.</strong> הפרוטוקול של שלב 534 קבע שנקודת השינוי תיכנס למתכון רק אחרי בדיקה על נתונים שלא נגעו בהם. ההצעה: להקפיא עכשיו את "מתוקן + נקודת שינוי" בשם חדש, ולבדוק אותו ראשון על הנתונים האלה.</li>
+    <li><strong>להכניס ל-git את הקוד שהמתכונים תלויים בו.</strong> הקוד נמצא בשבע תיקיות שנוצרו בשיחות אחרות ואין בהן אף קובץ ב-git. ההצעה: להכניס רק את קובצי הקוד והתיעוד, בלי קובצי נתונים גדולים. בלי זה אי אפשר לבנות את המתכונים מחדש ממחשב נקי.</li>
+    <li><strong>לסגור את קו הכיול על תשובות מלאות</strong> (שלב 536). ההמלצה: לסגור.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>מקורות</h2>
+  <ul class="plain note">
+    <li>כל המספרים של הגרסאות: <span class="mono">results/syncal_day_review_2026-12-02/VERSIONS.json</span>, מהתחזיות הקפואות של <span class="mono">results/ssl_corrected_global_score_v1_2026-12-01/</span> דרך הקוד של שלב 2 שם. כל ערך שדווח בעבר משוחזר בדיוק.</li>
+    <li>שלבים 534–537: <span class="mono">HISTORY.md</span>, והתיקיות <span class="mono">ssl_placebo_mechanism_v1_2026-12-02</span>, <span class="mono">ssl_clean_host_calibration_v1_2026-12-02</span>, <span class="mono">ssl_full_answer_clean_host_v1_2026-12-02</span>, <span class="mono">ssl_step0_stable_partition_v1_2026-12-02</span>.</li>
+    <li>Red team: <span class="mono">results/ssl_corrected_global_score_v1_2026-12-01/RED_TEAM.md</span>. תוצאות שפורסמו: <span class="mono">results/ssl_step_threshold_v1/competitors_2026-11-25/comparison_data.json</span>.</li>
+    <li>סקירת הקפדנות: <span class="mono">results/syncal_day_review_2026-12-02/advisor_review/</span>, כולל ההודעה המלאה של הסוכן ב-<span class="mono">ADVISOR_REPORT.md</span>. קוד הטיוטה של היום, כולל קובץ העזר שהמתכונים מייבאים, נמצא ב-<span class="mono">scratchpad_archive/</span>, והוראות השחזור ב-<span class="mono">README.md</span>.</li>
+  </ul>
+</section>
+
+</div>

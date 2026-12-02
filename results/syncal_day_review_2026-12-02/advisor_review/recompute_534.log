@@ -1,0 +1,44 @@
+processbench dev n 1695 groups 1423
+  syncal_frozen                    F1=43.6362 ci=[40.58,46.49] exact=350 clean=358 opened=1143 step0_first=225
+  corrected_global                 F1=45.8736 ci=[42.78,48.84] exact=371 clean=375 opened=1143 step0_first=144
+  corrected_global_change_point    F1=47.1429 ci=[43.92,49.99] exact=389 clean=375 opened=1143 step0_first=144
+  syncal_change_point              F1=44.3998 ci=[41.31,47.16] exact=363 clean=358 opened=1143 step0_first=225
+  corrected_global_change_point - syncal_frozen                     +3.5067 [+1.55,+5.49] share<=0=0.0005
+  corrected_global - syncal_frozen                                  +2.2374 [+0.61,+3.87] share<=0=0.0040
+  corrected_global_change_point - corrected_global                  +1.2693 [+0.27,+2.29] share<=0=0.0025
+  syncal_change_point - syncal_frozen                               +0.7636 [-0.30,+1.92] share<=0=0.0885
+  corrected_global_change_point - syncal_change_point               +2.7430 [+0.94,+4.57] share<=0=0.0020
+  per-subset delta corrected_global {'gsm8k': 2.75, 'math': 3.83, 'olympiadbench': 1.62, 'omnimath': 0.75}
+  per-subset delta corrected_global_change_point {'gsm8k': 4.35, 'math': 4.99, 'olympiadbench': 2.13, 'omnimath': 2.56}
+processbench test n 1705 groups 1419
+  syncal_frozen                    F1=43.3392 ci=[40.21,45.87] exact=360 clean=335 opened=1183 step0_first=244
+  corrected_global                 F1=44.8287 ci=[41.55,47.42] exact=378 clean=346 opened=1183 step0_first=158
+  corrected_global_change_point    F1=45.5600 ci=[42.36,48.24] exact=391 clean=346 opened=1183 step0_first=158
+  syncal_change_point              F1=44.1303 ci=[41.05,46.79] exact=374 clean=335 opened=1183 step0_first=244
+  corrected_global_change_point - syncal_frozen                     +2.2208 [+0.33,+4.21] share<=0=0.0130
+  corrected_global - syncal_frozen                                  +1.4895 [-0.13,+3.18] share<=0=0.0355
+  corrected_global_change_point - corrected_global                  +0.7313 [-0.26,+1.81] share<=0=0.0740
+  syncal_change_point - syncal_frozen                               +0.7912 [-0.23,+1.92] share<=0=0.0660
+  corrected_global_change_point - syncal_change_point               +1.4297 [-0.31,+3.23] share<=0=0.0525
+  per-subset delta corrected_global {'gsm8k': 3.37, 'math': -0.76, 'olympiadbench': 1.06, 'omnimath': 2.28}
+  per-subset delta corrected_global_change_point {'gsm8k': 3.37, 'math': 0.47, 'olympiadbench': 1.65, 'omnimath': 3.39}
+prmbench dev n 3499 groups 354
+  syncal_frozen                    PRMScore=68.9099 ci=[68.01,69.90]
+  corrected_global                 PRMScore=68.6612 ci=[67.75,69.64]
+  corrected_global_change_point    PRMScore=68.9195 ci=[68.04,69.89]
+  syncal_change_point              PRMScore=69.1709 ci=[68.27,70.12]
+  corrected_global_change_point - syncal_frozen                     +0.0096 [-0.23,+0.24] share<=0=0.4785
+  corrected_global - syncal_frozen                                  -0.2488 [-0.43,-0.08] share<=0=0.9980
+  corrected_global_change_point - corrected_global                  +0.2584 [+0.11,+0.40] share<=0=0.0000
+  syncal_change_point - syncal_frozen                               +0.2610 [+0.09,+0.42] share<=0=0.0010
+  corrected_global_change_point - syncal_change_point               -0.2514 [-0.45,-0.05] share<=0=0.9935
+prmbench test n 3470 groups 353
+  syncal_frozen                    PRMScore=68.5579 ci=[67.61,69.46]
+  corrected_global                 PRMScore=68.4541 ci=[67.53,69.34]
+  corrected_global_change_point    PRMScore=68.5660 ci=[67.64,69.44]
+  syncal_change_point              PRMScore=68.6842 ci=[67.75,69.56]
+  corrected_global_change_point - syncal_frozen                     +0.0081 [-0.22,+0.23] share<=0=0.4795
+  corrected_global - syncal_frozen                                  -0.1038 [-0.28,+0.07] share<=0=0.8645
+  corrected_global_change_point - corrected_global                  +0.1119 [-0.03,+0.25] share<=0=0.0575
+  syncal_change_point - syncal_frozen                               +0.1263 [-0.03,+0.28] share<=0=0.0625
+  corrected_global_change_point - syncal_change_point               -0.1182 [-0.32,+0.09] share<=0=0.8720

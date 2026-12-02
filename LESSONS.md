@@ -769,3 +769,24 @@ What happened: the corrected-global-score protocol (`results/ssl_corrected_globa
 Why: L-SML's group detection is discrete, so changing 3 of 16 columns can re-partition and re-weight the rest. The comparison measured "a change to these columns", not the content of the correction.
 Rule: when a change to fused inputs moves a result, run the same pipeline with placebo versions of the change (zeroed, permuted and noise versions of the same columns), and report the fitted partition and weights, before naming the change as the cause.
 Enforced by: prose (this entry).
+
+## 2026-12-02 — Pre-declare every descriptive arm's contrast against the frozen reference
+
+What happened: Step 534's protocol declared "corrected global + change point" as a descriptive arm. It listed that arm's contrasts against the corrected score and against SynCal + change point, but not against SynCal. The day's "best version" was then read from point estimates, and its contrast against SynCal was first computed post hoc in the day review.
+Why: the contrast list was written for the primary question only.
+Rule: when a protocol declares an arm, also declare that arm's contrasts against the frozen reference and against the strongest single-change arm, with the same bootstrap. Label any headline built from an undeclared contrast as post hoc.
+Enforced by: prose (results/syncal_day_review_2026-12-02/README.md).
+
+## 2026-12-02 — Frozen code must not import from a session scratchpad
+
+What happened: the frozen code of Steps 535 and 537 imported `rt_common.py` from the session scratchpad (/private/tmp/...), so a reboot would have made those recipes impossible to rebuild. The code of Steps 534-537 also loads code and data from seven folders with no tracked files.
+Why: forked agents reused the red-team helper by absolute path. Nobody checked before the freeze that every imported module was inside the repository.
+Rule: before a freeze, copy every helper into the experiment folder or spectral_utils, then commit and hash it. A freeze manifest that lists a path outside the repository fails the freeze.
+Enforced by: prose. The archived copy is in results/syncal_day_review_2026-12-02/scratchpad_archive/, and its sha256 matches both FREEZE records.
+
+## 2026-12-02 — Count every look at a test half
+
+What happened: a review found that the PB/PRMB test halves had been read by at least 16 computations on 11 occasions since 2026-11-19, including more than 30 red-team variants. Later choices depended on those looks: the change point, the agendas of Steps 535 and 537, and the word "confirmed". No ledger recorded the looks.
+Why: each look was declared locally ("a declared second look"), but nothing added them up.
+Rule: keep one ledger per test half, with the date, the script, what was computed and which decision it informed. Report the count with every test-side number. Once a half has informed a choice, call it development data.
+Enforced by: prose (this entry).

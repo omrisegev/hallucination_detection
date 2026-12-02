@@ -1,0 +1,38 @@
+processbench {"checks": ["SynCal dev flags reproduced (replay_baseline)", "position and token tables equal the transferred TABLES.json", "historical SynCal tau reproduced from the synthetic pairs", "dev corrected global scores equal the review replay (sealed Dec 1 parity)", "corrected pseudo global scores equal the Dec 1 sealed arrays", "full STEPS file sliced to dev reproduces the dev raw matrix", "dev-fitted maps reproduce the archived SynCal test scores and flags", "syncal_change_point reproduces the Nov 30 PB test predictions"], "recalibration": {"tau": 1.1048307857604516, "draws": 200, "seed": 20261118, "p05": 0.873093024996716, "p95": 1.530049131963152}, "sides": {"dev": {"k": 1143, "thresholds": {"syncal_frozen": 1.4023637527655426, "corrected_global": 1.542772640617621, "corrected_global_change_point": 1.542772640617621, "syncal_change_point": 1.4023637527655426, "corrected_global_mean": 0.4336401506144131, "token_corrected_global": 1.422460430221961, "corrected_global_recalibrated": 1.1048307857604516}, "transfer": {"corrected_global": {"k": 1143, "achieved": 1143, "tie": false}, "corrected_global_mean": {"k": 1143, "achieved": 1143, "tie": false}, "token_corrected_global": {"k": 1143, "achieved": 1143, "tie": false}}, "units": {"syncal_frozen": 1143, "corrected_global": 1143, "corrected_global_change_point": 1143, "syncal_change_point": 1143, "corrected_global_mean": 1143, "token_corrected_global": 1143, "corrected_global_recalibrated": 1266}, "sha256": "8d38988cbc520d0d9d907b5b
+prmbench {"checks": ["SynCal dev flags reproduced (replay_baseline)", "position and token tables equal the transferred TABLES.json", "historical SynCal tau reproduced from the synthetic pairs", "dev corrected global scores equal the review replay (sealed Dec 1 parity)", "corrected pseudo global scores equal the Dec 1 sealed arrays", "full STEPS file sliced to dev reproduces the dev raw matrix", "dev-fitted maps reproduce the archived SynCal test scores and flags"], "recalibration": {"tau": 1.8091975308112014, "draws": 200, "seed": 20261118, "p05": 1.5753797406173704, "p95": 2.139820585882142}, "sides": {"dev": {"k": 5444, "thresholds": {"syncal_frozen": 2.035306788637433, "corrected_global": 2.090701406823033, "corrected_global_change_point": 2.090701406823033, "syncal_change_point": 2.035306788637433, "corrected_global_mean": 0.46111936631327277, "token_corrected_global": 2.1075962700108564, "corrected_global_recalibrated": 1.8091975308112014}, "transfer": {"corrected_global": {"k": 5444, "achieved": 5444, "tie": false}, "corrected_global_mean": {"k": 5444, "achieved": 5444, "tie": false}, "token_corrected_global": {"k": 5444, "achieved": 5444, "tie": false}}, "units": {"syncal_frozen": 5444, "corrected_global": 5444, "corrected_global_change_point": 5680, "syncal_change_point": 5729, "corrected_global_mean": 5444, "token_corrected_global": 5444, "corrected_global_recalibrated": 5899}, "sha256": "a8cd7fda6847a876d315ba93ad1119cfbf909adfc50b636ca668bc7d8a5daf8e"}, "test": {"k": 5718, 
+Stage 0 complete: FREEZE.json written
+{
+ "compare": {
+  "processbench_dev": {
+   "old": "8d38988cbc520d0d9d907b5bf84bcf08d2e1d7d194c0ca00c53780b476ce92c0",
+   "new": "8d38988cbc520d0d9d907b5bf84bcf08d2e1d7d194c0ca00c53780b476ce92c0",
+   "arrays_equal": true
+  },
+  "processbench_test": {
+   "old": "a024b5c6d865cca3b708ea7e8edc973d4f12250eb08ed55c2ab8262a7c95e36a",
+   "new": "a024b5c6d865cca3b708ea7e8edc973d4f12250eb08ed55c2ab8262a7c95e36a",
+   "arrays_equal": true
+  },
+  "prmbench_dev": {
+   "old": "a8cd7fda6847a876d315ba93ad1119cfbf909adfc50b636ca668bc7d8a5daf8e",
+   "new": "a8cd7fda6847a876d315ba93ad1119cfbf909adfc50b636ca668bc7d8a5daf8e",
+   "arrays_equal": true
+  },
+  "prmbench_test": {
+   "old": "d0d80a4e830ad4e113fa9049d044d7f2204e13bc2a372751c5c5cd56674c72e9",
+   "new": "d0d80a4e830ad4e113fa9049d044d7f2204e13bc2a372751c5c5cd56674c72e9",
+   "arrays_equal": true
+  }
+ },
+ "label_file_opens": [
+  [
+   "/Users/osegev/Desktop/hallucination_detection/.venv/lib/python3.11/site-packages/sklearn/preprocessing/__pycache__/_label.cpython-311.pyc",
+   "r"
+  ],
+  [
+   "/Users/osegev/Desktop/hallucination_detection/.venv/lib/python3.11/site-packages/sklearn/tree/__pycache__/_reingold_tilford.cpython-311.pyc",
+   "r"
+  ]
+ ],
+ "npz_label_key_reads": []
+}

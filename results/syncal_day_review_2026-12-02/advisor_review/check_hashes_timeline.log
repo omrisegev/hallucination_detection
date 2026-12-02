@@ -1,0 +1,106 @@
+536 RESULT.json hash fields: {"protocol_sha256": "065a0864ecbe76e5332734330f1a661ed6c390da5ee16107691111ad862f2c77", "gated_protocol_sha256": "537443c23396d6fb60e337b368d92c75cfb56da297b94f91a7fc8aec4113c706", "amendment_1_sha256": "581a6915ebfd16c912b56c1d6ce1b33c3d0df35c972313bd02c87121ff1daf91", "study_sha256": "03a3a53884ee5f24b23117092afc3e55401aa0a6aa06fcf1f9002ba069e30c41"}
+536 GATES.json protocol field: 537443c23396d6fb60e337b368d92c75cfb56da297b94f91a7fc8aec4113c706
+537 FREEZE files keys: ['FROZEN_processbench_dev.npz', 'FROZEN_processbench_stability.npz', 'B1_ARMS_processbench.json', 'B1_STABILITY_processbench.json']
+check                                                ref                            want         at_ref       now          ref_ok now_ok
+534 protocol @stage0                                 corrected-global-stage0        d65af40b311e d65af40b311e d65af40b311e True   True
+534 protocol @stage2 (RESULT_TEST)                   corrected-global-stage2        d65af40b311e d65af40b311e d65af40b311e True   True
+534 run.py @stage1                                   corrected-global-stage1        2f7744d3fa4d 2f7744d3fa4d 2f7744d3fa4d True   True
+534 run.py present at stage0?                        corrected-global-stage0        2f7744d3fa4d -            2f7744d3fa4d False  True
+534 FROZEN processbench dev @stage1                  corrected-global-stage1        8d38988cbc52 -            8d38988cbc52 False  True
+534 FROZEN processbench test @stage1                 corrected-global-stage1        a024b5c6d865 -            a024b5c6d865 False  True
+534 FROZEN prmbench dev @stage1                      corrected-global-stage1        a8cd7fda6847 -            a8cd7fda6847 False  True
+534 FROZEN prmbench test @stage1                     corrected-global-stage1        d0d80a4e830a -            d0d80a4e830a False  True
+534 FREEZE.json @stage1 (RESULT_TEST)                corrected-global-stage1        40b595b8f57c 40b595b8f57c 40b595b8f57c True   True
+534 stage2.py @stage2 (RESULT_TEST)                  corrected-global-stage2        c664148340b9 c664148340b9 c664148340b9 True   True
+534 input SPLIT.json (now)                           None                           7c4f5a4a4dcc -            7c4f5a4a4dcc None   True
+534 input run.py (now)                               None                           0b76f3d64573 -            0b76f3d64573 None   True
+534 input FREEZE.json (now)                          None                           e6a491f112fc -            e6a491f112fc None   True
+534 input run.py (now)                               None                           f8006acd3756 -            f8006acd3756 None   True
+534 input FROZEN_FLAGS.npz (now)                     None                           90c565073215 -            90c565073215 None   True
+534 input processbench_arm_scores.npz (now)          None                           d647e8ff3f95 -            d647e8ff3f95 None   True
+534 input prmbench_arm_scores.npz (now)              None                           67ae83c71892 -            67ae83c71892 None   True
+534 input STEPS_processbench_C.npz (now)             None                           9f40fe904ab0 -            9f40fe904ab0 None   True
+534 input PHASE1_TEST_FLAGS.npz (now)                None                           f01482615b50 -            f01482615b50 None   True
+534 input processbench_dev.npz (now)                 None                           2918683e8d38 -            2918683e8d38 None   True
+534 input processbench_PREDICTIONS.npz (now)         None                           4fbcccd5d067 -            4fbcccd5d067 None   True
+534 input STEPS_prmbench_C.npz (now)                 None                           3519f6713b67 -            3519f6713b67 None   True
+534 input PRMB_PHASE1_TEST_FLAGS.npz (now)           None                           7b40a9374404 -            7b40a9374404 None   True
+534 input prmbench_dev.npz (now)                     None                           518d6e911f25 -            518d6e911f25 None   True
+534 input prmbench_PREDICTIONS.npz (now)             None                           8d1445a799a7 -            8d1445a799a7 None   True
+534 stage2 input SPLIT.json (now)                    None                           7c4f5a4a4dcc -            7c4f5a4a4dcc None   True
+534 stage2 input prmbench_C_labels.json (now)        None                           0db963a7b96e -            0db963a7b96e None   True
+534 stage2 input STEPS_processbench_C.npz (now)      None                           9f40fe904ab0 -            9f40fe904ab0 None   True
+534 stage2 input STEPS_prmbench_C.npz (now)          None                           3519f6713b67 -            3519f6713b67 None   True
+534 stage2 input processbench_gold.json (now)        None                           54d9d0c661f4 -            54d9d0c661f4 None   True
+536 protocol (old) @stageA                           fullanswer-cleanhost-stageA    537443c23396 537443c23396 065a0864ecbe True   False
+536 protocol (new) @stageA2                          fullanswer-cleanhost-stageA2   065a0864ecbe 065a0864ecbe 065a0864ecbe True   True
+536 GATES.json @stageA                               fullanswer-cleanhost-stageA    4a664d257619 4a664d257619 4a664d257619 True   True
+536 lib_full.py @stageA                              fullanswer-cleanhost-stageA    38f102ce63f6 38f102ce63f6 38f102ce63f6 True   True
+536 gates.py @stageA                                 fullanswer-cleanhost-stageA    3b22ea46c179 3b22ea46c179 3b22ea46c179 True   True
+536 study.py @stageA2                                fullanswer-cleanhost-stageA2   03a3a53884ee 03a3a53884ee 03a3a53884ee True   True
+536 study.py present at stageA?                      fullanswer-cleanhost-stageA    03a3a53884ee 75d706e5a266 03a3a53884ee False  True
+537 protocol @stageB1                                step0-stable-stageB1           de6b01f387c8 de6b01f387c8 de6b01f387c8 True   True
+537 protocol @stageA (expect differ)                 step0-stable-stageA            de6b01f387c8 34c844b11b30 de6b01f387c8 False  True
+537 code lib.py @stageB1                             step0-stable-stageB1           f4fab00c7402 f4fab00c7402 f4fab00c7402 True   True
+537 code stageA_design.py @stageB1                   step0-stable-stageB1           6dd1ff48a929 6dd1ff48a929 6dd1ff48a929 True   True
+537 code stageA_parity.py @stageB1                   step0-stable-stageB1           6bd24be5041c 6bd24be5041c 6bd24be5041c True   True
+537 code stageA_step0_rules.py @stageB1              step0-stable-stageB1           271379b3f326 271379b3f326 271379b3f326 True   True
+537 code stageB1_arms.py @stageB1                    step0-stable-stageB1           08f525fb2a77 08f525fb2a77 08f525fb2a77 True   True
+537 code stageB1_seal.py @stageB1                    step0-stable-stageB1           35de43f36133 35de43f36133 35de43f36133 True   True
+537 code stageB1_stability.py @stageB1               step0-stable-stageB1           59a2de660369 59a2de660369 59a2de660369 True   True
+537 code PROTOCOL.md @stageB1                        step0-stable-stageB1           de6b01f387c8 de6b01f387c8 de6b01f387c8 True   True
+537 FREEZE.json @stageB1 (B2)                        step0-stable-stageB1           0e2b9df914ec 0e2b9df914ec 0e2b9df914ec True   True
+537 stageB2_score.py @stageB2 (B2)                   step0-stable-stageB2           ede269448f19 ede269448f19 ede269448f19 True   True
+537 stageB2_score.py present at B1?                  step0-stable-stageB1           ede269448f19 -            ede269448f19 False  True
+537 module ps_common (now)                           None                           82b19fb0c826 -            82b19fb0c826 None   True
+537 module rt_common (now)                           None                           bf109acb4996 -            bf109acb4996 None   True
+537 module ssl_lib (now)                             None                           46038c92a62b -            46038c92a62b None   True
+537 module ssl_data (now)                            None                           0ff1efe7a898 -            0ff1efe7a898 None   True
+537 module run_analysis (now)                        None                           d22338701dc2 -            d22338701dc2 None   True
+537 module ssl_stages (now)                          None                           99e21fc7eb61 -            99e21fc7eb61 None   True
+537 module G_run (now)                               None                           2f7744d3fa4d -            2f7744d3fa4d None   True
+537 module R_run (now)                               None                           0b76f3d64573 -            0b76f3d64573 None   True
+537 module Pos_run (now)                             None                           24ca22293dca -            24ca22293dca None   True
+537 module Phase (now)                               None                           e28d5a0e5c9d -            e28d5a0e5c9d None   True
+537 module A_run (now)                               None                           cfa4a19537af -            cfa4a19537af None   True
+537 module fusion_utils (now)                        None                           82a29630f630 -            82a29630f630 None   True
+537 frozen processbench FROZEN_processbench_dev.npz @stageB1 step0-stable-stageB1           7f844eddd702 -            7f844eddd702 False  True
+537 frozen processbench FROZEN_processbench_stability.npz @stageB1 step0-stable-stageB1           9a5e71ed80b1 -            9a5e71ed80b1 False  True
+537 frozen processbench B1_ARMS_processbench.json @stageB1 step0-stable-stageB1           0f149cf6dcc0 0f149cf6dcc0 0f149cf6dcc0 True   True
+537 frozen processbench B1_STABILITY_processbench.json @stageB1 step0-stable-stageB1           e6834df5dd88 e6834df5dd88 e6834df5dd88 True   True
+537 frozen prmbench FROZEN_prmbench_dev.npz @stageB1 step0-stable-stageB1           bdef7259802d -            bdef7259802d False  True
+537 frozen prmbench FROZEN_prmbench_stability.npz @stageB1 step0-stable-stageB1           07d2f4722209 -            07d2f4722209 False  True
+537 frozen prmbench B1_ARMS_prmbench.json @stageB1   step0-stable-stageB1           ab3acf0ede12 ab3acf0ede12 ab3acf0ede12 True   True
+537 frozen prmbench B1_STABILITY_prmbench.json @stageB1 step0-stable-stageB1           bb2320bbefd6 bb2320bbefd6 bb2320bbefd6 True   True
+
+== commit times
+corrected-global-stage0          12-02 09:39:20
+corrected-global-stage1          12-02 09:48:16
+corrected-global-stage2          12-02 11:09:36
+corrected-global-stage3          12-02 13:30:33
+placebo-clean-host-2026-12-02    12-02 19:49:27
+step0-stable-stageA              12-02 20:44:10
+fullanswer-cleanhost-stageA      12-02 20:48:59
+fullanswer-cleanhost-stageA2     12-02 20:56:31
+fullanswer-cleanhost-stageB      12-02 21:05:17
+step0-stable-stageB1             12-02 21:25:26
+step0-stable-stageB2             12-02 21:36:48
+
+== key output mtimes
+12-01 21:38:05  results/ssl_corrected_global_score_v1_2026-12-01/PROTOCOL.md
+12-02 09:43:15  results/ssl_corrected_global_score_v1_2026-12-01/run.py
+12-02 09:47:02  results/ssl_corrected_global_score_v1_2026-12-01/FREEZE.json
+12-02 09:47:22  results/ssl_corrected_global_score_v1_2026-12-01/RESULT_DEV.json
+12-02 11:08:50  results/ssl_corrected_global_score_v1_2026-12-01/RESULT_TEST.json
+12-02 20:50:12  results/ssl_full_answer_clean_host_v1_2026-12-02/PROTOCOL.md
+12-02 20:44:48  results/ssl_full_answer_clean_host_v1_2026-12-02/GATES.json
+12-02 20:54:20  results/ssl_full_answer_clean_host_v1_2026-12-02/AMENDMENT_1.json
+12-02 20:53:31  results/ssl_full_answer_clean_host_v1_2026-12-02/study.py
+12-02 20:54:28  results/ssl_full_answer_clean_host_v1_2026-12-02/logs/DRY_RUN.json
+12-02 20:58:40  results/ssl_full_answer_clean_host_v1_2026-12-02/RESULT.json
+12-02 21:23:31  results/ssl_step0_stable_partition_v1_2026-12-02/PROTOCOL.md
+12-02 21:23:33  results/ssl_step0_stable_partition_v1_2026-12-02/FREEZE.json
+12-02 21:30:54  results/ssl_step0_stable_partition_v1_2026-12-02/stageB2_score.py
+12-02 21:31:50  results/ssl_step0_stable_partition_v1_2026-12-02/B2_SCORES.json
+12-02 17:42:35  results/ssl_clean_host_calibration_v1_2026-12-02/PROTOCOL.md
+12-02 17:57:56  results/ssl_clean_host_calibration_v1_2026-12-02/RESULT.json

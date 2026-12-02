@@ -1,0 +1,209 @@
+{
+ "processbench": {
+  "consensus": "0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15",
+  "consensus_K": 4,
+  "rule": "components",
+  "consensus_equals_syncal": false,
+  "consensus_equals_k4": true,
+  "share_of_resamples_equal_to_consensus": 0.755,
+  "min_margin_to_threshold": 0.255,
+  "closest_pairs_to_threshold": [
+   {
+    "pair": [
+     0,
+     1
+    ],
+    "A": 0.755
+   },
+   {
+    "pair": [
+     0,
+     4
+    ],
+    "A": 0.755
+   },
+   {
+    "pair": [
+     0,
+     5
+    ],
+    "A": 0.755
+   },
+   {
+    "pair": [
+     1,
+     3
+    ],
+    "A": 0.755
+   },
+   {
+    "pair": [
+     3,
+     4
+    ],
+    "A": 0.755
+   }
+  ],
+  "bootstrap_partition_frequencies": [
+   [
+    "0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15",
+    151
+   ],
+   [
+    "0,3|1,4,5|2,11,12|6,7,8,10|9|13,14,15",
+    28
+   ],
+   [
+    "0,3,10|1,4,5|2,11,12|6,7,8|9|13,14,15",
+    21
+   ]
+  ],
+  "consensus_residual": 25.884639238194186,
+  "syncal_residual": 25.88077215124386,
+  "consensus_w2": [
+   0.3089,
+   0.3142,
+   0.3292,
+   0.2918,
+   0.3025,
+   0.2819,
+   0.0836,
+   0.0676,
+   0.0858,
+   0.0454,
+   0.0569,
+   0.2116,
+   0.3443,
+   0.2943,
+   0.2873,
+   0.2909
+  ],
+  "consensus_sign_vs_head1": 1.0,
+  "mean_sign": 1.0,
+  "step0": {
+   "C": {
+    "delta": 0.1860849440150523,
+    "delta_in_sd": 0.07552175715770397
+   },
+   "S2": {
+    "delta": 0.1459233641151468,
+    "delta_in_sd": 0.058286114566045634
+   },
+   "R3": {
+    "delta": 0.12593500643139843,
+    "delta_in_sd": 0.2191316108369593
+   }
+  },
+  "inner_consensus": {
+   "B": 50,
+   "partition": "0,1,3,4,5|2,11,12|6,7,8,9,10|13,14,15",
+   "seconds": 2.3
+  },
+  "seconds_consensus_B200": 9.75,
+  "estimated_minutes_nested_stability": 7.7
+ },
+ "prmbench": {
+  "consensus": "0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15",
+  "consensus_K": 6,
+  "rule": "components",
+  "consensus_equals_syncal": true,
+  "consensus_equals_k4": null,
+  "share_of_resamples_equal_to_consensus": 0.93,
+  "min_margin_to_threshold": 0.46,
+  "closest_pairs_to_threshold": [
+   {
+    "pair": [
+     1,
+     9
+    ],
+    "A": 0.04
+   },
+   {
+    "pair": [
+     5,
+     9
+    ],
+    "A": 0.04
+   },
+   {
+    "pair": [
+     9,
+     10
+    ],
+    "A": 0.04
+   },
+   {
+    "pair": [
+     1,
+     10
+    ],
+    "A": 0.97
+   },
+   {
+    "pair": [
+     5,
+     10
+    ],
+    "A": 0.97
+   }
+  ],
+  "bootstrap_partition_frequencies": [
+   [
+    "0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15",
+    186
+   ],
+   [
+    "0,2,3,4|1,5,9,10|6,7,8|11,12|13,14,15",
+    8
+   ],
+   [
+    "0,2,3,4|1,5|6,7,8|9|10|11,12|13,14,15",
+    6
+   ]
+  ],
+  "consensus_residual": 17.75893048218907,
+  "syncal_residual": 17.75893048218907,
+  "consensus_w2": [
+   0.3187,
+   0.3879,
+   0.2949,
+   0.3,
+   0.2807,
+   0.3865,
+   0.0258,
+   0.0263,
+   0.03,
+   0.2207,
+   0.2694,
+   0.2406,
+   0.2406,
+   0.1875,
+   0.183,
+   0.1866
+  ],
+  "consensus_sign_vs_head1": 1.0,
+  "mean_sign": 1.0,
+  "step0": {
+   "C": {
+    "delta": -0.9375576615985348,
+    "delta_in_sd": -0.4143947970194825
+   },
+   "S2": {
+    "delta": -0.9375576615985353,
+    "delta_in_sd": -0.4143947970194827
+   },
+   "R3": {
+    "delta": -0.21631169163051572,
+    "delta_in_sd": -0.4066186983463424
+   }
+  },
+  "inner_consensus": {
+   "B": 50,
+   "partition": "0,2,3,4|1,5,10|6,7,8|9|11,12|13,14,15",
+   "seconds": 7.61
+  },
+  "seconds_consensus_B200": 31.67,
+  "estimated_minutes_nested_stability": 25.4
+ },
+ "labels_read": []
+}

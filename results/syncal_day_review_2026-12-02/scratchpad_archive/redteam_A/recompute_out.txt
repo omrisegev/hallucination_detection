@@ -1,0 +1,34 @@
+sha256 FREEZE 40b595b8f57cd5d9f4ab36b9ca18c589e830677b34266cb1509f667d18fa465f
+sha256 PROTOCOL d65af40b311e72bed2cbfd2fa5cc03fb734bd6318d00302524468e7b00dc0dc6
+sha256 pb_gold 54d9d0c661f48ad497658042f39c1acc9c521e230c042d14f76165c2c53406ac
+sha256 prmb_labels 0db963a7b96e04ff2b4ba03497bb0d4a2ad4884454224981516180c8a12b24a4
+sha256 SPLIT 7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89
+sha256 processbench a024b5c6d865cca3b708ea7e8edc973d4f12250eb08ed55c2ab8262a7c95e36a
+sha256 prmbench d0d80a4e830ad4e113fa9049d044d7f2204e13bc2a372751c5c5cd56674c72e9
+hash match processbench True
+hash match prmbench True
+protocol/split hash match True True
+processbench answers 1705 groups 1419 steps 12994
+ syncal_frozen == gap&(orig>tau): True
+ corrected_global: k=1183 FREEZE k=1183 n_vals=1705 t=np.float64(1.4949480910176165) FREEZE t=1.4949480910176165 tie=False gap(k)=0.00172 flags exact=True diff_steps=0
+ corrected_global_mean: k=1183 FREEZE k=1183 n_vals=1705 t=np.float64(0.42119544715500407) FREEZE t=0.42119544715500407 tie=False gap(k)=2e-05 flags exact=True diff_steps=0
+ n_steps match True label<n_steps True subsets ['gsm8k', 'math', 'olympiadbench', 'omnimath'] err/clean per subset [(103, 96), (300, 199), (337, 171), (386, 113)]
+ PB syncal_frozen: F1=43.3392 answers_flagged=1183 exact_err=360 clean_ok=335 perF1=[56.13, 43.21, 37.59, 36.42]
+ PB corrected_global: F1=44.8287 answers_flagged=1183 exact_err=378 clean_ok=346 perF1=[59.51, 42.45, 38.65, 38.7]
+ PB corrected_global_mean: F1=42.4084 answers_flagged=1183 exact_err=366 clean_ok=330 perF1=[54.97, 39.8, 37.33, 37.53]
+prmbench answers 3470 groups 353 steps 46610
+ syncal_frozen == gap&(orig>tau): True
+ corrected_global: k=5718 FREEZE k=5718 n_vals=8425 t=np.float64(2.0396351096683967) FREEZE t=2.0396351096683967 tie=False gap(k)=4.97e-05 flags exact=True diff_steps=0
+ corrected_global_mean: k=5718 FREEZE k=5718 n_vals=8425 t=np.float64(0.44488757715659283) FREEZE t=0.44488757715659283 tie=False gap(k)=0.000116 flags exact=True diff_steps=0
+ n_steps match True; non-correct answers 3092 pool steps 41232 error steps in pool 6601 error steps in correct answers 0 out-of-range annotations 81 pool groups 353
+ PRMB syncal_frozen: PRMScore=68.5579 flagged_steps=5718 counts=[32008, 3825, 2623, 2776]
+ PRMB corrected_global: PRMScore=68.4541 flagged_steps=5718 counts=[32014, 3842, 2617, 2759]
+ PRMB corrected_global_mean: PRMScore=67.5583 flagged_steps=5718 counts=[31980, 3955, 2651, 2646]
+claimed     PB   corrected_global-syncal_frozen: point=+1.4895 CI=[-0.1305, +3.1763] P(d<=0)=0.0355 B=2000 seed=20261118
+claimed     PB   corrected_global-corrected_global_mean: point=+2.4203 CI=[+0.6317, +4.2676] P(d<=0)=0.0065 B=2000 seed=20261118
+claimed     PRMB corrected_global-syncal_frozen: point=-0.1038 CI=[-0.2804, +0.0687] P(d<=0)=0.8645 B=2000 seed=20261118
+claimed     PRMB corrected_global-corrected_global_mean: point=+0.8958 CI=[+0.5679, +1.2356] P(d<=0)=0.0000 B=2000 seed=20261118
+independent PB   corrected_global-syncal_frozen: point=+1.4895 CI=[-0.1972, +3.0931] P(d<=0)=0.0396 B=10000 seed=7
+independent PB   corrected_global-corrected_global_mean: point=+2.4203 CI=[+0.5710, +4.3083] P(d<=0)=0.0047 B=10000 seed=7
+independent PRMB corrected_global-syncal_frozen: point=-0.1038 CI=[-0.2813, +0.0724] P(d<=0)=0.8782 B=10000 seed=7
+independent PRMB corrected_global-corrected_global_mean: point=+0.8958 CI=[+0.5677, +1.2311] P(d<=0)=0.0000 B=10000 seed=7
