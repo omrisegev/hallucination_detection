@@ -1,0 +1,1046 @@
+{
+ "agent": "P2",
+ "direction": "threshold structure in head 2 (sg unchanged)",
+ "parity": {
+  "processbench": {
+   "ruleC": 43.6361865882606,
+   "ruleC_ok": true,
+   "err_acc": 34.38377258513222,
+   "clean_acc": 60.379467064915005
+  },
+  "prmbench": {
+   "ruleC": 68.90994478136811,
+   "ruleC_ok": true,
+   "no_gate": 68.32767464592955,
+   "no_gate_ok": true
+  },
+  "PASS": true,
+  "seconds": 2.5730161666870117
+ },
+ "frozen": "FROZEN.md written 2026-11-22 11:39 IST before any agentP2 code read a label of these rules (hashes in out/FROZEN.sha256)",
+ "n_variants": 3,
+ "n_label_free_designs_explored": 19,
+ "designs_explored": [
+  "global tau (Rule C reproduction)",
+  "hysteresis (tau_hi, tau_lo) on prefixes",
+  "hysteresis tau_lo on full V3/V4 children (all; parent-quiet subset)",
+  "Sidak by m, gamma chosen in {0,.5,1,1.5,2}",
+  "Sidak by m, gamma=1 step filter (V2)",
+  "Sidak by n, gamma=1",
+  "Sidak answer gate + Rule C location (V3)",
+  "PB subset strata, shared beta",
+  "PB subset strata, free taus",
+  "parent-length strata, shared beta",
+  "parent-length strata, free taus",
+  "own-length strata, free taus",
+  "relative-position strata, shared beta",
+  "relative-position strata, free taus",
+  "first step vs rest, free taus",
+  "position detrending (real-pool profile, lambda grid)",
+  "selective subset strata PB (V1 PB)",
+  "selective length strata PB",
+  "selective length strata PRMB (V1 PRMB)"
+ ],
+ "self_supervision": "agentS2 matched-prefix pseudo-benchmark unchanged (parent prefix 0..k vs V3/V4 child prefix 0..k, error = k), agentS2 pseudo-metric; rebuilt bit-identically with agentS2/pseudo.py functions",
+ "compute_minutes_approx": 20,
+ "benchmarks": {
+  "processbench": {
+   "metric": "F1",
+   "references": {
+    "ruleC": {
+     "zero_flag_share": 0.3257,
+     "keep_share_of_gap": 0.5769,
+     "F1": 43.6362,
+     "F1_ci95": [
+      40.5764,
+      46.4857
+     ],
+     "SLA": 34.3838,
+     "err_acc": 34.3838,
+     "clean_acc": 60.3795,
+     "F1_by_subset": {
+      "gsm8k": 57.2175,
+      "math": 44.1883,
+      "olympiadbench": 34.0909,
+      "omnimath": 39.0481
+     }
+    },
+    "no_gate": {
+     "zero_flag_share": 0.0,
+     "keep_share_of_gap": 1.0,
+     "F1": 0.0,
+     "F1_ci95": [
+      0.0,
+      0.0
+     ],
+     "SLA": 38.2281,
+     "err_acc": 38.2281,
+     "clean_acc": 0.0,
+     "F1_by_subset": {
+      "gsm8k": 0.0,
+      "math": 0.0,
+      "olympiadbench": 0.0,
+      "omnimath": 0.0
+     }
+    }
+   },
+   "variants": {
+    "V1_SEL": {
+     "description": "selective stratified tau: PB subset / PRMBench #steps-quintile strata; per-stratum pseudo-optimal tau adopted only if its 90% parent-group bootstrap shift from Rule C tau excludes 0",
+     "parameters": {
+      "strata_by": "PB subset (metadata)",
+      "length_edges": null,
+      "tau_g": 1.40236,
+      "beta_g": 0.51,
+      "strata": {
+       "gsm8k": {
+        "tau_point": 1.35,
+        "diff_q05_q50_q95": [
+         -0.47694,
+         -0.1099,
+         0.18699
+        ],
+        "adopt": false,
+        "tau": 1.40236,
+        "n_pairs": 223
+       },
+       "math": {
+        "tau_point": 1.35,
+        "diff_q05_q50_q95": [
+         -0.62486,
+         -0.16667,
+         0.04744
+        ],
+        "adopt": false,
+        "tau": 1.40236,
+        "n_pairs": 535
+       },
+       "olympiadbench": {
+        "tau_point": 2.0,
+        "diff_q05_q50_q95": [
+         0.12309,
+         0.50471,
+         1.0214
+        ],
+        "adopt": true,
+        "tau": 2.0,
+        "n_pairs": 815
+       },
+       "omnimath": {
+        "tau_point": 1.5,
+        "diff_q05_q50_q95": [
+         -0.06029,
+         0.20577,
+         0.74945
+        ],
+        "adopt": false,
+        "tau": 1.40236,
+        "n_pairs": 538
+       }
+      },
+      "pseudo": 30.27835
+     },
+     "pseudo_metric": 30.27835,
+     "pseudo_crossfit": null,
+     "result": {
+      "zero_flag_share": 0.3681,
+      "keep_share_of_gap": 0.538,
+      "F1": 43.5304,
+      "F1_ci95": [
+       40.4548,
+       46.4924
+      ],
+      "SLA": 33.6122,
+      "err_acc": 33.6122,
+      "clean_acc": 65.1414,
+      "F1_by_subset": {
+       "gsm8k": 57.2175,
+       "math": 44.1883,
+       "olympiadbench": 33.6676,
+       "omnimath": 39.0481
+      }
+     },
+     "vs_ruleC": {
+      "F1": {
+       "delta": -0.1058,
+       "ci95": [
+        -0.8113,
+        0.565
+       ],
+       "ci_bonf9833": [
+        -1.0562,
+        0.6785
+       ]
+      },
+      "err_acc": {
+       "delta": -0.7716,
+       "ci95": [
+        -1.3652,
+        -0.2358
+       ]
+      },
+      "clean_acc": {
+       "delta": 4.7619,
+       "ci95": [
+        3.3331,
+        6.1834
+       ]
+      },
+      "SLA": {
+       "delta": -0.7716,
+       "ci95": [
+        -1.3652,
+        -0.2358
+       ]
+      },
+      "F1_gsm8k": {
+       "delta": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "F1_math": {
+       "delta": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      },
+      "F1_olympiadbench": {
+       "delta": -0.4233,
+       "ci95": [
+        -3.2451,
+        2.2602
+       ]
+      },
+      "F1_omnimath": {
+       "delta": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "vs_no_gate": {
+      "F1": {
+       "delta": 43.5304,
+       "ci95": [
+        40.4548,
+        46.4924
+       ]
+      }
+     }
+    },
+    "V2_SDK": {
+     "description": "Sidak extreme-value step filter: tau(m) = (1-p_m) quantile of the Rule C reference, p_m = 1-(1-A)^(1/m), m = #GAP candidates, A by pseudo-metric",
+     "parameters": {
+      "A": 0.51,
+      "tau_by_m": {
+       "1": 1.40236,
+       "2": 2.50943,
+       "3": 3.07804,
+       "4": 3.44918,
+       "5": 3.65751,
+       "6": 3.86828,
+       "7": 4.00689,
+       "8": 4.16583
+      },
+      "pseudo": 31.90603,
+      "pseudo_xfit": 31.10753
+     },
+     "pseudo_metric": 31.90603,
+     "pseudo_crossfit": 31.10753,
+     "result": {
+      "zero_flag_share": 0.4879,
+      "keep_share_of_gap": 0.3565,
+      "F1": 41.555,
+      "F1_ci95": [
+       38.249,
+       44.7415
+      ],
+      "SLA": 28.8563,
+      "err_acc": 28.8563,
+      "clean_acc": 75.2527,
+      "F1_by_subset": {
+       "gsm8k": 52.5232,
+       "math": 42.649,
+       "olympiadbench": 32.4427,
+       "omnimath": 38.605
+      }
+     },
+     "vs_ruleC": {
+      "F1": {
+       "delta": -2.0812,
+       "ci95": [
+        -4.252,
+        0.194
+       ],
+       "ci_bonf9833": [
+        -4.8057,
+        0.5566
+       ]
+      },
+      "err_acc": {
+       "delta": -5.5274,
+       "ci95": [
+        -7.7489,
+        -3.3223
+       ]
+      },
+      "clean_acc": {
+       "delta": 14.8733,
+       "ci95": [
+        11.8986,
+        17.9971
+       ]
+      },
+      "SLA": {
+       "delta": -5.5274,
+       "ci95": [
+        -7.7489,
+        -3.3223
+       ]
+      },
+      "F1_gsm8k": {
+       "delta": -4.6943,
+       "ci95": [
+        -11.404,
+        1.2847
+       ]
+      },
+      "F1_math": {
+       "delta": -1.5392,
+       "ci95": [
+        -5.1387,
+        2.0589
+       ]
+      },
+      "F1_olympiadbench": {
+       "delta": -1.6482,
+       "ci95": [
+        -5.489,
+        2.2769
+       ]
+      },
+      "F1_omnimath": {
+       "delta": -0.443,
+       "ci95": [
+        -3.8936,
+        2.8615
+       ]
+      }
+     },
+     "vs_no_gate": {
+      "F1": {
+       "delta": 41.555,
+       "ci95": [
+        38.249,
+        44.7415
+       ]
+      }
+     }
+    },
+    "V3_SDG": {
+     "description": "Sidak answer gate (V2 formula) + Rule C location (hysteresis tau_hi(m), tau_lo = Rule C tau), A by pseudo-metric",
+     "parameters": {
+      "A": 0.51,
+      "tau_c": 1.40236,
+      "tau_hi_by_m": {
+       "1": 1.40236,
+       "2": 2.50943,
+       "3": 3.07804,
+       "4": 3.44918,
+       "5": 3.65751,
+       "6": 3.86828,
+       "7": 4.00689,
+       "8": 4.16583
+      },
+      "pseudo": 29.92309,
+      "pseudo_xfit": 29.17922
+     },
+     "pseudo_metric": 29.92309,
+     "pseudo_crossfit": 29.17922,
+     "result": {
+      "zero_flag_share": 0.4879,
+      "keep_share_of_gap": 0.4191,
+      "F1": 41.3215,
+      "F1_ci95": [
+       37.9223,
+       44.3875
+      ],
+      "SLA": 28.716,
+      "err_acc": 28.716,
+      "clean_acc": 75.2527,
+      "F1_by_subset": {
+       "gsm8k": 53.4591,
+       "math": 41.2176,
+       "olympiadbench": 30.9478,
+       "omnimath": 39.6615
+      }
+     },
+     "vs_ruleC": {
+      "F1": {
+       "delta": -2.3147,
+       "ci95": [
+        -4.0819,
+        -0.5711
+       ],
+       "ci_bonf9833": [
+        -4.5926,
+        -0.2088
+       ]
+      },
+      "err_acc": {
+       "delta": -5.6677,
+       "ci95": [
+        -7.3562,
+        -4.0084
+       ]
+      },
+      "clean_acc": {
+       "delta": 14.8733,
+       "ci95": [
+        11.8986,
+        17.9971
+       ]
+      },
+      "SLA": {
+       "delta": -5.6677,
+       "ci95": [
+        -7.3562,
+        -4.0084
+       ]
+      },
+      "F1_gsm8k": {
+       "delta": -3.7584,
+       "ci95": [
+        -9.0022,
+        1.0207
+       ]
+      },
+      "F1_math": {
+       "delta": -2.9707,
+       "ci95": [
+        -5.803,
+        -0.2398
+       ]
+      },
+      "F1_olympiadbench": {
+       "delta": -3.1431,
+       "ci95": [
+        -6.144,
+        -0.2625
+       ]
+      },
+      "F1_omnimath": {
+       "delta": 0.6134,
+       "ci95": [
+        -2.2779,
+        3.6292
+       ]
+      }
+     },
+     "vs_no_gate": {
+      "F1": {
+       "delta": 41.3215,
+       "ci95": [
+        37.9223,
+        44.3875
+       ]
+      }
+     }
+    }
+   },
+   "diagnostics_LABEL_USING_post_eval": {
+    "V1_real_stratum_optimum": {
+     "gsm8k": {
+      "synthetic_tau": 1.35,
+      "adopted": false,
+      "real_argmax_tau": 1.35,
+      "real_max": 43.7424,
+      "real_at_ruleC_tau": 43.6362,
+      "real_at_synthetic_tau": 43.7424
+     },
+     "math": {
+      "synthetic_tau": 1.35,
+      "adopted": false,
+      "real_argmax_tau": 2.1,
+      "real_max": 43.8727,
+      "real_at_ruleC_tau": 43.6362,
+      "real_at_synthetic_tau": 43.6801
+     },
+     "olympiadbench": {
+      "synthetic_tau": 2.0,
+      "adopted": true,
+      "real_argmax_tau": 1.65,
+      "real_max": 43.9114,
+      "real_at_ruleC_tau": 43.6362,
+      "real_at_synthetic_tau": 43.5304
+     },
+     "omnimath": {
+      "synthetic_tau": 1.5,
+      "adopted": false,
+      "real_argmax_tau": 1.6,
+      "real_max": 44.0524,
+      "real_at_ruleC_tau": 43.6362,
+      "real_at_synthetic_tau": 43.9389
+     }
+    },
+    "real_curves": {
+     "ruleC": {
+      "synthetic_beta": 0.51,
+      "real_argmax_beta": 0.46,
+      "real_max": 44.0931
+     },
+     "V2_SDK": {
+      "synthetic_A": 0.51,
+      "real_argmax_A": 0.75,
+      "real_max": 42.4119,
+      "every5": {
+       "0.00": 0.134,
+       "0.05": 8.808,
+       "0.10": 13.768,
+       "0.15": 17.142,
+       "0.20": 23.068,
+       "0.25": 27.953,
+       "0.30": 31.785,
+       "0.35": 33.911,
+       "0.40": 36.802,
+       "0.45": 39.352,
+       "0.50": 40.244,
+       "0.55": 41.429,
+       "0.60": 41.703,
+       "0.65": 42.005,
+       "0.70": 42.259,
+       "0.75": 42.412,
+       "0.80": 41.145,
+       "0.85": 39.048,
+       "0.90": 34.811,
+       "0.95": 28.666,
+       "1.00": 0.0
+      }
+     },
+     "V3_SDG": {
+      "synthetic_A": 0.51,
+      "real_argmax_A": 0.85,
+      "real_max": 44.1679,
+      "every5": {
+       "0.00": 0.134,
+       "0.05": 9.881,
+       "0.10": 15.596,
+       "0.15": 20.856,
+       "0.20": 26.598,
+       "0.25": 30.481,
+       "0.30": 33.708,
+       "0.35": 35.57,
+       "0.40": 38.361,
+       "0.45": 39.825,
+       "0.50": 40.738,
+       "0.55": 41.458,
+       "0.60": 42.711,
+       "0.65": 43.008,
+       "0.70": 43.284,
+       "0.75": 43.618,
+       "0.80": 43.829,
+       "0.85": 44.168,
+       "0.90": 43.72,
+       "0.95": 43.714,
+       "1.00": 43.636
+      }
+     }
+    },
+    "change_composition": {
+     "V1_SEL": {
+      "newly_closed": 72,
+      "newly_opened": 0,
+      "location_changed": 17,
+      "newly_closed_wrong_share": 0.5556,
+      "newly_closed_ruleC_hits": 8,
+      "newly_opened_wrong_share": null,
+      "newly_opened_hits": 0,
+      "location_changed_wrong": 13,
+      "location_hits_gained": 2,
+      "location_hits_lost": 4
+     },
+     "V2_SDK": {
+      "newly_closed": 275,
+      "newly_opened": 0,
+      "location_changed": 97,
+      "newly_closed_wrong_share": 0.6764,
+      "newly_closed_ruleC_hits": 57,
+      "newly_opened_wrong_share": null,
+      "newly_opened_hits": 0,
+      "location_changed_wrong": 86,
+      "location_hits_gained": 27,
+      "location_hits_lost": 24
+     },
+     "V3_SDG": {
+      "newly_closed": 275,
+      "newly_opened": 0,
+      "location_changed": 0,
+      "newly_closed_wrong_share": 0.6764,
+      "newly_closed_ruleC_hits": 57,
+      "newly_opened_wrong_share": null,
+      "newly_opened_hits": 0,
+      "location_changed_wrong": 0,
+      "location_hits_gained": 0,
+      "location_hits_lost": 0
+     }
+    },
+    "PB_decomposition": {
+     "gate_V3_minus_ruleC": {
+      "F1": {
+       "delta": -2.3147,
+       "ci95": [
+        -4.0819,
+        -0.5711
+       ]
+      },
+      "err_acc": {
+       "delta": -5.6677,
+       "ci95": [
+        -7.3562,
+        -4.0084
+       ]
+      },
+      "clean_acc": {
+       "delta": 14.8733,
+       "ci95": [
+        11.8986,
+        17.9971
+       ]
+      }
+     },
+     "location_V2_minus_V3": {
+      "F1": {
+       "delta": 0.2335,
+       "ci95": [
+        -1.3132,
+        1.7124
+       ]
+      },
+      "err_acc": {
+       "delta": 0.1403,
+       "ci95": [
+        -1.3456,
+        1.5452
+       ]
+      },
+      "clean_acc": {
+       "delta": 0.0,
+       "ci95": [
+        0.0,
+        0.0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "prmbench": {
+   "metric": "PRMScore",
+   "references": {
+    "ruleC": {
+     "zero_flag_share": 0.1761,
+     "keep_share_of_gap": 0.6682,
+     "PRMScore": 68.9099,
+     "PRMScore_ci95": [
+      68.0062,
+      69.8994
+     ]
+    },
+    "no_gate": {
+     "zero_flag_share": 0.0,
+     "keep_share_of_gap": 1.0,
+     "PRMScore": 68.3277,
+     "PRMScore_ci95": [
+      67.472,
+      69.256
+     ]
+    }
+   },
+   "variants": {
+    "V1_SEL": {
+     "description": "selective stratified tau: PB subset / PRMBench #steps-quintile strata; per-stratum pseudo-optimal tau adopted only if its 90% parent-group bootstrap shift from Rule C tau excludes 0",
+     "parameters": {
+      "strata_by": "#steps quintile",
+      "length_edges": [
+       7.0,
+       9.0,
+       13.0,
+       18.0
+      ],
+      "tau_g": 2.03531,
+      "beta_g": 0.46,
+      "strata": {
+       "0": {
+        "tau_point": 0.35,
+        "diff_q05_q50_q95": [
+         -2.45666,
+         -1.69093,
+         -0.51392
+        ],
+        "adopt": true,
+        "tau": 0.35,
+        "n_pairs": 1538
+       },
+       "1": {
+        "tau_point": 1.05,
+        "diff_q05_q50_q95": [
+         -1.46022,
+         -0.85018,
+         -0.40588
+        ],
+        "adopt": true,
+        "tau": 1.05,
+        "n_pairs": 1224
+       },
+       "2": {
+        "tau_point": 1.05,
+        "diff_q05_q50_q95": [
+         -1.55095,
+         -0.94324,
+         0.16735
+        ],
+        "adopt": false,
+        "tau": 2.03531,
+        "n_pairs": 1783
+       },
+       "3": {
+        "tau_point": 2.1,
+        "diff_q05_q50_q95": [
+         -0.27963,
+         0.19529,
+         1.99024
+        ],
+        "adopt": false,
+        "tau": 2.03531,
+        "n_pairs": 1058
+       },
+       "4": {
+        "tau_point": 4.4,
+        "diff_q05_q50_q95": [
+         2.03768,
+         2.3186,
+         2.54651
+        ],
+        "adopt": true,
+        "tau": 4.4,
+        "n_pairs": 1304
+       }
+      },
+      "pseudo": 60.004
+     },
+     "pseudo_metric": 60.004,
+     "pseudo_crossfit": null,
+     "result": {
+      "zero_flag_share": 0.2201,
+      "keep_share_of_gap": 0.5992,
+      "PRMScore": 69.3969,
+      "PRMScore_ci95": [
+       68.4808,
+       70.3756
+      ]
+     },
+     "vs_ruleC": {
+      "PRMScore": {
+       "delta": 0.487,
+       "ci95": [
+        0.0599,
+        0.9048
+       ],
+       "ci_bonf9833": [
+        -0.0431,
+        0.9961
+       ]
+      }
+     },
+     "vs_no_gate": {
+      "PRMScore": {
+       "delta": 1.0693,
+       "ci95": [
+        0.5594,
+        1.5438
+       ]
+      }
+     }
+    },
+    "V2_SDK": {
+     "description": "Sidak extreme-value step filter: tau(m) = (1-p_m) quantile of the Rule C reference, p_m = 1-(1-A)^(1/m), m = #GAP candidates, A by pseudo-metric",
+     "parameters": {
+      "A": 0.68,
+      "tau_by_m": {
+       "1": 1.02524,
+       "2": 2.15974,
+       "3": 2.78948,
+       "4": 3.17159,
+       "5": 3.38849,
+       "6": 3.59163,
+       "7": 3.74331,
+       "8": 3.84481
+      },
+      "pseudo": 60.38751,
+      "pseudo_xfit": 59.90329
+     },
+     "pseudo_metric": 60.38751,
+     "pseudo_crossfit": 59.90329,
+     "result": {
+      "zero_flag_share": 0.2189,
+      "keep_share_of_gap": 0.5023,
+      "PRMScore": 67.5943,
+      "PRMScore_ci95": [
+       66.735,
+       68.4918
+      ]
+     },
+     "vs_ruleC": {
+      "PRMScore": {
+       "delta": -1.3156,
+       "ci95": [
+        -1.7715,
+        -0.8761
+       ],
+       "ci_bonf9833": [
+        -1.9103,
+        -0.7618
+       ]
+      }
+     },
+     "vs_no_gate": {
+      "PRMScore": {
+       "delta": -0.7333,
+       "ci95": [
+        -1.3243,
+        -0.1603
+       ]
+      }
+     }
+    },
+    "V3_SDG": {
+     "description": "Sidak answer gate (V2 formula) + Rule C location (hysteresis tau_hi(m), tau_lo = Rule C tau), A by pseudo-metric",
+     "parameters": {
+      "A": 0.48,
+      "tau_c": 2.03531,
+      "tau_hi_by_m": {
+       "1": 1.9448,
+       "2": 3.00656,
+       "3": 3.43839,
+       "4": 3.73547,
+       "5": 3.92445,
+       "6": 4.08078,
+       "7": 4.20944,
+       "8": 4.32716
+      },
+      "pseudo": 59.32978,
+      "pseudo_xfit": 59.40483
+     },
+     "pseudo_metric": 59.32978,
+     "pseudo_crossfit": 59.40483,
+     "result": {
+      "zero_flag_share": 0.3481,
+      "keep_share_of_gap": 0.4764,
+      "PRMScore": 66.5303,
+      "PRMScore_ci95": [
+       65.638,
+       67.4336
+      ]
+     },
+     "vs_ruleC": {
+      "PRMScore": {
+       "delta": -2.3796,
+       "ci95": [
+        -2.9055,
+        -1.8852
+       ],
+       "ci_bonf9833": [
+        -3.0038,
+        -1.7878
+       ]
+      }
+     },
+     "vs_no_gate": {
+      "PRMScore": {
+       "delta": -1.7974,
+       "ci95": [
+        -2.4479,
+        -1.1961
+       ]
+      }
+     }
+    }
+   },
+   "diagnostics_LABEL_USING_post_eval": {
+    "V1_real_stratum_optimum": {
+     "0": {
+      "synthetic_tau": 0.35,
+      "adopted": true,
+      "real_argmax_tau": -0.25,
+      "real_max": 69.2193,
+      "real_at_ruleC_tau": 68.9099,
+      "real_at_synthetic_tau": 69.2048
+     },
+     "1": {
+      "synthetic_tau": 1.05,
+      "adopted": true,
+      "real_argmax_tau": 0.7,
+      "real_max": 69.0288,
+      "real_at_ruleC_tau": 68.9099,
+      "real_at_synthetic_tau": 68.9668
+     },
+     "2": {
+      "synthetic_tau": 1.05,
+      "adopted": false,
+      "real_argmax_tau": 1.7,
+      "real_max": 69.045,
+      "real_at_ruleC_tau": 68.9099,
+      "real_at_synthetic_tau": 68.9928
+     },
+     "3": {
+      "synthetic_tau": 2.1,
+      "adopted": false,
+      "real_argmax_tau": 1.75,
+      "real_max": 69.0085,
+      "real_at_ruleC_tau": 68.9099,
+      "real_at_synthetic_tau": 68.9003
+     },
+     "4": {
+      "synthetic_tau": 4.4,
+      "adopted": true,
+      "real_argmax_tau": 3.4,
+      "real_max": 69.2042,
+      "real_at_ruleC_tau": 68.9099,
+      "real_at_synthetic_tau": 68.9935
+     }
+    },
+    "real_curves": {
+     "ruleC": {
+      "synthetic_beta": 0.46,
+      "real_argmax_beta": 0.51,
+      "real_max": 69.1908
+     },
+     "V2_SDK": {
+      "synthetic_A": 0.68,
+      "real_argmax_A": 0.95,
+      "real_max": 69.3967,
+      "every5": {
+       "0.00": 45.788,
+       "0.05": 51.119,
+       "0.10": 54.68,
+       "0.15": 57.04,
+       "0.20": 58.934,
+       "0.25": 60.619,
+       "0.30": 61.673,
+       "0.35": 62.892,
+       "0.40": 63.673,
+       "0.45": 64.623,
+       "0.50": 65.337,
+       "0.55": 66.133,
+       "0.60": 66.835,
+       "0.65": 67.298,
+       "0.70": 67.757,
+       "0.75": 68.173,
+       "0.80": 68.488,
+       "0.85": 68.951,
+       "0.90": 69.134,
+       "0.95": 69.397,
+       "1.00": 68.328
+      }
+     },
+     "V3_SDG": {
+      "synthetic_A": 0.48,
+      "real_argmax_A": 0.98,
+      "real_max": 68.9441,
+      "every5": {
+       "0.00": 45.788,
+       "0.05": 51.848,
+       "0.10": 55.917,
+       "0.15": 58.357,
+       "0.20": 60.273,
+       "0.25": 62.12,
+       "0.30": 63.236,
+       "0.35": 64.639,
+       "0.40": 65.254,
+       "0.45": 66.104,
+       "0.50": 66.747,
+       "0.55": 67.293,
+       "0.60": 67.604,
+       "0.65": 68.0,
+       "0.70": 68.278,
+       "0.75": 68.5,
+       "0.80": 68.7,
+       "0.85": 68.847,
+       "0.90": 68.884,
+       "0.95": 68.931,
+       "1.00": 68.91
+      }
+     }
+    },
+    "change_composition": {
+     "V1_SEL": {
+      "newly_closed": 383,
+      "newly_opened": 229,
+      "location_changed": 115,
+      "newly_closed_scored_share": 0.8512,
+      "newly_opened_scored_share": 0.6594,
+      "TPR_err": 39.89,
+      "FPR_err": 5.5688
+     },
+     "V2_SDK": {
+      "newly_closed": 303,
+      "newly_opened": 153,
+      "location_changed": 170,
+      "newly_closed_scored_share": 0.868,
+      "newly_opened_scored_share": 0.6209,
+      "TPR_err": 34.3311,
+      "FPR_err": 4.532
+     },
+     "V3_SDG": {
+      "newly_closed": 602,
+      "newly_opened": 0,
+      "location_changed": 0,
+      "newly_closed_scored_share": 0.8904,
+      "newly_opened_scored_share": null,
+      "TPR_err": 32.361,
+      "FPR_err": 4.532
+     },
+     "ruleC": {
+      "TPR_err": 41.5089,
+      "FPR_err": 6.8444
+     }
+    }
+   }
+  }
+ },
+ "promising": {
+  "V1_SEL": {
+   "pb_F1_ci95_lower_gt_0": false,
+   "prmb_delta_ge_minus_0_20": true,
+   "prmb_ci95_upper_gt_0": true,
+   "promising": false
+  },
+  "V2_SDK": {
+   "pb_F1_ci95_lower_gt_0": false,
+   "prmb_delta_ge_minus_0_20": false,
+   "prmb_ci95_upper_gt_0": false,
+   "promising": false
+  },
+  "V3_SDG": {
+   "pb_F1_ci95_lower_gt_0": false,
+   "prmb_delta_ge_minus_0_20": false,
+   "prmb_ci95_upper_gt_0": false,
+   "promising": false
+  }
+ },
+ "rules_not_followed": "none known; out/REPORT.md could not be written (the harness blocks report .md files for subagents), so the report is in report_notes below and in the final message",
+ "report_notes": [
+  "Parity PASS: Rule C PB F1 43.6362, PRMB 68.9099; f0 PRMB 68.3277.",
+  "No variant is promising. PB F1 vs Rule C: V1 -0.106 [-0.811, 0.565]; V2 -2.081 [-4.252, 0.194]; V3 -2.315 [-4.082, -0.571].",
+  "PRMB vs Rule C: V1 +0.487 [0.060, 0.905] (Bonferroni [-0.043, 0.996]); V2 -1.316 [-1.772, -0.876]; V3 -2.380 [-2.905, -1.885].",
+  "Self-supervision: agentS2 matched-prefix pseudo-benchmark unchanged. Within-answer or candidate-count thresholds are selected through construction artifacts (corrupted step = last prefix step; k >= 1). Hysteresis is degenerate (tau_lo = tau_hi).",
+  "Why V2/V3 lose: the Sidak gate closes 275 PB multi-candidate answers, 67.6% erroneous, holding 57 Rule C exact hits (30.6% of the erroneous ones; the pseudo-benchmark implied ~11%). Gate effect -2.32 [-4.08, -0.57]; location effect +0.23 [-1.31, 1.71].",
+  "Label-tuned headroom (post-eval diagnostic): best V3 A .85 gives PB 44.17 vs best single tau 44.09; per-subset label-tuned taus add about +1.1 (to ~44.7). Threshold structure has little PB headroom.",
+  "V1 PRMB: the synthetic per-length shifts match the direction of the real per-stratum optima on all 3 adopted strata (n<=7: real -0.25 vs synthetic 0.35; n 8-9: 0.70 vs 1.05; n>18: 3.40 vs 4.40). PRMB-only lead, development evidence.",
+  "Compute ~20 min CPU wall (exploration ~16 incl. one aborted 3-min run; rules.py 162 s; eval.py 4 s)."
+ ]
+}

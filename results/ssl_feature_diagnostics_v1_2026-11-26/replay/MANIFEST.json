@@ -1,0 +1,458 @@
+{
+  "status": "PASS",
+  "original_ref": "origin/claude/ssl-one-experiment-2026-11-18",
+  "commit": "4acda6f6ea6ac7872d5192a5914d94afbeb9b7b6",
+  "source_snapshot": {
+    "results/ssl_one_experiment_v1/ssl_lib.py": {
+      "git_blob": "e0ab9ccd3750d585a2ba6ebc29a95da23292e01e",
+      "sha256": "46038c92a62b3ba7c5e984cfaa3c0bf18b46210c2d284b18d992d000329bb44b",
+      "bytes": 20216
+    },
+    "results/ssl_one_experiment_v1/ssl_data.py": {
+      "git_blob": "1374041ccaa2203695fbab87278c9f8209802329",
+      "sha256": "0ff1efe7a8984cc3a68a4e688e13c8c5ee68a6d6d88584521ea4a5527fc9659b",
+      "bytes": 7779
+    },
+    "results/ssl_one_experiment_v1/ssl_stages.py": {
+      "git_blob": "61eb6158fa96fd09be8e877cae0326fa42b52f9d",
+      "sha256": "99e21fc7eb6110faa1799d8b79809223f5d07cfb89f99e7e21d355a15106d3ce",
+      "bytes": 13795
+    },
+    "results/ssl_one_experiment_v1/run_analysis.py": {
+      "git_blob": "4498643e9aa6a59e1f2ee38f8c6c089c4fc623ef",
+      "sha256": "d22338701dc23b1481da38ac98d81d8ddef890c9de07bf58fc4d99c935d99ac6",
+      "bytes": 31547
+    },
+    "spectral_utils/fusion_utils.py": {
+      "git_blob": "3a46bbe8e42bf286b4fbc48854d1c50a55f78770",
+      "sha256": "82a29630f630817a33a36d77bc2f913191aaaf75ec54e8c40401953fddfbe79e",
+      "bytes": 91987
+    },
+    "results/ssl_one_experiment_v1/extract_steps.py": {
+      "git_blob": "749852bfa83c93367861c4e84ef7643840dd6f44",
+      "sha256": "2c2b1455009e80e0162936b1fb2bda5bbd37f23a5f645087e3fbc52c1d961dde",
+      "bytes": 7734
+    },
+    "spectral_utils/streaming_utils.py": {
+      "git_blob": "68316271f1f1b00df636d60f463ae6a0474309b0",
+      "sha256": "03b57d452a5408a5f801db3cb13dbf2a91c3e7d809db95675c13d682d3616529",
+      "bytes": 14992
+    },
+    "spectral_utils/feature_utils.py": {
+      "git_blob": "e1177625d97f7ebb3cc69aa7189fdd5911798f28",
+      "sha256": "b68bc5e1647742667fc20908321485bf9229954713b5da7215bf0f2629c74362",
+      "bytes": 15580
+    },
+    "spectral_utils/feature_contract.py": {
+      "git_blob": "d9680e40cd8eff21fdf23a6a646a749acb732027",
+      "sha256": "65ffba0bfc9bf4ded859d9ebffce9bd563a28652c47f5ed8d80ce91b64d4385d",
+      "bytes": 5702
+    }
+  },
+  "fusion_external_imports": [
+    "itertools",
+    "numpy",
+    "scipy.linalg",
+    "scipy.stats",
+    "sklearn.cluster",
+    "sklearn.metrics",
+    "streaming_utils",
+    "warnings"
+  ],
+  "input_sources": {
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz": {
+      "sha256": "9f40fe904ab080fa1647f5a2ee0191c51e40c1b4a387ff1029b629dfff88f6a8",
+      "bytes": 39211953
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz": {
+      "sha256": "3519f6713b6737539c5606c8a7a47e7f2b4ca0c31f2bab550656eed8f7e62514",
+      "bytes": 96637484
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/SPLIT.json": {
+      "sha256": "7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89",
+      "bytes": 1090319
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/prmbench_C_labels.json": {
+      "sha256": "0db963a7b96e04ff2b4ba03497bb0d4a2ad4884454224981516180c8a12b24a4",
+      "bytes": 1407030
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/inputs/DOWNLOAD_MANIFEST.json": {
+      "sha256": "7c77b9f8384e7381d77afd53a79aa0eea1803a8005bbd169a20fecf0d3233989",
+      "bytes": 7280
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/prm_boost_processbench_v1/local/processbench_gold.json": {
+      "sha256": "54d9d0c661f48ad497658042f39c1acc9c521e230c042d14f76165c2c53406ac",
+      "bytes": 385441
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_step_threshold_v1/dev_rule_agentS2/out/EVAL.json": {
+      "sha256": "6d4567ce1db42d8831aaf4ee071917dfc5801bf816b05e77611b84e5431e4ede",
+      "bytes": 14059
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_step_threshold_v1/dev_rule_agentS2/out/RULES_processbench.npz": {
+      "sha256": "4934635800e3722f39861589a155092017b88260682c8ada6ad5ddb9a20c1d4f",
+      "bytes": 226055
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_step_threshold_v1/dev_rule_agentS2/out/RULES_prmbench.npz": {
+      "sha256": "3347557c4e3d28ad60735002da7324710137f9831ae99da8a798f89898e32258",
+      "bytes": 1067708
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_step_threshold_v1/out/PHASE1_INFO.json": {
+      "sha256": "0689ccaf932ca4674c706cf23ff3c5edbddcf915ac99f071a6dc60d1008783cc",
+      "bytes": 365
+    },
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_step_threshold_v1/out/PRMB_PHASE1_INFO.json": {
+      "sha256": "d0993255fa88d5468c779d1ef0a57b14d6776d0f9cc1619e576d2a0dff598f8a",
+      "bytes": 389
+    }
+  },
+  "exporter_sha256": "8d3f7a7489331da2d6dc0d5c6fc9d1ab09f6583f7bc89cce286636d85238f603",
+  "parity_sha256": "62d8d5bbd64903de5582a6c93e4dddcd4123a4d4516a70d4590110b727636a83",
+  "exports": {
+    "processbench_dev.npz": {
+      "sha256": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+      "bytes": 6341714,
+      "arrays": {
+        "names": {
+          "shape": [
+            16
+          ],
+          "dtype": "<U28"
+        },
+        "uids": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U17"
+        },
+        "off": {
+          "shape": [
+            1696
+          ],
+          "dtype": "int64"
+        },
+        "group": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U39"
+        },
+        "generator": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U25"
+        },
+        "lab": {
+          "shape": [
+            1695
+          ],
+          "dtype": "int64"
+        },
+        "err": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "keep": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "act": {
+          "shape": [
+            12703,
+            3
+          ],
+          "dtype": "bool"
+        },
+        "raw": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head1_input": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head2_input": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib1": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib2": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "intercept1": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "intercept2": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "score1": {
+          "shape": [
+            12703
+          ],
+          "dtype": "float64"
+        },
+        "score2": {
+          "shape": [
+            12703
+          ],
+          "dtype": "float64"
+        },
+        "flags_gap": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "flags_final": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "weights1": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "weights2": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "sub": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U13"
+        },
+        "classification": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U1"
+        }
+      }
+    },
+    "prmbench_dev.npz": {
+      "sha256": "518d6e911f25c0405f0ca3ae5a2671287ec02b6010c55d7a78f0a0d0f0435945",
+      "bytes": 25160352,
+      "arrays": {
+        "names": {
+          "shape": [
+            16
+          ],
+          "dtype": "<U28"
+        },
+        "uids": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U58"
+        },
+        "off": {
+          "shape": [
+            3500
+          ],
+          "dtype": "int64"
+        },
+        "group": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U39"
+        },
+        "generator": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U1"
+        },
+        "lab": {
+          "shape": [
+            3499
+          ],
+          "dtype": "int64"
+        },
+        "err": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "keep": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "act": {
+          "shape": [
+            47593,
+            3
+          ],
+          "dtype": "bool"
+        },
+        "raw": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head1_input": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head2_input": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib1": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib2": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "intercept1": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "intercept2": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "score1": {
+          "shape": [
+            47593
+          ],
+          "dtype": "float64"
+        },
+        "score2": {
+          "shape": [
+            47593
+          ],
+          "dtype": "float64"
+        },
+        "flags_gap": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "flags_final": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "weights1": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "weights2": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "classification": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U20"
+        },
+        "sub": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U1"
+        }
+      }
+    }
+  },
+  "python": "/Users/osegev/Desktop/hallucination_detection/.venv/bin/python",
+  "python_version": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "command": "/Users/osegev/Desktop/hallucination_detection/.venv/bin/python -B /Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/export_dev.py",
+  "scope": "Standalone telemetry only; dev only; frozen fitting recipe and final flags replay, no variants, no selection, no test exports",
+  "contract": {
+    "names": [
+      "q15_H1",
+      "q15_VE1",
+      "chosen_surprisal",
+      "logprob_margin",
+      "true_tail50",
+      "energy_level",
+      "energy_innovation",
+      "top15_turnover",
+      "top50_js",
+      "dominant_freq16",
+      "bocpd_p0",
+      "realized_z",
+      "realized_drv",
+      "digit_alternative",
+      "digit_spread",
+      "digit_alternative_innovation"
+    ],
+    "digit_act_names": [
+      "digit_alternative",
+      "digit_spread",
+      "digit_alternative_innovation"
+    ],
+    "raw": "Archived hard-top10 token channels (risk-oriented by source extractor) + verbatim STEP5; no extra column sign flip",
+    "head1_input": "Archived R0: within-answer z; digit-active rows only in digit columns",
+    "head2_input": "Archived dev-fitted RankGauss of raw; digit-active rows only",
+    "contribution": "contribK=headK_input*weightsK; sum(axis=1)+scalar interceptK=scoreK to absolute <=1e-9",
+    "weights": "One fixed length-16 vector per head per benchmark; head2 global sign absorbed; scalar intercepts zero",
+    "lab": "Zero-based first error or -1 for no error; PRMB first of possibly multiple errors",
+    "err": "PB first-error indicator only, NOT cumulative post-error targets; PRMB all annotated error steps",
+    "keep": "PB all steps True (post-error steps still unlabelled); PRMB classification!=correct excludes official controls",
+    "act": "Digit applicability only, not correctness/keep mask",
+    "generator": "Exact authoritative PB gold string; PRMB empty unknown",
+    "test_mask": "All NPZ answer/step rows sliced to dev before archived loader; gold/labels immediately filtered to dev at read boundary"
+  }
+}

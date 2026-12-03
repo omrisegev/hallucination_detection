@@ -1,0 +1,567 @@
+{
+  "status": "PASS",
+  "inputs": [
+    {
+      "bench": "processbench",
+      "path": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz",
+      "sha256": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+      "bytes": 6341714,
+      "n_answers": 1695,
+      "n_steps": 12703,
+      "n_scored_answers": 1695,
+      "n_scored_steps": 12703,
+      "n_controls_excluded": 0,
+      "names": [
+        "q15_H1",
+        "q15_VE1",
+        "chosen_surprisal",
+        "logprob_margin",
+        "true_tail50",
+        "energy_level",
+        "energy_innovation",
+        "top15_turnover",
+        "top50_js",
+        "dominant_freq16",
+        "bocpd_p0",
+        "realized_z",
+        "realized_drv",
+        "digit_alternative",
+        "digit_spread",
+        "digit_alternative_innovation"
+      ],
+      "checks": {
+        "head1_input_times_weights_max_abs": 0.0,
+        "head1_sum_contributions_plus_intercept_max_abs": 1.7763568394002505e-15,
+        "head2_input_times_weights_max_abs": 0.0,
+        "head2_sum_contributions_plus_intercept_max_abs": 1.7763568394002505e-15
+      },
+      "weights1": [
+        0.30658033886829866,
+        0.3079921621115259,
+        0.29112908641004237,
+        0.27322349401083396,
+        0.278142520614747,
+        0.25902733561059493,
+        0.199995480071112,
+        0.20737578070482626,
+        0.22845346681015022,
+        0.14093515044795035,
+        0.1389094782261029,
+        0.2365075246599341,
+        0.30724536826572163,
+        0.2501869823064936,
+        0.23984994888273653,
+        0.24994834770002625
+      ],
+      "weights2": [
+        0.38788944873356496,
+        0.3289884473191113,
+        0.26283883467661134,
+        0.38788944873356496,
+        0.3328254978370765,
+        0.32008619926230164,
+        0.03674312462554457,
+        0.028367511916039607,
+        0.03784510302141658,
+        0.18375964745428433,
+        0.02295599162228057,
+        0.16896024764685855,
+        0.27490890145744346,
+        0.23836441368237296,
+        0.23276766654990283,
+        0.23565961180750522
+      ],
+      "n_by_domain": {
+        "gsm8k": 201,
+        "math": 501,
+        "olympiadbench": 492,
+        "omnimath": 501
+      },
+      "generator_counts": {
+        "Qwen2-7B-Instruct": 206,
+        "Qwen2.5-1.5B-Instruct": 63,
+        "Llama-3.1-8B-Instruct": 247,
+        "Qwen2-1.5B-Instruct": 42,
+        "Qwen2.5-72B-Instruct": 125,
+        "Qwen2-72B-Instruct": 178,
+        "Qwen2.5-7B-Instruct": 173,
+        "Meta-Llama-3-70B-Instruct": 87,
+        "Qwen2.5-Math-7B-Instruct": 203,
+        "Llama-3.1-70B-Instruct": 130,
+        "Meta-Llama-3-8B-Instruct": 54,
+        "Qwen2.5-Math-72B-Instruct": 187
+      },
+      "schema": {
+        "names": {
+          "shape": [
+            16
+          ],
+          "dtype": "<U28"
+        },
+        "uids": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U17"
+        },
+        "off": {
+          "shape": [
+            1696
+          ],
+          "dtype": "int64"
+        },
+        "group": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U39"
+        },
+        "generator": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U25"
+        },
+        "lab": {
+          "shape": [
+            1695
+          ],
+          "dtype": "int64"
+        },
+        "err": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "keep": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "act": {
+          "shape": [
+            12703,
+            3
+          ],
+          "dtype": "bool"
+        },
+        "raw": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head1_input": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head2_input": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib1": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib2": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "intercept1": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "intercept2": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "score1": {
+          "shape": [
+            12703
+          ],
+          "dtype": "float64"
+        },
+        "score2": {
+          "shape": [
+            12703
+          ],
+          "dtype": "float64"
+        },
+        "flags_gap": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "flags_final": {
+          "shape": [
+            12703
+          ],
+          "dtype": "bool"
+        },
+        "weights1": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "weights2": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "sub": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U13"
+        },
+        "classification": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U1"
+        },
+        "lens": {
+          "shape": [
+            1695
+          ],
+          "dtype": "int64"
+        },
+        "eligible": {
+          "shape": [
+            1695
+          ],
+          "dtype": "bool"
+        },
+        "active": {
+          "shape": [
+            12703,
+            16
+          ],
+          "dtype": "bool"
+        },
+        "domain": {
+          "shape": [
+            1695
+          ],
+          "dtype": "<U13"
+        },
+        "onset_pos": {
+          "shape": [
+            1695
+          ],
+          "dtype": "float64"
+        },
+        "length_bin": {
+          "shape": [
+            1695
+          ],
+          "dtype": "int64"
+        },
+        "position_bin": {
+          "shape": [
+            1695
+          ],
+          "dtype": "int64"
+        },
+        "stratum": {
+          "shape": [
+            1695
+          ],
+          "dtype": "int64"
+        }
+      }
+    },
+    {
+      "bench": "prmbench",
+      "path": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz",
+      "sha256": "518d6e911f25c0405f0ca3ae5a2671287ec02b6010c55d7a78f0a0d0f0435945",
+      "bytes": 25160352,
+      "n_answers": 3499,
+      "n_steps": 47593,
+      "n_scored_answers": 3119,
+      "n_scored_steps": 42139,
+      "n_controls_excluded": 380,
+      "names": [
+        "q15_H1",
+        "q15_VE1",
+        "chosen_surprisal",
+        "logprob_margin",
+        "true_tail50",
+        "energy_level",
+        "energy_innovation",
+        "top15_turnover",
+        "top50_js",
+        "dominant_freq16",
+        "bocpd_p0",
+        "realized_z",
+        "realized_drv",
+        "digit_alternative",
+        "digit_spread",
+        "digit_alternative_innovation"
+      ],
+      "checks": {
+        "head1_input_times_weights_max_abs": 0.0,
+        "head1_sum_contributions_plus_intercept_max_abs": 1.7763568394002505e-15,
+        "head2_input_times_weights_max_abs": 0.0,
+        "head2_sum_contributions_plus_intercept_max_abs": 3.552713678800501e-15
+      },
+      "weights1": [
+        0.35402450351752957,
+        0.38198446831459043,
+        0.24410835782697832,
+        0.3208458362291224,
+        0.3130468900965258,
+        0.38198446831459043,
+        0.02953314890425806,
+        0.03387184138474017,
+        0.03601381489025677,
+        0.19196471527897047,
+        0.2448577162410912,
+        0.22685046176283086,
+        0.2562964507863585,
+        0.19049920730613057,
+        0.18051033632581498,
+        0.19017859438709567
+      ],
+      "weights2": [
+        0.31869419963058904,
+        0.3879312402059362,
+        0.29486323339761816,
+        0.2999977732073678,
+        0.28069310297600225,
+        0.38647083484654776,
+        0.02578744389062328,
+        0.026255603500102722,
+        0.02998153659603971,
+        0.2207260763066929,
+        0.26942479246310114,
+        0.2406451786242263,
+        0.2406451786242263,
+        0.1874815170579413,
+        0.18301058912875287,
+        0.18661909167662669
+      ],
+      "n_by_domain": {
+        "prmbench": 3119
+      },
+      "generator_counts": {
+        "": 3119
+      },
+      "schema": {
+        "names": {
+          "shape": [
+            16
+          ],
+          "dtype": "<U28"
+        },
+        "uids": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U58"
+        },
+        "off": {
+          "shape": [
+            3500
+          ],
+          "dtype": "int64"
+        },
+        "group": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U39"
+        },
+        "generator": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U1"
+        },
+        "lab": {
+          "shape": [
+            3499
+          ],
+          "dtype": "int64"
+        },
+        "err": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "keep": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "act": {
+          "shape": [
+            47593,
+            3
+          ],
+          "dtype": "bool"
+        },
+        "raw": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head1_input": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "head2_input": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib1": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "contrib2": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "intercept1": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "intercept2": {
+          "shape": [],
+          "dtype": "float64"
+        },
+        "score1": {
+          "shape": [
+            47593
+          ],
+          "dtype": "float64"
+        },
+        "score2": {
+          "shape": [
+            47593
+          ],
+          "dtype": "float64"
+        },
+        "flags_gap": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "flags_final": {
+          "shape": [
+            47593
+          ],
+          "dtype": "bool"
+        },
+        "weights1": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "weights2": {
+          "shape": [
+            16
+          ],
+          "dtype": "float64"
+        },
+        "classification": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U20"
+        },
+        "sub": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U1"
+        },
+        "lens": {
+          "shape": [
+            3499
+          ],
+          "dtype": "int64"
+        },
+        "eligible": {
+          "shape": [
+            3499
+          ],
+          "dtype": "bool"
+        },
+        "active": {
+          "shape": [
+            47593,
+            16
+          ],
+          "dtype": "bool"
+        },
+        "domain": {
+          "shape": [
+            3499
+          ],
+          "dtype": "<U8"
+        },
+        "onset_pos": {
+          "shape": [
+            3499
+          ],
+          "dtype": "float64"
+        },
+        "length_bin": {
+          "shape": [
+            3499
+          ],
+          "dtype": "int64"
+        },
+        "position_bin": {
+          "shape": [
+            3499
+          ],
+          "dtype": "int64"
+        },
+        "stratum": {
+          "shape": [
+            3499
+          ],
+          "dtype": "int64"
+        }
+      }
+    }
+  ]
+}

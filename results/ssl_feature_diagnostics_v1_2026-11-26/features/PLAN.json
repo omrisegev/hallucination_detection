@@ -1,0 +1,15 @@
+{
+  "scope": "Label-using descriptive feature diagnostics on exact frozen standalone DEV exports only. No threshold selection, deletion, refitting or detector construction.",
+  "inputs": "../replay/{processbench,prmbench}_dev.npz, released only after Carson's exact frozen UID/flag/score parity gates",
+  "primary": "Per-feature answer-mean AUC: first error versus preceding correct steps; clean and first-error-at-step-zero excluded. Separate full-answer first-error argmax.",
+  "orientation": "Use extractor raw orientation and exported frozen transformations and weights. No label-based sign flips. Contributions deliberately preserve negative/zero weights.",
+  "activity": "Digit names map in order to act[:,0:3]; report deployed inactive zeros and active-only comparisons separately. Non-digit columns use all steps.",
+  "secondary": "PRMB all-labelled-error pooled and within-answer AUC, excluding controls. PB post-onset steps are unlabelled, never called correct.",
+  "distributions": "Onset, pre-onset correct, PRMB later labelled errors/correct, PB later unlabelled, clean-answer step levels plus answer means/maxima. Raw, head inputs, contributions and fused scores kept separate.",
+  "competition": "At each frozen score head compare onset with its strongest preceding peak and strongest later peak; decompose both margins into 16 contribution differences, with exact score reconstruction checks.",
+  "contrasts": "All six PB domain pairs, plus exact Qwen2.5-Math-7B-Instruct generator versus all other known generators within OmniMath and OlympiadBench. 2000 question-group bootstrap draws, seed 20261126. Marginal pointwise 95% intervals; exploratory multiple comparisons, no familywise claim.",
+  "controls": "Fixed answer-length bins 1-4/5-8/9-12/13-20/21+ and onset-relative-position quartiles. Report length and onset position distributions. Common-support stratum standardization, at least 3 eligible answers on each side per stratum; no fitted adjustment and no causal interpretation. Intervals require >=1800 finite bootstrap draws; otherwise explicitly insufficient_bootstrap_support.",
+  "additional_step_length_control": "Added after actual dev-only lengths were located: fixed ntok bins <=8/16/32/64/128/256/>256. For each onset compare only preceding steps in the same token-length bin, then average by answer. No new scores or fitted normalization. Reproducible in finalize.py; exact frozen exports unchanged.",
+  "reliability": "Require at least 10 eligible answers and 10 source groups per contrast arm; otherwise mark insufficient. Include activity and zero-count diagnostics. Require at least 10 class-containing answers for pooled all-step AUC reporting.",
+  "outputs": "RESULT.json, feature_metrics.csv, distributions.csv, contrasts.csv, competition.csv, English PNG heatmaps, input contract and hashes; concise Hebrew findings in chat. Write only features/."
+}

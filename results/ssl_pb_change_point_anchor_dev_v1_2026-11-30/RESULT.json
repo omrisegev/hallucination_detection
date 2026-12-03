@@ -1,0 +1,80 @@
+{
+  "scope": "Exploratory comparison on full previously analyzed ProcessBench dev",
+  "n_checked": 1695,
+  "n_population": 1695,
+  "coverage_flag": "",
+  "question_groups": 1423,
+  "error_answers": 1095,
+  "arms": {
+    "syncal": {
+      "exact": 350,
+      "f1": 43.6361865882606,
+      "clean_correct": 358,
+      "swaps": 0
+    },
+    "pair_anchor_ema": {
+      "exact": 360,
+      "f1": 44.152877922209996,
+      "clean_correct": 358,
+      "swaps": 46
+    },
+    "change_point_alone": {
+      "exact": 363,
+      "f1": 44.39983012211481,
+      "clean_correct": 358,
+      "swaps": 156
+    },
+    "change_point_anchor_ema": {
+      "exact": 357,
+      "f1": 43.9901600096223,
+      "clean_correct": 358,
+      "swaps": 55
+    }
+  },
+  "change_point_anchor_ema_vs": {
+    "syncal": {
+      "changed": 55,
+      "rescued": 14,
+      "lost": 7,
+      "rescued_by_keeping_syncal": 0,
+      "lost_by_keeping_syncal": 0,
+      "delta_f1": 0.35397342136170806,
+      "delta_f1_ci95": [
+        -0.3577575830853689,
+        1.069745121130952
+      ]
+    },
+    "pair_anchor_ema": {
+      "changed": 12,
+      "rescued": 1,
+      "lost": 4,
+      "rescued_by_keeping_syncal": 0,
+      "lost_by_keeping_syncal": 1,
+      "delta_f1": -0.16271791258768786,
+      "delta_f1_ci95": [
+        -0.40306251923754954,
+        0.04580408339553035
+      ]
+    },
+    "change_point_alone": {
+      "changed": 106,
+      "rescued": 25,
+      "lost": 31,
+      "rescued_by_keeping_syncal": 24,
+      "lost_by_keeping_syncal": 30,
+      "delta_f1": -0.40967011249248486,
+      "delta_f1_ci95": [
+        -1.330488414519255,
+        0.4475918165730076
+      ]
+    }
+  },
+  "evaluate_command": [
+    "/Users/osegev/Desktop/hallucination_detection/.venv/bin/python",
+    "-B",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_change_point_anchor_dev_v1_2026-11-30/run.py",
+    "evaluate",
+    "--out",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_change_point_anchor_dev_v1_2026-11-30"
+  ]
+}

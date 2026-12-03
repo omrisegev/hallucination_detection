@@ -1,0 +1,25 @@
+{
+  "scope": "complete ProcessBench dev; prediction stage reads no label fields",
+  "setup_note": "A few dev gold records were previewed to check schema. The swap rule and its defaults came from the preceding discussion.",
+  "predict_command": [
+    "/Users/osegev/Desktop/hallucination_detection/.venv/bin/python",
+    "-B",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28/run.py",
+    "predict",
+    "--out",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28"
+  ],
+  "source": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz",
+  "source_sha256": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+  "script_sha256": "0aa86b0d4818d2c756d1b791b646e885d1647dbf07952211448cad7a2a9c2205",
+  "flags_sha256": "c5592cfc2e987b2bbede1967201562cb7247a8d223d6d4b0e5d86c8bd6eadde2",
+  "ema_span_steps": 3,
+  "alpha": 0.5,
+  "syn_cal_tau": 1.4023637527655426,
+  "bootstrap_draws": 2000,
+  "bootstrap_seed": 20261118,
+  "checks": "PASS: exact GAP/SynCal replay, per-answer cardinality and gate, legal single earlier swap",
+  "answers": 1695,
+  "changed_per_rule": 60,
+  "multiple_eligible": 12
+}

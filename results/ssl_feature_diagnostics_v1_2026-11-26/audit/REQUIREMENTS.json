@@ -1,0 +1,57 @@
+{
+  "scope": "Independent cached-data audit only. Writes confined to audit/. No threshold calibration, label-based feature selection, new inference, downloads, installs, commits or source mutations.",
+  "population": [
+    "Read actual dev UIDs from SPLIT.json and each export; recount answers/steps per PB subset and PRMBench. Report wrong/clean/step0, generator and each metric's eligible N separately.",
+    "Do not reuse the prior test Omni N=499 or N_wrong=386, or an earlier nominal Omni count such as 983. This new analysis is DEV ONLY.",
+    "Require unique answer UID and explicit original/local step indices, offsets, split, subset, generator, labels and masks. Verify full set equality and order before comparing exports. Empty-step filtering must be explicit."
+  ],
+  "normalization_invariants": [
+    "Positive answer-wise affine z-score preserves within-answer univariate AUC and order on identical eligible observations. It does NOT generally preserve pooled cross-answer AUC.",
+    "A strictly increasing global transformation preserves pooled and within-answer univariate AUC if observations, label masks and ties are unchanged. Negative orientation complements AUC to 1-AUC.",
+    "Reference-pool empirical RankGauss is nondecreasing, not necessarily strictly increasing on application values. Distinct dev-reference gaps can produce new ties; both tails clip. Quantify new ties and clipping before expecting exact AUC invariance.",
+    "Digit active/inactive comparisons must be separate. Inactive storage zeros are missing evidence, not proof of correctness; active-only z with <=1 active or constant active values collapses to zero. Comparisons with inactive zeros can change ranks.",
+    "Report constant/near-constant answers, NaNs, imputed PRMB empty steps, counts at both clip bounds, unique raw versus transformed values, and tie-aware AUC. Do not silently drop rows independently per representation.",
+    "Univariate AUC invariance is not fused-score invariance: channel scaling/nonlinear transformation and different frozen weights can change fused ordering. No causal attribution to normalization alone."
+  ],
+  "source_model": [
+    "Record model ID, mode, revision, manifest path/hash and source-table hashes. Current standalone Qwen/Qwen2.5-Math-7B-Instruct is distinct from Qwen2.5-Math-PRM-7B/backbone telemetry.",
+    "Existing prm_crossbench RESULT.model_scope identifies current heads and embeds a standalone PRMBench manifest (6969 rows), not a PB-specific manifest. Never attribute scorer identity to unsupported user confirmation.",
+    "Generator describes the model that wrote the answer. Same-generator cohort comparisons are descriptive; style, difficulty and generation provenance remain confounded."
+  ],
+  "frozen_feature_orientation": {
+    "token_order": ["q15_H1", "q15_VE1", "chosen_surprisal", "logprob_margin", "true_tail50", "energy_level", "energy_innovation", "top15_turnover", "top50_js", "dominant_freq16", "bocpd_p0"],
+    "fixed_token_risk_signs": [1, 1, 1, -1, 1, -1, 1, 1, 1, -1, 1],
+    "step_order": ["realized_z", "realized_drv", "digit_alternative", "digit_spread", "digit_alternative_innovation"],
+    "requirements": [
+      "Stored token tables already contain risk-oriented values. Do not apply fixed signs twice. Default readout is per-channel largest-token top10 mean, min(10, available), not mean of all tokens or top10 fused tokens.",
+      "Chosen_surprisal is stored -log p(actual/provided token), not top1 logprob; entropy q15_H1 is renormalized saved-top15 entropy, not full-vocabulary entropy.",
+      "Keep fixed raw-feature risk signs, label-free L-SML orientation, AnswerModel.sign and final sg_sign separate. AnswerModel.sign orients sorted ECDF answer features; head2 is raw RankGauss @ Wg, followed by final sg_sign.",
+      "Export W, Wg, final sg_sign, any intercept/standardizer, feature order, raw16, X0 and G16. Per-feature contributions must sum to s0 and sg, with numerical max residual and score/flag parity. Record negative weights, constant/dropped views and precision without modifying them.",
+      "R0 digit channels standardize over digit-active steps only, population sd cutoff 1e-12, inactive zero. Do not substitute newer digit_feature_family definitions for frozen step5 channels."
+    ]
+  },
+  "label_contract": [
+    "PB label=-1 means clean answer; otherwise only steps before label are known correct and the step at label is the first error. Later steps are unlabelled; score-shape inspection is allowed, correctness classification of them is not.",
+    "PB within-prefix AUC compares onset against preceding steps, undefined for step0; exclude clean answers from this within-answer statistic. Pooled prefix AUC can also use all steps of clean answers; distinguish it explicitly.",
+    "PRMBench annotated error_steps are 1-based at input; convert once. Export classification, err and official keep masks; do not conflate all annotated rows with official PRMScore pool (classification correct excluded in frozen code). State positive class valid versus error for PRMScore.",
+    "Do not orient features, choose channels/weights/normalization or calibrate thresholds with diagnostic labels. AUC reports are retrospective development descriptions, not fitting or confirmation."
+  ],
+  "minimum_export_audit": [
+    "Independently recompute q15_H1 and chosen_surprisal top10 step readouts from source top arrays (not feature worker helper functions), including PRMB empty-step answer-mean imputation. If raw token logs are unavailable, explicitly limit verification to stored risk-oriented token-top aggregation; no claim to recompute entropy from logits.",
+    "Independently align one frozen digit channel from source step5 and active mask; reconstruct its masked answer-z and RankGauss. State that token-level digit construction cannot be rederived without token-level sources.",
+    "Reconstruct frozen R0 and dev-reference RankGauss with average tie ranks, clipping and active masks. Check monotonicity/ties/clipping on a mathematical fixture and then on actual dev arrays.",
+    "For every PB domain and PRMBench, independently recompute at least one exported per-channel AUC and one fused AUC/count, with numerator/denominator and exact label masks. Prefer full population over a cherry-picked sample.",
+    "Replay existing flags/predictions only with the recorded frozen threshold. Do not sweep, reselect or recalibrate any threshold. Report dev/test access and fit/application lineage.",
+    "Hash every used source and audit script before/after. Stop on mismatch rather than altering inputs or relaxing a gate. Missing required exports are pending evidence, not a PASS."
+  ],
+  "historical_sources": [
+    "git 4acda6f6:results/ssl_one_experiment_v1/ssl_lib.py answer_z_masked lines91-98, r0_cols107-115, lsml_linear215-233, RankGauss236-253",
+    "git 4acda6f6:results/ssl_one_experiment_v1/ssl_stages.py AnswerModel213-248; sign applies to ECDF while RankGauss uses rawC",
+    "git 4acda6f6:results/ssl_one_experiment_v1/ssl_data.py load_pool43-100, readout118-131",
+    "git 4acda6f6:results/ssl_one_experiment_v1/extract_steps.py step_block42-49; token top arrays are already risk-oriented",
+    "spectral_utils/external_generalization/_bank11/claude_feature_bank_v1.py FEATURE_RISK_SIGNS and build_token_feature_matrix",
+    "results/ssl_step_threshold_v1/phase1_labelfree.py and SS_BRIEF.md",
+    "results/ssl_step_threshold_v1/head_filter_prm_audit_2026-11-26/omni/FOLLOWUP_SELF_GENERATOR.json",
+    "results/rigorous_recipe_v1/frozen_c4u/RECIPE.md is historical PRM+telemetry, not the current standalone two-head recipe. Its C4 sign rules must not be transplanted here."
+  ]
+}

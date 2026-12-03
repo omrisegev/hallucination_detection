@@ -1,0 +1,884 @@
+{
+  "scope": "Development-only, label-informed direction diagnostic; step-level flip after frozen readout; fixed tau",
+  "features": [
+    "energy_innovation",
+    "top50_js"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261118,
+    "unit": "question group",
+    "conditional_on_fitted_maps": true
+  },
+  "environment": {
+    "executable": "/Users/osegev/Desktop/hallucination_detection/.venv/bin/python",
+    "python": "3.11.9",
+    "numpy": "2.4.6"
+  },
+  "protected_inputs_and_sources": {
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/PARITY.json": "62d8d5bbd64903de5582a6c93e4dddcd4123a4d4516a70d4590110b727636a83",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/MANIFEST.json": "c3067e4cd9b8f875525e6bdd1c32ad18b4b14610673c1a83a3bb4c5d04db464d",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_lib.py": "46038c92a62b3ba7c5e984cfaa3c0bf18b46210c2d284b18d992d000329bb44b",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/spectral_utils/fusion_utils.py": "82a29630f630817a33a36d77bc2f913191aaaf75ec54e8c40401953fddfbe79e",
+    "/Users/osegev/Desktop/hallucination_detection/spectral_utils/fusion_utils.py": "82a29630f630817a33a36d77bc2f913191aaaf75ec54e8c40401953fddfbe79e",
+    "/Users/osegev/Desktop/hallucination_detection/spectral_utils/external_generalization/_bank11/claude_feature_bank_v1.py": "d1be385749493bece4b7ae32718d63e5fdcab21bd897166e0406cb755e1c79fe",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_step_threshold_v1/FREEZE_HASHES.txt": "681e8dccbf0f0cc1af9a2343cd82e7c222927a05d2ebd5eef90127233ed6fc4d",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_direction_flip_dev_v1_2026-11-26/PROTOCOL.md": "d1c13a28b7a4aeb562fcec34df4b05dcc793f0ee4b5ea6e97e92f7eb0ccd9090",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_direction_flip_dev_v1_2026-11-26/run.py": "d0281dde109104089e3d7ecf030478f982292ef239d473bfaaa05681905c25b8",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz": "518d6e911f25c0405f0ca3ae5a2671287ec02b6010c55d7a78f0a0d0f0435945"
+  },
+  "protected_files_unchanged": true,
+  "results": {
+    "processbench": {
+      "tau": 1.4023637527655426,
+      "n_question_groups": 1423,
+      "methods": {
+        "baseline": {
+          "n_answers": 1695,
+          "n_scored_answers": 1695,
+          "n_steps": 12703,
+          "n_scored_steps": 12703,
+          "zero_flag_share": 0.3256637168141593,
+          "by_subset": {
+            "gsm8k": {
+              "n_error": 104,
+              "n_clean": 97,
+              "error_hits": 48,
+              "clean_hits": 73,
+              "error_accuracy": 46.15384615384615,
+              "clean_accuracy": 75.25773195876289,
+              "F1": 57.21750489875898
+            },
+            "math": {
+              "n_error": 294,
+              "n_clean": 207,
+              "error_hits": 99,
+              "clean_hits": 133,
+              "error_accuracy": 33.673469387755105,
+              "clean_accuracy": 64.2512077294686,
+              "F1": 44.18827082808961
+            },
+            "olympiadbench": {
+              "n_error": 324,
+              "n_clean": 168,
+              "error_hits": 81,
+              "clean_hits": 90,
+              "error_accuracy": 25.0,
+              "clean_accuracy": 53.57142857142857,
+              "F1": 34.09090909090909
+            },
+            "omnimath": {
+              "n_error": 373,
+              "n_clean": 128,
+              "error_hits": 122,
+              "clean_hits": 62,
+              "error_accuracy": 32.707774798927616,
+              "clean_accuracy": 48.4375,
+              "F1": 39.04806153528471
+            }
+          },
+          "F1": 43.6361865882606,
+          "F1_ci95": [
+            40.5764428644652,
+            46.48565554563831
+          ],
+          "error_accuracy": 34.38377258513222,
+          "clean_accuracy": 60.37946706491502,
+          "first_error_hits": 350,
+          "clean_hits": 358,
+          "changed_gap_flags": 0,
+          "changed_final_flags": 0,
+          "changed_answer_predictions": 0,
+          "coefficients": {
+            "energy_innovation": {
+              "head1": 0.199995480071112,
+              "head2": 0.03674312462554457
+            },
+            "top50_js": {
+              "head1": 0.22845346681015022,
+              "head2": 0.03784510302141658
+            }
+          },
+          "head1_fit": {
+            "K": 4,
+            "groups": [
+              [
+                0,
+                1,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                2,
+                11,
+                12
+              ]
+            ],
+            "dropped": []
+          },
+          "head2_fit": {
+            "K": 6,
+            "groups": [
+              [
+                1,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                10
+              ],
+              [
+                2,
+                11,
+                12
+              ],
+              [
+                9
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "dropped": []
+          },
+          "head1_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 1.0,
+            "spearman": 1.0,
+            "before_std": 2.33135522694039,
+            "after_std": 2.33135522694039
+          },
+          "head2_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 1.0,
+            "spearman": 1.0,
+            "before_std": 2.5035699360230463,
+            "after_std": 2.5035699360230463
+          },
+          "effective_weight_delta_on_original_coordinates_head1": 0.0,
+          "effective_weight_delta_on_original_coordinates_head2": 0.0,
+          "delta_vs_baseline": {
+            "metric": "F1",
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "flip_fixed_weights": {
+          "n_answers": 1695,
+          "n_scored_answers": 1695,
+          "n_steps": 12703,
+          "n_scored_steps": 12703,
+          "zero_flag_share": 0.3392330383480826,
+          "by_subset": {
+            "gsm8k": {
+              "n_error": 104,
+              "n_clean": 97,
+              "error_hits": 47,
+              "clean_hits": 78,
+              "error_accuracy": 45.19230769230769,
+              "clean_accuracy": 80.41237113402062,
+              "F1": 57.864414805461294
+            },
+            "math": {
+              "n_error": 294,
+              "n_clean": 207,
+              "error_hits": 99,
+              "clean_hits": 133,
+              "error_accuracy": 33.673469387755105,
+              "clean_accuracy": 64.2512077294686,
+              "F1": 44.18827082808961
+            },
+            "olympiadbench": {
+              "n_error": 324,
+              "n_clean": 168,
+              "error_hits": 91,
+              "clean_hits": 92,
+              "error_accuracy": 28.08641975308642,
+              "clean_accuracy": 54.76190476190476,
+              "F1": 37.12967890722015
+            },
+            "omnimath": {
+              "n_error": 373,
+              "n_clean": 128,
+              "error_hits": 115,
+              "clean_hits": 67,
+              "error_accuracy": 30.831099195710454,
+              "clean_accuracy": 52.34375,
+              "F1": 38.805368789504165
+            }
+          },
+          "F1": 44.49693333256881,
+          "F1_ci95": [
+            41.46170562317198,
+            47.44488462136963
+          ],
+          "error_accuracy": 34.44582400721492,
+          "clean_accuracy": 62.942308406348495,
+          "first_error_hits": 352,
+          "clean_hits": 370,
+          "changed_gap_flags": 1251,
+          "changed_final_flags": 660,
+          "changed_answer_predictions": 247,
+          "coefficients": {
+            "energy_innovation": {
+              "head1": 0.199995480071112,
+              "head2": 0.03674312462554457
+            },
+            "top50_js": {
+              "head1": 0.22845346681015022,
+              "head2": 0.03784510302141658
+            }
+          },
+          "head1_fit": {
+            "K": 4,
+            "groups": [
+              [
+                0,
+                1,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                2,
+                11,
+                12
+              ]
+            ],
+            "dropped": []
+          },
+          "head2_fit": {
+            "K": 6,
+            "groups": [
+              [
+                1,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                10
+              ],
+              [
+                2,
+                11,
+                12
+              ],
+              [
+                9
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "dropped": []
+          },
+          "head1_score_vs_baseline": {
+            "max_abs_delta": 3.0757552475110437,
+            "pearson": 0.9454543735505452,
+            "spearman": 0.9483696071545962,
+            "before_std": 2.33135522694039,
+            "after_std": 2.207108651746024
+          },
+          "head2_score_vs_baseline": {
+            "max_abs_delta": 0.4789545045536756,
+            "pearson": 0.998510708872118,
+            "spearman": 0.9983891834375509,
+            "before_std": 2.5035699360230463,
+            "after_std": 2.522223050428562
+          },
+          "effective_weight_delta_on_original_coordinates_head1": 0.45690693362030044,
+          "effective_weight_delta_on_original_coordinates_head2": 0.07569020604283316,
+          "delta_vs_baseline": {
+            "metric": "F1",
+            "delta": 0.8607467443082086,
+            "ci95": [
+              -1.118391992224974,
+              2.808859657012946
+            ]
+          }
+        },
+        "flip_refit_lsml": {
+          "n_answers": 1695,
+          "n_scored_answers": 1695,
+          "n_steps": 12703,
+          "n_scored_steps": 12703,
+          "zero_flag_share": 0.3256637168141593,
+          "by_subset": {
+            "gsm8k": {
+              "n_error": 104,
+              "n_clean": 97,
+              "error_hits": 48,
+              "clean_hits": 73,
+              "error_accuracy": 46.15384615384615,
+              "clean_accuracy": 75.25773195876289,
+              "F1": 57.21750489875898
+            },
+            "math": {
+              "n_error": 294,
+              "n_clean": 207,
+              "error_hits": 99,
+              "clean_hits": 133,
+              "error_accuracy": 33.673469387755105,
+              "clean_accuracy": 64.2512077294686,
+              "F1": 44.18827082808961
+            },
+            "olympiadbench": {
+              "n_error": 324,
+              "n_clean": 168,
+              "error_hits": 81,
+              "clean_hits": 90,
+              "error_accuracy": 25.0,
+              "clean_accuracy": 53.57142857142857,
+              "F1": 34.09090909090909
+            },
+            "omnimath": {
+              "n_error": 373,
+              "n_clean": 128,
+              "error_hits": 122,
+              "clean_hits": 62,
+              "error_accuracy": 32.707774798927616,
+              "clean_accuracy": 48.4375,
+              "F1": 39.04806153528471
+            }
+          },
+          "F1": 43.6361865882606,
+          "F1_ci95": [
+            40.5764428644652,
+            46.48565554563831
+          ],
+          "error_accuracy": 34.38377258513222,
+          "clean_accuracy": 60.37946706491502,
+          "first_error_hits": 350,
+          "clean_hits": 358,
+          "changed_gap_flags": 0,
+          "changed_final_flags": 0,
+          "changed_answer_predictions": 0,
+          "coefficients": {
+            "energy_innovation": {
+              "head1": -0.199995480071112,
+              "head2": -0.03674312462554457
+            },
+            "top50_js": {
+              "head1": -0.22845346681015022,
+              "head2": -0.03784510302141658
+            }
+          },
+          "head1_fit": {
+            "K": 4,
+            "groups": [
+              [
+                0,
+                1,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                2,
+                11,
+                12
+              ]
+            ],
+            "dropped": []
+          },
+          "head2_fit": {
+            "K": 6,
+            "groups": [
+              [
+                1,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                10
+              ],
+              [
+                2,
+                11,
+                12
+              ],
+              [
+                9
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "dropped": []
+          },
+          "head1_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 1.0,
+            "spearman": 1.0,
+            "before_std": 2.33135522694039,
+            "after_std": 2.33135522694039
+          },
+          "head2_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 1.0,
+            "spearman": 1.0,
+            "before_std": 2.5035699360230463,
+            "after_std": 2.5035699360230463
+          },
+          "effective_weight_delta_on_original_coordinates_head1": 0.0,
+          "effective_weight_delta_on_original_coordinates_head2": 0.0,
+          "delta_vs_baseline": {
+            "metric": "F1",
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "baseline_replay": "PASS: original fit coefficients, frozen flags, and canonical metrics",
+      "raw_flip_normalization_equivalence": "PASS: both inputs negate exactly within 1e-12"
+    },
+    "prmbench": {
+      "tau": 2.035306788637433,
+      "n_question_groups": 354,
+      "methods": {
+        "baseline": {
+          "n_answers": 3499,
+          "n_scored_answers": 3119,
+          "n_steps": 47593,
+          "n_scored_steps": 42139,
+          "zero_flag_share": 0.17605030008573877,
+          "PRMScore": 68.90994478136811,
+          "PRMScore_ci95": [
+            68.0061577441427,
+            69.89937474495682
+          ],
+          "error_recall": 41.508857666463044,
+          "false_error_rate": 6.844426961872384,
+          "error_flags": 2718,
+          "false_flags": 2436,
+          "changed_gap_flags": 0,
+          "changed_final_flags": 0,
+          "changed_answer_predictions": 0,
+          "coefficients": {
+            "energy_innovation": {
+              "head1": 0.02953314890425806,
+              "head2": 0.02578744389062328
+            },
+            "top50_js": {
+              "head1": 0.03601381489025677,
+              "head2": 0.02998153659603971
+            }
+          },
+          "head1_fit": {
+            "K": 7,
+            "groups": [
+              [
+                2,
+                11,
+                12
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                0,
+                3,
+                4
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                6,
+                7,
+                8
+              ],
+              [
+                10
+              ],
+              [
+                9
+              ]
+            ],
+            "dropped": []
+          },
+          "head2_fit": {
+            "K": 6,
+            "groups": [
+              [
+                0,
+                2,
+                3,
+                4
+              ],
+              [
+                9
+              ],
+              [
+                6,
+                7,
+                8
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                1,
+                5,
+                10
+              ]
+            ],
+            "dropped": []
+          },
+          "head1_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 0.9999999999999998,
+            "spearman": 1.0,
+            "before_std": 2.2710536769739784,
+            "after_std": 2.2710536769739784
+          },
+          "head2_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 0.9999999999999998,
+            "spearman": 0.9999999999999999,
+            "before_std": 2.2624745009876563,
+            "after_std": 2.2624745009876563
+          },
+          "effective_weight_delta_on_original_coordinates_head1": 0.0,
+          "effective_weight_delta_on_original_coordinates_head2": 0.0,
+          "delta_vs_baseline": {
+            "metric": "PRMScore",
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "flip_fixed_weights": {
+          "n_answers": 3499,
+          "n_scored_answers": 3119,
+          "n_steps": 47593,
+          "n_scored_steps": 42139,
+          "zero_flag_share": 0.17605030008573877,
+          "PRMScore": 69.37823285977086,
+          "PRMScore_ci95": [
+            68.52338068645167,
+            70.31290873631966
+          ],
+          "error_recall": 42.34880879657911,
+          "false_error_rate": 6.768565086679216,
+          "error_flags": 2773,
+          "false_flags": 2409,
+          "changed_gap_flags": 938,
+          "changed_final_flags": 502,
+          "changed_answer_predictions": 163,
+          "coefficients": {
+            "energy_innovation": {
+              "head1": 0.02953314890425806,
+              "head2": 0.02578744389062328
+            },
+            "top50_js": {
+              "head1": 0.03601381489025677,
+              "head2": 0.02998153659603971
+            }
+          },
+          "head1_fit": {
+            "K": 7,
+            "groups": [
+              [
+                2,
+                11,
+                12
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                0,
+                3,
+                4
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                6,
+                7,
+                8
+              ],
+              [
+                10
+              ],
+              [
+                9
+              ]
+            ],
+            "dropped": []
+          },
+          "head2_fit": {
+            "K": 6,
+            "groups": [
+              [
+                0,
+                2,
+                3,
+                4
+              ],
+              [
+                9
+              ],
+              [
+                6,
+                7,
+                8
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                1,
+                5,
+                10
+              ]
+            ],
+            "dropped": []
+          },
+          "head1_score_vs_baseline": {
+            "max_abs_delta": 0.6136301645418148,
+            "pearson": 0.9987719555285806,
+            "spearman": 0.9987024900982432,
+            "before_std": 2.2710536769739784,
+            "after_std": 2.2814837681525124
+          },
+          "head2_score_vs_baseline": {
+            "max_abs_delta": 0.3805288807773781,
+            "pearson": 0.9990044568947025,
+            "spearman": 0.9988093023667596,
+            "before_std": 2.2624745009876563,
+            "after_std": 2.272662867894249
+          },
+          "effective_weight_delta_on_original_coordinates_head1": 0.07202762978051354,
+          "effective_weight_delta_on_original_coordinates_head2": 0.05996307319207942,
+          "delta_vs_baseline": {
+            "metric": "PRMScore",
+            "delta": 0.46828807840275033,
+            "ci95": [
+              0.26168356128712456,
+              0.6749223243440164
+            ]
+          }
+        },
+        "flip_refit_lsml": {
+          "n_answers": 3499,
+          "n_scored_answers": 3119,
+          "n_steps": 47593,
+          "n_scored_steps": 42139,
+          "zero_flag_share": 0.17605030008573877,
+          "PRMScore": 68.90994478136811,
+          "PRMScore_ci95": [
+            68.0061577441427,
+            69.89937474495682
+          ],
+          "error_recall": 41.508857666463044,
+          "false_error_rate": 6.844426961872384,
+          "error_flags": 2718,
+          "false_flags": 2436,
+          "changed_gap_flags": 0,
+          "changed_final_flags": 0,
+          "changed_answer_predictions": 0,
+          "coefficients": {
+            "energy_innovation": {
+              "head1": -0.02953314890425806,
+              "head2": -0.02578744389062328
+            },
+            "top50_js": {
+              "head1": -0.03601381489025677,
+              "head2": -0.02998153659603971
+            }
+          },
+          "head1_fit": {
+            "K": 7,
+            "groups": [
+              [
+                2,
+                11,
+                12
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                0,
+                3,
+                4
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                6,
+                7,
+                8
+              ],
+              [
+                10
+              ],
+              [
+                9
+              ]
+            ],
+            "dropped": []
+          },
+          "head2_fit": {
+            "K": 6,
+            "groups": [
+              [
+                0,
+                2,
+                3,
+                4
+              ],
+              [
+                9
+              ],
+              [
+                6,
+                7,
+                8
+              ],
+              [
+                13,
+                14,
+                15
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                1,
+                5,
+                10
+              ]
+            ],
+            "dropped": []
+          },
+          "head1_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 0.9999999999999998,
+            "spearman": 1.0,
+            "before_std": 2.2710536769739784,
+            "after_std": 2.2710536769739784
+          },
+          "head2_score_vs_baseline": {
+            "max_abs_delta": 0.0,
+            "pearson": 0.9999999999999998,
+            "spearman": 0.9999999999999999,
+            "before_std": 2.2624745009876563,
+            "after_std": 2.2624745009876563
+          },
+          "effective_weight_delta_on_original_coordinates_head1": 0.0,
+          "effective_weight_delta_on_original_coordinates_head2": 0.0,
+          "delta_vs_baseline": {
+            "metric": "PRMScore",
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "baseline_replay": "PASS: original fit coefficients, frozen flags, and canonical metrics",
+      "raw_flip_normalization_equivalence": "PASS: both inputs negate exactly within 1e-12"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "status": "PASS arithmetic / CONDITIONAL PRMB annotation interpretation",
+  "scope": "Bounded independent audit of frozen standalone DEV exports. No new methods, thresholds, calibration, model inference, installs, downloads, commits or input mutations.",
+  "requirements": "REQUIREMENTS.json",
+  "mathematical_fixtures": "INVARIANTS.json",
+  "export_validation": "EXPORT_CHECK.json",
+  "counts": {
+    "processbench": {
+      "n_answers": 1695,
+      "n_steps": 12703,
+      "domains": {
+        "gsm8k": {
+          "n_answers": 201,
+          "n_steps": 1032,
+          "labelled_steps": 784,
+          "positive_error_steps": 104
+        },
+        "math": {
+          "n_answers": 501,
+          "n_steps": 3151,
+          "labelled_steps": 2120,
+          "positive_error_steps": 294
+        },
+        "olympiadbench": {
+          "n_answers": 492,
+          "n_steps": 4436,
+          "labelled_steps": 2953,
+          "positive_error_steps": 324
+        },
+        "omnimath": {
+          "n_answers": 501,
+          "n_steps": 4084,
+          "labelled_steps": 2418,
+          "positive_error_steps": 373
+        }
+      }
+    },
+    "prmbench": {
+      "n_answers": 3499,
+      "n_steps": 47593,
+      "domains": {
+        "prmbench": {
+          "n_answers": 3499,
+          "n_steps": 47593,
+          "labelled_steps": 42139,
+          "positive_error_steps": 6548
+        }
+      }
+    }
+  },
+  "checked": {
+    "n_independently_matched_feature_worker_rows": 55,
+    "features": [
+      "q15_H1",
+      "chosen_surprisal",
+      "digit_alternative"
+    ],
+    "representations": [
+      "raw",
+      "head1_input",
+      "head2_input"
+    ],
+    "domains": [
+      "gsm8k",
+      "math",
+      "olympiadbench",
+      "omnimath",
+      "prmbench"
+    ],
+    "fused_heads": [
+      1,
+      2
+    ],
+    "source_raw_values_exact": true,
+    "masked_answer_z_reconstructed": true,
+    "rankgauss_exact": true,
+    "contribution_sum_max_abs_error": 3.552713678800501e-15,
+    "gap_flags_exact": true,
+    "frozen_threshold_flags_exact": true,
+    "metric_replay": "Per-domain PB exact/clean counts and F1; PRMB valid-positive confusion and PRMScore 68.90994478136811"
+  },
+  "caveats": [
+    "PRMB source annotations: 70 error indices outside the retained answer range across 47/3499 dev answers. The frozen np.isin mapping ignores these indices; metric arithmetic was verified under exactly that mapping. No annotations changed or silently repaired. Bounds concern remains open.",
+    "Stored top48 channel arrays allow independent top10 aggregation checks, not a fresh token/logit-level recomputation of entropy/surprisal; digit step5 values/masks were aligned and normalized, not rederived from token top50.",
+    "Standalone model identity comes from prm_crossbench RESULT.model_scope plus the recorded standalone manifest, not a user attribution. Embedded manifest is PRMBench-specific; no separate PB model manifest was provided in the step-table input bundle.",
+    "RankGauss tests cover reference-tail clipping and new in-between-reference ties. On actual DEV reference values active-only order is preserved. Do not transfer that invariance guarantee unconditionally to held-out application values.",
+    "Univariate within-answer AUC invariance does not imply pooled AUC or fused AUC invariance. Digit inactive zeros and degenerate active answers must remain distinguished.",
+    "PB post-onset steps are unlabelled. Score shape after onset cannot establish correctness or propagation.",
+    "Same-generator associations do not identify a causal scorer bias; generator, style and difficulty remain confounded.",
+    "Frozen RULES files store flags but not original dev fused scores. Audit verifies recomputed score-contribution equality and exact frozen flag parity, not bitwise equality to unavailable historical score arrays."
+  ],
+  "procedural_notes": [
+    "Replay initial restore-dependency stop was resolved by its owner; current PARITY.json passes. Audit changed no replay/feature files.",
+    "Independent source_check.py initially resolved ROOT one parent too high; corrected locally before source calculations. Its strict PRMB annotation gate remains intact; --processbench-only completes the independent PB check.",
+    "Historical annotation-stop JSON records replay status at discovery time; AUDIT_RESULT.json is the current audit status."
+  ],
+  "sources_sha256": {
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/source_check.py": "c2e3715753e18e65dbfb99b5f72c8f5ee5b4189fcd26c53a57069cb710ad9b7d",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/export_check.py": "4e920c88b2c6e191c957489d983ed620dc07875b45601bfada5f26b9f4a2986a",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/invariants.py": "03f485bef75b6ed43d42ff1c3d71adddfad264828d533adaff41723748e74d25",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/EXPORT_CHECK.json": "ff5b6af668c409d1dfb9e4bca00caac486688c5a58d3949f93ccdf1800174094",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/REQUIREMENTS.json": "f0c03f74dd88dce23456cbc1867091e2eb0b504c49f4bc80219c391cfce83743",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/INVARIANTS.json": "7f2dd2e0ca7b120f94b808012310fdae0e5c681fb4140f0fb2bedc16b67201d0",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/SOURCE_CHECK.json": "5640d15d4cf4bd68c39fda8e2778a17f6efa9cdcb561fd2ba791d5597f3cc573",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/audit/ANNOTATION_BOUNDS_STOP.json": "4492eab29a2d20fe8e4b7e5f2991fa9784c68c5cf48915cb530d1e110afdbb9c",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/features/run.py": "89b00e5e0cbb97e7f48c72fe6542018e68f33b0e1a7d742615a06bd473995645",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/features/RESULT.json": "86adf28a4e040e9f68494ea655246be9340fd28f90ef831cb2a9f3b92e6b5936",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/features/INPUT_CONTRACT.json": "1f4032a6ae2b12244da4041743a7c1a969a7adc584f68d4132276129956208d5",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/features/feature_metrics.csv": "d3ded5d3d9d285471a1bdc1a74ec80920d5726b82f0b9e35622cc4a29176b916",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/features/normalization_invariance.csv": "54fcda599944372a6b8ce238ac6833ef1dd5300d165499b786717dd01990f614",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/replay/PARITY.json": "62d8d5bbd64903de5582a6c93e4dddcd4123a4d4516a70d4590110b727636a83",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/replay/MANIFEST.json": "c3067e4cd9b8f875525e6bdd1c32ad18b4b14610673c1a83a3bb4c5d04db464d"
+  }
+}

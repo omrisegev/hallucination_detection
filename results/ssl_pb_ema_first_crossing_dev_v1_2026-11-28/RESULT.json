@@ -1,0 +1,180 @@
+{
+  "scope": "full, previously analyzed ProcessBench dev; paired point predictions",
+  "n_checked": 1695,
+  "n_population": 1695,
+  "coverage_flag": "",
+  "question_groups": 1423,
+  "error_answers": 1095,
+  "clean_answers": 600,
+  "clean_success": 358,
+  "gold_sha256": "77d0add153d75273565b020c2c0dc078ecdff040f4697e8556c3bab6f7ab4be0",
+  "freeze": {
+    "scope": "complete ProcessBench dev; prediction stage reads no label fields",
+    "setup_note": "A few dev gold records were previewed to check schema. The swap rule and its defaults came from the preceding discussion.",
+    "predict_command": [
+      "/Users/osegev/Desktop/hallucination_detection/.venv/bin/python",
+      "-B",
+      "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28/run.py",
+      "predict",
+      "--out",
+      "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28"
+    ],
+    "source": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz",
+    "source_sha256": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+    "script_sha256": "0aa86b0d4818d2c756d1b791b646e885d1647dbf07952211448cad7a2a9c2205",
+    "flags_sha256": "c5592cfc2e987b2bbede1967201562cb7247a8d223d6d4b0e5d86c8bd6eadde2",
+    "ema_span_steps": 3,
+    "alpha": 0.5,
+    "syn_cal_tau": 1.4023637527655426,
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261118,
+    "checks": "PASS: exact GAP/SynCal replay, per-answer cardinality and gate, legal single earlier swap",
+    "answers": 1695,
+    "changed_per_rule": 60,
+    "multiple_eligible": 12
+  },
+  "evaluate_command": [
+    "/Users/osegev/Desktop/hallucination_detection/.venv/bin/python",
+    "-B",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28/run.py",
+    "evaluate",
+    "--out",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_pb_ema_first_crossing_dev_v1_2026-11-28"
+  ],
+  "arms": {
+    "syncal": {
+      "exact_first_errors": 350,
+      "metrics": {
+        "gsm8k": {
+          "TPR": 46.15384615384615,
+          "TNR": 75.25773195876289,
+          "F1": 57.21750489875898,
+          "SLA": 46.15384615384615
+        },
+        "math": {
+          "TPR": 33.6734693877551,
+          "TNR": 64.25120772946859,
+          "F1": 44.18827082808959,
+          "SLA": 33.6734693877551
+        },
+        "olympiadbench": {
+          "TPR": 25.0,
+          "TNR": 53.57142857142857,
+          "F1": 34.09090909090909,
+          "SLA": 25.0
+        },
+        "omnimath": {
+          "TPR": 32.707774798927616,
+          "TNR": 48.4375,
+          "F1": 39.04806153528471,
+          "SLA": 32.707774798927616
+        },
+        "average F1": 43.6361865882606,
+        "macro SLA": 34.38377258513222,
+        "error acc (macro)": 34.38377258513222,
+        "clean acc (macro)": 60.379467064915005
+      }
+    },
+    "first_crossing": {
+      "exact_first_errors": 358,
+      "metrics": {
+        "gsm8k": {
+          "TPR": 46.15384615384615,
+          "TNR": 75.25773195876289,
+          "F1": 57.21750489875898,
+          "SLA": 46.15384615384615
+        },
+        "math": {
+          "TPR": 34.01360544217687,
+          "TNR": 64.25120772946859,
+          "F1": 44.48011772181532,
+          "SLA": 34.01360544217687
+        },
+        "olympiadbench": {
+          "TPR": 25.0,
+          "TNR": 53.57142857142857,
+          "F1": 34.09090909090909,
+          "SLA": 25.0
+        },
+        "omnimath": {
+          "TPR": 34.584450402144775,
+          "TNR": 48.4375,
+          "F1": 40.355214692971394,
+          "SLA": 34.584450402144775
+        },
+        "average F1": 44.0359366011137,
+        "macro SLA": 34.93797549954195,
+        "error acc (macro)": 34.93797549954195,
+        "clean acc (macro)": 60.379467064915005
+      }
+    },
+    "largest_jump": {
+      "exact_first_errors": 357,
+      "metrics": {
+        "gsm8k": {
+          "TPR": 46.15384615384615,
+          "TNR": 75.25773195876289,
+          "F1": 57.21750489875898,
+          "SLA": 46.15384615384615
+        },
+        "math": {
+          "TPR": 34.01360544217687,
+          "TNR": 64.25120772946859,
+          "F1": 44.48011772181532,
+          "SLA": 34.01360544217687
+        },
+        "olympiadbench": {
+          "TPR": 25.0,
+          "TNR": 53.57142857142857,
+          "F1": 34.09090909090909,
+          "SLA": 25.0
+        },
+        "omnimath": {
+          "TPR": 34.316353887399465,
+          "TNR": 48.4375,
+          "F1": 40.17210832700582,
+          "SLA": 34.316353887399465
+        },
+        "average F1": 43.9901600096223,
+        "macro SLA": 34.87095137085562,
+        "error acc (macro)": 34.87095137085562,
+        "clean acc (macro)": 60.379467064915005
+      }
+    }
+  },
+  "paired_comparisons": {
+    "first_crossing_vs_syncal": {
+      "changed": 60,
+      "rescued": 16,
+      "lost": 8,
+      "net": 8,
+      "delta_f1": 0.3997500128531044,
+      "delta_f1_ci95": [
+        -0.32798601064875577,
+        1.1341628581189596
+      ]
+    },
+    "largest_jump_vs_syncal": {
+      "changed": 60,
+      "rescued": 15,
+      "lost": 8,
+      "net": 7,
+      "delta_f1": 0.35397342136170806,
+      "delta_f1_ci95": [
+        -0.37035706398336343,
+        1.0765730718109603
+      ]
+    },
+    "first_crossing_vs_largest_jump": {
+      "changed": 2,
+      "rescued": 1,
+      "lost": 0,
+      "net": 1,
+      "delta_f1": 0.045776591491396346,
+      "delta_f1_ci95": [
+        0.0,
+        0.1543434364997114
+      ]
+    }
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "status": "PASS",
+  "scope": "Independent audit of exactly the three saved arms, DEV only; no refit rerun or new threshold/variant.",
+  "source_sha256": {
+    "results/ssl_direction_flip_dev_v1_2026-11-26/audit/independent.py": "1f7f2c2decef2bb918f4f56bd01da45c485a113075919d11458f1b9e3c0009d5",
+    "results/ssl_direction_flip_dev_v1_2026-11-26/PROTOCOL.md": "d1c13a28b7a4aeb562fcec34df4b05dcc793f0ee4b5ea6e97e92f7eb0ccd9090",
+    "results/ssl_direction_flip_dev_v1_2026-11-26/run.py": "d0281dde109104089e3d7ecf030478f982292ef239d473bfaaa05681905c25b8",
+    "results/ssl_direction_flip_dev_v1_2026-11-26/RESULT.json": "0cbcc114bc078a7dcf22c42031cace0880d78ed799561e51b95d2e727dfd01fa",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/SPLIT.json": "7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89",
+    "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/prmbench_C_labels.json": "0db963a7b96e04ff2b4ba03497bb0d4a2ad4884454224981516180c8a12b24a4",
+    "results/prm_boost_processbench_v1/local/processbench_gold.json": "54d9d0c661f48ad497658042f39c1acc9c521e230c042d14f76165c2c53406ac",
+    "results/ssl_direction_flip_dev_v1_2026-11-26/processbench_PREDICTIONS.npz": "eb7e7f1fd0f8fdb32a121f71a1e434018a3281a37ab143ad16eece3a4d94d0b9",
+    "results/ssl_direction_flip_dev_v1_2026-11-26/prmbench_PREDICTIONS.npz": "977c91e56add436d663dc4cc554dc6c78e415082ba2d7ecd85baca0e366f8c80"
+  },
+  "protected_hashes_current_match": true,
+  "frozen_ledger": [
+    {
+      "path": "results/ssl_step_threshold_v1/PROTOCOL.md",
+      "sha256": "cb839e2b49543950af00bbc824697abda9feb69957ff38e48068c9e67a83b0ee"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/phase1_labelfree.py",
+      "sha256": "3a90b89beb297ecde5db179d446726328a277721861ccab4e90e811efad57c98"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/phase2_evaluate.py",
+      "sha256": "4d6e8b645e323347620ea7ad83d8e3e95045e4bbd2fdcc560a8ce1b39cc48fc7"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/dev_rule_agentS2/out/RULES_processbench.npz",
+      "sha256": "4934635800e3722f39861589a155092017b88260682c8ada6ad5ddb9a20c1d4f"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/dev_rule_agentS2/pseudo.py",
+      "sha256": "25a90edfdce78bd8370ac4c6561102e48305db6d2dc549d5550a9b3f7253a64c"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/PROTOCOL_PRMBENCH.md",
+      "sha256": "20fcec0464cd5d19fc8c65bb8b2aee4019d638e30dda5ff38a6a710bf1beb2b8"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/prmbench_phase1_labelfree.py",
+      "sha256": "9dc257b0cb5568171929c971450770d8b9f3bc28d17ea430383569e44d408bd5"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/prmbench_phase2_evaluate.py",
+      "sha256": "47916df895f6dfe73e0d3bb8ef9aed3513bed199cfa5d49fedde7b343bb4ee39"
+    },
+    {
+      "path": "results/ssl_step_threshold_v1/dev_rule_agentS2/out/RULES_prmbench.npz",
+      "sha256": "3347557c4e3d28ad60735002da7324710137f9831ae99da8a798f89898e32258"
+    }
+  ],
+  "benchmarks": {
+    "processbench": {
+      "n_answers": 1695,
+      "n_steps": 12703,
+      "n_question_groups": 1423,
+      "zero_test_uid_overlap": true,
+      "tau": 1.4023637527655426,
+      "refit_scores_predictions_weights_exact": true,
+      "paired_question_group_bootstrap_verified": {
+        "draws": 2000,
+        "seed": 20261118,
+        "conditional_on_fitted_maps": true
+      },
+      "arms": {
+        "baseline": {
+          "metric": "F1",
+          "value": 43.63618658826059,
+          "ci95": [
+            40.57644286446519,
+            46.48565554563831
+          ],
+          "effective_weight_delta": {
+            "1": 0.0,
+            "2": 0.0
+          },
+          "changed_predictions": 0,
+          "changed_flags": 0,
+          "by_subset": {
+            "gsm8k": {
+              "error_hits": 48,
+              "n_error": 104,
+              "clean_hits": 73,
+              "n_clean": 97,
+              "F1": 57.21750489875897
+            },
+            "math": {
+              "error_hits": 99,
+              "n_error": 294,
+              "clean_hits": 133,
+              "n_clean": 207,
+              "F1": 44.1882708280896
+            },
+            "olympiadbench": {
+              "error_hits": 81,
+              "n_error": 324,
+              "clean_hits": 90,
+              "n_clean": 168,
+              "F1": 34.09090909090909
+            },
+            "omnimath": {
+              "error_hits": 122,
+              "n_error": 373,
+              "clean_hits": 62,
+              "n_clean": 128,
+              "F1": 39.04806153528471
+            }
+          },
+          "paired_delta": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "flip_fixed_weights": {
+          "metric": "F1",
+          "value": 44.49693333256881,
+          "ci95": [
+            41.46170562317199,
+            47.44488462136964
+          ],
+          "effective_weight_delta": {
+            "1": 0.45690693362030044,
+            "2": 0.07569020604283316
+          },
+          "changed_predictions": 247,
+          "changed_flags": 660,
+          "by_subset": {
+            "gsm8k": {
+              "error_hits": 47,
+              "n_error": 104,
+              "clean_hits": 78,
+              "n_clean": 97,
+              "F1": 57.864414805461294
+            },
+            "math": {
+              "error_hits": 99,
+              "n_error": 294,
+              "clean_hits": 133,
+              "n_clean": 207,
+              "F1": 44.1882708280896
+            },
+            "olympiadbench": {
+              "error_hits": 91,
+              "n_error": 324,
+              "clean_hits": 92,
+              "n_clean": 168,
+              "F1": 37.12967890722015
+            },
+            "omnimath": {
+              "error_hits": 115,
+              "n_error": 373,
+              "clean_hits": 67,
+              "n_clean": 128,
+              "F1": 38.805368789504165
+            }
+          },
+          "paired_delta": {
+            "value": 0.8607467443082157,
+            "ci95": [
+              -1.1183919922249808,
+              2.808859657012946
+            ]
+          }
+        },
+        "flip_refit_lsml": {
+          "metric": "F1",
+          "value": 43.63618658826059,
+          "ci95": [
+            40.57644286446519,
+            46.48565554563831
+          ],
+          "effective_weight_delta": {
+            "1": 0.0,
+            "2": 0.0
+          },
+          "changed_predictions": 0,
+          "changed_flags": 0,
+          "by_subset": {
+            "gsm8k": {
+              "error_hits": 48,
+              "n_error": 104,
+              "clean_hits": 73,
+              "n_clean": 97,
+              "F1": 57.21750489875897
+            },
+            "math": {
+              "error_hits": 99,
+              "n_error": 294,
+              "clean_hits": 133,
+              "n_clean": 207,
+              "F1": 44.1882708280896
+            },
+            "olympiadbench": {
+              "error_hits": 81,
+              "n_error": 324,
+              "clean_hits": 90,
+              "n_clean": 168,
+              "F1": 34.09090909090909
+            },
+            "omnimath": {
+              "error_hits": 122,
+              "n_error": 373,
+              "clean_hits": 62,
+              "n_clean": 128,
+              "F1": 39.04806153528471
+            }
+          },
+          "paired_delta": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "prmbench": {
+      "n_answers": 3499,
+      "n_steps": 47593,
+      "n_question_groups": 354,
+      "zero_test_uid_overlap": true,
+      "tau": 2.035306788637433,
+      "refit_scores_predictions_weights_exact": true,
+      "paired_question_group_bootstrap_verified": {
+        "draws": 2000,
+        "seed": 20261118,
+        "conditional_on_fitted_maps": true
+      },
+      "arms": {
+        "baseline": {
+          "metric": "PRMScore",
+          "value": 68.90994478136811,
+          "ci95": [
+            68.0061577441427,
+            69.89937474495682
+          ],
+          "effective_weight_delta": {
+            "1": 0.0,
+            "2": 0.0
+          },
+          "changed_predictions": 0,
+          "changed_flags": 0,
+          "valid_positive_confusion": {
+            "tp": 33155,
+            "fp": 3830,
+            "tn": 2718,
+            "fn": 2436
+          },
+          "paired_delta": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "flip_fixed_weights": {
+          "metric": "PRMScore",
+          "value": 69.37823285977086,
+          "ci95": [
+            68.52338068645167,
+            70.31290873631966
+          ],
+          "effective_weight_delta": {
+            "1": 0.07202762978051354,
+            "2": 0.05996307319207942
+          },
+          "changed_predictions": 163,
+          "changed_flags": 502,
+          "valid_positive_confusion": {
+            "tp": 33182,
+            "fp": 3775,
+            "tn": 2773,
+            "fn": 2409
+          },
+          "paired_delta": {
+            "value": 0.46828807840275033,
+            "ci95": [
+              0.26168356128712456,
+              0.6749223243440164
+            ]
+          }
+        },
+        "flip_refit_lsml": {
+          "metric": "PRMScore",
+          "value": 68.90994478136811,
+          "ci95": [
+            68.0061577441427,
+            69.89937474495682
+          ],
+          "effective_weight_delta": {
+            "1": 0.0,
+            "2": 0.0
+          },
+          "changed_predictions": 0,
+          "changed_flags": 0,
+          "valid_positive_confusion": {
+            "tp": 33155,
+            "fp": 3830,
+            "tn": 2718,
+            "fn": 2436
+          },
+          "paired_delta": {
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "annotation_indices_ignored_by_frozen_mapping": 70
+    }
+  },
+  "caveats": [
+    "Label-informed step-feature choice, evaluated on already-inspected development data; not untouched confirmation.",
+    "Bootstrap is paired by source question group, conditional on the already-fitted maps. It does not refit or account for feature-selection uncertainty.",
+    "PRMB annotations retain the frozen in-range interpretation; 47 dev answers have 70 out-of-range indices. No labels repaired.",
+    "Exact same predictions after refit establish no effect for this run, not a guarantee for every sign flip or L-SML implementation.",
+    "Changes apply to existing step columns in both heads, after token top10 readout. Shared token risk-sign dictionary is unchanged."
+  ],
+  "protected_checksums": {
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/PARITY.json": "62d8d5bbd64903de5582a6c93e4dddcd4123a4d4516a70d4590110b727636a83",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/MANIFEST.json": "c3067e4cd9b8f875525e6bdd1c32ad18b4b14610673c1a83a3bb4c5d04db464d",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/ssl_lib.py": "46038c92a62b3ba7c5e984cfaa3c0bf18b46210c2d284b18d992d000329bb44b",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/spectral_utils/fusion_utils.py": "82a29630f630817a33a36d77bc2f913191aaaf75ec54e8c40401953fddfbe79e",
+    "/Users/osegev/Desktop/hallucination_detection/spectral_utils/fusion_utils.py": "82a29630f630817a33a36d77bc2f913191aaaf75ec54e8c40401953fddfbe79e",
+    "/Users/osegev/Desktop/hallucination_detection/spectral_utils/external_generalization/_bank11/claude_feature_bank_v1.py": "d1be385749493bece4b7ae32718d63e5fdcab21bd897166e0406cb755e1c79fe",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_step_threshold_v1/FREEZE_HASHES.txt": "681e8dccbf0f0cc1af9a2343cd82e7c222927a05d2ebd5eef90127233ed6fc4d",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_direction_flip_dev_v1_2026-11-26/PROTOCOL.md": "d1c13a28b7a4aeb562fcec34df4b05dcc793f0ee4b5ea6e97e92f7eb0ccd9090",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_direction_flip_dev_v1_2026-11-26/run.py": "d0281dde109104089e3d7ecf030478f982292ef239d473bfaaa05681905c25b8",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz": "518d6e911f25c0405f0ca3ae5a2671287ec02b6010c55d7a78f0a0d0f0435945"
+  }
+}

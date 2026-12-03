@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "scope": "Existing dev-only lengths; no fitting, labels, thresholds, or variants",
+  "exporter_sha256": "7c3d0a5b0421b1eb40e2a4193e5f3e4d433825abe6349387cfcbccacc303d9a3",
+  "outputs": {
+    "processbench": {
+      "path": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev_lengths.npz",
+      "sha256": "b368ea02a17c4c6f0e98ed5b4fd52a729e52badd86e102871027a838f3e4254a",
+      "bytes": 73617,
+      "source_path": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/dev_inputs/steps/STEPS_processbench_C.npz",
+      "source_sha256": "8cd0a0da278c408ccfd8019cecece9bf10b8c81c3e31623787dd511253a2c64d",
+      "n_answers": 1695,
+      "n_steps": 12703,
+      "ntok_min": 2,
+      "ntok_max": 574,
+      "nchar_min": 7,
+      "nchar_max": 1307,
+      "n_zero_token_steps": 0,
+      "n_zero_character_steps": 0
+    },
+    "prmbench": {
+      "path": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev_lengths.npz",
+      "sha256": "5abfb44f89c4c3984e5267faa40368f32abbaff16cb9240c8dab6198cdca59b6",
+      "bytes": 210852,
+      "source_path": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/dev_inputs/steps/STEPS_prmbench_C.npz",
+      "source_sha256": "86efb80b3e445d962b770f17fd7eeea3e89d28cb47184f00536024779fc4806a",
+      "n_answers": 3499,
+      "n_steps": 47593,
+      "ntok_min": 1,
+      "ntok_max": 453,
+      "nchar_min": 0,
+      "nchar_max": 962,
+      "n_zero_token_steps": 0,
+      "n_zero_character_steps": 14
+    }
+  },
+  "unchanged_released_sha256": {
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/processbench_dev.npz": "2918683e8d3834bf46fd5084344ce96f25edab8f966d23ae698c83f6f19d5057",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/prmbench_dev.npz": "518d6e911f25c0405f0ca3ae5a2671287ec02b6010c55d7a78f0a0d0f0435945",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/MANIFEST.json": "c3067e4cd9b8f875525e6bdd1c32ad18b4b14610673c1a83a3bb4c5d04db464d",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/PARITY.json": "62d8d5bbd64903de5582a6c93e4dddcd4123a4d4516a70d4590110b727636a83",
+    "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/export_dev.py": "8d3f7a7489331da2d6dc0d5c6fc9d1ab09f6583f7bc89cce286636d85238f603"
+  },
+  "units": {
+    "step_length": "Token span length b-a after archived mask1 (forced token 0 dropped); identical to ntok",
+    "nchar": "Stored raw telemetry nchar count copied verbatim by archived extractor; not recounted from text"
+  },
+  "source_lines": {
+    "path": "/Users/osegev/Desktop/hallucination_detection/results/ssl_feature_diagnostics_v1_2026-11-26/replay/snapshot/results/ssl_one_experiment_v1/extract_steps.py",
+    "token_lengths_line": 71,
+    "character_counts_line": 72
+  },
+  "caveat": "Actual available step-token count is distinct from answer step count or relative position. PRMB nchar zero is retained, not treated as missing."
+}
