@@ -120,3 +120,16 @@ data are opened. That is new work, so it is not part of this freeze.
 3. The PRMBench non-inferiority margin (proposed: -0.50, as in Step 534).
 4. Whether to freeze the placebos (P1 to P3) before the data are opened.
 5. Whether new telemetry (inference) is approved, if the chosen data need it.
+
+## Note added 2026-12-03: a second frozen candidate
+
+Omri froze an alternative candidate the same day, `SynCal-corrected-simple-v1`
+(`results/syncal_simple_frozen_v1_2026-12-03/`, HISTORY Step 540). It uses one position-corrected score and one
+threshold calibrated on synthetic pairs, with no borrowed count and no change point. This protocol was written for one
+candidate. Before any untouched data are opened, one more decision is needed:
+
+6. Which candidate is primary, with the other reported as secondary, or which multiplicity correction applies if both
+   are primary (for example Holm over the two ProcessBench comparisons). The choice is declared in the approved,
+   tagged version of this protocol, before step 2 of the order of operations.
+
+The text above this note is unchanged.

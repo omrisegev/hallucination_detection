@@ -1,3 +1,15 @@
+## 2026-12-03: SynCal-corrected-simple-v1 frozen as an alternative candidate (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- **What:** one position-corrected score G (CGCP's frozen parameters) and one tau from SynCal's synthetic pairs. PB:
+  the first step with G > tau. PRMB: GAP and G > tau. No borrowed count, no change point.
+  - Folder: `results/syncal_simple_frozen_v1_2026-12-03/` (tag `simple-freeze-v1`). Spec: `RECIPE.md`. Drift check:
+    `freeze.py`.
+- **Dev evidence (already read, picked among about 10 variants, not confirmed):** PB 46.90 vs SynCal 43.64, +3.26
+  [+0.93, +5.62]; PRMB 69.03 vs 68.91, +0.12 [-0.05, +0.30] (share .095).
+- **Open (Omri):**
+  - which candidate is primary for the confirmation test (CGCP or simple), or a multiplicity correction;
+  - whether to add a CLAUDE.md section for this candidate.
+
 ## 2026-12-03: SynCal-corrected-global-cp-v1 frozen (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 - **What:** Omri froze corrected global + change point (Step 534's descriptive arm) as the confirmation candidate.

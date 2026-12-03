@@ -25817,3 +25817,47 @@ recipe, fixed before any new data are opened.
 - `CLAUDE.md`: the frozen-candidate section.
 
 ---
+
+### Step 540 [SynCal simple alternative] - SynCal-corrected-simple-v1 frozen as an alternative candidate: one position-corrected score and one threshold calibrated on synthetic pairs, with no borrowed count and no change point (2026-12-03)
+
+**What:** Omri found the Step 539 candidate (CGCP) too tailored: it borrows SynCal's count and adds a change point. A
+side session tested simpler rules on the dev half, and Omri froze the winner as an **alternative** candidate ("כן,
+תקפיא אותה כמועמד חלופי"). The id is `SynCal-corrected-simple-v1`, and the folder is
+`results/syncal_simple_frozen_v1_2026-12-03/` (commit 06ca44fb, tag `simple-freeze-v1`).
+- **Score.** G is CGCP's position-corrected global score, with CGCP's frozen parameters. `simple.py` imports the CGCP
+  `recipe.py` and `PARAMS_<bench>.npz` and refuses to run if their hashes drift.
+- **Threshold.** tau comes from SynCal's own synthetic calibration rule applied to G, on SynCal's dev synthetic pairs
+  only (`CALIBRATION.json`):
+  - PB: 2,111 pairs, beta .23, tau 1.5397;
+  - PRMB: 6,907 pairs, beta .49, tau 1.8563.
+  `calibrate.py` reproduces both to 1e-12 and reads no labels (audited). It needs the untracked `phase1.py` and the
+  replay snapshot; the recipe does not.
+- **Rule.** ProcessBench: the first step with G > tau, or -1. PRMBench: a step is flagged when GAP selects it and
+  G > tau.
+- **Freeze.** `freeze.py --write` applied the recipe to both halves as telemetry only. Test: 1,177 PB answers opened,
+  6,028 PRMB steps flagged. No test label was read for this recipe.
+
+**Why:** a confirmation candidate with fewer borrowed parts is easier to defend, and its threshold does not depend on
+SynCal's count on the same data.
+
+**Result (dev half, already read; not confirmed):**
+- **ProcessBench dev (1,695 answers):** F1 46.90 (1,148 opened) vs SynCal 43.64, +3.26 [+0.93, +5.62], one-sided share
+  <= 0 = .003. CGCP gets 47.14. Source: `dev_evidence/onescore.json`, arm `G synthetic tau`.
+- **PRMBench dev (3,499 answers):** PRMScore 69.03 (5,819 flagged steps) vs 68.91, +0.12 [-0.05, +0.30], share .095,
+  which does not pass Omri's 5% bar. CGCP gets 68.92. Source: `dev_evidence/onescore_prmb_rules.json`, arm
+  `GAP and crossing synthetic tau`.
+- **PRMB rules that lost on dev:** the threshold alone without GAP (-2.27), the first crossing (-5.47), the peak if
+  crossing (-3.63). Sources: `dev_evidence/onescore.json`, `onescore_prmb_rules.json`, `simplify.json`.
+- **Selection caveat:** the rule was picked among about 10 variants on the already-read dev half.
+- **Fit on all answers (descriptive, for CGCP, not this recipe).** L-SML and RankGauss were refitted without labels on
+  all answers of both halves. PB: CGCP 46.05 vs SynCal 43.34, +2.71 [+1.39, +4.09]. PRMB: 68.74 vs 68.72, +0.02
+  [-0.15, +0.18]. Refitting on all answers barely changes the result (CGCP full fit minus dev fit: PB -0.38
+  [-1.02, +0.25]). Source: `dev_evidence/fullfit.json`.
+- **Drift checks:** both `freeze.py` scripts (simple and CGCP) print "No drift" (rerun 2026-12-03).
+- **Two candidates.** A confirmation test now needs a declared primary candidate, or a multiplicity correction, before
+  untouched data are opened. That is Omri's decision (dated note in `CONFIRMATION_PROTOCOL_DRAFT.md`).
+
+**Files changed:** `results/syncal_simple_frozen_v1_2026-12-03/` (new, committed by the side session);
+`results/syncal_cgcp_frozen_v1_2026-12-03/CONFIRMATION_PROTOCOL_DRAFT.md` (dated note).
+
+---
