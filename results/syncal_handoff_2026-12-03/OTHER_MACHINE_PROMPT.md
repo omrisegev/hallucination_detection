@@ -11,8 +11,8 @@ experiments, do not change any frozen file, and do not merge this line into your
 ## Where the material is
 
 None of it is on GitHub yet, except the base branch. There are three parts:
-1. **Git history.** The branch `claude/ssl-step-threshold-2026-11-19` (head `3861cbd2`) and 66 tags are in a git
-   bundle on Google Drive. The bundle needs the GitHub branch `claude/raw-null-gate-2026-10-30` (commit `f446884e`)
+1. **Git history.** The branch `claude/ssl-step-threshold-2026-11-19` and 67 tags are in a git bundle on Google
+   Drive. The branch head is the commit of the tag `syncal-handoff-prompt-v1`. The bundle needs the GitHub branch `claude/raw-null-gate-2026-10-30` (commit `f446884e`)
    as its base.
 2. **Files outside git.** 360 files (660.8 MB): npz inputs, label copies, the telemetry bundle
    `local_cache/rz_bundle_a424b15d`, and untracked npz files. They are listed with sha256 hashes in
@@ -44,7 +44,8 @@ git fetch <DOWNLOAD_DIR>/syncal_line.bundle "refs/heads/claude/ssl-step-threshol
 git worktree add <WORKTREE_DIR> claude/ssl-step-threshold-2026-11-19
 ```
 
-Check that `git -C <WORKTREE_DIR> rev-parse HEAD` prints `3861cbd29e730edd6b4a18d93384e7d73006efc5`.
+Check that `git -C <WORKTREE_DIR> rev-parse HEAD` and `git rev-parse "syncal-handoff-prompt-v1^{commit}"` print the
+same commit.
 
 If a tag name already exists locally with a different target, git refuses it. In that case, do not force it.
 Report the name to Omri.
@@ -121,7 +122,7 @@ his choice of untouched data.
 
 ## What to report back to Omri
 
-1. Whether Steps 1-2 passed: the head commit, the number of tags fetched, the manifest result, the drift-check output.
+1. Whether Steps 1-2 passed: the head commit, the number of tags fetched (67 expected), the manifest result, the drift-check output.
 2. A short summary of the SynCal line, in plain language: what SynCal is, what each step tried, what was frozen, and
    what is still open.
 3. Where it overlaps or conflicts with the work on your machine: the same step numbers, the same result folders, or
