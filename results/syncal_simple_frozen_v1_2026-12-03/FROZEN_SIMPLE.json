@@ -1,0 +1,165 @@
+{
+ "recipe_id": "SynCal-corrected-simple-v1",
+ "frozen_on": "2026-12-03",
+ "decision": "Omri, 2026-12-03: freeze the one-score-one-threshold rule as an alternative candidate ('\u05db\u05df, \u05ea\u05e7\u05e4\u05d9\u05d0 \u05d0\u05d5\u05ea\u05d4 \u05db\u05de\u05d5\u05e2\u05de\u05d3 \u05d7\u05dc\u05d5\u05e4\u05d9').",
+ "status": "frozen alternative development candidate; selected among about 10 variants on the already-read dev half; test half not scored with labels; not confirmed",
+ "labels_read": false,
+ "npz_keys_read": {
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz": [
+   "digit_active",
+   "nonempty",
+   "offsets",
+   "stats",
+   "step5",
+   "uids"
+  ],
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz": [
+   "digit_active",
+   "nonempty",
+   "offsets",
+   "stats",
+   "step5",
+   "uids"
+  ],
+  "results/syncal_cgcp_frozen_v1_2026-12-03/PARAMS_prmbench.npz": [
+   "bench",
+   "ref_corrected_11",
+   "ref_corrected_12",
+   "ref_corrected_2",
+   "ref_original_0",
+   "ref_original_1",
+   "ref_original_10",
+   "ref_original_11",
+   "ref_original_12",
+   "ref_original_13",
+   "ref_original_14",
+   "ref_original_15",
+   "ref_original_2",
+   "ref_original_3",
+   "ref_original_4",
+   "ref_original_5",
+   "ref_original_6",
+   "ref_original_7",
+   "ref_original_8",
+   "ref_original_9",
+   "table_chosen_surprisal",
+   "table_chosen_surprisal_present",
+   "table_realized_drv",
+   "table_realized_drv_present",
+   "table_realized_z",
+   "table_realized_z_present",
+   "tau",
+   "weights1",
+   "weights2",
+   "weights_corrected"
+  ],
+  "results/syncal_cgcp_frozen_v1_2026-12-03/PARAMS_processbench.npz": [
+   "bench",
+   "ref_corrected_11",
+   "ref_corrected_12",
+   "ref_corrected_2",
+   "ref_original_0",
+   "ref_original_1",
+   "ref_original_10",
+   "ref_original_11",
+   "ref_original_12",
+   "ref_original_13",
+   "ref_original_14",
+   "ref_original_15",
+   "ref_original_2",
+   "ref_original_3",
+   "ref_original_4",
+   "ref_original_5",
+   "ref_original_6",
+   "ref_original_7",
+   "ref_original_8",
+   "ref_original_9",
+   "table_chosen_surprisal",
+   "table_chosen_surprisal_present",
+   "table_realized_drv",
+   "table_realized_drv_present",
+   "table_realized_z",
+   "table_realized_z_present",
+   "tau",
+   "weights1",
+   "weights2",
+   "weights_corrected"
+  ]
+ },
+ "environment": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1"
+ },
+ "benchmarks": {
+  "processbench": {
+   "tau": 1.5396525250429214,
+   "sides": {
+    "dev": {
+     "n_answers": 1695,
+     "n_steps": 12703,
+     "units": 1148,
+     "flags_sha256": "7cdd3c9a30f4cb05dfe0b8bbff8680f6f2a98e461a0574b599c845ad9ab3d6d4",
+     "gap_sha256": "6efaff016a802e5eb77bef2e139342bd5c0c6bf418f12d5464e1619696ea17f9",
+     "score_sha256_1e9": "5858ca0bf9cd9c9d5d0d2946c57bb9c3fbf4e8960d20aa59bf3edc6caf38a9d4",
+     "uids_sha256": "b7bd63b3cc556d3ba03ee535cc394937d243579fb3ed9ee7ee475e61c57e2ec3",
+     "prediction_sha256": "44fab7e9eb31faab84726caf620f2b0f778398239bf6b16caf395ab0b88c67ff",
+     "opened": 1148,
+     "first_flag_at_step0": 222
+    },
+    "test": {
+     "n_answers": 1705,
+     "n_steps": 12994,
+     "units": 1177,
+     "flags_sha256": "fe7c29c5b79eb49d286439e8fa0b974dfae72daab6667a88ca7146d55ec09af7",
+     "gap_sha256": "35d83d713747f207c7061630230f323409972bda6585d451e9c2bb1e9db590e9",
+     "score_sha256_1e9": "d5921a86c7e91269b7cd2b851a8376c1a76ed2a4aca533a0acae6942d02b56a5",
+     "uids_sha256": "b59deb178f2aec458e9ef0ad30bc9f9776f4d8744ef2e58a65c7e631d611a17d",
+     "prediction_sha256": "d2156dbfc9b64b77f2777c08fcfd88889ef53e20e49182a388cd0987bea6c7f4",
+     "opened": 1177,
+     "first_flag_at_step0": 215
+    }
+   }
+  },
+  "prmbench": {
+   "tau": 1.856337043532685,
+   "sides": {
+    "dev": {
+     "n_answers": 3499,
+     "n_steps": 47593,
+     "units": 5819,
+     "flags_sha256": "dbb4cd61f3189cce76c170bead7ed33637d2bd77454ea4980c9f6a08724f3b84",
+     "gap_sha256": "90611816f8965047ce5ed6357bfc54b1fceb4f91b3a2b6a287be21ddf3da7c70",
+     "score_sha256_1e9": "c7416a334ad2347f816ff179e0df39678c6a635c824293e37765ddabfc68454a",
+     "uids_sha256": "77c0bb3c964fdeb9d1f2ce448bc259d75f38ebd606d1d6bcd674f649f504649c"
+    },
+    "test": {
+     "n_answers": 3470,
+     "n_steps": 46610,
+     "units": 6028,
+     "flags_sha256": "8d4981e33cc5087f1fd0b7a7533782ebf2f821b67f63de02006e0bf6fc3ced54",
+     "gap_sha256": "e27deaeae5fcadb3d87771b87f08d7c3a8f9a26996ba873a8aa15cafacb4aad7",
+     "score_sha256_1e9": "f7a335c3d79508a7601afe891b151809a809dedfa916c4a3cab30d8db131f5fc",
+     "uids_sha256": "5831a2a9f0acee3ec574a57ba02677e02f2719574ef16ee96b757d53e3e80e0c"
+    }
+   }
+  }
+ },
+ "code_sha256_lf": {
+  "simple.py": "3abd0b25b206ce1f1fe10ab82d18753134b4ffec54bbedb0ee5956268419c44b",
+  "calibrate.py": "729a421c0b848c3825b7cb655abd338ec9f4cda019fbe39ac3920ae716d022e4",
+  "freeze.py": "7321b6e5b89b522b6c930fd2e611352775b737a31c2114ef5ee92f43279b0bb3",
+  "audit.py": "8c08b0f75686d34031a214e71b45d38e2409d929d7783f4c1bb6cc124256bd41",
+  "../syncal_cgcp_frozen_v1_2026-12-03/recipe.py": "d4ce79a4a60147f0958ef1d1da7fc961c7777d8fbf00aa5fdacbccf10ccb2128"
+ },
+ "params_sha256": {
+  "processbench": "357dfc62d22f2c8433474a5d5213a110bd5fd1e15209fc136ab86b2f1238737f",
+  "prmbench": "82ec27c4200456149d15aa8f3c3b67901f7bbb44548337702d7d0fe78eb0e737"
+ },
+ "calibration_sha256": "f6d812f55db0f8f92aa87c21a6c32893a56ad042c48b757f852bf214226264c8",
+ "inputs_sha256": {
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/metadata/SPLIT.json": "7c4f5a4a4dccecefc3888d3f810879de684dd5ff734bddb0bf36595a33ba0c89",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_processbench_C.npz": "9f40fe904ab080fa1647f5a2ee0191c51e40c1b4a387ff1029b629dfff88f6a8",
+  "results/ssl_feature_diagnostics_v1_2026-11-26/inputs/steps/STEPS_prmbench_C.npz": "3519f6713b6737539c5606c8a7a47e7f2b4ca0c31f2bab550656eed8f7e62514"
+ }
+}
