@@ -22,6 +22,20 @@ place.
   - `claude_review_codex_integration_2026-12-01/*_arm_scores.npz`;
   - the `RULES_*.npz` and `*PHASE1_TEST_FLAGS.npz` files of `ssl_step_threshold_v1`.
 
+## Added the same day: git history and uncommitted docs (Drive only)
+
+The branch has never been pushed, and some of this line's docs were never committed. So two more things are on
+Drive, under this folder's path; `EXTRAS_SHA256.txt` holds their hashes:
+- `git/syncal_line.bundle` (27.9 MB): the branch `claude/ssl-step-threshold-2026-11-19` at `3861cbd2` and 66 tags.
+  Its base is the GitHub branch `claude/raw-null-gate-2026-10-30` (`f446884e`). It was tested in a fresh repository
+  holding only that branch, fetched from GitHub. The branch head and tags came out, and the frozen recipe was
+  readable.
+- `working_tree_docs/`: the Mac's working copies of HISTORY, PROGRESS, LESSONS and Research_Directions, and their
+  diff against the commit. They hold Steps 530-533 and other sessions' text, which is not in git.
+
+`OTHER_MACHINE_PROMPT.md` is a prompt for the agent on the other machine. It covers fetching, verifying and reading
+all of this. `verify_manifest.py` checks a manifest without `shasum`, so it also works on Windows.
+
 ## Restore on another machine
 
 From the repository root:
