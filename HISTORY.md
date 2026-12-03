@@ -25861,3 +25861,33 @@ SynCal's count on the same data.
 `results/syncal_cgcp_frozen_v1_2026-12-03/CONFIRMATION_PROTOCOL_DRAFT.md` (dated note).
 
 ---
+
+### Step 541 [SynCal simple checks] - Before promoting the simple candidate: Step 534's +0.13 is a lower threshold, not the readout, and on ProcessBench noise in place of the corrected columns gains as much as the correction (2026-12-03)
+
+**What:** Omri considered making `SynCal-corrected-simple-v1` (Step 540) the primary candidate, on two conditions:
+explain why Step 534's synthetic-tau arm of the same score gave only +0.13 on PB dev, and run placebos of the three
+corrected columns under the simple rule. `results/syncal_simple_checks_v1_2026-12-03/check.py`, dev half only (already
+read), no test label. Each placebo refits L-SML and RankGauss on dev and recalibrates tau on the synthetic pairs.
+
+**Why:** if a placebo does as well, the gain does not come from the position correction.
+
+**Result (dev, development evidence; source `CHECKS_DEV.json`, table in the folder's README):**
+- **Reconciliation.** Step 534's arm is reproduced exactly: GAP & G > 1.1048, 43.77, 74.7% opened. At the simple tau
+  1.5397, GAP & G gives 45.89 and first crossing 46.90; at 1.1048, first crossing gives 43.27. The readout adds +1.01
+  [-0.65, +2.58] at a fixed tau; most of the difference is the threshold. Step 534's 200 resamples put tau in
+  [0.87, 1.53]; the simple tau sits at its top, and the PB pseudo-metric curve is flat near its maximum.
+- **ProcessBench placebo: fails.** Trio = noise (5 seeds): 46.81 to 47.33, +3.17 to +3.69 vs SynCal, and -0.09 to +0.43
+  vs the simple candidate (all CIs include 0). Zero table: 44.06 (+0.42). SynCal's head 2 under the simple rule: 42.03
+  (-1.61).
+- **Mechanism.** The variants that gain cut the weight of `dominant_freq16` in the global head (0.184 in SynCal head 2,
+  0.035 real table, 0.026 noise) and raise the digit channels (0.707 to 1.07-1.22); the zero table keeps 0.206 and does
+  not gain. This matches the Step 534 red team.
+- **PRMBench: the correction carries information.** Noise: -0.64 to -0.97 vs SynCal; zero table -0.43; real table
+  +0.12 [-0.05, +0.30]. With head 2 the recalibrated tau equals SynCal's frozen tau (2.0353).
+- **Looks.** 11 more scored variants on PB dev and 7 on PRMB dev.
+- **Not run:** a global head without `dominant_freq16`, the direct test of the mechanism (a new variant).
+
+**Files changed:** `results/syncal_simple_checks_v1_2026-12-03/` (new): `check.py`, `check.log`, `CHECKS_DEV.json`,
+`README.md`.
+
+---

@@ -1,3 +1,14 @@
+## 2026-12-03: checks of the simple candidate before promotion (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- **What:** Step 541, dev only. Folder: `results/syncal_simple_checks_v1_2026-12-03/`.
+- **Results:**
+  - Step 534's +0.13 came mostly from a lower tau (1.10 vs 1.54), not from the readout.
+  - On ProcessBench, noise in place of the three corrected columns gains as much as the correction (+3.2 to +3.7 vs
+    SynCal). The PB gain comes from the global head's re-weighting (less `dominant_freq16`, more digit channels).
+  - On PRMBench the correction carries information (noise -0.6 to -1.0).
+- **Open (Omri):** whether the simple candidate becomes primary, described as one global score and one synthetic
+  threshold rather than as a position-correction gain; whether to test a head without `dominant_freq16`.
+
 ## 2026-12-03: SynCal-corrected-simple-v1 frozen as an alternative candidate (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 - **What:** one position-corrected score G (CGCP's frozen parameters) and one tau from SynCal's synthetic pairs. PB:
