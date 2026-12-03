@@ -1,4 +1,21 @@
-## Frozen candidate SynCal-corrected-global-cp-v1 - Omri, 2026-12-03
+## Primary candidate SynCal-corrected-simple-v1 - Omri, 2026-12-03
+
+Omri made `SynCal-corrected-simple-v1` the primary confirmation candidate (Steps 540-542), framed as **one global score
+and one synthetic threshold**. "No more variants need testing. We froze a version and I am at peace with it."
+- **Rule:** G is the global L-SML step score (RankGauss channels, frozen dev-fitted parameters). tau comes from
+  SynCal's synthetic prefix pairs only. ProcessBench: the first step with G > tau. PRMBench: GAP and G > tau. No count
+  borrowed from SynCal, no change point.
+- **Spec and drift check:** `results/syncal_simple_frozen_v1_2026-12-03/RECIPE.md`;
+  `.venv/bin/python -B results/syncal_simple_frozen_v1_2026-12-03/freeze.py`.
+- **Do not change** G, the borrowed parameters, tau or either readout rule. Do not open new variants of this line
+  unless Omri asks. Any change gets a new recipe id.
+- **Framing:** do not present the ProcessBench gain as an effect of the step-position correction. Noise in place of
+  the corrected columns gains as much there (Step 541); Omri does not consider that claim relevant.
+- **Development evidence only:** PB dev 46.90 vs SynCal 43.64, +3.26 [+0.93, +5.62]; PRMB dev 69.03 vs 68.91, +0.12
+  [-0.05, +0.30]. The rule was picked among about 10 variants on the read dev half, and Step 541 scored 18 more.
+- `SynCal-corrected-global-cp-v1` (below) stays frozen as the secondary candidate.
+
+## Frozen candidate SynCal-corrected-global-cp-v1 (secondary since 2026-12-03) - Omri, 2026-12-03
 
 Omri froze `SynCal-corrected-global-cp-v1` as the confirmation candidate (Step 539). It is Step 534's
 `corrected_global_change_point` arm: SynCal, with a position-corrected global score at SynCal's count, plus the change point.

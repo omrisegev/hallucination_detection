@@ -1,3 +1,9 @@
+## 2026-12-03: SynCal-corrected-simple-v1 is the primary candidate (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- **Decision (Omri):** the simple candidate is primary, framed as one global score and one synthetic threshold. CGCP is
+  secondary. No more variants.
+- **Open (Omri):** revise the confirmation protocol for the primary candidate, approve it, and choose untouched data.
+
 ## 2026-12-03: checks of the simple candidate before promotion (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 - **What:** Step 541, dev only. Folder: `results/syncal_simple_checks_v1_2026-12-03/`.

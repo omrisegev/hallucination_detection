@@ -133,3 +133,9 @@ candidate. Before any untouched data are opened, one more decision is needed:
    tagged version of this protocol, before step 2 of the order of operations.
 
 The text above this note is unchanged.
+
+## Omri's decision, 2026-12-03 (answers decision 6)
+
+`SynCal-corrected-simple-v1` is the primary candidate, framed as one global score and one synthetic threshold
+(HISTORY Step 542). `SynCal-corrected-global-cp-v1` is secondary: reported, with no claim. The rest of this draft was
+written for CGCP and still needs revising for the primary candidate before Omri approves it.

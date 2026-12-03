@@ -25891,3 +25891,25 @@ read), no test label. Each placebo refits L-SML and RankGauss on dev and recalib
 `README.md`.
 
 ---
+
+### Step 542 [SynCal primary candidate] - Omri makes SynCal-corrected-simple-v1 the primary candidate, framed as one global score and one synthetic threshold, and closes the search for variants (2026-12-03)
+
+**What:** after the Step 541 checks, Omri decided:
+- `SynCal-corrected-simple-v1` (Step 540) is the primary confirmation candidate. `SynCal-corrected-global-cp-v1`
+  (Step 539) stays frozen as secondary.
+- The framing is "one global score and one synthetic threshold" ("זה מסגור מעולה!").
+- Whether the position correction raises ProcessBench F1 is not a claim he cares about ("למי בכלל איכפת מזה?").
+- "אין צורך לבדוק עוד גרסאות. הקפאנו גרסא ואני שלם איתה": no more variants. The global head without
+  `dominant_freq16` (proposed in Step 541) is not run.
+
+**Why:** the simple rule has no count borrowed from SynCal and no change point. Step 541 showed that its PB gain does
+not depend on the position correction, which the new framing does not claim.
+
+**Result:** no new computation. The frozen recipe, its drift check and the dev evidence are unchanged (Steps 540-541).
+The confirmation protocol draft records the decision; the rest of the draft still describes CGCP and needs revising
+before Omri approves it and chooses untouched data.
+
+**Files changed:** `CLAUDE.md` (primary-candidate section; CGCP marked secondary),
+`results/syncal_cgcp_frozen_v1_2026-12-03/CONFIRMATION_PROTOCOL_DRAFT.md` (dated decision).
+
+---
