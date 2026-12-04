@@ -14,6 +14,10 @@ and one synthetic threshold**. "No more variants need testing. We froze a versio
 - **Development evidence only:** PB dev 46.90 vs SynCal 43.64, +3.26 [+0.93, +5.62]; PRMB dev 69.03 vs 68.91, +0.12
   [-0.05, +0.30]. The rule was picked among about 10 variants on the read dev half, and Step 541 scored 18 more.
 - `SynCal-corrected-global-cp-v1` (below) stays frozen as the secondary candidate.
+- **Calibration is part of the algorithm (Omri, 2026-12-05).** The synthetic calibration runs again before every new
+  dataset or benchmark, and for every new model. It is not an open protocol question. The frozen TAU values belong to
+  the two dev benchmarks with Qwen2.5-Math-7B-Instruct telemetry. Intended use: inside an RL post-training loop on the
+  other machine. Handoff and runbook: `results/syncal_simple_handoff_2026-12-05/`.
 
 ## Frozen candidate SynCal-corrected-global-cp-v1 (secondary since 2026-12-03) - Omri, 2026-12-03
 

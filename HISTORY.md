@@ -25913,3 +25913,27 @@ before Omri approves it and chooses untouched data.
 `results/syncal_cgcp_frozen_v1_2026-12-03/CONFIRMATION_PROTOCOL_DRAFT.md` (dated decision).
 
 ---
+
+### Step 543 [SynCal simple handoff] - Calibration per dataset and model is part of the algorithm; a runbook and a new git bundle on Drive for running the primary candidate on the other machine (2026-12-05)
+
+**What:** Omri: "חלק מהאלגוריתם הוא הכיול הסינתטי ... מכיילים לפני כל dataset או benchmark חדש, ועבור כל מודל
+חדש", and asked to put on Drive everything the other machine needs to run the frozen candidate, for use in RL post
+training.
+- `results/syncal_simple_handoff_2026-12-05/RUNBOOK.md`: restore and checks, the five stages per new dataset and
+  model (telemetry, synthetic pairs, label-free parameter fit, calibration, apply) with the code behind each, the AIRCC
+  paths, and the open decisions.
+- Drive `gdrive:hallucination_detection/syncal_simple_handoff_2026-12-05/`: a git bundle of this branch at the tag
+  `syncal-simple-handoff-v1`, its tags, and the two pipeline branches; the Mac's uncommitted docs.
+- `CLAUDE.md`: the calibration rule in the primary-candidate section.
+
+**Result:**
+- Every file the frozen recipe, its parameter fit and its calibration open (42, from their audit records) is in git or
+  on the 2026-12-03 Drive folder; 360 of 360 Drive hashes match.
+- **Not done:** the AIRCC-side code checkouts, bank builders and wheelhouse were not copied to Drive, because this Mac
+  has no `aircc` ssh entry. The runbook gives the rclone command to run on the cluster.
+- **Missing code:** stages 3-4 are written for the two dev benchmarks only. A general driver is needed, with a parity
+  test against the frozen parameters and TAU.
+
+**Files changed:** `results/syncal_simple_handoff_2026-12-05/` (new), `CLAUDE.md`.
+
+---

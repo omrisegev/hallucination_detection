@@ -1,3 +1,13 @@
+## 2026-12-05: handoff of the primary candidate for RL use (Claude, branch claude/ssl-step-threshold-2026-11-19)
+
+- **Decision (Omri):** the synthetic calibration runs again for every new dataset, benchmark and model; it is part of
+  the algorithm.
+- **Done:** `results/syncal_simple_handoff_2026-12-05/RUNBOOK.md`; git bundle and uncommitted docs on Drive.
+- **Open:**
+  - the AIRCC code and wheels are still to be copied to Drive, from a machine that reaches AIRCC;
+  - a general driver for parameter fit and calibration on new data (parity test first);
+  - Omri: the RL readout (first error or every wrong step) and which model produces the telemetry.
+
 ## 2026-12-03: SynCal-corrected-simple-v1 is the primary candidate (Claude, branch claude/ssl-step-threshold-2026-11-19)
 
 - **Decision (Omri):** the simple candidate is primary, framed as one global score and one synthetic threshold. CGCP is
