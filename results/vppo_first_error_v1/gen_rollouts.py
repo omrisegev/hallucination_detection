@@ -15,12 +15,15 @@ ap.add_argument('--g', type=int, default=8); ap.add_argument('--temperature', ty
 ap.add_argument('--top-p', type=float, default=1.0); ap.add_argument('--max-new', type=int, default=4096)
 ap.add_argument('--seed', type=int, default=0); ap.add_argument('--limit', type=int, default=None)
 ap.add_argument('--backend', choices=['hf', 'vllm'], default='hf'); ap.add_argument('--batch', type=int, default=16)
+ap.add_argument('--shard', type=int, default=0); ap.add_argument('--nshards', type=int, default=1)
 ap.add_argument('--out', required=True)
 a = ap.parse_args()
+assert 0 <= a.shard < a.nshards
 os.makedirs(os.path.join(a.out, 'evaluator_only'), exist_ok=True)
 for f in ('rollouts.jsonl', 'answers.json', 'evaluator_only/labels.json'):
     assert not os.path.exists(os.path.join(a.out, f)), f'refuse to overwrite {f}'
 P = [json.loads(l) for l in open(a.prompts)][:a.limit]
+P = [p for i, p in enumerate(P) if i % a.nshards == a.shard]   # prompt shards run as separate GPU jobs (merge_rollouts.py)
 texts = [BASE_TEMPLATE.replace('{problem}', p['problem']) for p in P]   # not str.format: the template's boxed{your_answer}
 t0 = time.time()
 if a.backend == 'vllm':
@@ -55,7 +58,7 @@ rep = dict(n_prompts=len(P), g=a.g, n_rollouts=len(rows), n_parsed=len(answers),
            n_no_box=n_nobox, n_length_truncated=n_trunc, grader=grader_name(),
            acc_all=sum(l['correct'] for l in labels.values()) / len(labels),
            n_wrong_parsed=sum(1 for u in parsed if not labels[u]['correct']),
-           model=a.model, backend=a.backend, temperature=a.temperature, top_p=a.top_p, max_new=a.max_new, seed=a.seed,
+           shard=a.shard, nshards=a.nshards, model=a.model, backend=a.backend, temperature=a.temperature, top_p=a.top_p, max_new=a.max_new, seed=a.seed,
            seconds=round(time.time() - t0, 1))
 json.dump(rep, open(os.path.join(a.out, 'ROLLOUT_REPORT.json'), 'x'), indent=1)
 print('ROLLOUT_REPORT', json.dumps(rep))

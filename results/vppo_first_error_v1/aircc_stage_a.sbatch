@@ -1,5 +1,5 @@
 #!/bin/bash
-# VPPO first-error Stage A (2026-12-05): MODE=smoke|mcsmoke|rollouts|mc (mc: SHARD, NSH). Code: ws_c4/code_vppo_v1 (commit in COMMIT).
+# VPPO first-error Stage A (2026-12-05): MODE=smoke|mcsmoke|rollouts|rolshard|prm|mc (rolshard/mc: SHARD, NSH). Code: ws_c4/code_vppo_v1 (commit in COMMIT).
 #SBATCH --gpus=1
 #SBATCH -c 16
 #SBATCH --mem=96G
@@ -41,6 +41,13 @@ case $MODE in
   rollouts)   # full rollouts (300 prompts x 8) then arm A PRM scores
     mkdir -p $W/prm
     [ -e $W/rollouts/answers.json ] || { step rollouts python -B gen_rollouts.py --prompts $W/inputs/prompts.jsonl --g 8 --out $W/rollouts || exit 10; }
+    step prm python -B prm_score.py --answers $W/rollouts/answers.json --out $W/prm/PRM_SCORES.json || exit 11 ;;
+  rolshard)   # one prompt shard of the full rollouts (merge + PRM in MODE=prm)
+    : "${SHARD:?}" "${NSH:?}"; mkdir -p $W/rollout_shards
+    step rollouts_$SHARD python -B gen_rollouts.py --prompts $W/inputs/prompts.jsonl --g 8 --shard $SHARD --nshards $NSH --out $W/rollout_shards/s$SHARD || exit 10 ;;
+  prm)        # merge the NSH prompt shards into $W/rollouts, then arm A PRM scores
+    : "${NSH:?}"; mkdir -p $W/prm
+    [ -e $W/rollouts/answers.json ] || { step merge python -B merge_rollouts.py --prompts $W/inputs/prompts.jsonl --out $W/rollouts $(for i in $(seq 0 $((NSH-1))); do echo $W/rollout_shards/s$i; done) || exit 13; }
     step prm python -B prm_score.py --answers $W/rollouts/answers.json --out $W/prm/PRM_SCORES.json || exit 11 ;;
   mc)         # one MC shard: SHARD in 0..NSH-1 (whole question groups per shard)
     : "${SHARD:?}" "${NSH:?}"; mkdir -p $W/mc/shards
