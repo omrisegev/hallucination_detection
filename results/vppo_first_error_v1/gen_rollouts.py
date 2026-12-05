@@ -21,7 +21,7 @@ os.makedirs(os.path.join(a.out, 'evaluator_only'), exist_ok=True)
 for f in ('rollouts.jsonl', 'answers.json', 'evaluator_only/labels.json'):
     assert not os.path.exists(os.path.join(a.out, f)), f'refuse to overwrite {f}'
 P = [json.loads(l) for l in open(a.prompts)][:a.limit]
-texts = [BASE_TEMPLATE.format(problem=p['problem']) for p in P]
+texts = [BASE_TEMPLATE.replace('{problem}', p['problem']) for p in P]   # not str.format: the template's boxed{your_answer}
 t0 = time.time()
 if a.backend == 'vllm':
     from vllm import LLM, SamplingParams
