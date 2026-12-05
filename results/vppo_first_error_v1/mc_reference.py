@@ -15,7 +15,9 @@ ap.add_argument('--m', type=int, default=8); ap.add_argument('--temperature', ty
 ap.add_argument('--max-new', type=int, default=2048); ap.add_argument('--seed', type=int, default=1)
 ap.add_argument('--limit', type=int, default=None); ap.add_argument('--out', required=True)
 ap.add_argument('--backend', choices=['hf', 'vllm'], default='hf'); ap.add_argument('--batch', type=int, default=16)
+ap.add_argument('--shard', type=int, default=0); ap.add_argument('--nshards', type=int, default=1)
 a = ap.parse_args()
+assert 0 <= a.shard < a.nshards
 assert not os.path.exists(a.out), 'refuse to overwrite'
 A = {r['uid']: r for r in json.load(open(os.path.join(a.rollouts, 'answers.json')))}
 L = json.load(open(os.path.join(a.rollouts, 'evaluator_only', 'labels.json')))
@@ -23,7 +25,10 @@ solvable = {}
 for u, l in L.items():
     q = u.rsplit('_r', 1)[0]
     solvable[q] = solvable.get(q, False) or l['correct']
-todo = [u for u in A if not L[u]['correct']][:a.limit]
+import hashlib
+def in_shard(q):   # whole question groups per shard (deterministic), so shards run as separate GPU jobs
+    return int(hashlib.md5(q.encode()).hexdigest(), 16) % a.nshards == a.shard
+todo = [u for u in A if not L[u]['correct'] and in_shard(A[u]['group'])][:a.limit]
 res = {u: dict(status='unsolvable') for u in todo if not solvable[A[u]['group']]}
 # binary search state: lo = smallest index not yet known good, hi = known bad index
 st = {u: [0, len(A[u]['steps']) - 1] for u in todo if u not in res}
@@ -64,7 +69,7 @@ while True:
     print('round', rounds, 'active', len(act), round(time.time() - t0), 's', flush=True)
 for u, (lo, hi) in st.items():
     res[u] = dict(status='ok', first_error=lo, n_steps=len(A[u]['steps']), successes=succ[u])
-json.dump(dict(m=a.m, model=a.model, backend=a.backend, temperature=a.temperature, rounds=rounds, completions=n_calls,
+json.dump(dict(shard=a.shard, nshards=a.nshards, m=a.m, model=a.model, backend=a.backend, temperature=a.temperature, rounds=rounds, completions=n_calls,
                seconds=round(time.time() - t0, 1), ref=res), open(a.out, 'x'))
 print('MC DONE', sum(r['status'] == 'ok' for r in res.values()), 'ok,',
       sum(r['status'] == 'unsolvable' for r in res.values()), 'unsolvable')
