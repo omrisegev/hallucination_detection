@@ -14,6 +14,7 @@ ap.add_argument('--rollouts', required=True); ap.add_argument('--model', default
 ap.add_argument('--m', type=int, default=8); ap.add_argument('--temperature', type=float, default=1.0)
 ap.add_argument('--max-new', type=int, default=2048); ap.add_argument('--seed', type=int, default=1)
 ap.add_argument('--limit', type=int, default=None); ap.add_argument('--out', required=True)
+ap.add_argument('--backend', choices=['hf', 'vllm'], default='hf'); ap.add_argument('--batch', type=int, default=16)
 a = ap.parse_args()
 assert not os.path.exists(a.out), 'refuse to overwrite'
 A = {r['uid']: r for r in json.load(open(os.path.join(a.rollouts, 'answers.json')))}
@@ -26,9 +27,17 @@ todo = [u for u in A if not L[u]['correct']][:a.limit]
 res = {u: dict(status='unsolvable') for u in todo if not solvable[A[u]['group']]}
 # binary search state: lo = smallest index not yet known good, hi = known bad index
 st = {u: [0, len(A[u]['steps']) - 1] for u in todo if u not in res}
-from vllm import LLM, SamplingParams
-llm = LLM(model=a.model, seed=a.seed, dtype='bfloat16', max_model_len=8192, gpu_memory_utilization=0.85)
-sp = SamplingParams(n=a.m, temperature=a.temperature, max_tokens=a.max_new, seed=a.seed)
+if a.backend == 'vllm':
+    from vllm import LLM, SamplingParams
+    llm = LLM(model=a.model, seed=a.seed, dtype='bfloat16', max_model_len=8192, gpu_memory_utilization=0.85)
+    sp = SamplingParams(n=a.m, temperature=a.temperature, max_tokens=a.max_new, seed=a.seed)
+    def gen(ps, rnd):
+        return [[c.text for c in o.outputs] for o in llm.generate(ps, sp)]
+else:
+    from hf_gen import generate
+    def gen(ps, rnd):
+        return [[c['text'] for c in o] for o in
+                generate(a.model, ps, a.m, a.temperature, 1.0, a.max_new, a.seed + 1000 * rnd, a.batch)]
 def prefix(u, j):
     r = A[u]
     return (SYSTEM_PROMPT + '\n\nProblem: ' + r['question'] + '\n\nSolution:\n' + '\n'.join(r['steps'][:j + 1])
@@ -40,12 +49,12 @@ while True:
     if not act:
         break
     rounds += 1
-    outs = llm.generate([prefix(u, j) for u, j in act], sp)
+    outs = gen([prefix(u, j) for u, j in act], rounds)
     n_calls += len(act) * a.m
     for (u, j), o in zip(act, outs):
         k = 0
-        for c in o.outputs:
-            t = truncate_after_box(c.text)
+        for c in o:
+            t = truncate_after_box(c)
             k += is_correct(last_boxed(t), L[u]['gold'])
         succ[u][j] = k
         if k > 0:
@@ -55,7 +64,7 @@ while True:
     print('round', rounds, 'active', len(act), round(time.time() - t0), 's', flush=True)
 for u, (lo, hi) in st.items():
     res[u] = dict(status='ok', first_error=lo, n_steps=len(A[u]['steps']), successes=succ[u])
-json.dump(dict(m=a.m, model=a.model, temperature=a.temperature, rounds=rounds, completions=n_calls,
+json.dump(dict(m=a.m, model=a.model, backend=a.backend, temperature=a.temperature, rounds=rounds, completions=n_calls,
                seconds=round(time.time() - t0, 1), ref=res), open(a.out, 'x'))
 print('MC DONE', sum(r['status'] == 'ok' for r in res.values()), 'ok,',
       sum(r['status'] == 'unsolvable' for r in res.values()), 'unsolvable')

@@ -33,6 +33,7 @@ rollouts themselves) give VPPO a rewarded prefix that is as safe and as long as 
   `metrics.py` read gold/labels.
 - Frozen SynCal recipe is not changed. The dev TAU values are not reused: the calibration runs on the rollouts.
 - Pre-declared go rule for Stage B (not approved yet): B.M2 >= A.M2 - 5 points AND B.M3 >= 0.8 x A.M3.
+- Backend (Omri 2026-12-05): HF transformers generate (`hf_gen.py`), no vLLM on AIRCC. Acceptance of the Stage 0 driver with tolerance (L-SML weights and SynCal tau to 1e-12, other arrays bitwise, identical flags) approved by Omri 2026-12-05.
 - Known deviations from the paper: rollouts use the plain-text form of VPPO's system prompt on a base model with
   "Step 1:" prefilled; generation is cut after the first complete \boxed{}; grader = math_verify if installed,
   else normalized string match (recorded in ROLLOUT_REPORT.json).
