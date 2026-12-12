@@ -12,7 +12,7 @@
 #SBATCH --container-mounts=/shared/cycle4_tau_averbuch_spot_prj/users/omrisegev1:/shared/cycle4_tau_averbuch_spot_prj/users/omrisegev1
 #SBATCH --container-workdir=/shared/cycle4_tau_averbuch_spot_prj/users/omrisegev1/ws_c4
 set -euo pipefail
-: "${RUN:?}"
+: "${RUN:?}"   # MSTEP=models_step80 for the step-80 error-type check (2026-12-10); default unchanged
 S=/shared/cycle4_tau_averbuch_spot_prj/users/omrisegev1/ws_c4
 B=$S/rl_p2lite_v1; V=$S/venvs/verl_vllm_20261205; VC=$S/code_vppo_v1/results/vppo_first_error_v1
 OUT=${OUT:-$B/recal40/$RUN/rollouts}
@@ -24,6 +24,6 @@ export HF_HOME=$S/hf_cache HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_NO_USAGE
 unset ROCR_VISIBLE_DEVICES HIP_VISIBLE_DEVICES
 mkdir -p $(dirname $OUT)
 $V/bin/python -u $VC/gen_rollouts.py --prompts $S/results/vppo_first_error_v1/inputs/prompts.jsonl \
-    --model $B/models_step40/$RUN --g 8 --temperature 1.0 --top-p 1.0 --max-new 4096 --seed 0 --backend vllm \
+    --model $B/${MSTEP:-models_step40}/$RUN --g 8 --temperature 1.0 --top-p 1.0 --max-new 4096 --seed 0 --backend vllm \
     --out $OUT ${EXTRA:-}
 echo "[gen] done $(date -u +%FT%TZ)"
