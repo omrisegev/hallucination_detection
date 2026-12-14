@@ -140,3 +140,33 @@ Takeaways:
 - lib/fusion_utils_snapshot.py, lib/prmbench_eval_snapshot.py (unchanged repo snapshots)
 - out_check1/RESULTS.json, out_check1/RESULTS_PRMBENCH.json, out_check1/SCORES.npz, out_check2/RESULTS.json, out_check2/ROWS.npz
 - fig/01-04 PNG
+
+## Check 3 (Omri 2026-12-14): 3 PRMs (72B, PURE, RLHFlow) + TELE16 of each PRM's own backbone
+
+Views (51): z-scored logit(1 - reward) of each PRM + the 16 stored N16 channels of each backbone (answer-z, pipeline
+orientation = TELE16 R0 input; PRMBench has only this form). Quota rule = mean native flag rate of the 3 PRMs.
+
+| Arm | PB F1 | PB SLA (MtG) | PB first-error AUC | PB answer AUC | PRMBench PRMScore | PRMBench step AUC | PRMBench answer AUC |
+|---|---|---|---|---|---|---|---|
+| Qwen-PRM-72B | **78.20** | **73.91** | **0.970** | **0.964** | **68.18** | **0.791** | **0.841** |
+| PURE | 52.58 | 47.97 | 0.879 | 0.860 | 65.31 | 0.784 | 0.694 |
+| RLHFlow | 29.16 | 28.52 | 0.691 | 0.781 | 54.43 | 0.633 | 0.637 |
+| L-SML(3 PRMs) | 63.74 | 59.88 | 0.924 | 0.924 | 66.60 | 0.783 | 0.796 |
+| L-SML(3 PRMs + 48 tele) | 25.39 | 45.59 | 0.784 | 0.506 | 67.13 | 0.775 | 0.673 |
+
+Bootstrap (PB 500, PRMBench 1,000 answer draws):
+- PB F1: 51 views - 72B -52.9 [-55.5, -50.2]; 51 views - 3 PRMs -38.4 [-41.4, -35.5]; 3 PRMs - 72B -14.4 [-16.1, -12.6].
+- PRMBench PRMScore: 51 views - 72B -1.06 [-1.64, -0.46]; 51 views - 3 PRMs +0.52 [-0.05, +1.09]; 3 PRMs - 72B -1.57 [-1.94, -1.18].
+
+Diagnostics:
+- L-SML(3 PRMs): K = 2, groups {72B, PURE}, {RLHFlow}. With 2 groups the cross-group SML has only 2 views, so it
+  gives equal weights: RLHFlow (the weakest) gets 0.41 of the weight, 72B 0.29.
+- L-SML(51): K = 6 (PB) / 8 (PRMBench). The groups follow the channel type, not the backbone: the same channel from
+  the 3 backbones falls in one group. The 3 PRM views together get only 5% (PB) / 6% (PRMBench) of the weight.
+- The answer-z telemetry has no answer-level signal (PB answer AUC 0.51), so the 51-view score loses the answer gate.
+
+Takeaways:
+- 48 telemetry views outvote 3 PRM views. The ensemble becomes a telemetry score: PB F1 collapses to 25.
+- On PRMBench the telemetry adds a little to the 3-PRM ensemble (+0.5, CI touches 0) but stays below PRM-72B (-1.1).
+- Possible next design (not run): fuse inside each backbone first (PRM + its TELE16 = one view, as CHAIN/PRMG does),
+  then L-SML over the 3 backbone views; or use the global G16 form on PB.
