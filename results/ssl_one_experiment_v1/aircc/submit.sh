@@ -14,7 +14,7 @@ for t in $list; do   # every input of every named job must exist before anything
   for f in $(input_args $b $v | cut -d' ' -f2) $W/inputs/SIDECAR_${b}_$v.jsonl; do
     test -s $f || { echo "missing $f (make_variants.py / make_variants_v34.py)" >&2; exit 2; }
   done
-  case $v in V3|V4|V5|V6|V7|V8) f=$(input_args $b preC_$v | cut -d' ' -f2); test -s $f || { echo "missing $f" >&2; exit 2; } ;; esac
+  case $v in V3|V4|V5|V6|V7|V8|V9|V10) f=$(input_args $b preC_$v | cut -d' ' -f2); test -s $f || { echo "missing $f" >&2; exit 2; } ;; esac
 done
 mkdir -p $S/logs
 for t in $list; do

@@ -67,7 +67,7 @@ def main():
     ap.add_argument('--stored-readouts', required=True); ap.add_argument('--out', required=True)
     ap.add_argument('--prefix-tol', type=float, default=1e-4)
     a = ap.parse_args(); R = {'prefix_tol': a.prefix_tol}; ok = True
-    VS = ('V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8')
+    VS = ('V1', 'V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8', 'V9', 'V10')
     for bench in ('processbench', 'prmbench'):
         runs = {}
         for V in ('C',) + VS:
@@ -86,7 +86,10 @@ def main():
             for u, e in runs.get(V, {}).items():
                 s = side[V][u]; c = runs['C'].get(s['parent_uid'])
                 if c is None: continue
-                n_eq = s['k'] - 1 if V in ('V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8') else 1
+                if V in ('V9', 'V10'):          # sidecar field: steps 1..n_equal_prefix are the parent's steps
+                    n_eq = s['n_equal_prefix']
+                else:
+                    n_eq = s['k'] - 1 if V in ('V2', 'V3', 'V4', 'V5', 'V6', 'V7', 'V8') else 1
                 x = prefix_cmp(c, e, n_eq, a.prefix_tol)
                 if x: res.append(dict(uid=u, **x))
             p = bool(res) and all(x['pass'] for x in res); ok &= p

@@ -50,7 +50,7 @@ drv() { python cluster/run_prmbench_prm_telemetry.py $DRIVER_ARGS "$@"; }
 
 # 1. preflight + smoke (skipped when an earlier attempt of this job already passed it)
 if [ ! -e $P/SMOKE_PASS ]; then
-  PREC=C; case $V in V3|V4|V5|V6|V7|V8) PREC=preC_$V ;; esac
+  PREC=C; case $V in V3|V4|V5|V6|V7|V8|V9|V10) PREC=preC_$V ;; esac
   step pre_C drv $(input_args $BENCH $PREC) --n-samples 12 --out $P/${BENCH}_C || finish 10
   if [ $V != C ]; then step pre_$V drv $(input_args $BENCH $V) --n-samples 12 --out $P/${BENCH}_$V || finish 11; fi
   step smoke python -B $X/smoke_check.py --runs $P --variants $W/inputs \
