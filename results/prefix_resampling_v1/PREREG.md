@@ -65,3 +65,11 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
   joined with "\n\n" + "\n\nTherefore, the final answer is $\boxed{"; greedy decoding, max 40 new tokens; a_orig = content up to
   the balancing "}". Same reader model, no labels. a_orig_source ("boxed" / "reader") is saved per answer and reported.
 - The smoke criterion "a_orig >= 95%" applies after this step.
+
+## Amendment A2 (2026-12-19, BEFORE any generation; reported to Omri)
+- The Inputs line says the reader uses "the same solve prompt as telemetry: data_loaders.math_prompt". The G cell
+  (STEPS_processbench_C, ssl_one_experiment_v1 job processbench_C) was in fact scored with
+  run_prmbench_prm_telemetry.py --mode instruct --prompt-style qwen_cot_chat: system = "Please reason step by step, and
+  put your final answer within \boxed{}.", user = problem. "Same as telemetry" is kept; the generation uses that prompt
+  (checked: prompt ids identical to standalone_prompt_ids; prefix token ids identical to the telemetry chain tokens up to
+  each step end). math_prompt is not used.
