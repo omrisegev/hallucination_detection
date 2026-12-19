@@ -90,7 +90,7 @@ def answers_rows(path, n_samples=None):
         raise ValueError("duplicate uid in answers.json")
     meta = [{"idx": r["uid"], "source_idx": r.get("source_id"), "classification": None,
              "category": r.get("benchmark"), "question": r["question"], "steps": list(r["steps"]),
-             "error_steps": None} for r in rows]
+             "error_steps": None, **({"system": r["system"]} if r.get("system") is not None else {})} for r in rows]
     return meta, {"answers": os.path.abspath(path), "n_rows": len(meta)}
 
 
@@ -220,10 +220,10 @@ def run_prm(cfg, meta, out_path):
     return True, head_check, worst_reward_gap
 
 
-PROMPT_STYLES = ("qwen_cot_chat", "chat", "plain")
+PROMPT_STYLES = ("qwen_cot_chat", "chat", "plain", "chat_system")
 
 
-def standalone_prompt_ids(tok, style, question):
+def standalone_prompt_ids(tok, style, question, system=None):
     """Prompt token ids for --mode instruct. qwen_cot_chat keeps the historical call exactly."""
     if style == "qwen_cot_chat":
         prompt = tok.apply_chat_template([{"role": "system", "content": PRM_SYSTEM_PROMPT},
@@ -236,6 +236,17 @@ def standalone_prompt_ids(tok, style, question):
         prompt = tok.apply_chat_template([{"role": "user", "content": question}], tokenize=False,
                                          add_generation_prompt=True)
         ids = tok(prompt, add_special_tokens=False).input_ids     # the template already carries BOS
+    elif style == "chat_system":   # ReTraceQA 2026-12-19: per-row system prompt (the generation context of the trace)
+        if not getattr(tok, "chat_template", None) or not system:
+            raise ValueError("prompt style 'chat_system' needs a chat template and a row 'system' prompt")
+        prompt = tok.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": question}],
+                                         tokenize=False, add_generation_prompt=True)
+        ids = tok(prompt, add_special_tokens=False).input_ids
+        # Phi-4-mini's template emits no BOS although the tokenizer defines one: the prompt is used as the template
+        # writes it (generation context). Only a doubled BOS is an error here.
+        if tok.bos_token_id is not None and ids[:2] == [tok.bos_token_id] * 2:
+            raise ValueError(f"prompt style {style}: doubled BOS {ids[:3]}")
+        return ids
     elif style == "plain":
         ids = tok(question + "\n\n").input_ids                   # tokenizer adds its BOS
     else:
@@ -269,7 +280,7 @@ def run_instruct(cfg, meta, out_path):
         gen_ids, spans = step_token_spans(tok, text, char_spans)
         diag = assert_alignment(gen_ids, spans, row["steps"], strict=False)
         spans = fill_empty_spans(spans)
-        prompt_ids = standalone_prompt_ids(tok, cfg.prompt_style, row["question"])
+        prompt_ids = standalone_prompt_ids(tok, cfg.prompt_style, row["question"], row.get("system"))
         n_input = len(prompt_ids) + len(gen_ids)
         if n_input > mdl.config.max_position_embeddings:
             cache[i] = row_record(row, {'failure': 'context_overflow', 'n_input_tokens': n_input,

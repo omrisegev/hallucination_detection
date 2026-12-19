@@ -1,0 +1,29 @@
+2421 dup dataset_index 0
+src                    commonsenseqa  openbookqa  qasc  strategyqa   All
+model_name                                                              
+Llama-3.1-8B-Instruct            101          45    80          59   285
+Llama-3.2-1B-Instruct            193         138   104         159   594
+Llama-3.2-3B-Instruct            176          71    93         101   441
+Phi-4-mini-instruct              160          46    87         124   417
+Qwen2.5-1.5B-Instruct            136          78    84          42   340
+Qwen2.5-3B-Instruct               93          31     7          86   217
+Qwen2.5-7B-Instruct               40          19     9          59   127
+All                              899         428   464         630  2421
+                         n  steps     chars    err     v3
+model_name                                               
+Llama-3.1-8B-Instruct  285  8.491  1297.228  0.449  0.554
+Llama-3.2-1B-Instruct  594  7.503  1144.443  0.709  0.662
+Llama-3.2-3B-Instruct  441  8.100  1173.376  0.515  0.744
+Phi-4-mini-instruct    417  7.038   728.595  0.525  0.655
+Qwen2.5-1.5B-Instruct  340  7.850   827.438  0.635  0.532
+Qwen2.5-3B-Instruct    217  7.843  1060.323  0.512  0.631
+Qwen2.5-7B-Instruct    127  7.913  1123.945  0.488  0.677
+overall steps {'count': 2421.0, 'mean': 7.75, 'std': 1.64, 'min': 4.0, '25%': 7.0, '50%': 8.0, '75%': 9.0, 'max': 10.0} chars p95 1655.0
+v3 eligible 0.643 {'commonsenseqa': 0.516, 'openbookqa': 0.521, 'qasc': 0.612, 'strategyqa': 0.929}
+error rate 0.572 {'commonsenseqa': 0.477, 'openbookqa': 0.572, 'qasc': 0.631, 'strategyqa': 0.662}
+{nan: 1039, 'hallucination': 693, 'reasoning': 453, 'misinterpretation': 236}
+annotation dist {-1.0: 1037, 0.0: 16, 1.0: 174, 2.0: 265, 3.0: 296, 4.0: 236, 5.0: 181, 6.0: 101, 7.0: 57, 8.0: 39, 9.0: 17}
+'What will god never do according to religion?' 'A. anything\nB. judge people\nC. work miracles\nD. judge men\nE. everywhere' B ['Reasoning process:', "To answer this question, we need to consider the concept of God in various religions. In most religions, God is considered a supreme being who is all-powerful, all-knowing, and all-good. However, the question asks what God will never do, implying a limitation or restriction on God's actions.", 'Choice A, "anything," is incorrect because it implies that God is capable of doing everything, which is a fundamental characteristic of God in most religions.']
+V3 strict (make_variants_v34 rule) eligible 0.143 {'commonsenseqa': 0.022, 'openbookqa': 0.061, 'qasc': 0.099, 'strategyqa': 0.402}
+{'Llama-3.1-8B-Instruct': 37, 'Llama-3.2-1B-Instruct': 89, 'Llama-3.2-3B-Instruct': 56, 'Phi-4-mini-instruct': 60, 'Qwen2.5-1.5B-Instruct': 31, 'Qwen2.5-3B-Instruct': 39, 'Qwen2.5-7B-Instruct': 33} total 345
+first step is a header (<40 chars) 0.42
