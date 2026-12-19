@@ -58,3 +58,10 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
 
 ## Pre-run sanity (smoke, 20 answers; stop if failed)
 - a_orig extracted for >= 95% of answers; boxed present in >= 90% of continuations; truncation <= 5%.
+
+## Amendment A1 (2026-12-19, approved by Omri in thread 18:19 UTC, BEFORE any generation; no continuation or label seen)
+- Stage 0 found a_orig (last \boxed{} of the original answer) for 1,506 / 1,695 dev answers (88.8%).
+- For the 189 answers without \boxed{}: a_orig := reader completion. Input = chat-template prompt (math_prompt) + all m steps
+  joined with "\n\n" + "\n\nTherefore, the final answer is $\boxed{"; greedy decoding, max 40 new tokens; a_orig = content up to
+  the balancing "}". Same reader model, no labels. a_orig_source ("boxed" / "reader") is saved per answer and reported.
+- The smoke criterion "a_orig >= 95%" applies after this step.
