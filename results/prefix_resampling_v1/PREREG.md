@@ -1,0 +1,53 @@
+# Pre-registration: prefix-resampling "lock" view, ProcessBench dev (DRAFT, awaits Omri approval)
+
+Written 2026-12-19, BEFORE any generation. Commit of the final version of this file = the frozen rule.
+No change after continuations or labels are seen. Test half (SPLIT.json) is not touched.
+
+## Inputs
+- Answers: ProcessBench dev half (SPLIT.json): 1,695 answers (1,095 wrong, 600 clean). Fields used for generation:
+  problem, steps. No step label and no final_answer_correct field goes into the generation input file.
+- Reader: Qwen2.5-Math-7B-Instruct (same model and same solve prompt as telemetry: data_loaders.math_prompt,
+  steps joined with "\n\n", chat template, assistant turn left open after the prefix).
+- Step score: frozen SynCal-corrected-simple-v1 G (export_syncal_g.py, hash check vs FROZEN_SIMPLE.json must pass).
+  Context scorer: TELE_N16 (score__TELE_N16).
+
+## Generation (label-free)
+- For each answer with m steps and each t = 0..m-1: prefix P_t = question + steps 1..t (P_0 = question only).
+- K = 4 continuations per prefix. temperature 0.7, top_p 0.95, seed 20261219 + hash(uid, t),
+  max_new_tokens = min(2048, 4096 - prompt_len). vLLM with prefix caching.
+- a_orig = last \boxed{} in the original answer (data_loaders._extract_boxed). a_hat = last \boxed{} of a continuation.
+  Equality = math-equivalence grader of the repo (same as answer-level MATH cells). No boxed = "no answer" (not equal).
+- q(t) = share of the K continuations from P_t with a_hat == a_orig. q(m) := 1 (the full answer states a_orig).
+
+## Derived step quantity (label-free)
+- Lock jump of step j (1-based, j = 1..m): J(j) = q(j) - q(j-1). High J = after step j the reader commits to the
+  original final answer; before step j it did not.
+
+## Readouts
+- R0 (baseline): argmax G (ties -> earliest). Reference values: hit@1 .352, before-origin .15.
+- R1 (PRIMARY, telemetry + veto): candidates = the 3 steps with the highest G (all steps if m < 3), in G order.
+  Flag the first candidate with J > 0. If no candidate has J > 0, flag argmax G.
+- R2 (context, resampling only): flag argmax_j J(j) (ties -> earliest).
+- R1-TELE (context): R1 with TELE_N16 in place of G.
+- R3 (context, outcome-anchored, needs gold final answer joined from source datasets): R1 with
+  D(j) = p(j-1) - p(j) > 0 in place of J > 0, p(t) = share of continuations equal to the gold answer.
+
+## Metrics
+- hit@1 = mean over dev wrong answers of 1[flag == first-error step].
+- before-origin rate = share of dev wrong answers with flag < first-error step.
+- Paired difference R1 - R0: question-group bootstrap, 2,000 draws, seed 20261219, 95% percentile CI.
+
+## Go rule (all three on R1 with SynCal G, PB dev wrong answers)
+1. hit@1(R1) >= 0.42.
+2. CI lower bound of [hit@1(R1) - hit@1(R0)] > 0.
+3. before-origin rate(R1) <= 0.10.
+- NO-GO: report, stop. No K=8, no other candidate count, no test run, unless Omri asks.
+
+## Reported without decision
+- Share of wrong answers where all J(j) <= 0 on the 3 candidates (fallback rate), by subset.
+- q(0) distribution (the reader alone reproduces a_orig), by subset; truncation rate; no-boxed rate.
+- Clean answers: max_j J(j), and answer-level AUC (clean vs wrong) of max J and of q(0).
+- R2, R1-TELE, R3, same rules on PRM-7B / PRM-72B scores.
+
+## Pre-run sanity (smoke, 20 answers; stop if failed)
+- a_orig extracted for >= 95% of answers; boxed present in >= 90% of continuations; truncation <= 5%.
