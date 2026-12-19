@@ -24,10 +24,13 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
   original final answer; before step j it did not.
 
 ## Readouts (v2, 2026-12-19 19:10: SML primary; v1 R1 kept as context)
-- R1-SML (PRIMARY): items = 3 candidate steps per answer (top G). Views per candidate c (from P_{c-1}, P_c):
-  V1 J(c); V2 drop of entropy of the K final answers; V3 change of mean token logprob of continuations;
-  V4 change of mean continuation length. L-SML (project code, R0 settings) over all candidate items of PB dev
-  (wrong + clean, no labels). Flag the candidate with the highest SML score. Generation only for P_{c-1}, P_c, K = 8.
+- R1-SML (PRIMARY, v3 2026-12-19 19:40): candidates = all steps with G > TAU (frozen synthetic-calibrated TAU 1.5396525250429214);
+  if no step passes, the single argmax-G step. Views per candidate c: G(c) (old telemetry, surprise at the step);
+  V1 J(c) (lock to a_orig, MC value change); V2 drop of entropy of the K final answers (answer-level information gain);
+  V3 change of mean token logprob of the continuations (DeepConf / self-certainty on own continuation).
+  Length view dropped (no theory). L-SML (project code, R0 settings) over all candidate items of PB dev (no labels).
+  Flag the candidate with the highest SML score. Generation only for P_{c-1}, P_c, K = 8.
+  Stage-1 recall (share of wrong answers with origin in the candidate set) is reported, not used for any choice.
 - R0 (baseline): argmax G (ties -> earliest). Reference values: hit@1 .352, before-origin .15.
 - R1 (context, telemetry + veto): candidates = the 3 steps with the highest G (all steps if m < 3), in G order.
   Flag the first candidate with J > 0. If no candidate has J > 0, flag argmax G.
