@@ -13,7 +13,7 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
 
 ## Generation (label-free)
 - For each answer with m steps and each t = 0..m-1: prefix P_t = question + steps 1..t (P_0 = question only).
-- K = 4 continuations per prefix. temperature 0.7, top_p 0.95, seed 20261219 + hash(uid, t),
+- K = 8 continuations per prefix (v2), only for P_{c-1} and P_c of the 3 candidates; save per-token logprob. temperature 0.7, top_p 0.95, seed 20261219 + hash(uid, t),
   max_new_tokens = min(2048, 4096 - prompt_len). vLLM with prefix caching.
 - a_orig = last \boxed{} in the original answer (data_loaders._extract_boxed). a_hat = last \boxed{} of a continuation.
   Equality = math-equivalence grader of the repo (same as answer-level MATH cells). No boxed = "no answer" (not equal).
@@ -23,11 +23,15 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
 - Lock jump of step j (1-based, j = 1..m): J(j) = q(j) - q(j-1). High J = after step j the reader commits to the
   original final answer; before step j it did not.
 
-## Readouts
+## Readouts (v2, 2026-12-19 19:10: SML primary; v1 R1 kept as context)
+- R1-SML (PRIMARY): items = 3 candidate steps per answer (top G). Views per candidate c (from P_{c-1}, P_c):
+  V1 J(c); V2 drop of entropy of the K final answers; V3 change of mean token logprob of continuations;
+  V4 change of mean continuation length. L-SML (project code, R0 settings) over all candidate items of PB dev
+  (wrong + clean, no labels). Flag the candidate with the highest SML score. Generation only for P_{c-1}, P_c, K = 8.
 - R0 (baseline): argmax G (ties -> earliest). Reference values: hit@1 .352, before-origin .15.
-- R1 (PRIMARY, telemetry + veto): candidates = the 3 steps with the highest G (all steps if m < 3), in G order.
+- R1 (context, telemetry + veto): candidates = the 3 steps with the highest G (all steps if m < 3), in G order.
   Flag the first candidate with J > 0. If no candidate has J > 0, flag argmax G.
-- R2 (context, resampling only): flag argmax_j J(j) (ties -> earliest).
+- R2 (context): dense-only arm dropped in v2 (no dense generation).
 - R1-TELE (context): R1 with TELE_N16 in place of G.
 - R3 (context, outcome-anchored, needs gold final answer joined from source datasets): R1 with
   D(j) = p(j-1) - p(j) > 0 in place of J > 0, p(t) = share of continuations equal to the gold answer.
@@ -37,10 +41,10 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
 - before-origin rate = share of dev wrong answers with flag < first-error step.
 - Paired difference R1 - R0: question-group bootstrap, 2,000 draws, seed 20261219, 95% percentile CI.
 
-## Go rule (all three on R1 with SynCal G, PB dev wrong answers)
-1. hit@1(R1) >= 0.42.
-2. CI lower bound of [hit@1(R1) - hit@1(R0)] > 0.
-3. before-origin rate(R1) <= 0.10.
+## Go rule (all three on R1-SML with SynCal G, PB dev wrong answers)
+1. hit@1(R1-SML) >= 0.42.
+2. CI lower bound of [hit@1(R1-SML) - hit@1(R0)] > 0.
+3. before-origin rate(R1-SML) <= 0.10.
 - NO-GO: report, stop. No K=8, no other candidate count, no test run, unless Omri asks.
 
 ## Reported without decision
