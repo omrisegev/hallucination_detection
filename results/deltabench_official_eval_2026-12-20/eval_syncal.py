@@ -47,7 +47,7 @@ def wauc(s):
         if 0 < yj.sum() < len(yj):
             r = rankdata(s[a:b]); p = yj.sum(); v.append((r[yj].sum() - p * (p + 1) / 2) / (p * (len(yj) - p)))
     return float(np.mean(v))
-LN = np.load(HERE / 'LEN.npz'); assert (LN['uids'].astype(str) == u).all(); sl = LN['steplen'].astype(float)
+LN = json.load(open(HERE / 'LEN.json')); assert LN['uids'] == list(u); sl = np.asarray(LN['steplen'], float)
 res['G_within_auc'] = wauc(G); res['G_hit1'] = O.hit_at_1(G, True, off, tg)
 res['G_within_spearman_len'] = float(np.nanmean([spearmanr(G[a:b], sl[a:b])[0] for a, b in zip(off[:-1], off[1:]) if b - a > 3]))
 res['G_corr_s0_pearson'] = float(np.corrcoef(G, s0)[0, 1])
