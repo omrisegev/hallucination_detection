@@ -1,0 +1,236 @@
+{
+ "reproduction": {
+  "BASE": {
+   "processbench": {
+    "metric": "SLA",
+    "full_pool": 38.62,
+    "test": 38.69
+   },
+   "prmbench": {
+    "metric": "PRMScore",
+    "full_pool": 68.26,
+    "test": 68.05
+   }
+  },
+  "stored": {
+   "processbench": {
+    "full_pool": 38.62
+   },
+   "prmbench": {
+    "full_pool": 68.26,
+    "test": 68.05
+   }
+  },
+  "status": "PASS"
+ },
+ "dev": {
+  "processbench": {
+   "metrics": {
+    "hit1": {
+     "BASE": 35.434,
+     "FIX": 35.982,
+     "delta": 0.548,
+     "ci95": [
+      -0.551,
+      1.675
+     ]
+    },
+    "early_alarm": {
+     "BASE": 37.626,
+     "FIX": 37.991,
+     "delta": 0.365,
+     "ci95": [
+      -1.175,
+      1.754
+     ]
+    },
+    "argmax_step0": {
+     "BASE": 10.959,
+     "FIX": 11.142,
+     "delta": 0.183,
+     "ci95": [
+      -1.099,
+      1.406
+     ]
+    },
+    "argmax_step0_all": {
+     "BASE": 19.233,
+     "FIX": 18.643,
+     "delta": -0.59,
+     "ci95": [
+      -1.692,
+      0.475
+     ]
+    },
+    "hit1_macro": {
+     "BASE": 37.754,
+     "FIX": 38.264,
+     "delta": 0.51,
+     "ci95": [
+      -0.849,
+      1.768
+     ]
+    },
+    "SLA": {
+     "BASE": 38.228,
+     "FIX": 38.706,
+     "delta": 0.478,
+     "ci95": [
+      -1.147,
+      2.18
+     ]
+    }
+   },
+   "info": {
+    "side": "dev",
+    "answers": 1695,
+    "groups": 1423,
+    "lsml_K": {
+     "BASE": 4,
+     "FIX": 4
+    },
+    "wrong_answers": 1095,
+    "pb_metrics_check_SLA": {
+     "BASE": 38.228099073241424,
+     "FIX": 38.7063672558534
+    }
+   }
+  },
+  "prmbench": {
+   "metrics": {
+    "PRMScore": {
+     "BASE": 68.328,
+     "FIX": 68.014,
+     "delta": -0.314,
+     "ci95": [
+      -0.637,
+      0.007
+     ]
+    }
+   },
+   "info": {
+    "side": "dev",
+    "answers": 3499,
+    "groups": 354,
+    "lsml_K": {
+     "BASE": 7,
+     "FIX": 7
+    },
+    "prmscore_check": {
+     "BASE": 68.32767464592955,
+     "FIX": 68.01377086846996
+    }
+   }
+  }
+ },
+ "test": {
+  "processbench": {
+   "metrics": {
+    "hit1": {
+     "BASE": 36.856,
+     "FIX": 38.011,
+     "delta": 1.155,
+     "ci95": [
+      -0.179,
+      2.463
+     ]
+    },
+    "early_alarm": {
+     "BASE": 35.702,
+     "FIX": 34.813,
+     "delta": -0.888,
+     "ci95": [
+      -2.379,
+      0.706
+     ]
+    },
+    "argmax_step0": {
+     "BASE": 11.101,
+     "FIX": 11.101,
+     "delta": 0.0,
+     "ci95": [
+      -1.078,
+      0.988
+     ]
+    },
+    "argmax_step0_all": {
+     "BASE": 18.71,
+     "FIX": 18.299,
+     "delta": -0.411,
+     "ci95": [
+      -1.426,
+      0.538
+     ]
+    },
+    "hit1_macro": {
+     "BASE": 40.128,
+     "FIX": 40.923,
+     "delta": 0.795,
+     "ci95": [
+      -0.916,
+      2.511
+     ]
+    },
+    "SLA": {
+     "BASE": 38.695,
+     "FIX": 40.539,
+     "delta": 1.844,
+     "ci95": [
+      0.079,
+      3.602
+     ]
+    }
+   },
+   "info": {
+    "side": "test",
+    "answers": 1705,
+    "groups": 1419,
+    "lsml_K": {
+     "BASE": 4,
+     "FIX": 5
+    },
+    "wrong_answers": 1126,
+    "pb_metrics_check_SLA": {
+     "BASE": 38.694539737419305,
+     "FIX": 40.53856223326198
+    }
+   }
+  },
+  "prmbench": {
+   "metrics": {
+    "PRMScore": {
+     "BASE": 68.052,
+     "FIX": 67.871,
+     "delta": -0.181,
+     "ci95": [
+      -0.516,
+      0.17
+     ]
+    }
+   },
+   "info": {
+    "side": "test",
+    "answers": 3470,
+    "groups": 353,
+    "lsml_K": {
+     "BASE": 7,
+     "FIX": 7
+    },
+    "prmscore_check": {
+     "BASE": 68.05197812672091,
+     "FIX": 67.87131717509995
+    }
+   }
+  }
+ },
+ "verdict": {
+  "rule": "GO if PB test hit@1 delta CI lower bound > 0 AND PRMBench test PRMScore delta >= -0.3",
+  "pb_hit1_delta": 1.155,
+  "pb_hit1_ci": [
+   -0.179,
+   2.463
+  ],
+  "prmb_prmscore_delta": -0.181,
+  "verdict": "NO-GO"
+ }
+}
