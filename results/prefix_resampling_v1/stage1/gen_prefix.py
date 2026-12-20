@@ -70,7 +70,8 @@ def main():
     ap.add_argument('--limit', type=int, default=0); ap.add_argument('--chunk', type=int, default=256)
     ap.add_argument('--gpu-mem', type=float, default=0.90)
     ap.add_argument('--no-prefix-cache', action='store_true'); ap.add_argument('--eager', action='store_true')
-    ap.add_argument('--attn-backend', default=None, help='e.g. FLASH_ATTN, FLASHINFER, TRITON_ATTN (diagnostic)')
+    ap.add_argument('--attn-backend', default=None, help='e.g. FLASH_ATTN, FLASHINFER, TRITON_ATTN (LLM(attention_backend=...); the env var is ignored by vLLM 0.34)')
+    ap.add_argument('--no-trtllm', action='store_true', help='attention_config use_trtllm_attention=False')
     a = ap.parse_args()
     rows = [json.loads(l) for l in open(a.input, encoding='utf-8')]
     if a.limit:
@@ -80,17 +81,17 @@ def main():
     path = out / f'shard_{a.shard}.pkl'
     st = pickle.load(open(path, 'rb')) if path.exists() else {'a_orig': {}, 'gen': {}, 'meta': {}}
 
-    if a.attn_backend:
-        os.environ['VLLM_ATTENTION_BACKEND'] = a.attn_backend
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
     llm = LLM(model=a.model, dtype='bfloat16', enable_prefix_caching=not a.no_prefix_cache, max_model_len=CTX,
-              gpu_memory_utilization=a.gpu_mem, seed=SEED0, enforce_eager=a.eager)
+              gpu_memory_utilization=a.gpu_mem, seed=SEED0, enforce_eager=a.eager,
+              **({'attention_backend': a.attn_backend} if a.attn_backend else {}),
+              **({'attention_config': {'use_trtllm_attention': False}} if a.no_trtllm else {}))
     tok = llm.get_tokenizer()
     import vllm
     st['meta'].update(vllm=vllm.__version__, model=a.model, K=K, temperature=TEMP, top_p=TOP_P, seed0=SEED0,
                       system=SYSTEM, n_rows=len(rows), shard=a.shard, n_shards=a.n_shards,
-                      prefix_cache=not a.no_prefix_cache, eager=a.eager, attn_backend=a.attn_backend)
+                      prefix_cache=not a.no_prefix_cache, eager=a.eager, attn_backend=a.attn_backend, no_trtllm=a.no_trtllm)
 
     # A1: a_orig for answers without \boxed{} (greedy reader completion of the full answer)
     todo = [r for r in rows if r['uid'] not in st['a_orig']]
