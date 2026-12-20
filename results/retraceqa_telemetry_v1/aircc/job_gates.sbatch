@@ -4,7 +4,7 @@
 # runs on the GPU partition only because the CPU partition queue is weeks long. No labels are read.
 #SBATCH --gpus=1
 #SBATCH -c 8
-#SBATCH --mem=32G
+#SBATCH --mem=64G
 #SBATCH --time=00:45:00
 #SBATCH --container-image=nvcr.io/nvidia/pytorch:25.01-py3
 #SBATCH --container-mounts=/shared/cycle4_tau_averbuch_spot_prj/users/omrisegev1:/shared/cycle4_tau_averbuch_spot_prj/users/omrisegev1
