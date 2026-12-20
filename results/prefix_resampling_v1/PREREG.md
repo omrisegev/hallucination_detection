@@ -73,3 +73,7 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
   put your final answer within \boxed{}.", user = problem. "Same as telemetry" is kept; the generation uses that prompt
   (checked: prompt ids identical to standalone_prompt_ids; prefix token ids identical to the telemetry chain tokens up to
   each step end). math_prompt is not used.
+
+## Amendment A3 (2026-12-20, BEFORE any generation; "N5" relayed by the coordinator as approved by Omri 2026-12-19 18:19 UTC)
+- P_0 (question only) is sampled for every dev answer, not only where a candidate is step 1, so that q(0) (reported
+  above) is defined for all answers. Distinct prefixes 5,783 -> 7,101. No readout rule changes.

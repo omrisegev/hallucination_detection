@@ -35,7 +35,7 @@ for i, u in enumerate(uids):
     if fb:
         cand = [int(np.argmax(g))]
     n_fallback += fb
-    ts = sorted({t for c in cand for t in (c, c + 1) if t <= m - 1})   # P_t = question + steps[:t]; q(m) := 1, not generated
+    ts = sorted({0} | {t for c in cand for t in (c, c + 1) if t <= m - 1})   # P_t = question + steps[:t]; q(m) := 1, not generated; P_0 for every answer (A3: q(0) is reported)
     a_orig = _extract_boxed('\n\n'.join(r['steps']))
     n_boxed += a_orig is not None
     rows.append(dict(uid=u, subset=u.split('-')[0], generator=r['generator'], problem=r['problem'], steps=r['steps'],
