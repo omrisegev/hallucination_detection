@@ -1,5 +1,6 @@
 #!/bin/bash
 # Submit ReTraceQA jobs on AIRCC (login node). Needs a /preflight PASS in the same session (CLAUDE.md).
+#   bash submit_rtq.sh gates                       cpu_gates.py for all 8 readers in the job container
 #   bash submit_rtq.sh donors GEN [LIMIT]          one donor job (LIMIT = smoke)
 #   bash submit_rtq.sh reader READER [VS] [DEP]    one telemetry job (VS default "CR+V3+V4"; DEP = afterany job id)
 # Refuses a duplicate job name. Prints "<name> <job id>".
@@ -15,9 +16,10 @@ sub() {   # name sbatch-file export-list dep
   sbatch --parsable -A $ACCT -p $PART --qos=$QOS --job-name=$1 --output=$S/logs/%x_%j.out ${4:+--dependency=afterany:$4} \
     "--export=ALL,RTQ_PKG=$RTQ_PKG,$3" $2
 }
-case "${1:?donors|reader}" in
+case "${1:?gates|donors|reader}" in
   donors) G=${2:?GEN}; snapshot $(hub_of $G) >/dev/null
           j=$(sub rtqd_${G}${3:+_smoke} $Q/aircc/job_donors.sbatch "GEN=$G${3:+,LIMIT=$3}"); echo "rtqd_$G $j" ;;
+  gates)  j=$(sub rtq_gates $Q/aircc/job_gates.sbatch "GATES=1"); echo "rtq_gates $j" ;;
   reader) Rd=${2:?READER}; snapshot $(hub_of $Rd) >/dev/null
           need $PB_BUILD $PB_MASK $PB_NAMES $DIGIT_PY $X/extract_steps.py $X/aircc/pb_graft.py
           j=$(sub rtq_$Rd $Q/aircc/job_rtq.sbatch "READER=$Rd,VS=${3:-CR+V3+V4}" ${4:-}); echo "rtq_$Rd $j" ;;
