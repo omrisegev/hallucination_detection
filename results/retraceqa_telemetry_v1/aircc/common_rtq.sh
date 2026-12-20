@@ -19,9 +19,9 @@ BENCH=rtq
 READERS="Qwen2.5-1.5B-Instruct|Qwen/Qwen2.5-1.5B-Instruct|Qwen2.5-1.5B-Instruct
 Qwen2.5-3B-Instruct|Qwen/Qwen2.5-3B-Instruct|Qwen2.5-3B-Instruct
 Qwen2.5-7B-Instruct|Qwen/Qwen2.5-7B-Instruct|Qwen2.5-7B-Instruct
-Llama-3.2-1B-Instruct|meta-llama/Llama-3.2-1B-Instruct|Llama-3.2-1B-Instruct
-Llama-3.2-3B-Instruct|meta-llama/Llama-3.2-3B-Instruct|Llama-3.2-3B-Instruct
-Llama-3.1-8B-Instruct|meta-llama/Llama-3.1-8B-Instruct|Llama-3.1-8B-Instruct
+Llama-3.2-1B-Instruct|alpindale/Llama-3.2-1B-Instruct|Llama-3.2-1B-Instruct
+Llama-3.2-3B-Instruct|alpindale/Llama-3.2-3B-Instruct|Llama-3.2-3B-Instruct
+Llama-3.1-8B-Instruct|RedHatAI/Llama-3.1-8B-Instruct|Llama-3.1-8B-Instruct
 Phi-4-mini-instruct|microsoft/Phi-4-mini-instruct|Phi-4-mini-instruct
 Qwen2.5-Math-7B-Instruct|Qwen/Qwen2.5-Math-7B-Instruct|-"
 

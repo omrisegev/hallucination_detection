@@ -41,9 +41,15 @@ def main():
         except Exception as e:
             errs.append(dict(uid=r['uid'], error=repr(e)[:200]))
     ex = rows[0]
+    # pinned date (driver CHAT_SYSTEM_DATE): does it change the prompt of this template? (Llama yes, Qwen/Phi must not)
+    plain = [tok(tok.apply_chat_template([{'role': 'system', 'content': r['system']}, {'role': 'user', 'content': r['question']}],
+                                         tokenize=False, add_generation_prompt=True), add_special_tokens=False).input_ids for r in rows[:50]]
+    pinned = [standalone_prompt_ids(tok, 'chat_system', r['question'], r['system']) for r in rows[:50]]
+    date_changes = sum(a != b for a, b in zip(plain, pinned))
     R['G_prompt'] = dict(pass_=not errs, n_errors=len(errs), errors=errs[:3], bos_token_id=tok.bos_token_id,
                          rows_starting_with_bos=first[True], rows_without_bos=first[False],
                          prompt_tokens_min=min(lens, default=None), prompt_tokens_max=max(lens, default=None),
+                         date_string_changes_prompt_of_first50=date_changes,
                          example=tok.decode(standalone_prompt_ids(tok, 'chat_system', ex['question'], ex['system']))[:600])
 
     # G-align

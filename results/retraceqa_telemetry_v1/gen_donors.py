@@ -16,6 +16,7 @@ import torch
 
 N_SAMPLES, TEMP, TOP_P, MAX_NEW = 6, 0.7, 0.95, 2048
 MIN_STEPS, MAX_STEPS = 4, 10
+DATE_STRING = '26 Jul 2024'   # pinned Llama-3.x template date (Omri 2026-12-20), same as the telemetry driver
 STOP = {'flag': False}
 signal.signal(signal.SIGTERM, lambda *_: STOP.update(flag=True))
 
@@ -56,7 +57,8 @@ def main():
         chunk = todo[b:b + a.batch]
         prompts = [tok.apply_chat_template([{'role': 'system', 'content': r['system']},
                                             {'role': 'user', 'content': r['question']}],
-                                           tokenize=False, add_generation_prompt=True) for r in chunk]
+                                           tokenize=False, add_generation_prompt=True,
+                                           date_string=DATE_STRING) for r in chunk]   # = driver CHAT_SYSTEM_DATE
         enc = tok(prompts, return_tensors='pt', padding=True, add_special_tokens=False).to(mdl.device)
         seed = int(hashlib.sha256((a.generator + chunk[0]['uid']).encode()).hexdigest()[:8], 16)
         torch.manual_seed(seed)

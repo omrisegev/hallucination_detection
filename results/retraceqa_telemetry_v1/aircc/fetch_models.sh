@@ -1,7 +1,8 @@
 #!/bin/bash
 # RC_RUNBOOK section 2 (login node): snapshot the readers into $S/hf_cache/hub at pinned revisions; writes $W/MODELS.json.
-# Revisions = the HF main commits read on 2026-12-20 (MODEL_INFO in the run report). Gated repos need HF_TOKEN in the env
-# (never written to a file here). Idempotent: an existing snapshot of the same revision is kept.
+# Revisions = HF commits read on 2026-12-20. The 3 Llama readers come from ungated mirrors whose every model file
+# (weights, config, tokenizer, generation config) equals meta-llama main by sha256 / git blob id (LLAMA_MIRRORS.json).
+# Idempotent: an existing snapshot of the same revision is kept.
 #   bash fetch_models.sh [hub_id ...]      (default: every reader)
 set -uo pipefail
 RTQ_PKG=$(cd "$(dirname "$0")/.." && pwd)
@@ -10,9 +11,9 @@ declare -A REV=(
   [Qwen/Qwen2.5-1.5B-Instruct]=989aa7980e4cf806f80c7fef2b1adb7bc71aa306
   [Qwen/Qwen2.5-3B-Instruct]=aa8e72537993ba99e69dfaafa59ed015b17504d1
   [Qwen/Qwen2.5-7B-Instruct]=a09a35458c702b33eeacc393d103063234e8bc28
-  [meta-llama/Llama-3.2-1B-Instruct]=9213176726f574b556790deb65791e0c5aa438b6
-  [meta-llama/Llama-3.2-3B-Instruct]=0cb88a4f764b7a12671c53f0838cd831a0843b95
-  [meta-llama/Llama-3.1-8B-Instruct]=0e9e39f249a16976918f6564b8830bc894c89659
+  [alpindale/Llama-3.2-1B-Instruct]=f92201d8185818a9d079b3b52efdab4b68bdd17f
+  [alpindale/Llama-3.2-3B-Instruct]=7329e41abc8494570aead2c3d0ebb006f41c64bc
+  [RedHatAI/Llama-3.1-8B-Instruct]=83c927477af31b2c66de4c0210ae5fa04b28289b
   [microsoft/Phi-4-mini-instruct]=cfbefacb99257ffa30c83adab238a50856ac3083
   [Qwen/Qwen2.5-Math-7B-Instruct]=ef9926d75ab1d54532f6a30dd5e760355eb9aa4d
 )

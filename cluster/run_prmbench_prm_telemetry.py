@@ -221,6 +221,7 @@ def run_prm(cfg, meta, out_path):
 
 
 PROMPT_STYLES = ("qwen_cot_chat", "chat", "plain", "chat_system")
+CHAT_SYSTEM_DATE = "26 Jul 2024"   # Meta Llama-3.1 template default; used by chat_system only
 
 
 def standalone_prompt_ids(tok, style, question, system=None):
@@ -239,8 +240,10 @@ def standalone_prompt_ids(tok, style, question, system=None):
     elif style == "chat_system":   # ReTraceQA 2026-12-19: per-row system prompt (the generation context of the trace)
         if not getattr(tok, "chat_template", None) or not system:
             raise ValueError("prompt style 'chat_system' needs a chat template and a row 'system' prompt")
+        # date_string pinned (Omri 2026-12-20): the Llama-3.x templates otherwise write the run day into the system
+        # prompt; templates that do not use date_string (Qwen, Phi) render the same text with or without it.
         prompt = tok.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": question}],
-                                         tokenize=False, add_generation_prompt=True)
+                                         tokenize=False, add_generation_prompt=True, date_string=CHAT_SYSTEM_DATE)
         ids = tok(prompt, add_special_tokens=False).input_ids
         # Phi-4-mini's template emits no BOS although the tokenizer defines one: the prompt is used as the template
         # writes it (generation context). Only a doubled BOS is an error here.
