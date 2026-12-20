@@ -1,5 +1,5 @@
 """Score frozen SynCal-corrected-simple-v1 (V3-only deviation) on DeltaBench, official protocol. Reads labels.
-python eval_syncal.py EVERY_WRONG.npz Deltabench_v1.csv SCORES_DIR OUT_JSON   (run from this folder)"""
+python eval_syncal.py EVERY_WRONG.npz (Deltabench_v1.csv | DELTABENCH_TARGETS.jsonl) SCORES_DIR OUT_JSON   (run from this folder)"""
 import json, csv, sys
 from pathlib import Path
 import numpy as np
@@ -14,9 +14,12 @@ pos = {x: j for j, x in enumerate(eu)}; assert set(eu) == set(u)
 idx = np.concatenate([np.arange(eoff[pos[x]], eoff[pos[x] + 1]) for x in u]); assert len(idx) == off[-1]
 assert (np.diff(eoff)[[pos[x] for x in u]] == n).all()
 sflag = E['flags'][idx].astype(bool); G = E['score'][idx].astype(float); sgap = E['gap'][idx].astype(bool)
-js = HERE / '_dbench.jsonl'
-with open(js, 'w') as f:
-    for r in csv.DictReader(open(csvp, encoding='utf8')): f.write(json.dumps(r) + '\n')
+if csvp.endswith('.jsonl'):
+    js = csvp                       # DELTABENCH_TARGETS.jsonl: id + the two label columns of Deltabench_v1.csv
+else:
+    js = HERE / '_dbench.jsonl'
+    with open(js, 'w') as f:
+        for r in csv.DictReader(open(csvp, encoding='utf8')): f.write(json.dumps(r) + '\n')
 T = O.official_targets(js); TE = O.official_targets(js, error_only=True); tg = [T[x] for x in u]; tge = [TE[x] for x in u]
 y = np.concatenate([[j + 1 in set(t) for j in range(m)] for t, m in zip(tg, n)])
 P7 = np.load(scd / 'SCORES_prm_qwen_prm_deltabench_ext.npz'); P72 = np.load(scd / 'SCORES_prm_qwen_prm_72b_deltabench_ext.npz')
