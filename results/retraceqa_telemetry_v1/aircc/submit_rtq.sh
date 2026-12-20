@@ -22,6 +22,6 @@ case "${1:?gates|donors|reader}" in
   gates)  j=$(sub rtq_gates $Q/aircc/job_gates.sbatch "GATES=1"); echo "rtq_gates $j" ;;
   reader) Rd=${2:?READER}; snapshot $(hub_of $Rd) >/dev/null
           need $PB_BUILD $PB_MASK $PB_NAMES $DIGIT_PY $X/extract_steps.py $X/aircc/pb_graft.py
-          j=$(sub rtq_$Rd $Q/aircc/job_rtq.sbatch "READER=$Rd,VS=${3:-CR+V3+V4}" ${4:-}); echo "rtq_$Rd $j" ;;
+          j=$(sub rtq_$Rd $Q/aircc/job_rtq.sbatch "READER=$Rd,VS=${3:-CR+V3+V4}${PREFIX_TOL:+,PREFIX_TOL=$PREFIX_TOL}${GATE_REL:+,GATE_REL=$GATE_REL}" ${4:-}); echo "rtq_$Rd $j" ;;
   *) echo "bad mode $1" >&2; exit 2 ;;
 esac

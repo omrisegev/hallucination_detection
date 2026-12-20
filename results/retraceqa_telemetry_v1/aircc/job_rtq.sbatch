@@ -99,7 +99,7 @@ print('MANIFEST', '$T', m['status'], m['n_rows'], m['n_failed_rows'], 'non-overf
       step bank_$V build $BK/grafted_zero_rewards.pkl $BK/builder || finish 31
       cp $BK/builder/FEATURES.npz $BK/FEATURES.npz.tmp && mv $BK/FEATURES.npz.tmp $BK/FEATURES.npz
     fi
-    step extract_$V python -B $X/extract_steps.py $RAW $BK/FEATURES.npz $W/steps/STEPS_$T.npz.tmp.npz --workers 16 || finish 40
+    step extract_$V python -B $X/extract_steps.py $RAW $BK/FEATURES.npz $W/steps/STEPS_$T.npz.tmp.npz --workers 16 ${GATE_REL:+--gate-rel} || finish 40
     mv $W/steps/STEPS_$T.npz.tmp.npz $W/steps/STEPS_$T.npz
   fi
 done

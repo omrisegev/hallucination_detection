@@ -54,6 +54,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('raw', type=Path); ap.add_argument('bank', type=Path); ap.add_argument('out', type=Path)
     ap.add_argument('--workers', type=int, default=16); ap.add_argument('--topk', type=int, default=48)
+    ap.add_argument('--gate-rel', action='store_true', help='gate on diff/max(1,abs(bank value)) <= 1e-6 instead of abs diff (float32 values > 1; ReTraceQA, Omri 2026-12-20)')
     a = ap.parse_args(); t0 = time.perf_counter()
     raw = pickle.load(open(a.raw, 'rb'))
     masked, n_failed, pre_empty = mask_like_builders(raw); del raw
@@ -106,11 +107,14 @@ def main():
             raise SystemExit(f'step count mismatch {u}: bank {len(rows)} here {len(sel)}')
         step5[sel] = BV[rows][:, [names.index(n) for n in STEP5]]; dact[sel] = act[rows]
         ok = ne[sel]
-        diffs.append(np.abs(st[sel[ok], :, 0] - BV[rows[ok], :11]).max(0) if ok.any() else np.zeros(11)); n_ans += 1
+        dd = np.abs(st[sel[ok], :, 0] - BV[rows[ok], :11])
+        if a.gate_rel: dd = dd / np.maximum(1.0, np.abs(BV[rows[ok], :11]))   # relative gate (ReTraceQA 2026-12-20)
+        diffs.append(dd.max(0) if ok.any() else np.zeros(11)); n_ans += 1
     d = np.max(diffs, axis=0) if diffs else np.full(11, np.nan)
     info = dict(raw=str(a.raw), bank=str(a.bank), records=len(uids), failed_rows=n_failed, pre_empty_answers=len(pre_empty),
                 steps=int(off[-1]), empty_steps=int((~ne).sum()), topk=a.topk, answers_not_in_bank=len(miss),
-                gate=dict(answers=n_ans, max_abs_diff=dict(zip(FEATURE_NAMES, map(float, d))), max_abs_diff_all=float(np.nanmax(d)),
+                gate=dict(mode='relative: |d|/max(1,|bank|) <= 1e-6' if a.gate_rel else 'absolute: |d| <= 1e-6',
+                          answers=n_ans, max_abs_diff=dict(zip(FEATURE_NAMES, map(float, d))), max_abs_diff_all=float(np.nanmax(d)),
                           status='PASS' if n_ans == len(uids) and np.nanmax(d) <= 1e-6 else 'FAIL'),
                 seconds=round(time.perf_counter() - t0, 1))
     np.savez_compressed(a.out, uids=np.array(uids), offsets=off, nonempty=ne, ntok=np.concatenate(NT), nchar=np.concatenate(NC),
