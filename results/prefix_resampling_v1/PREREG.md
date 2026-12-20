@@ -77,3 +77,12 @@ No change after continuations or labels are seen. Test half (SPLIT.json) is not 
 ## Amendment A3 (2026-12-20, BEFORE any generation; "N5" relayed by the coordinator as approved by Omri 2026-12-19 18:19 UTC)
 - P_0 (question only) is sampled for every dev answer, not only where a candidate is step 1, so that q(0) (reported
   above) is defined for all answers. Distinct prefixes 5,783 -> 7,101. No readout rule changes.
+
+## Amendment A4 (2026-12-20, approved by Omri in thread 15:44 UTC "מאשר a4"; BEFORE the full run, no label seen)
+- Smoke (20 answers) under T=0.7/top_p=0.95 gave 18.5% continuations that collapse into uniform-distribution garbage and
+  hit max_new_tokens (vLLM FlashInfer, FLASH_ATTN, FlashInfer-no-TRT and HF transformers/sdpa all ~18%; q agrees with HF
+  within 0.03-0.045). Cause = the reader on some prefixes (top-1 logprob ~ -7 already at the first generated token), not the pipeline.
+- Sampling changed to T=0.7, top_p=0.95, **min_p=0.1** (smoke: boxed 95.7%, truncation 5.5%). Everything else unchanged.
+- "No boxed = not equal to a_orig" kept. Sanity truncation limit raised 5% -> 10% (documented reason above).
+- Reported in addition: collapse (truncation) rate by subset, and q recomputed with truncated continuations dropped from the denominator (sensitivity).
+- Backend: vLLM 0.34 (ws_c4/venvs/verl_vllm_20261205), default attention backend (FlashInfer), prefix caching on.
