@@ -71,6 +71,8 @@ def main():
     ap.add_argument('--gpu-mem', type=float, default=0.90)
     ap.add_argument('--no-prefix-cache', action='store_true'); ap.add_argument('--eager', action='store_true')
     ap.add_argument('--attn-backend', default=None, help='e.g. FLASH_ATTN, FLASHINFER, TRITON_ATTN (LLM(attention_backend=...); the env var is ignored by vLLM 0.34)')
+    ap.add_argument('--top-k', type=int, default=-1); ap.add_argument('--top-p', type=float, default=TOP_P)
+    ap.add_argument('--rep-pen', type=float, default=1.0); ap.add_argument('--min-p', type=float, default=0.0)
     ap.add_argument('--no-trtllm', action='store_true', help='attention_config use_trtllm_attention=False')
     a = ap.parse_args()
     rows = [json.loads(l) for l in open(a.input, encoding='utf-8')]
@@ -91,7 +93,8 @@ def main():
     import vllm
     st['meta'].update(vllm=vllm.__version__, model=a.model, K=K, temperature=TEMP, top_p=TOP_P, seed0=SEED0,
                       system=SYSTEM, n_rows=len(rows), shard=a.shard, n_shards=a.n_shards,
-                      prefix_cache=not a.no_prefix_cache, eager=a.eager, attn_backend=a.attn_backend, no_trtllm=a.no_trtllm)
+                      prefix_cache=not a.no_prefix_cache, eager=a.eager, attn_backend=a.attn_backend, no_trtllm=a.no_trtllm,
+                      top_p_used=a.top_p, top_k=a.top_k, min_p=a.min_p, rep_pen=a.rep_pen)
 
     # A1: a_orig for answers without \boxed{} (greedy reader completion of the full answer)
     todo = [r for r in rows if r['uid'] not in st['a_orig']]
@@ -129,7 +132,8 @@ def main():
             mx = min(MAX_NEW, CTX - len(ids))
             if mx <= 0:
                 st['gen'][(u, t)] = dict(failure='context_overflow', prompt_len=len(ids)); continue
-            reqs.append((u, t, ids)); sps.append(SamplingParams(n=K, temperature=TEMP, top_p=TOP_P, seed=seed_of(u, t),
+            reqs.append((u, t, ids)); sps.append(SamplingParams(n=K, temperature=TEMP, top_p=a.top_p, top_k=a.top_k, min_p=a.min_p,
+                                                                 repetition_penalty=a.rep_pen, seed=seed_of(u, t),
                                                                  max_tokens=mx, logprobs=5))
         outs = llm.generate([TokensPrompt(prompt_token_ids=ids) for _, _, ids in reqs], sps, use_tqdm=False)
         for (u, t, ids), o in zip(reqs, outs):

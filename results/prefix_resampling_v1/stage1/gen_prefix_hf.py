@@ -65,7 +65,7 @@ def main():
     dev = next(mdl.parameters()).device
     eos = [tok.convert_tokens_to_ids(x) for x in ('<|im_end|>', '<|endoftext|>')]
     pad = tok.pad_token_id if tok.pad_token_id is not None else eos[-1]
-    st['meta'].update(backend='hf', transformers=transformers.__version__, torch=torch.__version__, model=a.model, K=K,
+    st['meta'].update(backend='hf', transformers=str(transformers.__version__), torch=str(torch.__version__), model=a.model, K=K,
                       temperature=TEMP, top_p=TOP_P, seed0=SEED0, system=SYSTEM, n_rows=len(rows), shard=a.shard,
                       n_shards=a.n_shards, batch=a.batch, attn='sdpa', seeding='per batch: seed_of(first uid,t)')
 
