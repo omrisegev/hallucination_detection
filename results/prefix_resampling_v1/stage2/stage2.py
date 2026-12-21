@@ -11,6 +11,9 @@ Decisions not fixed by PREREG text (declared here before labels are read; all la
   anchor-to-G convention would flip the PREREG's J>0 direction): all views +1 = "the step after which the reader is more
   committed / confident" (J up, answer entropy down, continuation logprob up) and G up. Sensitivity arm: G-anchored signs
   (sign of Spearman with G). z-score over items, then spectral_utils.fusion_utils.lsml_continuous defaults.
+- A4 sensitivity (truncated continuations dropped from q): J replaced by Jd = qd(c+1) - qd(c); where Jd is undefined
+  (all continuations of a prefix truncated) J is used. Same orientation/L-SML settings (readout R1_SML_truncdrop).
+- R3 (gold-answer anchored) not run: the PB gold file has no gold final answer; reported as not covered.
 - R1 (context): top-3 G steps in G order; only steps that are in the TAU candidate set have J (no generation elsewhere);
   steps without J are skipped. Coverage reported.
 """
@@ -87,9 +90,11 @@ def label_free(summary, rows, Gz):
     return per
 
 
-def fit_sml(per, anchor=False, key='sml'):
+def fit_sml(per, anchor=False, key='sml', jkey='J'):
     it = [(u, k) for u, d in per.items() for k, x in enumerate(d['items']) if x['ok']]
-    X = np.array([[per[u]['items'][k][v] for v in ('G', 'J', 'V2', 'V3')] for u, k in it], float)
+    def jv(x):
+        return x['J'] if (jkey == 'J' or not np.isfinite(x[jkey])) else x[jkey]
+    X = np.array([[x['G'], jv(x), x['V2'], x['V3']] for x in (per[u]['items'][k] for u, k in it)], float)
     med = np.nanmedian(X[:, 3]); n_imp = int(np.isnan(X[:, 3]).sum()); X[np.isnan(X[:, 3]), 3] = med
     signs = [1.0] + ([float(np.sign(spearmanr(X[:, 0], X[:, j])[0]) or 1.0) for j in (1, 2, 3)] if anchor else [1.0, 1.0, 1.0])
     rho = np.array(spearmanr(X).correlation)
@@ -113,13 +118,14 @@ def flags(per):
         ok = [x for x in d['items'] if x['ok']]
         r1sml = min(ok, key=lambda x: (-x['sml'], x['c']))['c'] if ok else r0
         r1sml_anchor = min(ok, key=lambda x: (-x['sml_anchor'], x['c']))['c'] if ok else r0
+        r1sml_td = min(ok, key=lambda x: (-x['sml_td'], x['c']))['c'] if ok else r0
         jmap = {x['c']: x for x in ok}
         top3 = list(np.argsort(-g, kind='stable')[:3])
         cov = sum(int(c) in jmap for c in top3)
         r1 = next((int(c) for c in top3 if int(c) in jmap and jmap[int(c)]['J'] > 0), r0)
         okc = sorted(ok, key=lambda x: -x['G'])
         allneg = all(x['J'] <= 0 for x in ok) if ok else True
-        out[u] = dict(R0=r0, R1_SML=r1sml, R1_SML_anchorG=r1sml_anchor, R1=r1, top3_cov=cov, n_top3=len(top3), allJneg=allneg,
+        out[u] = dict(R0=r0, R1_SML=r1sml, R1_SML_anchorG=r1sml_anchor, R1_SML_truncdrop=r1sml_td, R1=r1, top3_cov=cov, n_top3=len(top3), allJneg=allneg,
                       maxJ=max((x['J'] for x in ok), default=np.nan), R1_first_cand_Jpos=next((x['c'] for x in okc if x['J'] > 0), r0))
     return out
 
@@ -148,14 +154,14 @@ def evaluate(per, fl, info):
     wrong = [u for u in per if fe[u] >= 0]; clean = [u for u in per if fe[u] < 0]
     groups = np.array([per[u]['problem'] for u in wrong])
     res = dict(n_wrong=len(wrong), n_clean=len(clean))
-    for R in ('R0', 'R1_SML', 'R1_SML_anchorG', 'R1'):
+    for R in ('R0', 'R1_SML', 'R1_SML_anchorG', 'R1_SML_truncdrop', 'R1'):
         hit = np.array([fl[u][R] == fe[u] for u in wrong], float)
         bef = np.array([fl[u][R] < fe[u] for u in wrong], float)
         res[R] = dict(hit1=float(hit.mean()), before_origin=float(bef.mean()),
                       by_subset={s: float(hit[[per[u]['subset'] == s for u in wrong]].mean())
                                  for s in sorted({per[u]['subset'] for u in wrong})})
     h0 = np.array([fl[u]['R0'] == fe[u] for u in wrong], float)
-    for R in ('R1_SML', 'R1_SML_anchorG', 'R1'):
+    for R in ('R1_SML', 'R1_SML_anchorG', 'R1_SML_truncdrop', 'R1'):
         h = np.array([fl[u][R] == fe[u] for u in wrong], float)
         res[R]['diff_vs_R0'] = float((h - h0).mean()); res[R]['ci95'] = boot_ci(h - h0, groups)
     s = res['R1_SML']
@@ -190,6 +196,7 @@ def main():
     Gz = np.load(HERE.parent / 'stage0/G_syncal_pbdev.npz')
     per = label_free(summ, rows, Gz)
     info = fit_sml(per); info_anchor = fit_sml(per, anchor=True, key='sml_anchor'); info['anchorG_arm'] = info_anchor
+    info['truncdrop_arm'] = fit_sml(per, key='sml_td', jkey='Jd')
     fl = flags(per)
     json.dump(dict(info=info, flags=fl), open(out / 'LABEL_FREE.json', 'w'), indent=1, default=float)
     print('SML', json.dumps(info, indent=1, default=float))
